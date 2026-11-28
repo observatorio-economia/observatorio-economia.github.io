@@ -2,8 +2,8 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-11-28 11:30
-- Commit de partida: `e4fbed4`
+- Generado: 2026-11-28 13:11
+- Commit de partida: `e42f46e`
 - Cambios sin confirmar en el repositorio (sin contar este archivo): 5
 
 ## Interruptores de la web
@@ -186,7 +186,7 @@
 ### pueblo
 
 - Web: `pueblo/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-28 11:30, 908 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-28 13:10, 948 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)
@@ -198,18 +198,18 @@
   - Para el docente
 - Fuentes que cita:
   - `ft.anio`: A\xF1o
-  - `ft.ap`: Aportaci\xF3n
+  - `ft.ap`: Impuesto
   - `ft.cuid`: Personas sin cuidados
   - `ft.esc`: Ni\xF1os sin escuela
   - `ft.hambre`: Personas con hambre
   - `ft.mal`: Jornadas mal colocadas (mercado / asamblea)
   - `ft.prod`: Producci\xF3n
-  - `ft.reto`: Retos del pueblo
+  - `ft.reto`: Objetivos del a\xF1o
   - `ft.sal`: Salario m\xE1s alto / m\xE1s bajo
-  - `ft.suceso`: Suceso
+  - `ft.suceso`: Noticia
   - `ft.turno`: Hogares con turno
   - `j.res.ref`: Lo que le queda a cada hogar para objetos y ocio, comparado con el a\xF1o pasado (media de los hogares de cada sector).
-  - `j.res.ref1`: Lo que le queda a cada hogar para objetos y ocio, comparado con un a\xF1o normal sin suceso (media de los hogares de cada sector).
+  - `j.res.ref1`: Lo que le queda a cada hogar para objetos y ocio, comparado con un a\xF1o normal sin noticia (media de los hogares de cada sector).
   - `obs.fuentes`: Fuentes y notas
   - `pr.ref`: el a\xF1o pasado
   - `pr.ref1`: en un a\xF1o normal
@@ -218,7 +218,7 @@
 ### pueblo-vecino
 
 - Web: `pueblo-vecino/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-28 11:30, 56 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-28 13:10, 62 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)

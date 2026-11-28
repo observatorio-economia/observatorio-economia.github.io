@@ -95,6 +95,14 @@ h3 { margin: 0 0 2px; font-size: 18px; }
 .op:disabled { opacity: .55; cursor: not-allowed; }
 .ops.cinco { grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); }
 .ops.cinco .op { grid-template-columns: 1fr; gap: 4px; padding: 10px; }
+.carta .op { grid-template-columns: 1fr; gap: 4px; }
+.carta .op .nota-op { font-size: 14px; color: var(--muted); font-weight: 400; }
+.carta .sit { margin: 4px 0 10px; }
+.encargo { border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--bg); border-radius: 0 10px 10px 0; }
+.vecinos p { margin: 6px 0; }
+.obs { overflow-x: auto; }
+.obs table { border-collapse: collapse; font-size: 14px; min-width: 420px; }
+.obs th, .obs td { border-bottom: 1px solid var(--rule); padding: 4px 6px; text-align: left; vertical-align: top; }
 .comparar { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
 .dato { background: var(--paper); border: 1px solid var(--rule); border-radius: 14px; padding: 12px 14px; }
 .dato .et { font-size: 12.5px; color: var(--muted); }
@@ -164,98 +172,107 @@ const TXT = {
   es: { "v.titulo": "Oikos · tu hogar", "v.pueblo": "Oikos", "v.codigo": "Código de tu puesto (está en la tarjeta)", "v.url": "Dirección del programa de Google (la da el docente)", "v.entrar": "Entrar",
     "v.elige": "Elige el código de tu puesto para empezar.", "v.dentro": "ya ha entrado", "v.espera": "Esperando a que el docente empiece la partida…", "v.sinred": "No llega la partida: avisa al docente.",
     "v.cuando": "Año {n} · {e}", "v.emis": "Emisiones acumuladas: {n}", "e.invierno": "invierno", "e.primavera": "primavera", "e.verano": "verano", "e.otono": "otoño",
-    "f.1": "Suceso", "f.2": "Empleo", "f.3": "Asamblea", "f.4": "Resultado", "f.5": "Frase", "v.puesto": "Puesto {c}", "v.hogar": "Hogar {h}", "v.cambiar": "Cambiar de puesto",
+    "f.1": "Noticia", "f.2": "Empleo", "f.3": "Asamblea", "f.4": "Resultado", "f.5": "Nota para el informe", "v.puesto": "Puesto {c}", "v.hogar": "Hogar {h}", "v.cambiar": "Cambiar de puesto",
     "c.casa": "Vuestra casa en el pueblo", "c.tucasa": "Tu casa", "c.ninos": "{n} niño(s) · en la escuela ✓", "c.ninosno": "{k} de {n} niños sin escuela", "c.cargo": "{n} persona(s) mayor(es) o enferma(s) a vuestro cargo", "c.hambre": "Pasáis hambre", "c.comido": "Habéis comido bien ✓",
     "l.m": "mercado", "l.a": "asamblea", "l.v": "mercado con vales", "L.m": "Mercado", "L.a": "Asamblea", "L.v": "Mercado con vales",
-    "k.pasado": "Vuestras cuentas (año pasado)", "k.ahora": "Vuestras cuentas si nada cambia", "k.este": "Las cuentas de este año", "k.cobrais": "Cobráis (4 jornadas)", "k.aportais": "Aportáis a la caja común", "k.recibis": "Recibís (ayuda o pensión)", "k.obra": "Pagáis la obra de vuestro sector",
-    "k.comida": "Comida", "k.comidaA": "Comida (la reparte la asamblea)", "k.serv": "Escuela y cuidados de pago", "k.queda": "Os queda para objetos y ocio", "k.leyenda": "Azul: caja común · Naranja: comida · Morado: escuela y cuidados · Verde: lo que os queda",
+    "k.pasado": "Vuestras cuentas (año pasado)", "k.ahora": "Vuestras cuentas si nada cambia", "k.este": "Las cuentas de este año", "k.cobrais": "Cobráis (4 jornadas)", "k.aportais": "Pagáis de impuesto", "k.recibis": "Recibís (ayuda o pensión)", "k.obra": "Pagáis la obra de vuestro sector",
+    "k.comida": "Comida", "k.comidaA": "Comida (la reparte la asamblea)", "k.serv": "Escuela y cuidados de pago", "k.queda": "Os queda para objetos y ocio", "k.leyenda": "Azul: presupuesto local · Naranja: comida · Morado: escuela y cuidados · Verde: lo que os queda",
     "f1.h": "Este año pasa esto", "f1.p": "Escucha al docente en el proyector.", "f1.no": "Mira el proyector: el docente va a sortear lo que pasa este año.",
     "f2.h": "¿Dónde trabaja vuestro hogar este año?", "f2.p": "Lo que paga cada sector por jornada y cuánto ha cambiado desde el año pasado. Si no elegís, haréis lo que haría el mercado: ir donde se pague más.",
     "f2.hecho": "Ya se han aplicado las elecciones de trabajo. Mira el proyector.", "s.var.sube": "▲ +{n} desde el año pasado", "s.var.baja": "▼ {n} desde el año pasado", "s.var.igual": "= igual que el año pasado", "s.var.nuevo": "primer año",
     "s.hog": "{n} hogar(es)", "s.libres": "{n} plaza(s) libre(s)", "s.sinplazas": "sin plazas libres", "s.aqui": "Aquí estáis", "s.eleccion": "Tu elección", "s.solj": "soles/jornada",
     "s.si": "Si os cambiáis a {s} y nadie más se mueve:", "s.cobrariais": "cobraríais {c} soles al año", "s.quedaria": "y os quedarían {l} para objetos y ocio", "s.os": "Os quedáis en {s}.",
     "f3.h": "La asamblea vota", "f3.p": "Para cada opción: qué le pasa a tu hogar y qué le pasa al pueblo. Votad lo que creáis mejor.", "f3.no": "Todavía no hay ninguna votación abierta. Escucha la asamblea.",
-    "v.paga": "Paga por jornada en la asamblea", "v.ayuda": "Ayuda a cada hogar que pasaría hambre", "v.sem": "La semilla para sembrar el año que viene", "v.inv": "¿Qué investiga el laboratorio? (se nota dentro de dos años)", "inv.cosecha": "La cosecha: más ración por jornada", "inv.escuela": "La escuela: más niños por maestro", "inv.energia": "La energía: la central necesita menos jornadas", "v.log": "¿Quién reparte {s}?", "v.obra": "¿Hacemos esta obra este año? {o}",
+    "v.paga": "Salario público por jornada en la asamblea", "v.ayuda": "Ayuda a cada hogar que pasaría hambre", "v.sem": "La semilla para sembrar el año que viene", "v.inv": "¿Qué investiga el laboratorio? (se nota dentro de dos años)", "inv.cosecha": "La cosecha: más ración por jornada", "inv.escuela": "La escuela: más niños por maestro", "inv.energia": "La energía: la central necesita menos jornadas", "v.log": "¿Quién reparte {s}?", "v.obra": "¿Hacemos esta obra este año? {o}",
     "r.med": "Gana el valor del medio: la mitad ha votado eso o más y la otra mitad, eso o menos.", "r.60": "Para cambiar hace falta el 60 % de los votos.", "r.mitad": "Gana si tiene más de la mitad de los votos.",
-    "o.tu": "Tu hogar", "o.pueblo": "El pueblo", "o.ahora": "ahora", "o.igual": "Igual", "o.mas": "+{n} soles al año", "o.menos": "−{n} soles al año", "o.imp": "No se puede: la caja común no llega",
+    "o.tu": "Tu hogar", "o.pueblo": "El pueblo", "o.ahora": "ahora", "o.igual": "Igual", "o.mas": "+{n} soles al año", "o.menos": "−{n} soles al año", "o.imp": "No se puede: el presupuesto local no llega",
     "o.hambre": "{n} personas con hambre", "o.esc": "{e} de {n} niños en la escuela", "o.cui": "{a} de {d} personas atendidas", "o.ef": "El año que viene: {t}", "o.ra": "+{n} raciones", "o.es": "+{n} plazas de escuela", "o.cu": "+{n} plazas de cuidados",
-    "v.si": "Sí", "v.no": "No", "v.soles": "{n} soles", "v.nada": "Nada", "sem.m": "La guarda cada hortelano", "sem.a": "La guarda la asamblea (almacén común)",
+    "v.si": "Sí", "v.no": "No", "v.soles": "{n} soles", "v.nada": "Nada", "sem.m": "La guarda cada agricultor", "sem.a": "La guarda la asamblea (almacén común)",
     "f4.h": "Así le ha ido a tu hogar este año", "f4.p": "Comparado con el año pasado. En el proyector, cómo le ha ido al pueblo entero.", "f4.p1": "Es el primer año: todavía no hay con qué comparar.",
     "d.cobrado": "Habéis cobrado", "d.raciones": "Raciones por persona", "d.minimo": "Para no pasar hambre: 0,75", "d.ninos": "Niños en la escuela", "d.queda": "Os queda para objetos y ocio",
     "d.mas": "▲ {n} más que el año pasado", "d.menos": "▼ {n} menos que el año pasado", "d.igual": "Igual que el año pasado", "d.de": "{a} de {b}", "d.sinninos": "No tenéis niños",
-    "h.titulo": "Lo que ha cambiado para vosotros", "h.sector": "Os cambiasteis de {a} a {b}.", "h.comida": "La comida os ha costado {n} soles {m} que el año pasado.", "h.aport": "Habéis aportado a la caja común {n} soles {m} que el año pasado.", "h.mas": "más", "h.menos": "menos", "h.nada": "Casi nada: vuestras cuentas se parecen a las del año pasado.",
+    "h.titulo": "Lo que ha cambiado para vosotros", "h.sector": "Os cambiasteis de {a} a {b}.", "h.comida": "La comida os ha costado {n} soles {m} que el año pasado.", "h.aport": "Habéis pagado {n} soles de impuesto {m} que el año pasado.", "h.mas": "más", "h.menos": "menos", "h.nada": "Casi nada: vuestras cuentas se parecen a las del año pasado.",
     "p.titulo": "El pueblo este año", "p.hambre": "personas con hambre", "p.esc": "niños en la escuela", "p.cui": "personas atendidas", "p.obras": "obras este año",
-    "f5.h": "¿Qué ha pasado este año y por qué?", "f5.p": "Una o dos frases. Se leerán algunas en voz alta, sin nombre.", "f5.enviar": "Enviar la frase", "f5.ok": "Frase enviada. Puedes cambiarla y volver a enviarla.",
-    "b.listo": "Listo", "b.visto": "Visto", "b.hecho": "Listo ✓", "b.vistoh": "Visto ✓", "b.cuenta": "{n} de {N} listos", "b.p2": "Elige dónde trabajáis para poder pulsar «Listo».", "b.p3": "Vota en todo lo que está abierto para poder pulsar «Listo».", "b.p5": "Envía tu frase para poder pulsar «Listo».", "b.todos": "Cuando estén todos, se pasa a la fase siguiente.", "b.todos4": "Aquí se comenta en clase: el docente pasa de fase cuando acabéis.",
+    "f5.h": "¿Qué ha pasado este año y por qué?", "f5.p": "Una o dos frases. Se leerán algunas en voz alta, sin nombre.", "f5.enviar": "Enviar la nota", "f5.ok": "Nota enviada. Puedes cambiarla y volver a enviarla.",
+    "b.listo": "Listo", "b.visto": "Visto", "b.hecho": "Listo ✓", "b.vistoh": "Visto ✓", "b.cuenta": "{n} de {N} listos", "b.p2": "Elige dónde trabajáis para poder pulsar «Listo».", "b.p3": "Vota en todo lo que está abierto para poder pulsar «Listo».", "b.p5": "Envía tu nota para poder pulsar «Listo».", "b.todos": "Cuando estén todos, se pasa a la fase siguiente.", "b.todos4": "Aquí se comenta en clase: el docente pasa de fase cuando acabéis.",
     "x.enviando": "Enviando…", "x.enviado": "Enviado.", "x.error": "No se ha podido enviar: avisa al docente.",
-    "s.huertos": "Huertos", "s.talleres": "Talleres", "s.ocio": "Ocio", "s.cuidados": "Cuidados", "s.educacion": "Escuela", "s.red": "Energía", "s.suelo": "Vivero y agua", "s.investigacion": "Laboratorio",
-    "suc.ninguno": "Un año normal", "suc.gustos": "Cambian los gustos", "suc.mayores": "Hay más personas mayores", "suc.sequia": "Sequía en un huerto", "suc.averia": "Avería en la red", "suc.riada": "Riada", "suc.calor": "Ola de calor", "suc.crisis": "Crisis de confianza",
-    "ob.huertos": "Invernadero grande", "ob.cuidados": "Centro de día", "ob.educacion": "Aula nueva", "ob.red": "Otro árbol solar", "ob.suelo": "Compostera", "ob.talleres": "Herramientas nuevas", "ob.parcelaHuertos": "Azoteas nuevas", "ob.parcelaSolar": "Campo solar", "t.p": "Cuando se acabe el tiempo, se pasa a la fase siguiente.", "t.p2": "Si no eliges a tiempo, lo decide la regla automática.", "t.p3": "Si no votas a tiempo, tu voto cuenta como «como está».", "t.p5": "Tiempo para escribir la frase.",
+    "s.huertos": "Agricultura", "s.talleres": "Manufactura", "s.ocio": "Ocio", "s.cuidados": "Cuidados", "s.educacion": "Escuela", "s.red": "Energía", "s.suelo": "Vivero y agua", "s.investigacion": "Laboratorio",
+    "suc.ninguno": "Un año normal", "suc.gustos": "Cambian los gustos", "suc.mayores": "Hay más personas mayores", "suc.sequia": "Sequía en una finca", "suc.averia": "Avería en la red", "suc.riada": "Riada", "suc.calor": "Ola de calor", "suc.crisis": "Crisis de confianza",
+    "ob.huertos": "Invernadero grande", "ob.cuidados": "Centro de día", "ob.educacion": "Aula nueva", "ob.red": "Otra instalación solar", "ob.suelo": "Compostera", "ob.talleres": "Herramientas nuevas", "ob.parcelaHuertos": "Azoteas nuevas", "ob.parcelaSolar": "Campo solar", "t.p": "Cuando se acabe el tiempo, se pasa a la fase siguiente.", "t.p2": "Si no eliges a tiempo, lo decide la regla automática.", "t.p3": "Si no votas a tiempo, tu voto cuenta como «como está».", "t.p5": "Tiempo para escribir la nota.",
     "pr.h": "Antes de ver el resultado: tu predicción", "pr.p": "No cuenta para nada más: al final se verá qué hogar ha acertado más.", "pr.tuya": "Tu predicción", "pr.ok": "¡Has acertado!", "pr.mal": "No has acertado: ha sido «{s}».",
     "pr.racion": "¿La ración por persona será mayor que {ref}?", "pr.hambre": "¿Cuántas personas pasarán hambre este año?", "pr.queda": "¿A vuestro hogar le quedará más o menos que {ref} para objetos y ocio?", "pr.ref": "el año pasado", "pr.ref1": "en un año normal",
     "pr.racion.mas": "Mayor", "pr.racion.igual": "Igual", "pr.racion.menos": "Menor", "pr.hambre.0": "Nadie", "pr.hambre.1-5": "De 1 a 5", "pr.hambre.6+": "Más de 5", "pr.queda.mas": "Más", "pr.queda.igual": "Igual", "pr.queda.menos": "Menos",
-    "r.reto0": "Reto del pueblo: protección", "r.reto1": "Reto del pueblo: coste", "reto.hambre": "Que nadie pase hambre este año", "reto.cuidados": "Que todas las personas que necesitan cuidados estén atendidas", "reto.obra": "Hacer una obra que mejore el pueblo",
-    "reto.aporte": "Que la aportación a la caja común no pase del 45 % de lo que cobra el pueblo", "reto.medio": "Que al hogar del medio le quede al menos lo mismo que el año pasado para objetos y ocio",
-    "r.si": "Con lo decidido hasta ahora, se consigue.", "r.no": "Con lo decidido hasta ahora, todavía no se consigue.", "r.ok": "¡Reto conseguido!", "r.mal": "Reto no conseguido", "r.p": "Depende de lo que decidáis. Los dos retos a veces tiran en sentido contrario.",
+    "r.reto0": "Objetivo del pueblo: protección", "r.reto1": "Objetivo del pueblo: coste", "reto.hambre": "Que nadie pase hambre este año", "reto.cuidados": "Que todas las personas que necesitan cuidados estén atendidas", "reto.obra": "Hacer una obra que mejore el pueblo",
+    "reto.aporte": "Que el impuesto al presupuesto local no pase del 45 % de lo que cobra el pueblo", "reto.medio": "Que al hogar del medio le quede al menos lo mismo que el año pasado para objetos y ocio",
+    "r.si": "Con lo decidido hasta ahora, se consigue.", "r.no": "Con lo decidido hasta ahora, todavía no se consigue.", "r.ok": "Objetivo conseguido", "r.mal": "Objetivo no conseguido", "r.p": "Depende de lo que decidáis. Los dos objetivos a veces tiran en sentido contrario.",
     "obj.h": "Objetivo de tu hogar", "obj.hambre": "Que nadie de tu casa pase hambre", "obj.escuela": "Que vuestros {n} niños vayan a la escuela", "obj.libre": "Que os quede al menos lo mismo que {r}: {x} soles para objetos y ocio", "obj.ref": "el año pasado", "obj.ref1": "en un año normal",
-    "obj.si": "Ahora mismo, lo conseguís.", "obj.no": "Ahora mismo, no lo conseguís.", "obj.ok": "¡Objetivo conseguido!", "obj.mal": "Objetivo no conseguido", "obj.p": "Es solo de tu hogar. A veces no coincide con lo que conviene al pueblo: lo decidís vosotros.",
+    "obj.si": "Ahora mismo, lo conseguís.", "obj.no": "Ahora mismo, no lo conseguís.", "obj.ok": "Objetivo conseguido", "obj.mal": "Objetivo no conseguido", "obj.p": "Es solo de tu hogar. A veces no coincide con lo que conviene al pueblo: lo decidís vosotros.",
     "g.h": "Quién gana y quién pierde", "g.p": "Lo que le queda a cada hogar para objetos y ocio, media por sector.", "g.ganan": "Ganan: {x}.", "g.pierden": "Pierden: {x}.", "g.igual": "Nadie gana ni pierde más de un sol.", "g.sec": "{s} ({d} soles)" },
   va: { "v.titulo": "Oikos · la teua llar", "v.pueblo": "Oikos", "v.codigo": "Codi del teu lloc (està en la targeta)", "v.url": "Adreça del programa de Google (la dona el docent)", "v.entrar": "Entrar",
     "v.elige": "Tria el codi del teu lloc per a començar.", "v.dentro": "ja ha entrat", "v.espera": "Esperant que el docent comence la partida…", "v.sinred": "No arriba la partida: avisa el docent.",
     "v.cuando": "Any {n} · {e}", "v.emis": "Emissions acumulades: {n}", "e.invierno": "hivern", "e.primavera": "primavera", "e.verano": "estiu", "e.otono": "tardor",
-    "f.1": "Fet", "f.2": "Treball", "f.3": "Assemblea", "f.4": "Resultat", "f.5": "Frase", "v.puesto": "Lloc {c}", "v.hogar": "Llar {h}", "v.cambiar": "Canviar de lloc",
+    "f.1": "Notícia", "f.2": "Treball", "f.3": "Assemblea", "f.4": "Resultat", "f.5": "Nota per a l'informe", "v.puesto": "Lloc {c}", "v.hogar": "Llar {h}", "v.cambiar": "Canviar de lloc",
     "c.casa": "La vostra casa en el poble", "c.tucasa": "La teua casa", "c.ninos": "{n} xiquet(s) · a l'escola ✓", "c.ninosno": "{k} de {n} xiquets sense escola", "c.cargo": "{n} persona(es) major(s) o malalta(es) al vostre càrrec", "c.hambre": "Passeu fam", "c.comido": "Heu menjat bé ✓",
     "l.m": "mercat", "l.a": "assemblea", "l.v": "mercat amb vals", "L.m": "Mercat", "L.a": "Assemblea", "L.v": "Mercat amb vals",
-    "k.pasado": "Els vostres comptes (l'any passat)", "k.ahora": "Els vostres comptes si res no canvia", "k.este": "Els comptes d'este any", "k.cobrais": "Cobreu (4 jornades)", "k.aportais": "Aporteu a la caixa comuna", "k.recibis": "Rebeu (ajuda o pensió)", "k.obra": "Pagueu l'obra del vostre sector",
-    "k.comida": "Menjar", "k.comidaA": "Menjar (el reparteix l'assemblea)", "k.serv": "Escola i cures de pagament", "k.queda": "Vos queda per a objectes i oci", "k.leyenda": "Blau: caixa comuna · Taronja: menjar · Morat: escola i cures · Verd: el que vos queda",
+    "k.pasado": "Els vostres comptes (l'any passat)", "k.ahora": "Els vostres comptes si res no canvia", "k.este": "Els comptes d'este any", "k.cobrais": "Cobreu (4 jornades)", "k.aportais": "Pagueu d'impost", "k.recibis": "Rebeu (ajuda o pensió)", "k.obra": "Pagueu l'obra del vostre sector",
+    "k.comida": "Menjar", "k.comidaA": "Menjar (el reparteix l'assemblea)", "k.serv": "Escola i cures de pagament", "k.queda": "Vos queda per a objectes i oci", "k.leyenda": "Blau: pressupost local · Taronja: menjar · Morat: escola i cures · Verd: el que vos queda",
     "f1.h": "Este any passa això", "f1.p": "Escolta el docent en el projector.", "f1.no": "Mira el projector: el docent sortejarà el que passa este any.",
     "f2.h": "On treballa la vostra llar este any?", "f2.p": "El que paga cada sector per jornada i quant ha canviat des de l'any passat. Si no trieu, fareu el que faria el mercat: anar on es pague més.",
     "f2.hecho": "Ja s'han aplicat les eleccions de treball. Mira el projector.", "s.var.sube": "▲ +{n} des de l'any passat", "s.var.baja": "▼ {n} des de l'any passat", "s.var.igual": "= igual que l'any passat", "s.var.nuevo": "primer any",
     "s.hog": "{n} llar(s)", "s.libres": "{n} plaça(ces) lliure(s)", "s.sinplazas": "sense places lliures", "s.aqui": "Ací esteu", "s.eleccion": "La teua elecció", "s.solj": "sous/jornada",
     "s.si": "Si vos canvieu a {s} i ningú més no es mou:", "s.cobrariais": "cobraríeu {c} sous a l'any", "s.quedaria": "i vos quedarien {l} per a objectes i oci", "s.os": "Vos quedeu en {s}.",
     "f3.h": "L'assemblea vota", "f3.p": "Per a cada opció: què li passa a la teua llar i què li passa al poble. Voteu el que cregueu millor.", "f3.no": "Encara no hi ha cap votació oberta. Escolta l'assemblea.",
-    "v.paga": "Paga per jornada en l'assemblea", "v.ayuda": "Ajuda a cada llar que passaria fam", "v.sem": "La llavor per a sembrar l'any que ve", "v.inv": "Què investiga el laboratori? (es nota d'ací a dos anys)", "inv.cosecha": "La collita: més ració per jornada", "inv.escuela": "L'escola: més xiquets per mestre", "inv.energia": "L'energia: la central necessita menys jornades", "v.log": "Qui reparteix {s}?", "v.obra": "Fem esta obra este any? {o}",
+    "v.paga": "Salari públic per jornada en l'assemblea", "v.ayuda": "Ajuda a cada llar que passaria fam", "v.sem": "La llavor per a sembrar l'any que ve", "v.inv": "Què investiga el laboratori? (es nota d'ací a dos anys)", "inv.cosecha": "La collita: més ració per jornada", "inv.escuela": "L'escola: més xiquets per mestre", "inv.energia": "L'energia: la central necessita menys jornades", "v.log": "Qui reparteix {s}?", "v.obra": "Fem esta obra este any? {o}",
     "r.med": "Guanya el valor del mig: la meitat ha votat això o més i l'altra meitat, això o menys.", "r.60": "Per a canviar cal el 60 % dels vots.", "r.mitad": "Guanya si té més de la meitat dels vots.",
-    "o.tu": "La teua llar", "o.pueblo": "El poble", "o.ahora": "ara", "o.igual": "Igual", "o.mas": "+{n} sous a l'any", "o.menos": "−{n} sous a l'any", "o.imp": "No es pot: la caixa comuna no arriba",
+    "o.tu": "La teua llar", "o.pueblo": "El poble", "o.ahora": "ara", "o.igual": "Igual", "o.mas": "+{n} sous a l'any", "o.menos": "−{n} sous a l'any", "o.imp": "No es pot: el pressupost local no arriba",
     "o.hambre": "{n} persones amb fam", "o.esc": "{e} de {n} xiquets a l'escola", "o.cui": "{a} de {d} persones ateses", "o.ef": "L'any que ve: {t}", "o.ra": "+{n} racions", "o.es": "+{n} places d'escola", "o.cu": "+{n} places de cures",
-    "v.si": "Sí", "v.no": "No", "v.soles": "{n} sous", "v.nada": "Res", "sem.m": "La guarda cada hortolà", "sem.a": "La guarda l'assemblea (magatzem comú)",
+    "v.si": "Sí", "v.no": "No", "v.soles": "{n} sous", "v.nada": "Res", "sem.m": "La guarda cada agricultor", "sem.a": "La guarda l'assemblea (magatzem comú)",
     "f4.h": "Així li ha anat a la teua llar este any", "f4.p": "Comparat amb l'any passat. En el projector, com li ha anat al poble sencer.", "f4.p1": "És el primer any: encara no hi ha amb què comparar.",
     "d.cobrado": "Heu cobrat", "d.raciones": "Racions per persona", "d.minimo": "Per a no passar fam: 0,75", "d.ninos": "Xiquets a l'escola", "d.queda": "Vos queda per a objectes i oci",
     "d.mas": "▲ {n} més que l'any passat", "d.menos": "▼ {n} menys que l'any passat", "d.igual": "Igual que l'any passat", "d.de": "{a} de {b}", "d.sinninos": "No teniu xiquets",
-    "h.titulo": "El que ha canviat per a vosaltres", "h.sector": "Vos vau canviar de {a} a {b}.", "h.comida": "El menjar vos ha costat {n} sous {m} que l'any passat.", "h.aport": "Heu aportat a la caixa comuna {n} sous {m} que l'any passat.", "h.mas": "més", "h.menos": "menys", "h.nada": "Quasi res: els vostres comptes s'assemblen als de l'any passat.",
+    "h.titulo": "El que ha canviat per a vosaltres", "h.sector": "Vos vau canviar de {a} a {b}.", "h.comida": "El menjar vos ha costat {n} sous {m} que l'any passat.", "h.aport": "Heu pagat {n} sous d'impost {m} que l'any passat.", "h.mas": "més", "h.menos": "menys", "h.nada": "Quasi res: els vostres comptes s'assemblen als de l'any passat.",
     "p.titulo": "El poble este any", "p.hambre": "persones amb fam", "p.esc": "xiquets a l'escola", "p.cui": "persones ateses", "p.obras": "obres este any",
-    "f5.h": "Què ha passat este any i per què?", "f5.p": "Una o dues frases. Se'n llegiran algunes en veu alta, sense nom.", "f5.enviar": "Enviar la frase", "f5.ok": "Frase enviada. Pots canviar-la i tornar-la a enviar.",
-    "b.listo": "Llest", "b.visto": "Vist", "b.hecho": "Llest ✓", "b.vistoh": "Vist ✓", "b.cuenta": "{n} de {N} llestos", "b.p2": "Tria on treballeu per a poder prémer «Llest».", "b.p3": "Vota en tot el que està obert per a poder prémer «Llest».", "b.p5": "Envia la teua frase per a poder prémer «Llest».", "b.todos": "Quan estiguen tots, es passa a la fase següent.", "b.todos4": "Ací es comenta en classe: el docent passa de fase quan acabeu.",
+    "f5.h": "Què ha passat este any i per què?", "f5.p": "Una o dues frases. Se'n llegiran algunes en veu alta, sense nom.", "f5.enviar": "Enviar la nota", "f5.ok": "Nota enviada. Pots canviar-la i tornar-la a enviar.",
+    "b.listo": "Llest", "b.visto": "Vist", "b.hecho": "Llest ✓", "b.vistoh": "Vist ✓", "b.cuenta": "{n} de {N} llestos", "b.p2": "Tria on treballeu per a poder prémer «Llest».", "b.p3": "Vota en tot el que està obert per a poder prémer «Llest».", "b.p5": "Envia la teua nota per a poder prémer «Llest».", "b.todos": "Quan estiguen tots, es passa a la fase següent.", "b.todos4": "Ací es comenta en classe: el docent passa de fase quan acabeu.",
     "x.enviando": "Enviant…", "x.enviado": "Enviat.", "x.error": "No s'ha pogut enviar: avisa el docent.",
-    "s.huertos": "Horts", "s.talleres": "Tallers", "s.ocio": "Oci", "s.cuidados": "Cures", "s.educacion": "Escola", "s.red": "Energia", "s.suelo": "Viver i aigua", "s.investigacion": "Laboratori",
-    "suc.ninguno": "Un any normal", "suc.gustos": "Canvien els gustos", "suc.mayores": "Hi ha més persones majors", "suc.sequia": "Sequera en un hort", "suc.averia": "Avaria en la xarxa", "suc.riada": "Riuada", "suc.calor": "Onada de calor", "suc.crisis": "Crisi de confiança",
-    "ob.huertos": "Hivernacle gran", "ob.cuidados": "Centre de dia", "ob.educacion": "Aula nova", "ob.red": "Un altre arbre solar", "ob.suelo": "Compostadora", "ob.talleres": "Eines noves", "ob.parcelaHuertos": "Terrats nous", "ob.parcelaSolar": "Camp solar", "t.p": "Quan s'acabe el temps, es passa a la fase següent.", "t.p2": "Si no tries a temps, ho decidix la regla automàtica.", "t.p3": "Si no votes a temps, el teu vot compta com «com està».", "t.p5": "Temps per a escriure la frase.",
+    "s.huertos": "Agricultura", "s.talleres": "Manufactura", "s.ocio": "Oci", "s.cuidados": "Cures", "s.educacion": "Escola", "s.red": "Energia", "s.suelo": "Viver i aigua", "s.investigacion": "Laboratori",
+    "suc.ninguno": "Un any normal", "suc.gustos": "Canvien els gustos", "suc.mayores": "Hi ha més persones majors", "suc.sequia": "Sequera en una finca", "suc.averia": "Avaria en la xarxa", "suc.riada": "Riuada", "suc.calor": "Onada de calor", "suc.crisis": "Crisi de confiança",
+    "ob.huertos": "Hivernacle gran", "ob.cuidados": "Centre de dia", "ob.educacion": "Aula nova", "ob.red": "Una altra instal·lació solar", "ob.suelo": "Compostadora", "ob.talleres": "Eines noves", "ob.parcelaHuertos": "Terrats nous", "ob.parcelaSolar": "Camp solar", "t.p": "Quan s'acabe el temps, es passa a la fase següent.", "t.p2": "Si no tries a temps, ho decidix la regla automàtica.", "t.p3": "Si no votes a temps, el teu vot compta com «com està».", "t.p5": "Temps per a escriure la nota.",
     "pr.h": "Abans de veure el resultat: la teua predicció", "pr.p": "No compta per a res més: al final es veurà quina llar ha encertat més.", "pr.tuya": "La teua predicció", "pr.ok": "Has encertat!", "pr.mal": "No has encertat: ha sigut «{s}».",
     "pr.racion": "La ració per persona serà més gran que {ref}?", "pr.hambre": "Quantes persones passaran fam este any?", "pr.queda": "A la vostra llar li quedarà més o menys que {ref} per a objectes i oci?", "pr.ref": "l'any passat", "pr.ref1": "en un any normal",
     "pr.racion.mas": "Més gran", "pr.racion.igual": "Igual", "pr.racion.menos": "Més menuda", "pr.hambre.0": "Ningú", "pr.hambre.1-5": "D'1 a 5", "pr.hambre.6+": "Més de 5", "pr.queda.mas": "Més", "pr.queda.igual": "Igual", "pr.queda.menos": "Menys",
-    "r.reto0": "Repte del poble: protecció", "r.reto1": "Repte del poble: cost", "reto.hambre": "Que ningú no passe fam este any", "reto.cuidados": "Que totes les persones que necessiten cures estiguen ateses", "reto.obra": "Fer una obra que millore el poble",
-    "reto.aporte": "Que l'aportació a la caixa comuna no passe del 45 % del que cobra el poble", "reto.medio": "Que a la llar del mig li quede almenys el mateix que l'any passat per a objectes i oci",
-    "r.si": "Amb el que s'ha decidit fins ara, s'aconseguix.", "r.no": "Amb el que s'ha decidit fins ara, encara no s'aconseguix.", "r.ok": "Repte aconseguit!", "r.mal": "Repte no aconseguit", "r.p": "Depén del que decidiu. Els dos reptes a vegades tiren en sentit contrari.",
+    "r.reto0": "Objectiu del poble: protecció", "r.reto1": "Objectiu del poble: cost", "reto.hambre": "Que ningú no passe fam este any", "reto.cuidados": "Que totes les persones que necessiten cures estiguen ateses", "reto.obra": "Fer una obra que millore el poble",
+    "reto.aporte": "Que l'impost al pressupost local no passe del 45 % del que cobra el poble", "reto.medio": "Que a la llar del mig li quede almenys el mateix que l'any passat per a objectes i oci",
+    "r.si": "Amb el que s'ha decidit fins ara, s'aconseguix.", "r.no": "Amb el que s'ha decidit fins ara, encara no s'aconseguix.", "r.ok": "Objectiu aconseguit", "r.mal": "Objectiu no aconseguit", "r.p": "Depén del que decidiu. Els dos objectius a vegades tiren en sentit contrari.",
     "obj.h": "Objectiu de la teua llar", "obj.hambre": "Que ningú de ta casa no passe fam", "obj.escuela": "Que els vostres {n} xiquets vagen a l'escola", "obj.libre": "Que vos quede almenys el mateix que {r}: {x} sous per a objectes i oci", "obj.ref": "l'any passat", "obj.ref1": "en un any normal",
-    "obj.si": "Ara mateix, ho aconseguiu.", "obj.no": "Ara mateix, no ho aconseguiu.", "obj.ok": "Objectiu aconseguit!", "obj.mal": "Objectiu no aconseguit", "obj.p": "És només de la teua llar. A vegades no coincidix amb el que convé al poble: ho decidiu vosaltres.",
+    "obj.si": "Ara mateix, ho aconseguiu.", "obj.no": "Ara mateix, no ho aconseguiu.", "obj.ok": "Objectiu aconseguit", "obj.mal": "Objectiu no aconseguit", "obj.p": "És només de la teua llar. A vegades no coincidix amb el que convé al poble: ho decidiu vosaltres.",
     "g.h": "Qui guanya i qui perd", "g.p": "El que li queda a cada llar per a objectes i oci, mitjana per sector.", "g.ganan": "Guanyen: {x}.", "g.pierden": "Perden: {x}.", "g.igual": "Ningú no guanya ni perd més d'un sou.", "g.sec": "{s} ({d} sous)" }
 };
 // Ayuda de cada fase y año de ensayo (tutorial, 27/11/2026)
 Object.assign(TXT.es, { "ay.h": "Qué tienes que hacer ahora", "ay.btn": "Ayuda", "ay.ok": "Entendido", "ay.ensayo": "Año de ensayo: estamos aprendiendo a jugar y no cuenta.",
-  "ay.1": "Ha pasado el suceso del año. Mira los dos retos del pueblo y el objetivo de tu hogar: durante el año verás si se consiguen. Cuando lo hayáis leído, pulsad «Visto».",
+  "ay.1": "Ha pasado la noticia del año. Mira los dos objetivos del pueblo y el objetivo de tu hogar: durante el año verás si se consiguen. Cuando lo hayáis leído, pulsad «Visto».",
   "ay.2": "Elige dónde trabaja tu hogar. Cada tarjeta dice el salario por jornada y si sube o baja; las azules las reparte el mercado y las verdes, la asamblea. Al elegir, ves cuánto cobraríais y cuánto os quedaría. Después, «Listo».",
   "ay.3": "Vota en cada votación abierta. Cada opción dice cuánto ganaría o perdería tu hogar y qué pasaría en el pueblo; «ahora» es lo que hay. Después, «Listo».",
-  "ay.4": "Mira lo que ha pasado: tu hogar y el pueblo comparados con el año pasado, los retos y si habéis acertado la predicción.",
-  "ay.5": "Escribe una frase sobre el año: qué ha pasado y por qué. Envíala y pulsa «Listo».",
-  "ay.cifras": "Tus cifras: la tarjeta de tu casa dice dónde trabajáis, quién reparte ese sector, los niños y las personas a vuestro cargo. Las cuentas dicen lo que cobráis, lo que aportáis a la caja común, la comida y lo que os queda para objetos y ocio." });
+  "ay.4": "Mira lo que ha pasado: tu hogar y el pueblo comparados con el año pasado, los objetivos y si habéis acertado la predicción.",
+  "ay.5": "Escribe una nota para el informe: qué ha pasado y por qué. Envíala y pulsa «Listo».",
+  "ay.cifras": "Tus cifras: la tarjeta de tu casa dice dónde trabajáis, quién reparte ese sector, los niños y las personas a vuestro cargo. Las cuentas dicen lo que cobráis, lo que pagáis de impuesto, la comida y lo que os queda para objetos y ocio." });
 Object.assign(TXT.va, { "ay.h": "Què has de fer ara", "ay.btn": "Ajuda", "ay.ok": "Entesos", "ay.ensayo": "Any d'assaig: estem aprenent a jugar i no compta.",
-  "ay.1": "Ha passat el fet de l'any. Mira els dos reptes del poble i l'objectiu de la teua llar: durant l'any veuràs si s'aconseguixen. Quan ho hàgeu llegit, premeu «Vist».",
+  "ay.1": "Ha passat la notícia de l'any. Mira els dos objectius del poble i l'objectiu de la teua llar: durant l'any veuràs si s'aconseguixen. Quan ho hàgeu llegit, premeu «Vist».",
   "ay.2": "Tria on treballa la teua llar. Cada targeta diu el salari per jornada i si puja o baixa; les blaves les reparteix el mercat i les verdes, l'assemblea. En triar, veus quant cobraríeu i quant vos quedaria. Després, «Llest».",
   "ay.3": "Vota en cada votació oberta. Cada opció diu quant guanyaria o perdria la teua llar i què passaria en el poble; «ara» és el que hi ha. Després, «Llest».",
-  "ay.4": "Mira el que ha passat: la teua llar i el poble comparats amb l'any passat, els reptes i si heu encertat la predicció.",
-  "ay.5": "Escriu una frase sobre l'any: què ha passat i per què. Envia-la i prem «Llest».",
-  "ay.cifras": "Les teues xifres: la targeta de la teua casa diu on treballeu, qui reparteix eixe sector, els xiquets i les persones a càrrec vostre. Els comptes diuen el que cobreu, el que aporteu a la caixa comuna, el menjar i el que vos queda per a objectes i oci." });
+  "ay.4": "Mira el que ha passat: la teua llar i el poble comparats amb l'any passat, els objectius i si heu encertat la predicció.",
+  "ay.5": "Escriu una nota per a l'informe: què ha passat i per què. Envia-la i prem «Llest».",
+  "ay.cifras": "Les teues xifres: la targeta de la teua casa diu on treballeu, qui reparteix eixe sector, els xiquets i les persones a càrrec vostre. Els comptes diuen el que cobreu, el que pagueu d'impost, el menjar i el que vos queda per a objectes i oci." });
+Object.assign(TXT.es, { "g.encargo": "Encargo de la asamblea al Observatorio", "g.fase2": "Hogar", "g.hogar": "Carta de tu hogar", "g.sincarta": "Este año tu hogar no tiene carta. Mira los datos del Observatorio y pulsa «Visto».",
+  "g.obs": "Datos del Observatorio", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Impuesto"], "g.vecinos": "Dos vecinos opinan",
+  "g.f2": "Tu hogar y el Observatorio", "g.f2.p": "Ya ha llegado la noticia. Mira cómo está tu hogar y, si te toca, decide.", "b.pc": "Elige una opción de la carta de tu hogar para poder pulsar «Listo».",
+  "g.f3.p": "Lee cada carta y vota. Debajo de cada opción, lo que mueve y quién lo nota.", "g.cierre": "Cierre de la SA 1", "g.cierre.p": "La asamblea decide cómo se reparte la comida a partir de ahora.", "ay.2g": "Mira la carta de tu hogar, si tienes, y elige una opción. Mira también los datos del Observatorio. Después, pulsa «Listo».", "ay.3g": "Lee cada carta de la asamblea y vota. Debajo de cada opción, lo que mueve y quién lo nota. Después, pulsa «Listo»." });
+Object.assign(TXT.va, { "g.encargo": "Encàrrec de l'assemblea a l'Observatori", "g.fase2": "Llar", "g.hogar": "Carta de la teua llar", "g.sincarta": "Enguany la teua llar no té carta. Mira les dades de l'Observatori i prem «Vist».",
+  "g.obs": "Dades de l'Observatori", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Impost"], "g.vecinos": "Dos veïns opinen",
+  "g.f2": "La teua llar i l'Observatori", "g.f2.p": "Ja ha arribat la notícia. Mira com està la teua llar i, si et toca, decidix.", "b.pc": "Tria una opció de la carta de la teua llar per a poder prémer «Llest».",
+  "g.f3.p": "Llig cada carta i vota. Davall de cada opció, el que mou i qui ho nota.", "g.cierre": "Tancament de la SA 1", "g.cierre.p": "L'assemblea decidix com es reparteix el menjar d'ara endavant.", "ay.2g": "Mira la carta de la teua llar, si en tens, i tria una opció. Mira també les dades de l'Observatori. Després, prem «Llest».", "ay.3g": "Llig cada carta de l'assemblea i vota. Davall de cada opció, el que mou i qui ho nota. Després, prem «Llest»." });
 Object.assign(T.es, TXT.es); Object.assign(T.va, TXT.va);
+const L2 = o => o ? (o[LANG] || o.es) : "";
 const tv = (k, v = {}) => tr(k).replace(/\{(\w+)\}/g, (_, x) => v[x] ?? "");
 const $ = id => document.getElementById(id);
 const mk = (tag, a = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(a)) { if (v == null || v === false) continue; if (k === "text") n.textContent = v; else if (k === "on") n.addEventListener("click", v); else n.setAttribute(k, v === true ? "" : v); } kids.flat(Infinity).forEach(k => k != null && k !== false && n.append(k)); return n; };
@@ -296,7 +313,7 @@ async function leer() {
 // ---------- piezas ----------
 const signo = (n, kM, km, kIg = "o.igual") => Math.abs(n) < 1 ? mk("b", { text: tr(kIg) }) : mk("b", { class: n > 0 ? "mas" : "menos", text: tv(n > 0 ? kM : km, { n: fmt(Math.abs(n)) }) });
 function cabecera() {
-  $("fases").replaceChildren(...[1, 2, 3, 4, 5].map(f => mk("li", { class: EST && f < EST.fase ? "hecha" : null, "aria-current": EST && f === EST.fase ? "step" : null, "data-n": f + "/5", text: tr("f." + f) })));
+  $("fases").replaceChildren(...[1, 2, 3, 4, 5].map(f => mk("li", { class: EST && f < EST.fase ? "hecha" : null, "aria-current": EST && f === EST.fase ? "step" : null, "data-n": f + "/5", text: f === 2 && EST && EST.guia ? tr("g.fase2") : tr("f." + f) })));
   $("cuando").textContent = EST ? tv("v.cuando", { n: EST.anio, e: tr("e." + ESTACION[EST.fase]) }) + (EST.emis != null ? " · " + tv("v.emis", { n: fmt(EST.emis) }) : "") : "";
   const h = hogar();
   $("quien").replaceChildren(...(codigo ? [mk("span", { text: tv("v.puesto", { c: codigo }) }), h ? mk("b", { text: tv("v.hogar", { h: h.nombre }) }) : null] : []));
@@ -343,14 +360,37 @@ function metas(h) {
   return mk("div", { class: "metas" }, Rs.map((R, i) => caja("r.reto" + i, tr("reto." + R.id), R.ok, "r.p", "r.ok", "r.mal", "r.si", "r.no")),
     EST.suceso ? caja("obj.h", tv(o.k, o.v), o.ok, "obj.p", "obj.ok", "obj.mal", "obj.si", "obj.no") : null);
 }
+// ---------- año guiado: cartas y Observatorio ----------
+function carta(c, fase, ops) {
+  const elegido = mio(fase);
+  return mk("section", { class: "tarjeta carta", "aria-label": L2(c.h) }, mk("h3", { text: L2(c.h) }), mk("p", { class: "sit", text: L2(c.s) }),
+    c.regla ? mk("p", { class: "regla", text: L2(c.regla) }) : null,
+    c.vecinos ? mk("div", { class: "vecinos" }, mk("h4", { text: tr("g.vecinos") }), c.vecinos.map(x => mk("p", {}, mk("b", { text: L2(x.v) + ": " }), "«" + L2(x.t) + "»"))) : null,
+    mk("div", { class: "ops" }, (ops || c.ops).map(o => mk("button", { type: "button", class: "op", "aria-pressed": String(elegido === o.id), on: () => enviar(fase, o.id) },
+      mk("span", { class: "que", text: o.id + ". " + L2(o.t) }), mk("span", { class: "nota-op", text: L2(o.n) })))));
+}
+function tablaObs() {
+  const fs = EST.obs || []; if (!fs.length) return null;
+  const cab = tr("g.obs.c");
+  return mk("section", { class: "tarjeta obs", "aria-label": tr("g.obs") }, mk("h3", { text: tr("g.obs") }),
+    mk("table", {}, mk("thead", {}, mk("tr", {}, cab.map(x => mk("th", { scope: "col", text: x })))), mk("tbody", {}, fs.map(f => mk("tr", {}, f.map((x, i) => mk(i ? "td" : "th", { text: String(x) })))))));
+}
 // ---------- fases ----------
 let sucesoVisto = null;
 function fase1(h) {
+  if (EST.cierre) return [mk("h1", { text: tr("g.cierre") }), mk("p", { class: "lead", text: tr("g.cierre.p") }),
+    (EST.votos || []).filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id)), tablaObs()];
+  if (EST.guia) { const G = EST.guia, enc = G.encargo ? mk("div", { class: "encargo" }, mk("b", { text: tr("g.encargo") }), mk("p", { text: L2(G.encargo) })) : null;
+    if (!G.noticia) return [mk("h1", { text: tr("f1.h") }), enc, mk("p", { class: "lead", text: tr("f1.no") })];
+    return [mk("h1", { text: tr("f1.h") }), mk("p", { class: "suceso revela", text: L2(G.noticia.h) }), mk("p", { class: "lead", text: L2(G.noticia.p) }), enc, metas(h)]; }
   if (!EST.suceso) { sucesoVisto = null; return [mk("h1", { text: tr("f1.h") }), mk("p", { class: "lead", text: tr("f1.no") })]; }
   const nuevo = sucesoVisto !== EST.partida + EST.anio + EST.suceso; sucesoVisto = EST.partida + EST.anio + EST.suceso;
   return [mk("h1", { text: tr("f1.h") }), mk("p", { class: "suceso" + (nuevo ? " revela" : ""), text: tr("suc." + EST.suceso) }), mk("p", { class: "lead", text: tr("f1.p") }), metas(h)];
 }
 function fase2(h, k) {
+  if (EST.guia) { const id = EST.guia.hogar[k], c = id ? EST.guia.cartas[id] : null;
+    return [mk("div", {}, mk("h1", { text: tr("g.f2") }), mk("p", { class: "lead", text: tr("g.f2.p") })),
+      c ? carta(c, EST.partida + "-" + EST.anio + "-h-" + id) : mk("p", { class: "tarjeta", text: tr("g.sincarta") }), tablaObs()]; }
   if (!EST.empleo) return [mk("h1", { text: tr("f2.h") }), mk("p", { class: "lead", text: tr("f2.hecho") })];
   const fase = EST.partida + "-" + EST.anio + "-empleo", elegido = mio(fase), mov = EST.mov && EST.mov[k] || {};
   const tarjetas = EST.sectores.map(s => {
@@ -409,6 +449,8 @@ function resultadoPred(h) {
 }
 function fase3(h, k) {
   const vs = EST.votos || [];
+  if (EST.guia) return [mk("div", {}, mk("h1", { text: tr("f3.h") }), mk("p", { class: "lead", text: vs.length ? tr("g.f3.p") : tr("f3.no") })),
+    mk("div", { class: "votos" }, vs.filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id))), tablaObs(), metas(h), prediccion()];
   if (!vs.length) return [mk("h1", { text: tr("f3.h") }), mk("p", { class: "lead", text: tr("f3.no") }), metas(h), prediccion()];
   return [mk("div", {}, mk("h1", { text: tr("f3.h") }), mk("p", { class: "lead", text: tr("f3.p") })),
     mk("div", { class: "votos" }, vs.map(v => {
@@ -460,13 +502,14 @@ function fase5() {
   const ta = mk("textarea", { id: "frase", maxlength: "300", "aria-label": tr("f5.h") }); ta.value = mio(fase) || texto;
   ta.addEventListener("input", () => { texto = ta.value; });
   const b = mk("button", { type: "button", class: "btn prim", text: tr("f5.enviar"), on: () => { if (ta.value.trim()) enviar(fase, ta.value.trim().slice(0, 300)); } });
-  return [mk("h1", { text: tr("f5.h") }), mk("p", { class: "lead", text: tr("f5.p") }), ta, mk("div", {}, b), mio(fase) ? mk("p", { class: "nota", text: tr("f5.ok") }) : null];
+  return [mk("h1", { text: tr("f5.h") }), EST.guia ? mk("p", { class: "suceso", text: L2(EST.guia.nota) }) : null, mk("p", { class: "lead", text: tr("f5.p") }), ta, mk("div", {}, b), mio(fase) ? mk("p", { class: "nota", text: tr("f5.ok") }) : null];
 }
 // ---------- pie: listo ----------
 function pie(h) {
-  const f = EST.fase, mira = f === 1 || f === 4, k = EST.listo, hecho = mio(k) === "1";
+  const f = EST.fase, kh = parseInt(codigo.slice(1), 10) - 1, cartaH = EST.guia && f === 2 ? EST.guia.hogar[kh] : null, mira = f === 1 || f === 4 || (EST.guia && f === 2 && !cartaH), k = EST.listo, hecho = mio(k) === "1";
   let puede = true, pista = tr(EST.fase === 4 ? "b.todos4" : "b.todos");
   if (f === 2 && EST.empleo && !mio(EST.partida + "-" + EST.anio + "-empleo")) { puede = false; pista = tr("b.p2"); }
+  if (cartaH && !mio(EST.partida + "-" + EST.anio + "-h-" + cartaH)) { puede = false; pista = tr("b.pc"); }
   if (f === 3 && (EST.votos || []).some(v => !mio(EST.partida + "-" + EST.anio + "-v-" + v.id))) { puede = false; pista = tr("b.p3"); }
   if (f === 5 && !mio(EST.partida + "-" + EST.anio + "-frase")) { puede = false; pista = tr("b.p5"); }
   const b = mk("button", { type: "button", class: "listo" + (hecho ? " hecho" : ""), disabled: !puede, on: () => enviar(k, "1") }, tr(hecho ? (mira ? "b.vistoh" : "b.hecho") : (mira ? "b.visto" : "b.listo")));
@@ -497,7 +540,7 @@ function ayuda(f) {
   if (!(EST.tutorial || ayudaPedida || !vistas[f])) return null;
   if (EST.tutorial && !vistas[f]) { vistas[f] = 1; try { localStorage.setItem("oikos-ayuda", JSON.stringify(vistas)); } catch {} }
   const ok = mk("button", { type: "button", class: "btn", text: tr("ay.ok"), on: () => { vistas[f] = 1; ayudaPedida = false; try { localStorage.setItem("oikos-ayuda", JSON.stringify(vistas)); } catch {} pintar(); } });
-  return mk("section", { class: "tarjeta ayuda", "aria-labelledby": "ay-h" }, mk("h2", { id: "ay-h", text: tr("ay.h") }), mk("p", { text: tr("ay." + f) }), f === 1 ? mk("p", { class: "nota", text: tr("ay.cifras") }) : null, EST.tutorial ? null : ok);
+  return mk("section", { class: "tarjeta ayuda", "aria-labelledby": "ay-h" }, mk("h2", { id: "ay-h", text: tr("ay.h") }), mk("p", { text: tr(EST.guia && (f === 2 || f === 3) ? "ay." + f + "g" : "ay." + f) }), f === 1 ? mk("p", { class: "nota", text: tr("ay.cifras") }) : null, EST.tutorial ? null : ok);
 }
 function pintar() {
   cabecera();
