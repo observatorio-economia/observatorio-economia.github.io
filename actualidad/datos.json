@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-28T10:21:37.267672+00:00",
+ "generado": "2026-11-28T15:10:20.621360+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -33,7 +33,7 @@
      "fecha": "2026-11-27T22:55:29+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:32.031570+00:00"
+   "leido": "2026-11-28T15:10:17.391518+00:00"
   },
   {
    "nombre": "Cinco Días",
@@ -65,7 +65,7 @@
      "fecha": "2026-11-28T04:30:00+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:32.719087+00:00"
+   "leido": "2026-11-28T15:10:18.183895+00:00"
   },
   {
    "nombre": "Invertia · El Español",
@@ -97,7 +97,7 @@
      "fecha": "2026-11-27T09:43:49+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:33.294417+00:00"
+   "leido": "2026-11-28T15:10:18.525952+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -109,7 +109,7 @@
      "fecha": "2026-11-19T16:35:19+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:34.151262+00:00"
+   "leido": "2026-11-28T15:10:18.895117+00:00"
   },
   {
    "nombre": "El País · Economía",
@@ -141,7 +141,7 @@
      "fecha": "2026-11-28T04:40:00+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:34.749454+00:00"
+   "leido": "2026-11-28T15:10:18.944423+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -173,7 +173,7 @@
      "fecha": "2026-11-27T00:46:16+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:35.553994+00:00"
+   "leido": "2026-11-28T15:10:19.568933+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
@@ -205,12 +205,27 @@
      "fecha": "2026-11-27T23:05:07+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:36.252986+00:00"
+   "leido": "2026-11-28T15:10:20.009154+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Revalorizar las pensiones en 2027 costará más que el gasto en vivienda, la inversión ferroviaria o toda la educación catalana",
+     "enlace": "https://www.abc.es/economia/revalorizar-pensiones-2027-costara-gasto-vivienda-inversion-20261128143359-nt.html",
+     "fecha": "2026-11-28T13:43:32+00:00"
+    },
+    {
+     "titulo": "Las pensiones subirán un 3,5% y la factura anual se elevará en casi 17.000 millones",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/pensiones-subiran-factura-anual-subira-17000-millones-20261128023333-nt.html",
+     "fecha": "2026-11-28T13:41:38+00:00"
+    },
+    {
+     "titulo": "Amancio Ortega cerrará 2026 con más de 2.400 millones en compras inmobiliarias",
+     "enlace": "https://www.abc.es/economia/amancio-ortega-cerrara-2026-2000-millones-invertidos-20261128142559-nt.html",
+     "fecha": "2026-11-28T13:25:59+00:00"
+    },
     {
      "titulo": "China lleva dos décadas engañando a los consumidores europeos con un falso sello de calidad",
      "enlace": "https://www.abc.es/economia/china-lleva-dos-decadas-enganando-consumidores-europeos-20261128050000-nt.html",
@@ -220,31 +235,26 @@
      "titulo": "Vox propone un impuesto a las remesas de dinero enviadas al extranjero: «El dinero generado aquí ha de mejorar la economía y los servicios de quienes viven en España»",
      "enlace": "https://www.abc.es/economia/cuentas-corrientes/vox-impuesto-remesas-dinero-enviadas-extranjero-20261128050000-nt.html",
      "fecha": "2026-11-28T04:00:02+00:00"
-    },
-    {
-     "titulo": "La herencia que deja Sánchez: casi medio billón más de deuda y la presión fiscal en máximos históricos",
-     "enlace": "https://www.abc.es/economia/herencia-deja-sanchez-medio-billon-deuda-presion-20261128023449-nt.html",
-     "fecha": "2026-11-28T01:34:49+00:00"
-    },
-    {
-     "titulo": "El Gobierno prevé cambiar a última hora el proyecto de gigafactoría de IA",
-     "enlace": "https://www.abc.es/economia/gobierno-preve-cambiar-ultima-hora-proyecto-gigafactoria-20261128023435-nt.html",
-     "fecha": "2026-11-28T01:34:35+00:00"
-    },
-    {
-     "titulo": "Las pensiones subirán un 3,5% y la factura anual se elevará en casi 17.000 millones",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/pensiones-subiran-factura-anual-subira-17000-millones-20261128023333-nt.html",
-     "fecha": "2026-11-28T01:33:33+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:36.716858+00:00"
+   "leido": "2026-11-28T15:10:20.174767+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Comunitat Valenciana | Más de 3,8 millones de valencianos eligen 33 diputados y 12 diputados este 29N",
+     "titulo": "Comunitat Valenciana | El PSPV revela que Fiscalía apoya su demanda contra Valderrama por ocultar información",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/el-pspv-revela-que-fiscalia-apoya-su-demanda-contra-valderrama-por-ocultar-informacion",
+     "fecha": "2026-11-28T12:07:19+00:00"
+    },
+    {
+     "titulo": "Tierra de empresas | 49 Cena Anual de AVEMCOP",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/tierra-de-empresas/49-cena-anual-de-avemcop",
+     "fecha": "2026-11-28T11:34:16+00:00"
+    },
+    {
+     "titulo": "Comunitat Valenciana | Más de 3,8 millones de valencianos eligen 33 diputados y 12 senadores este 29N",
      "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/mas-de-38-millones-de-valencianos-eligen-33-diputados-y-12-diputados-este-29n",
      "fecha": "2026-11-28T09:43:57+00:00"
     },
@@ -257,19 +267,9 @@
      "titulo": "Arquitectura y patrimonio | La restauración de las pinturas de los Santos Juanes protagoniza un documental",
      "enlace": "https://valenciaplaza.com/arquitectura-patrimonio-valencia-comunitat-valenciana/la-restauracion-de-las-pinturas-de-los-santos-juanes-protagoniza-un-documental",
      "fecha": "2026-11-28T09:30:20+00:00"
-    },
-    {
-     "titulo": "Mercados | Ureta (Renta4): \"La restitución de Huang es un gran acierto; es el arquitecto de la financiación de la IA\"",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/bolsas/ureta-renta4-la-restitucion-de-huang-es-un-gran-acierto-es-el-arquitecto-de-la-financiacion-de-la-ia",
-     "fecha": "2026-11-28T05:00:06+00:00"
-    },
-    {
-     "titulo": "Empresas | ¿A la tercera va la vencida? Parc Sagunt vuelve a sacar a la venta seis parcelas junto a PowerCo",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/empresas1/a-la-tercera-va-la-vencida-parc-sagunt-vuelve-a-sacar-a-la-venta-seis-parcelas-junto-a-powerco",
-     "fecha": "2026-11-28T05:00:06+00:00"
     }
    ],
-   "leido": "2026-11-28T10:21:37.267631+00:00"
+   "leido": "2026-11-28T15:10:20.621334+00:00"
   }
  ]
 }
