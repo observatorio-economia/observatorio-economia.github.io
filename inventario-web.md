@@ -2,8 +2,8 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-11-28 13:11
-- Commit de partida: `e42f46e`
+- Generado: 2026-11-28 14:13
+- Commit de partida: `cd6a045`
 - Cambios sin confirmar en el repositorio (sin contar este archivo): 5
 
 ## Interruptores de la web
@@ -186,7 +186,7 @@
 ### pueblo
 
 - Web: `pueblo/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-28 13:10, 948 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-28 14:12, 963 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)
@@ -218,7 +218,7 @@
 ### pueblo-vecino
 
 - Web: `pueblo-vecino/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-28 13:10, 62 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-28 14:12, 63 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)

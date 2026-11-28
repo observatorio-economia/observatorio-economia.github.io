@@ -98,6 +98,7 @@ h3 { margin: 0 0 2px; font-size: 18px; }
 .carta .op { grid-template-columns: 1fr; gap: 4px; }
 .carta .op .nota-op { font-size: 14px; color: var(--muted); font-weight: 400; }
 .carta .sit { margin: 4px 0 10px; }
+.casa img.det1 { filter: saturate(0.55); } .casa img.det2 { filter: saturate(0.4) brightness(0.92); } .casa img.det3 { filter: saturate(0.25) brightness(0.85) sepia(0.2); }
 .encargo { border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--bg); border-radius: 0 10px 10px 0; }
 .vecinos p { margin: 6px 0; }
 .obs { overflow-x: auto; }
@@ -263,11 +264,11 @@ Object.assign(TXT.va, { "ay.h": "Què has de fer ara", "ay.btn": "Ajuda", "ay.ok
   "ay.4": "Mira el que ha passat: la teua llar i el poble comparats amb l'any passat, els objectius i si heu encertat la predicció.",
   "ay.5": "Escriu una nota per a l'informe: què ha passat i per què. Envia-la i prem «Llest».",
   "ay.cifras": "Les teues xifres: la targeta de la teua casa diu on treballeu, qui reparteix eixe sector, els xiquets i les persones a càrrec vostre. Els comptes diuen el que cobreu, el que pagueu d'impost, el menjar i el que vos queda per a objectes i oci." });
-Object.assign(TXT.es, { "g.encargo": "Encargo de la asamblea al Observatorio", "g.fase2": "Hogar", "g.hogar": "Carta de tu hogar", "g.sincarta": "Este año tu hogar no tiene carta. Mira los datos del Observatorio y pulsa «Visto».",
+Object.assign(TXT.es, { "g.encargo": "Encargo de la asamblea al Observatorio", "g.fase2": "Hogar", "c.det1": "La casa necesita arreglos que no podéis pagar", "c.det2": "Este año no llegáis: la casa se deja", "c.det3": "Dos años sin llegar: la casa se deteriora", "g.hogar": "Carta de tu hogar", "g.sincarta": "Este año tu hogar no tiene carta. Mira los datos del Observatorio y pulsa «Visto».",
   "g.obs": "Datos del Observatorio", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Impuesto"], "g.vecinos": "Dos vecinos opinan",
   "g.f2": "Tu hogar y el Observatorio", "g.f2.p": "Ya ha llegado la noticia. Mira cómo está tu hogar y, si te toca, decide.", "b.pc": "Elige una opción de la carta de tu hogar para poder pulsar «Listo».",
   "g.f3.p": "Lee cada carta y vota. Debajo de cada opción, lo que mueve y quién lo nota.", "g.cierre": "Cierre de la SA 1", "g.cierre.p": "La asamblea decide cómo se reparte la comida a partir de ahora.", "ay.2g": "Mira la carta de tu hogar, si tienes, y elige una opción. Mira también los datos del Observatorio. Después, pulsa «Listo».", "ay.3g": "Lee cada carta de la asamblea y vota. Debajo de cada opción, lo que mueve y quién lo nota. Después, pulsa «Listo»." });
-Object.assign(TXT.va, { "g.encargo": "Encàrrec de l'assemblea a l'Observatori", "g.fase2": "Llar", "g.hogar": "Carta de la teua llar", "g.sincarta": "Enguany la teua llar no té carta. Mira les dades de l'Observatori i prem «Vist».",
+Object.assign(TXT.va, { "g.encargo": "Encàrrec de l'assemblea a l'Observatori", "g.fase2": "Llar", "c.det1": "La casa necessita arranjaments que no podeu pagar", "c.det2": "Enguany no arribeu: la casa es deixa", "c.det3": "Dos anys sense arribar: la casa es deteriora", "g.hogar": "Carta de la teua llar", "g.sincarta": "Enguany la teua llar no té carta. Mira les dades de l'Observatori i prem «Vist».",
   "g.obs": "Dades de l'Observatori", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Impost"], "g.vecinos": "Dos veïns opinen",
   "g.f2": "La teua llar i l'Observatori", "g.f2.p": "Ja ha arribat la notícia. Mira com està la teua llar i, si et toca, decidix.", "b.pc": "Tria una opció de la carta de la teua llar per a poder prémer «Llest».",
   "g.f3.p": "Llig cada carta i vota. Davall de cada opció, el que mou i qui ho nota.", "g.cierre": "Tancament de la SA 1", "g.cierre.p": "L'assemblea decidix com es reparteix el menjar d'ara endavant.", "ay.2g": "Mira la carta de la teua llar, si en tens, i tria una opció. Mira també les dades de l'Observatori. Després, prem «Llest».", "ay.3g": "Llig cada carta de l'assemblea i vota. Davall de cada opció, el que mou i qui ho nota. Després, prem «Llest»." });
@@ -323,10 +324,10 @@ function tarjetaCasa(h) {
   const y = EST.fase >= 4 ? h.y : (h.p || h.y), dep = (h.m || 0) + (h.e || 0), sinEsc = Math.max(0, (h.n || 0) - (h.y.ne || 0));
   const lg = EST.logica[h.sector];
   const img = mk("img", { src: (location.protocol === "file:" ? "juego-pueblo-casas/" : "casas/") + "casa-" + String(h.casa).padStart(2, "0") + ".jpg", alt: tr("c.casa") });
-  img.addEventListener("error", () => { img.remove(); });
+  img.addEventListener("error", () => { img.remove(); }); if (h.dt) img.classList.add("det" + h.dt);
   return mk("div", { class: "tarjeta casa" }, img, mk("span", { class: "pin", "aria-hidden": "true", text: tr("c.tucasa") }),
     mk("ul", { class: "familia" },
-      mk("li", { class: "chip " + (lg === "a" ? "asam" : "merc"), text: tr("s." + h.sector) + " · " + tr("l." + lg) }),
+      mk("li", { class: "chip " + (lg === "a" ? "asam" : "merc"), text: tr("s." + h.sector) + " · " + tr("l." + lg) }), h.dt ? mk("li", { class: "chip mal", text: tr("c.det" + h.dt) }) : null,
       h.n ? mk("li", { class: "chip" + (sinEsc ? " mal" : ""), text: sinEsc ? tv("c.ninosno", { k: sinEsc, n: h.n }) : tv("c.ninos", { n: h.n }) }) : null,
       dep ? mk("li", { class: "chip", text: tv("c.cargo", { n: dep }) }) : null,
       EST.fase >= 4 ? mk("li", { class: "chip" + (h.y.ha ? " mal" : ""), text: tr(h.y.ha ? "c.hambre" : "c.comido") }) : null));
@@ -453,7 +454,7 @@ function fase3(h, k) {
     mk("div", { class: "votos" }, vs.filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id))), tablaObs(), metas(h), prediccion()];
   if (!vs.length) return [mk("h1", { text: tr("f3.h") }), mk("p", { class: "lead", text: tr("f3.no") }), metas(h), prediccion()];
   return [mk("div", {}, mk("h1", { text: tr("f3.h") }), mk("p", { class: "lead", text: tr("f3.p") })),
-    mk("div", { class: "votos" }, vs.map(v => {
+    mk("div", { class: "votos" }, vs.filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id)), vs.filter(v => !v.carta).map(v => {
       const fase = EST.partida + "-" + EST.anio + "-v-" + v.id, elegido = mio(fase);
       const iRef = Math.max(0, v.ops.map(String).indexOf(String(v.actual))), ref = v.ef[iRef];
       const cinco = v.ops.length > 3;
