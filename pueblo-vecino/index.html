@@ -102,6 +102,15 @@ h3 { margin: 0 0 2px; font-size: 18px; }
 .encargo { border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--bg); border-radius: 0 10px 10px 0; }
 .vecinos p { margin: 6px 0; }
 .obs { overflow-x: auto; }
+.grafs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
+.graf { margin: 0; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 8px 2px; }
+.graf figcaption { font-size: 13px; font-weight: 600; color: var(--muted); }
+.graf svg { display: block; width: 100%; height: auto; overflow: visible; font-size: 11px; }
+.graf rect { fill: #3f8a5a; } .graf.hambre rect { fill: #c8553d; } .graf rect.falta { fill: #c8553d; }
+.graf .eje { stroke: currentColor; stroke-opacity: .35; } .graf line.lim { stroke: #c8553d; stroke-dasharray: 4 3; stroke-width: 1.5; } .graf text.lim { fill: #c8553d; font-size: 12px; font-weight: 700; }
+.graf text.an { fill: currentColor; opacity: .7; font-size: 12px; } .graf text.v { fill: currentColor; font-weight: 700; font-size: 14px; }
+.obs details summary { cursor: pointer; font-size: 14px; color: var(--muted); }
+@media (max-width: 520px) { .grafs { grid-template-columns: 1fr; } }
 .obs table { border-collapse: collapse; font-size: 14px; min-width: 420px; }
 .obs th, .obs td { border-bottom: 1px solid var(--rule); padding: 4px 6px; text-align: left; vertical-align: top; }
 .comparar { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
@@ -265,11 +274,11 @@ Object.assign(TXT.va, { "ay.h": "Què has de fer ara", "ay.btn": "Ajuda", "ay.ok
   "ay.5": "Escriu una nota per a l'informe: què ha passat i per què. Envia-la i prem «Llest».",
   "ay.cifras": "Les teues xifres: la targeta de la teua casa diu on treballeu, qui reparteix eixe sector, els xiquets i les persones a càrrec vostre. Els comptes diuen el que cobreu, el que pagueu d'impost, el menjar i el que vos queda per a objectes i oci." });
 Object.assign(TXT.es, { "g.encargo": "Encargo de la asamblea al Observatorio", "g.fase2": "Hogar", "c.det1": "La casa necesita arreglos que no podéis pagar", "c.det2": "Este año no llegáis: la casa se deja", "c.det3": "Dos años sin llegar: la casa se deteriora", "g.hogar": "Carta de tu hogar", "g.sincarta": "Este año tu hogar no tiene carta. Mira los datos del Observatorio y pulsa «Visto».",
-  "g.obs": "Datos del Observatorio", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Impuesto"], "g.vecinos": "Dos vecinos opinan",
+  "g.obs": "Datos del Observatorio", "g.obs.tabla": "Ver todos los datos en una tabla", "g.obs.min": "{m}: nadie con hambre", "g.obs.a": "año {n}", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Impuesto"], "g.vecinos": "Dos vecinos opinan",
   "g.f2": "Tu hogar y el Observatorio", "g.f2.p": "Ya ha llegado la noticia. Mira cómo está tu hogar y, si te toca, decide.", "b.pc": "Elige una opción de la carta de tu hogar para poder pulsar «Listo».",
   "g.f3.p": "Lee cada carta y vota. Debajo de cada opción, lo que mueve y quién lo nota.", "g.cierre": "Cierre de la SA 1", "g.cierre.p": "La asamblea decide cómo se reparte la comida a partir de ahora.", "ay.2g": "Mira la carta de tu hogar, si tienes, y elige una opción. Mira también los datos del Observatorio. Después, pulsa «Listo».", "ay.3g": "Lee cada carta de la asamblea y vota. Debajo de cada opción, lo que mueve y quién lo nota. Después, pulsa «Listo»." });
 Object.assign(TXT.va, { "g.encargo": "Encàrrec de l'assemblea a l'Observatori", "g.fase2": "Llar", "c.det1": "La casa necessita arranjaments que no podeu pagar", "c.det2": "Enguany no arribeu: la casa es deixa", "c.det3": "Dos anys sense arribar: la casa es deteriora", "g.hogar": "Carta de la teua llar", "g.sincarta": "Enguany la teua llar no té carta. Mira les dades de l'Observatori i prem «Vist».",
-  "g.obs": "Dades de l'Observatori", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Impost"], "g.vecinos": "Dos veïns opinen",
+  "g.obs": "Dades de l'Observatori", "g.obs.tabla": "Veure totes les dades en una taula", "g.obs.min": "{m}: ningú amb fam", "g.obs.a": "any {n}", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Impost"], "g.vecinos": "Dos veïns opinen",
   "g.f2": "La teua llar i l'Observatori", "g.f2.p": "Ja ha arribat la notícia. Mira com està la teua llar i, si et toca, decidix.", "b.pc": "Tria una opció de la carta de la teua llar per a poder prémer «Llest».",
   "g.f3.p": "Llig cada carta i vota. Davall de cada opció, el que mou i qui ho nota.", "g.cierre": "Tancament de la SA 1", "g.cierre.p": "L'assemblea decidix com es reparteix el menjar d'ara endavant.", "ay.2g": "Mira la carta de la teua llar, si en tens, i tria una opció. Mira també les dades de l'Observatori. Després, prem «Llest».", "ay.3g": "Llig cada carta de l'assemblea i vota. Davall de cada opció, el que mou i qui ho nota. Després, prem «Llest»." });
 Object.assign(T.es, TXT.es); Object.assign(T.va, TXT.va);
@@ -324,7 +333,9 @@ function tarjetaCasa(h) {
   const y = EST.fase >= 4 ? h.y : (h.p || h.y), dep = (h.m || 0) + (h.e || 0), sinEsc = Math.max(0, (h.n || 0) - (h.y.ne || 0));
   const lg = EST.logica[h.sector];
   const img = mk("img", { src: (location.protocol === "file:" ? "juego-pueblo-casas/" : "casas/") + "casa-" + String(h.casa).padStart(2, "0") + ".jpg", alt: tr("c.casa") });
-  img.addEventListener("error", () => { img.remove(); }); if (h.dt) img.classList.add("det" + h.dt);
+  const base = (location.protocol === "file:" ? "juego-pueblo-casas/" : "casas/") + "casa-" + String(h.casa).padStart(2, "0");
+  if (h.dt) { img.src = base + "-d" + h.dt + ".jpg"; img.classList.add("det" + h.dt); }
+  img.addEventListener("error", () => { if (h.dt && !img.dataset.base) { img.dataset.base = "1"; img.src = base + ".jpg"; } else img.remove(); });
   return mk("div", { class: "tarjeta casa" }, img, mk("span", { class: "pin", "aria-hidden": "true", text: tr("c.tucasa") }),
     mk("ul", { class: "familia" },
       mk("li", { class: "chip " + (lg === "a" ? "asam" : "merc"), text: tr("s." + h.sector) + " · " + tr("l." + lg) }), h.dt ? mk("li", { class: "chip mal", text: tr("c.det" + h.dt) }) : null,
@@ -370,10 +381,29 @@ function carta(c, fase, ops) {
     mk("div", { class: "ops" }, (ops || c.ops).map(o => mk("button", { type: "button", class: "op", "aria-pressed": String(elegido === o.id), on: () => enviar(fase, o.id) },
       mk("span", { class: "que", text: o.id + ". " + L2(o.t) }), mk("span", { class: "nota-op", text: L2(o.n) })))));
 }
+const NSV = "http://www.w3.org/2000/svg";
+const sv = (tag, a = {}, txt) => { const n = document.createElementNS(NSV, tag); for (const [k, v] of Object.entries(a)) if (v != null) n.setAttribute(k, v); if (txt != null) n.textContent = txt; return n; };
+const num = x => typeof x === "number" ? x : parseFloat(String(x).replace(/\./g, "").replace(",", ".")) || 0;
+function graf(titulo, vals, linea, clase) {
+  const W = 240, H = 110, m = { l: 24, r: 6, t: 16, b: 18 }, n = vals.length, top = Math.max(linea || 0, ...vals) * 1.15 || 1;
+  const x = i => m.l + (W - m.l - m.r) * (i + 0.5) / n, y = v => H - m.b - (H - m.t - m.b) * v / top, bw = Math.min(34, (W - m.l - m.r) / n * 0.55);
+  const s = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": titulo + ": " + vals.map((v, i) => (i + 1) + ": " + Math.round(v)).join("; ") });
+  s.append(sv("line", { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, class: "eje" }));
+  if (linea) s.append(sv("line", { x1: m.l, x2: W - m.r, y1: y(linea), y2: y(linea), class: "lim" }), sv("text", { x: m.l - 3, y: y(linea) + 4, "text-anchor": "end", class: "lim" }, String(linea)));
+  vals.forEach((v, i) => s.append(sv("rect", { x: x(i) - bw / 2, y: y(v), width: bw, height: Math.max(0, H - m.b - y(v)), rx: 3, class: linea && v < linea - 1e-6 ? "falta" : null }),
+    sv("text", { x: x(i), y: H - 5, "text-anchor": "middle", class: "an" }, String(i + 1)), sv("text", { x: x(i), y: Math.max(11, y(v) - 4), "text-anchor": "middle", class: "v" }, String(Math.round(v)))));
+  return mk("figure", { class: "graf " + clase }, mk("figcaption", { text: titulo + (linea ? " · " + tv("g.obs.min", { m: linea }) : "") }), s);
+}
 function tablaObs() {
+  const fs0 = EST.obs || []; if (!fs0.length) return null; const cab0 = tr("g.obs.c");
+  return mk("section", { class: "tarjeta obs", "aria-label": tr("g.obs") }, mk("h3", { text: tr("g.obs") }),
+    mk("div", { class: "grafs" }, graf(cab0[2], fs0.map(f => num(f[2])), 90, "venta"), graf(cab0[4], fs0.map(f => num(f[4])), 0, "hambre")),
+    mk("details", {}, mk("summary", { text: tr("g.obs.tabla") }), tablaObsDatos()));
+}
+function tablaObsDatos() {
   const fs = EST.obs || []; if (!fs.length) return null;
   const cab = tr("g.obs.c");
-  return mk("section", { class: "tarjeta obs", "aria-label": tr("g.obs") }, mk("h3", { text: tr("g.obs") }),
+  return mk("div", { class: "obs-t" },
     mk("table", {}, mk("thead", {}, mk("tr", {}, cab.map(x => mk("th", { scope: "col", text: x })))), mk("tbody", {}, fs.map(f => mk("tr", {}, f.map((x, i) => mk(i ? "td" : "th", { text: String(x) })))))));
 }
 // ---------- fases ----------
