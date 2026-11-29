@@ -102,6 +102,12 @@ h3 { margin: 0 0 2px; font-size: 18px; }
 .encargo { border-left: 4px solid var(--accent); padding: 6px 12px; background: var(--bg); border-radius: 0 10px 10px 0; }
 .vecinos p { margin: 6px 0; }
 .obs { overflow-x: auto; }
+.reto-pers { border-left: 6px solid #4f8a3c; }
+.reto-pers ol { padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+table.rep { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+.anios table.rep thead th { font-size: 12px; color: var(--muted); font-weight: 600; }
+table.rep th, table.rep td { border-bottom: 1px solid var(--rule); padding: 5px 6px; text-align: left; }
+table.rep td { text-align: right; } table.rep td.mal { color: #a83a28; font-weight: 800; }
 .grafs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
 .graf { margin: 0; background: var(--bg); border: 1px solid var(--rule); border-radius: 10px; padding: 6px 8px 2px; }
 .graf figcaption { font-size: 13px; font-weight: 600; color: var(--muted); }
@@ -274,11 +280,17 @@ Object.assign(TXT.va, { "ay.h": "Què has de fer ara", "ay.btn": "Ajuda", "ay.ok
   "ay.5": "Escriu una nota per a l'informe: què ha passat i per què. Envia-la i prem «Llest».",
   "ay.cifras": "Les teues xifres: la targeta de la teua casa diu on treballeu, qui reparteix eixe sector, els xiquets i les persones a càrrec vostre. Els comptes diuen el que cobreu, el que pagueu d'impost, el menjar i el que vos queda per a objectes i oci." });
 Object.assign(TXT.es, { "g.encargo": "Encargo de la asamblea al Observatorio", "g.fase2": "Hogar", "c.det1": "La casa necesita arreglos que no podéis pagar", "c.det2": "Este año no llegáis: la casa se deja", "c.det3": "Dos años sin llegar: la casa se deteriora", "g.hogar": "Carta de tu hogar", "g.sincarta": "Este año tu hogar no tiene carta. Mira los datos del Observatorio y pulsa «Visto».",
-  "g.obs": "Datos del Observatorio", "g.obs.tabla": "Ver todos los datos en una tabla", "g.obs.min": "{m}: nadie con hambre", "g.obs.a": "año {n}", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Impuesto"], "g.vecinos": "Dos vecinos opinan",
+  "g.obs": "Datos del Observatorio", "g.obs.tabla": "Ver todos los datos en una tabla", "g.obs.min": "{m}: nadie con hambre", "g.obs.a": "año {n}", "g.obs.c": ["Año", "Cosecha", "A la venta", "Precio de la ración", "Personas con hambre", "Quién pasa hambre", "Salario por jornada (agricultura · manufactura · ocio)", "Gasto de los hogares (comida · objetos · ocio)", "Jornadas en la agricultura", "Impuesto", "Lo que decidió la clase"],
+  "lab.h": "Laboratorio del año 3", "lab.p": "El año 3 ya ha pasado. La clase lo investiga. Mira tu hogar y apunta en la hoja del laboratorio.", "lab.paso": "Paso de ahora: {p}", "lab.explica": "Explica: tu sector dicta su fila", "lab.prueba": "Prueba: el mismo año, quitando una causa", "lab.decide": "Decide: la asamblea vota", "lab.escribe": "Escribe: la hoja del laboratorio",
+  "lab.rep.h": "Tu hogar al repetir el año 3 (raciones por persona)", "lab.rep": ["Como ha pasado", "Si nadie compra de más", "Si no se vende fuera", "Sin las dos cosas"], "lab.regla": "Por debajo de 0,75 raciones por persona hay hambre.", "lab.voto": "La asamblea ha votado: opción {o}.",
+  "reto.remei": "Remei", "reto.tomas": "Tomás", "hh.h": "Tu hogar, año a año", "hh.c": ["Año", "Salario por jornada", "Ingreso del hogar", "Precio de la ración", "Raciones por persona"], "reto.datos": "Los datos están en el Observatorio, aquí abajo.", "g.vecinos": "Dos vecinos opinan",
   "g.f2": "Tu hogar y el Observatorio", "g.f2.p": "Ya ha llegado la noticia. Mira cómo está tu hogar y, si te toca, decide.", "b.pc": "Elige una opción de la carta de tu hogar para poder pulsar «Listo».",
   "g.f3.p": "Lee cada carta y vota. Debajo de cada opción, lo que mueve y quién lo nota.", "g.cierre": "Cierre de la SA 1", "g.cierre.p": "La asamblea decide cómo se reparte la comida a partir de ahora.", "ay.2g": "Mira la carta de tu hogar, si tienes, y elige una opción. Mira también los datos del Observatorio. Después, pulsa «Listo».", "ay.3g": "Lee cada carta de la asamblea y vota. Debajo de cada opción, lo que mueve y quién lo nota. Después, pulsa «Listo»." });
 Object.assign(TXT.va, { "g.encargo": "Encàrrec de l'assemblea a l'Observatori", "g.fase2": "Llar", "c.det1": "La casa necessita arranjaments que no podeu pagar", "c.det2": "Enguany no arribeu: la casa es deixa", "c.det3": "Dos anys sense arribar: la casa es deteriora", "g.hogar": "Carta de la teua llar", "g.sincarta": "Enguany la teua llar no té carta. Mira les dades de l'Observatori i prem «Vist».",
-  "g.obs": "Dades de l'Observatori", "g.obs.tabla": "Veure totes les dades en una taula", "g.obs.min": "{m}: ningú amb fam", "g.obs.a": "any {n}", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Impost"], "g.vecinos": "Dos veïns opinen",
+  "g.obs": "Dades de l'Observatori", "g.obs.tabla": "Veure totes les dades en una taula", "g.obs.min": "{m}: ningú amb fam", "g.obs.a": "any {n}", "g.obs.c": ["Any", "Collita", "A la venda", "Preu de la ració", "Persones amb fam", "Qui passa fam", "Salari per jornada (agricultura · manufactura · oci)", "Despesa de les llars (menjar · objectes · oci)", "Jornades en l'agricultura", "Impost", "El que va decidir la classe"],
+  "lab.h": "Laboratori de l'any 3", "lab.p": "L'any 3 ja ha passat. La classe l'investiga. Mira la teua llar i apunta-ho en el full del laboratori.", "lab.paso": "Pas d'ara: {p}", "lab.explica": "Explica: el teu sector dicta la seua fila", "lab.prueba": "Prova: el mateix any, llevant una causa", "lab.decide": "Decidix: l'assemblea vota", "lab.escribe": "Escriu: el full del laboratori",
+  "lab.rep.h": "La teua llar en repetir l'any 3 (racions per persona)", "lab.rep": ["Com ha passat", "Si ningú no compra de més", "Si no es ven fora", "Sense les dues coses"], "lab.regla": "Per davall de 0,75 racions per persona hi ha fam.", "lab.voto": "L'assemblea ha votat: opció {o}.",
+  "reto.remei": "Remei", "reto.tomas": "Tomàs", "hh.h": "La teua llar, any a any", "hh.c": ["Any", "Salari per jornada", "Ingrés de la llar", "Preu de la ració", "Racions per persona"], "reto.datos": "Les dades són a l'Observatori, ací baix.", "g.vecinos": "Dos veïns opinen",
   "g.f2": "La teua llar i l'Observatori", "g.f2.p": "Ja ha arribat la notícia. Mira com està la teua llar i, si et toca, decidix.", "b.pc": "Tria una opció de la carta de la teua llar per a poder prémer «Llest».",
   "g.f3.p": "Llig cada carta i vota. Davall de cada opció, el que mou i qui ho nota.", "g.cierre": "Tancament de la SA 1", "g.cierre.p": "L'assemblea decidix com es reparteix el menjar d'ara endavant.", "ay.2g": "Mira la carta de la teua llar, si en tens, i tria una opció. Mira també les dades de l'Observatori. Després, prem «Llest».", "ay.3g": "Llig cada carta de l'assemblea i vota. Davall de cada opció, el que mou i qui ho nota. Després, prem «Llest»." });
 Object.assign(T.es, TXT.es); Object.assign(T.va, TXT.va);
@@ -324,7 +336,7 @@ async function leer() {
 const signo = (n, kM, km, kIg = "o.igual") => Math.abs(n) < 1 ? mk("b", { text: tr(kIg) }) : mk("b", { class: n > 0 ? "mas" : "menos", text: tv(n > 0 ? kM : km, { n: fmt(Math.abs(n)) }) });
 function cabecera() {
   $("fases").replaceChildren(...[1, 2, 3, 4, 5].map(f => mk("li", { class: EST && f < EST.fase ? "hecha" : null, "aria-current": EST && f === EST.fase ? "step" : null, "data-n": f + "/5", text: f === 2 && EST && EST.guia ? tr("g.fase2") : tr("f." + f) })));
-  $("cuando").textContent = EST ? tv("v.cuando", { n: EST.anio, e: tr("e." + ESTACION[EST.fase]) }) + (EST.emis != null ? " · " + tv("v.emis", { n: fmt(EST.emis) }) : "") : "";
+  $("cuando").textContent = EST ? tv("v.cuando", { n: EST.lab ? 3 : EST.anio, e: tr("e." + (EST.lab ? "otono" : ESTACION[EST.fase])) }) + (EST.emis != null ? " · " + tv("v.emis", { n: fmt(EST.emis) }) : "") : "";
   const h = hogar();
   $("quien").replaceChildren(...(codigo ? [mk("span", { text: tv("v.puesto", { c: codigo }) }), h ? mk("b", { text: tv("v.hogar", { h: h.nombre }) }) : null] : []));
 }
@@ -408,7 +420,30 @@ function tablaObsDatos() {
 }
 // ---------- fases ----------
 let sucesoVisto = null;
+function tarjetaAnios(k) {
+  const H = EST.hh; if (!H || !H.length) return null; const c = tr("hh.c"), coma = (x, d) => (+x).toFixed(d).replace(".", ",");
+  return mk("section", { class: "tarjeta anios", "aria-labelledby": "hh-h" }, mk("h3", { id: "hh-h", text: tr("hh.h") }),
+    mk("table", { class: "rep" }, mk("thead", {}, mk("tr", {}, c.map(x => mk("th", { scope: "col", text: x })))),
+      mk("tbody", {}, H.map(y => { const v = y.h[k]; if (!v) return null; return mk("tr", {}, mk("th", { scope: "row", text: String(y.a) }), mk("td", { text: fmt(v[0]) }), mk("td", { text: fmt(v[1]) }), mk("td", { text: coma(v[2], 1) }), mk("td", { class: v[3] < 0.75 - 1e-9 ? "mal" : null, text: coma(v[3], 2) })); }))),
+    mk("p", { class: "nota", text: tr("lab.regla") }));
+}
+function retoVista() {
+  const R = EST.reto; if (!R) return null;
+  return mk("section", { class: "tarjeta reto-pers", "aria-label": L2(R.h) }, mk("h3", { text: L2(R.h) }), mk("p", { class: "nota", text: L2(R.cuando) }),
+    mk("p", {}, mk("b", { text: tr("reto.remei") + ": " }), "«" + L2(R.remei) + "»"), mk("p", {}, mk("b", { text: tr("reto.tomas") + ": " }), "«" + L2(R.tomas) + "»"),
+    mk("ol", {}, R.qs.map(q => mk("li", { text: L2(q) }))), mk("p", { class: "nota", text: tr("reto.datos") }));
+}
+function labVista(h) {
+  const L = EST.lab, k = parseInt(codigo.slice(1), 10) - 1, rep = L.reps ? L.reps[k] : null, et = tr("lab.rep");
+  return [mk("h1", { text: tr("lab.h") }), mk("p", { class: "lead", text: tr("lab.p") }), mk("p", { class: "suceso", text: tv("lab.paso", { p: tr("lab." + L.paso) }) }),
+    rep ? mk("section", { class: "tarjeta" }, mk("h3", { text: tr("lab.rep.h") }), mk("table", { class: "rep" }, mk("tbody", {}, rep.map((x, i) => mk("tr", {}, mk("th", { scope: "row", text: et[i] }), mk("td", { class: x < 0.75 ? "mal" : null, text: String(x).replace(".", ",") }))))), mk("p", { class: "nota", text: tr("lab.regla") })) : null,
+    (EST.votos || []).filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id)),
+    L.voto ? mk("p", { class: "tarjeta", text: tv("lab.voto", { o: L.voto }) }) : null,
+    L.paso === "escribe" ? mk("p", { class: "suceso", text: L2(L.pregunta) }) : null, retoVista(), tablaObs()];
+}
 function fase1(h) {
+  if (EST.lab) return labVista(h);
+  if (EST.reto && !EST.guia && !EST.cierre) return [mk("h1", { text: tr("f1.h") }), mk("p", { class: "lead", text: tr("f1.no") }), retoVista(), tablaObs()];
   if (EST.cierre) return [mk("h1", { text: tr("g.cierre") }), mk("p", { class: "lead", text: tr("g.cierre.p") }),
     (EST.votos || []).filter(v => v.carta).map(v => carta(v.carta, EST.partida + "-" + EST.anio + "-v-" + v.id)), tablaObs()];
   if (EST.guia) { const G = EST.guia, enc = G.encargo ? mk("div", { class: "encargo" }, mk("b", { text: tr("g.encargo") }), mk("p", { text: L2(G.encargo) })) : null;
@@ -582,7 +617,7 @@ function pintar() {
   if (!h) { codigo = ""; pintar(); return; }
   const f = EST.fase, contenido = f === 1 ? fase1(h) : f === 2 ? fase2(h, k) : f === 3 ? fase3(h, k) : f === 4 ? fase4(h) : fase5();
   const banda = EST.tutorial ? mk("p", { class: "ensayo", role: "status", text: tr("ay.ensayo") }) : null;
-  $("cuerpo").replaceChildren(mk("main", {}, mk("div", { class: "col" }, tarjetaCasa(h), tarjetaCuentas(h)), mk("div", { class: "col" }, banda, ayuda(f), contenido)));
+  $("cuerpo").replaceChildren(mk("main", {}, mk("div", { class: "col" }, tarjetaCasa(h), tarjetaAnios(k), tarjetaCuentas(h)), mk("div", { class: "col" }, banda, ayuda(f), contenido)));
   $("ayuda-btn").hidden = false; $("ayuda-btn").setAttribute("aria-pressed", String(ayudaPedida));
   pie(h);
 }

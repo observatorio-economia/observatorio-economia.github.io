@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-11-29 09:15
-- Commit de partida: `6c6d095`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 4
+- Generado: 2026-11-29 11:58
+- Commit de partida: `f77576d`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 5
 
 ## Interruptores de la web
 
@@ -186,12 +186,12 @@
 ### pueblo
 
 - Web: `pueblo/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-29 09:14, 1027 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-29 11:57, 1076 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)
   - Entrada del docente
-  - Laboratorio en casa
+  - Laboratorio del a\xF1o 3
   - El libro del pueblo
   - Despu\xE9s de jugar
   - Entrad en Oikos
@@ -218,7 +218,7 @@
 ### pueblo-vecino
 
 - Web: `pueblo-vecino/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-29 09:14, 66 KB)
+- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-29 11:57, 71 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas: ninguna (una sola pantalla)
