@@ -1,5 +1,5 @@
 {
- "generado": "2026-11-29T11:59:49.327403+00:00",
+ "generado": "2026-11-29T15:13:00.445934+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -33,7 +33,7 @@
      "fecha": "2026-11-27T22:55:29+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:45.436606+00:00"
+   "leido": "2026-11-29T15:12:57.556752+00:00"
   },
   {
    "nombre": "Cinco Días",
@@ -55,17 +55,17 @@
      "fecha": "2026-11-29T04:30:00+00:00"
     },
     {
-     "titulo": "La coyuntura tras el 29N",
-     "enlace": "https://elpais.com/economia/negocios/2026-11-29/la-coyuntura-tras-el-29n.html",
-     "fecha": "2026-11-29T04:30:00+00:00"
-    },
-    {
      "titulo": "Llueve quinoa en el campo español: el superalimento crece gracias a la demanda y la rentabilidad",
      "enlace": "https://elpais.com/economia/2026-11-29/llueve-quinoa-en-el-campo-espanol-el-superalimento-crece-gracias-a-la-demanda-y-la-rentabilidad.html",
      "fecha": "2026-11-29T04:30:00+00:00"
+    },
+    {
+     "titulo": "La coyuntura tras el 29N",
+     "enlace": "https://elpais.com/economia/negocios/2026-11-29/la-coyuntura-tras-el-29n.html",
+     "fecha": "2026-11-29T04:30:00+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:46.181137+00:00"
+   "leido": "2026-11-29T15:12:58.242503+00:00"
   },
   {
    "nombre": "Invertia · El Español",
@@ -97,7 +97,7 @@
      "fecha": "2026-11-29T04:00:00+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:46.563418+00:00"
+   "leido": "2026-11-29T15:12:58.641036+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -109,7 +109,7 @@
      "fecha": "2026-11-19T16:35:19+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:46.830273+00:00"
+   "leido": "2026-11-29T15:12:58.832783+00:00"
   },
   {
    "nombre": "El País · Economía",
@@ -141,7 +141,7 @@
      "fecha": "2026-11-29T04:30:00+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:47.388225+00:00"
+   "leido": "2026-11-29T15:12:58.883333+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -173,7 +173,7 @@
      "fecha": "2026-11-27T08:00:18+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:47.790831+00:00"
+   "leido": "2026-11-29T15:12:59.472466+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
@@ -205,7 +205,7 @@
      "fecha": "2026-11-28T06:18:25+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:48.227607+00:00"
+   "leido": "2026-11-29T15:12:59.912878+00:00"
   },
   {
    "nombre": "ABC · Economía",
@@ -237,16 +237,26 @@
      "fecha": "2026-11-29T08:03:01+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:48.814941+00:00"
+   "leido": "2026-11-29T15:12:59.994022+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "España | Colau asegura que las mujeres \"no van a estar calladitas\" ante el miedo y la polarización",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/nacional/colau-asegura-que-las-mujeres-no-van-a-estar-calladitas-ante-el-miedo-y-la-polarizacion",
-     "fecha": "2026-11-29T11:55:44+00:00"
+     "titulo": "Motor | 2Ruedas cierra una gran edición marcada por el éxito de público y ventas",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/plazamotor/2ruedas-cierra-una-gran-edicion-marcada-por-el-exito-de-publico-y-ventas",
+     "fecha": "2026-11-29T14:22:26+00:00"
+    },
+    {
+     "titulo": "València | València licita por casi 181.900 euros la instalación del césped del campo de fútbol Malva-rosa",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/valencia/valencia-licita-por-casi-181900-euros-la-instalacion-del-cesped-del-campo-de-futbol-malva-rosa",
+     "fecha": "2026-11-29T14:10:16+00:00"
+    },
+    {
+     "titulo": "Comunitat Valenciana | La participación alcanza el 50,9% en la Comunitat Valenciana a las 14 horas y sube más de cuatro puntos",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/la-participacion-en-la-comunitat-es-del-509-a-las-14-horas-466-puntos-mas-que-en-2023",
+     "fecha": "2026-11-29T13:17:55+00:00"
     },
     {
      "titulo": "Comunitat Valenciana | Micó vota \"con todas las ganas del mundo\" para que Compromís-Front Valencià tenga grupo propio",
@@ -257,19 +267,9 @@
      "titulo": "Comunitat Valenciana | Gil Lázaro (Vox) llama a participar porque \"hoy nadie puede sentirse ajeno\"",
      "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/gil-lazaro-vox-llama-a-participar-porque-hoy-nadie-puede-sentirse-ajeno",
      "fecha": "2026-11-29T11:43:28+00:00"
-    },
-    {
-     "titulo": "Comunitat Valenciana | Morant anima a \"salir de casa\" y votar: \"Cuantos más seamos, más se parecerá el resultado a la España real\"",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/morant-anima-a-salir-de-casa-y-votar-cuantos-mas-seamos-mas-se-parecera-el-resultado-a-la-espana-real",
-     "fecha": "2026-11-29T11:42:16+00:00"
-    },
-    {
-     "titulo": "Comunitat Valenciana | Baldoví confía en una participación \"masiva\" para que \"ganen las ganas de progresar\"",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/baldovi-confia-en-una-participacion-masiva-para-que-ganen-las-ganas-de-progresar",
-     "fecha": "2026-11-29T11:28:44+00:00"
     }
    ],
-   "leido": "2026-11-29T11:59:49.327348+00:00"
+   "leido": "2026-11-29T15:13:00.445911+00:00"
   }
  ]
 }
