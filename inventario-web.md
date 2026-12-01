@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-11-29 12:59
-- Commit de partida: `93f19f6`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 2
+- Generado: 2026-12-01 21:11
+- Commit de partida: `cf26678`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 115
 
 ## Interruptores de la web
 
@@ -181,74 +181,6 @@
   - `ft.ricardo`: David Ricardo, Principios de economía política y tributación (1817), cap. 7: ejemplo de Inglaterra y Portugal con el paño y el vino.
   - `ft.shaikh`: Anwar Shaikh, Capitalismo: competencia, conflicto y crisis, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 11, pp. 704-747, que retoma a Smith, Marx y Harrod.
   - `obs.fuentes`: Fuentes y notas
-- Versión en valenciano: sí
-
-### pueblo
-
-- Web: `pueblo/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo.html` (2026-11-29 12:57, 1076 KB)
-- Copia: ✓ copiada
-- En el menú: no aparece
-- Pestañas: ninguna (una sola pantalla)
-  - Entrada del docente
-  - Laboratorio del a\xF1o 3
-  - El libro del pueblo
-  - Despu\xE9s de jugar
-  - Entrad en Oikos
-  - Para el docente
-- Fuentes que cita:
-  - `ft.anio`: A\xF1o
-  - `ft.ap`: Impuesto
-  - `ft.cuid`: Personas sin cuidados
-  - `ft.esc`: Ni\xF1os sin escuela
-  - `ft.hambre`: Personas con hambre
-  - `ft.mal`: Jornadas mal colocadas (mercado / asamblea)
-  - `ft.prod`: Producci\xF3n
-  - `ft.reto`: Objetivos del a\xF1o
-  - `ft.sal`: Salario m\xE1s alto / m\xE1s bajo
-  - `ft.suceso`: Noticia
-  - `ft.turno`: Hogares con turno
-  - `j.res.ref`: Lo que le queda a cada hogar para objetos y ocio, comparado con el a\xF1o pasado (media de los hogares de cada sector).
-  - `j.res.ref1`: Lo que le queda a cada hogar para objetos y ocio, comparado con un a\xF1o normal sin noticia (media de los hogares de cada sector).
-  - `obs.fuentes`: Fuentes y notas
-  - `pr.ref`: el a\xF1o pasado
-  - `pr.ref1`: en un a\xF1o normal
-- Versión en valenciano: sí
-
-### pueblo-vecino
-
-- Web: `pueblo-vecino/index.html`
-- Vault: `SA01-que-es-la-economia/material/juego-pueblo-vecino.html` (2026-11-29 12:57, 71 KB)
-- Copia: ✓ copiada
-- En el menú: no aparece
-- Pestañas: ninguna (una sola pantalla)
-- Fuentes que cita:
-  - `obj.ref`: el año pasado
-  - `obj.ref1`: en un año normal
-  - `pr.ref`: el año pasado
-  - `pr.ref1`: en un año normal
-- Versión en valenciano: sí
-
-### prueba-alumno
-
-- Web: `prueba-alumno/index.html`
-- Vault: `SA01-que-es-la-economia/material/prueba-sala/alumno.html` (2026-11-26 22:41, 8 KB)
-- Copia: ✓ copiada
-- En el menú: no aparece
-- Pestañas: ninguna (una sola pantalla)
-  - ¿Dónde trabajas este año?
-- Fuentes que cita: no se han localizado claves de fuente (`src`, `ref`…); revisar a mano
-- Versión en valenciano: sí
-
-### prueba-proyector
-
-- Web: `prueba-proyector/index.html`
-- Vault: `SA01-que-es-la-economia/material/prueba-sala/proyector.html` (2026-11-26 22:41, 10 KB)
-- Copia: ✓ copiada
-- En el menú: no aparece
-- Pestañas: ninguna (una sola pantalla)
-  - Puestos que faltan
-- Fuentes que cita: no se han localizado claves de fuente (`src`, `ref`…); revisar a mano
 - Versión en valenciano: sí
 
 ### datos

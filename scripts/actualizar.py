@@ -25,10 +25,9 @@ HERRAMIENTAS = [
     ("sa06", "SA06-el-mercado-laboral/material/observatorio-sa6.html"),
     ("sa08", "SA08-el-dinero/material/observatorio-sa8.html"),
     ("sa09", "SA09-comercio-internacional/material/observatorio-sa9.html"),
-    ("pueblo", "SA01-que-es-la-economia/material/juego-pueblo.html"),   # juego del pueblo (SA 1), pantalla del proyector: no se enlaza desde la portada
-    ("pueblo-vecino", "SA01-que-es-la-economia/material/juego-pueblo-vecino.html"),  # juego del pueblo: página del alumnado (su hogar, empleo, votos y frase), sin enlace en la portada
-    ("prueba-alumno", "SA01-que-es-la-economia/material/prueba-sala/alumno.html"),       # prueba técnica de la sala: página del alumnado, sin enlace en la portada
-    ("prueba-proyector", "SA01-que-es-la-economia/material/prueba-sala/proyector.html"), # prueba técnica de la sala: página del proyector, sin enlace en la portada
+    # 01/12/2026 (Jordi): el juego antiguo del pueblo (pueblo/, pueblo-vecino/) y la prueba de la sala (prueba-alumno/,
+    # prueba-proyector/) salen de la web. Sus originales siguen en el vault (SA01-que-es-la-economia/material/); la copia
+    # que estaba en la web se guardó en «Apartado-fuera-del-vault/web-retirada-2026-12-01». Oikos 2 va en oikos/ (ver oikos()).
     ("datos", "_base-de-datos/observatorio-datos.html"),
 ]
 
@@ -195,132 +194,33 @@ def t(textos, clave, es, va=""):
     return clave
 
 
-# ---------------------------------------------------------------- Oikos (el juego del pueblo: pestaña propia, 27/11/2026)
+# ---------------------------------------------------------------- Oikos 2 (decisión de Jordi, 01/12/2026)
+# oikos/ es el juego: se copia tal cual del vault (03-metodologia/oikos2-prototipo/: index.html, pueblo3d.js, pueblo.json,
+# motor/ y lib/ con three.js, PeerJS y el generador de QR). Solo se le añade el esqueleto de página y la marca OIKOS_WEB,
+# con la que quien entra sin «#» ve la entrada a la partida (el alumnado) y el docente entra con oikos/#docente.
+# La página informativa anterior de oikos/ está en _superadas (actualizar.py del 01/12/2026).
+OIKOS_VAULT = "03-metodologia/oikos2-prototipo"
 def oikos():
-    """Genera oikos/index.html: qué es Oikos, cómo se juega en clase y en casa, y qué añade cada SA."""
-    destino = web / "oikos"; destino.mkdir(exist_ok=True)
-    tx = {}
-    t(tx, "pg.title", "Oikos · el pueblo de la clase", "Oikos · el poble de la classe")
-    t(tx, "ok.eyebrow", "Economía · 1.º de Bachillerato", "Economia · 1r de Batxillerat")
-    t(tx, "ok.lede", "Oikos es el pueblo de la clase: un juego que nos acompaña todo el curso y que es nuestro laboratorio de economía. En griego, oikos es «la casa», y de ahí viene la palabra «economía»: la norma (nomos) de la casa común.",
-      "Oikos és el poble de la classe: un joc que ens acompanya tot el curs i que és el nostre laboratori d'economia. En grec, oikos és «la casa», i d'ací ve la paraula «economia»: la norma (nomos) de la casa comuna.")
-    t(tx, "ok.clase", "Jugar en clase", "Jugar a classe")
-    t(tx, "ok.clase.p", "La partida se ve en el proyector. Si hay ordenadores o móviles, cada hogar decide desde el suyo con el código que da el docente.",
-      "La partida es veu en el projector. Si hi ha ordinadors o mòbils, cada llar decidix des del seu amb el codi que dona el docent.")
-    t(tx, "ok.vecino", "Entrar con tu hogar", "Entrar amb la teua llar")
-    t(tx, "ok.proy", "Pantalla del proyector (la usa el docente)", "Pantalla del projector (la usa el docent)")
-    t(tx, "ok.casa", "Laboratorio en casa", "Laboratori a casa")
-    t(tx, "ok.casa.p", "En clase se decide; en casa se experimenta. Abre el laboratorio con el enlace de Aules y pon el código de la partida (o carga el archivo del pueblo): puedes repetir un año cambiando una sola decisión y comparar los dos resultados. Lo que hagas no cambia la partida de clase.",
-      "A classe es decidix; a casa s'experimenta. Obri el laboratori amb l'enllaç d'Aules i posa el codi de la partida (o carrega l'arxiu del poble): pots repetir un any canviant una sola decisió i comparar els dos resultats. El que faces no canvia la partida de classe.")
-    t(tx, "ok.lab", "Abrir el laboratorio", "Obrir el laboratori")
-    t(tx, "ok.sa", "Qué añade cada situación de aprendizaje", "Què afig cada situació d'aprenentatge")
-    t(tx, "ok.sa.p", "El pueblo vive 26 años a lo largo del curso. Cada SA le añade una capa nueva.", "El poble viu 26 anys al llarg del curs. Cada SA li afig una capa nova.")
-    filas = [
-        ("1", "1-3", "Mercado y asamblea: quién decide qué se produce y cómo se reparte. Sucesos, retos y votaciones.", "Mercat i assemblea: qui decidix què es produïx i com es repartix. Fets, reptes i votacions."),
-        ("2", "4", "En diseño: decisiones con riesgo e incertidumbre.", "En disseny: decisions amb risc i incertesa."),
-        ("3", "5-7", "Empresas con propietario: costes, técnicas, beneficio, paro y quiebras.", "Empreses amb propietari: costos, tècniques, benefici, atur i fallides."),
-        ("4", "8-9", "Competencia entre empresas y la central de energía, que es la única.", "Competència entre empreses i la central d'energia, que és l'única."),
-        ("5", "10-13", "El PIB del pueblo, de dónde sale el crecimiento, el desarrollo y el clima.", "El PIB del poble, d'on ix el creixement, el desenvolupament i el clima."),
-        ("6", "14-16", "Sindicato y negociación, paro y desigualdad.", "Sindicat i negociació, atur i desigualtat."),
-        ("7", "17-18", "En diseño: impuestos, pensiones, déficit y deuda.", "En disseny: imposts, pensions, dèficit i deute."),
-        ("8", "19-21", "El dinero y el banco del pueblo.", "Els diners i el banc del poble."),
-        ("9", "22-23", "Comercio y migraciones con el pueblo vecino.", "Comerç i migracions amb el poble veí."),
-        ("10", "24-26", "Las finanzas: un segundo banco, riesgos y crisis.", "Les finances: un segon banc, riscos i crisis."),
-    ]
-    t(tx, "ok.col.sa", "SA", "SA"); t(tx, "ok.col.a", "Años del pueblo", "Anys del poble"); t(tx, "ok.col.q", "Qué se juega", "Què es juga")
-    trs = []
-    for n, a, es_, va_ in filas:
-        trs.append(f'<tr><td>{n}</td><td>{a}</td><td data-i18n="{t(tx, "ok.f" + n, es_, va_)}">{esc(es_)}</td></tr>')
-    t(tx, "ok.libro", "El libro del pueblo y los datos", "El llibre del poble i les dades")
-    t(tx, "ok.libro.p", "Cada año que se cierra queda en el libro del pueblo, con el suceso, los retos y la frase de la clase. Dentro del juego, el edificio del Observatorio da acceso a los informes, a los datos de cada año y a las actividades de la SA.",
-      "Cada any que es tanca queda en el llibre del poble, amb el fet, els reptes i la frase de la classe. Dins del joc, l'edifici de l'Observatori dona accés als informes, a les dades de cada any i a les activitats de la SA.")
-    t(tx, "ok.hero.alt", "El pueblo de Oikos visto desde arriba: casas, huertos, talleres, la escuela y la asamblea.", "El poble d'Oikos vist des de dalt: cases, horts, tallers, l'escola i l'assemblea.")
-    t(tx, "ok.entrar.p", "La primera vez, entra con el enlace de Aules o con el código QR del proyector y elige el número de tu tarjeta (P01 a P25). Después, este botón ya te lleva a tu hogar.", "La primera vegada, entra amb l'enllaç d'Aules o amb el codi QR del projector i tria el número de la teua targeta (P01 a P25). Després, este botó ja et porta a la teua llar.")
-    t(tx, "ok.doc", "Acceso docente", "Accés docent")
-    t(tx, "ok.doc.u", "Usuario", "Usuari"); t(tx, "ok.doc.c", "Clave", "Clau"); t(tx, "ok.doc.b", "Entrar al proyector", "Entrar al projector")
-    t(tx, "ok.doc.mal", "El usuario o la clave no son correctos.", "L'usuari o la clau no són correctes.")
-    # Entrada del docente: el mismo resumen (SHA-256 de «usuario:clave») que la pantalla del proyector (pueblo3d/usabilidad.js).
-    # No es seguridad de verdad: solo evita que el alumnado entre por error en la pantalla del proyector.
-    hash_doc = "f195347c1f2c2ad52b2a8e75c2b76e67d8d785089e15f1317da90f79d9fc9a87"
-    # Dirección de la hoja de Google de la clase (opcional): si Jordi la pega en el vault, «Entrar con tu hogar»
-    # lleva al alumnado directamente a su hogar también la primera vez. La dirección queda pública en la web.
-    hoja_txt = vault / "SA01-que-es-la-economia" / "material" / "oikos-hoja.txt"
-    hoja = hoja_txt.read_text(encoding="utf-8").strip() if hoja_txt.exists() else ""
-    if hoja and not re.match(r"^https://script\.google\.com/macros/s/[\w-]+/exec$", hoja):
-        aviso(False, "oikos-hoja.txt no parece una dirección /exec de Google: no se usa"); hoja = ""
-    import urllib.parse
-    enlace_hogar = "../pueblo-vecino/" + ("?u=" + urllib.parse.quote(hoja, safe="") if hoja else "")
-    if hoja:
-        t(tx, "ok.entrar.p", "Elige el número de tu tarjeta (P01 a P25). El enlace también está en Aules.", "Tria el número de la teua targeta (P01 a P25). L'enllaç també està en Aules.")
-    cuerpo = f"""  <style>
-    .ok-hero {{ position: relative; border-radius: 18px; overflow: hidden; border: 2px solid var(--ink); background: #cfe8ea; margin-top: 12px; }}
-    .ok-hero img {{ display: block; width: 100%; height: clamp(300px, 50vw, 560px); object-fit: cover; object-position: center 38%; }}
-    .ok-hero-txt {{ position: absolute; left: 0; right: 0; bottom: 0; padding: 22px clamp(16px, 4vw, 40px) 26px; background: linear-gradient(transparent, #14110dd9 38%); color: #fffaf0; display: flex; flex-direction: column; gap: 8px; }}
-    .ok-hero-txt h1 {{ font-size: clamp(56px, 10vw, 120px); line-height: .9; margin: 0; color: #fffaf0; }}
-    .ok-hero-txt .eyebrow {{ color: #f3e7cf; }}
-    .ok-hero-txt p {{ margin: 0; max-width: 62ch; font-size: clamp(16px, 1.6vw, 19px); color: #fffaf0; }}
-    .ok-entrar {{ align-self: flex-start; font-size: clamp(19px, 2vw, 24px); padding: 14px 28px; border-radius: 10px; margin-top: 8px; background: #f2b134; color: #1d1a15; border-color: #f2b134; text-decoration: none; }}
-    .ok-entrar:hover {{ background: #ffc85a; }}
-    .ok-hero-txt .small {{ color: #f3e7cf; }}
-    @media (max-width: 640px) {{ .ok-hero img {{ height: 260px; }} .ok-hero-txt {{ position: static; background: #14110d; }} }}
-    .ok-doc {{ margin: 40px 0 10px; border-top: 1px solid var(--rule); padding-top: 12px; }}
-    .ok-doc summary {{ font-size: 14px; color: var(--muted); font-weight: 500; }}
-    .ok-doc form {{ display: flex; flex-wrap: wrap; gap: 10px; align-items: flex-end; margin-top: 10px; }}
-    .ok-doc label {{ display: flex; flex-direction: column; font-size: 13px; color: var(--muted); gap: 3px; }}
-    .ok-doc input {{ font: inherit; font-size: 15px; padding: 7px 9px; min-height: 42px; border: 1px solid var(--rule); border-radius: 6px; background: var(--bg); color: var(--ink); }}
-    .ok-doc .ok-mal {{ color: var(--bad); font-weight: 600; flex-basis: 100%; margin: 0; }}
-  </style>
-  <section class="ok-hero" aria-labelledby="ok-h1">
-    <img src="pueblo.jpg" width="1440" height="780" alt="" data-i18n-attr="alt:ok.hero.alt">
-    <div class="ok-hero-txt">
-      <span class="eyebrow" data-i18n="ok.eyebrow">Economía · 1.º de Bachillerato</span>
-      <h1 id="ok-h1">Oikos</h1>
-      <p data-i18n="ok.lede"></p>
-      <a class="btn ok-entrar" href="{esc(enlace_hogar)}" data-i18n="ok.vecino"></a>
-      <p class="small" data-i18n="ok.entrar.p"></p>
-    </div>
-  </section>
-  <section class="obs-fase">
-    <h2 data-i18n="ok.casa"></h2>
-    <p data-i18n="ok.casa.p"></p>
-    <p><a class="btn" href="../pueblo/?lab=1" data-i18n="ok.lab"></a></p>
-  </section>
-  <section class="obs-fase">
-    <h2 data-i18n="ok.sa"></h2>
-    <p class="small" data-i18n="ok.sa.p"></p>
-    <div class="scroll" tabindex="0"><table class="tabla-oikos">
-      <thead><tr><th scope="col" data-i18n="ok.col.sa"></th><th scope="col" data-i18n="ok.col.a"></th><th scope="col" data-i18n="ok.col.q"></th></tr></thead>
-      <tbody>{''.join(trs)}</tbody>
-    </table></div>
-  </section>
-  <section class="obs-fase">
-    <h2 data-i18n="ok.libro"></h2>
-    <p data-i18n="ok.libro.p"></p>
-  </section>
-  <section class="ok-doc" aria-label="Docente">
-    <details>
-      <summary data-i18n="ok.doc"></summary>
-      <form id="ok-doc-f">
-        <label><span data-i18n="ok.doc.u"></span><input id="ok-doc-u" autocomplete="username" required></label>
-        <label><span data-i18n="ok.doc.c"></span><input id="ok-doc-c" type="password" autocomplete="current-password" required></label>
-        <button type="submit" class="btn" data-i18n="ok.doc.b"></button>
-        <p class="ok-mal" id="ok-doc-m" aria-live="polite"></p>
-      </form>
-    </details>
-  </section>
-  <script>
-  document.getElementById("ok-doc-f").addEventListener("submit", async ev => {{
-    ev.preventDefault();
-    const txt = document.getElementById("ok-doc-u").value.trim().toLowerCase() + ":" + document.getElementById("ok-doc-c").value;
-    const b = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(txt));
-    const h = [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, "0")).join("");
-    if (h !== "{hash_doc}") {{ document.getElementById("ok-doc-m").textContent = OBS.t("ok.doc.mal"); return; }}
-    try {{ localStorage.setItem("oikos-docente", h); }} catch (e) {{}}
-    location.href = "../pueblo/";
-  }});
-  </script>"""
-    (destino / "index.html").write_text(pagina("../", "Oikos", cuerpo, tx), encoding="utf-8")
-    aviso(True, "oikos/index.html  (pestaña del juego del pueblo)")
+    origen = vault.parent / OIKOS_VAULT
+    if not (origen / "index.html").is_file():
+        aviso(False, f"oikos: no encuentro {origen / 'index.html'}: no se copia el juego"); return
+    destino = web / "oikos"; n = 0
+    for f in sorted(origen.rglob("*")):
+        if not f.is_file() or f.name.startswith(".") or f.suffix not in (".html", ".js", ".mjs", ".json", ".png", ".jpg", ".svg", ".css") and f.name != "LICENSE":
+            continue
+        d = destino / f.relative_to(origen); d.parent.mkdir(parents=True, exist_ok=True)
+        if f.relative_to(origen).as_posix() == "index.html":
+            s = f.read_text(encoding="utf-8")
+            if not s.lstrip().lower().startswith("<!doctype"):
+                s = "\n".join(["<!doctype html>", '<html lang="es">', "<head>", '<meta charset="utf-8">',
+                               "<!-- Añadido por actualizar.sh: esqueleto de página y marca de la web. El resto es el juego tal como está en el vault. -->",
+                               "<script>window.OIKOS_WEB = true;</script>", "</head>", "<body>", s, "</body>", "</html>", ""])
+            d.write_text(s, encoding="utf-8")
+        else:
+            shutil.copyfile(f, d)
+        n += 1
+    otros = sum(len(re.findall(r"claude\.ai/artifact/", (destino / x).read_text(encoding="utf-8", errors="ignore"))) for x in ("index.html",))
+    aviso(True, f"oikos/  ← {OIKOS_VAULT} ({n} archivos){'  ⚠ quedan enlaces a claude.ai' if otros else ''}")
 
 
 # ---------------------------------------------------------------- Actualidad (noticias comentadas y titulares)
@@ -883,7 +783,7 @@ def service_worker():
     (primero la red y, si no responde en 4 s, la copia); sin red, la copia. La versión cambia sola cuando
     cambia algún archivo, y entonces se renueva la copia."""
     import hashlib
-    tipos = (".html", ".css", ".js", ".json", ".png", ".webmanifest", ".csv")
+    tipos = (".html", ".css", ".js", ".mjs", ".json", ".png", ".webmanifest", ".csv")   # .mjs: el motor de Oikos 2
     archivos = sorted(str(f.relative_to(web)).replace(os.sep, "/") for f in web.rglob("*")
                       if f.is_file() and f.suffix in tipos and not any(x.startswith(".") or x == "Claude outputs" for x in f.relative_to(web).parts)
                       and f.relative_to(web).parts[0] not in ("scripts",) and f.name != "sw.js")
