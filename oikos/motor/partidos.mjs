@@ -955,20 +955,16 @@ export const PARTIDOS = {
     "lic": "Me abstengo: a quien no tiene tren a su hora y va en coche a trabajar, esta ayuda no le llega."
    },
    "piezas": {
-    "acuerdos": {
-     "gastos": {
-      "abonoTransporte": 15000
-     }
-    },
     "noticias": [
      {
       "tipo": "abono",
       "cambioMensual": -10,
-      "parteUsuarios": 0.15
+      "parteUsuarios": 0.15,
+      "pagaAyto": true
      }
     ]
    },
-   "falta": "Funciona con la noticia `abono`. El gasto municipal (15.000 € [EST]) debe calcularlo el motor: 120 € al año por cada usuario del tren. Y el motor no pasa a nadie del coche al tren: la parte de usuarios es fija, así que el argumento ecologista no puede comprobarse."
+   "falta": "Funciona con la noticia `abono` y «pagaAyto» (02/12): el ayuntamiento paga cada año 120 € por cada usuario del tren, lo mismo que se ahorran. El motor no pasa a nadie del coche al tren: la parte de usuarios es fija, así que el argumento ecologista no puede comprobarse."
   },
   {
    "id": "bif-zona-tensionada",
@@ -1071,33 +1067,23 @@ export const PARTIDOS = {
    "id": "sic-escoleta",
    "partido": "sic",
    "palanca": "escuelaInfantil",
-   "titulo": "Escuela infantil municipal: 40 plazas de 0 a 3 años",
-   "bocadillo_es": "Sin escoleta, las parejas jóvenes se van a vivir a otro sitio. Propongo abrir 40 plazas de 0 a 3 años, con precio según la renta.",
-   "bocadillo_va": "Sense escoleta, les parelles jóvens se'n van a viure a un altre lloc. Propose obrir 40 places de 0 a 3 anys, amb preu segons la renda.",
+   "titulo": "Escuela infantil municipal: 41 plazas de 0 a 3 años",
+   "bocadillo_es": "Sin escoleta, las parejas jóvenes se van a vivir a otro sitio. Propongo abrir una escuela infantil municipal: tres aulas, 41 plazas de 0 a 3 años. La plaza es gratuita, la paga la Generalitat; el ayuntamiento pone el resto.",
+   "bocadillo_va": "Sense escoleta, les parelles jóvens se'n van a viure a un altre lloc. Propose obrir una escola infantil municipal: tres aules, 41 places de 0 a 3 anys. La plaça és gratuïta, la paga la Generalitat; l'ajuntament posa la resta.",
    "respuestas": {
-    "vo": "Mejor un cheque, y que cada familia elija centro.",
+    "vo": "Ya hay un bono para ir a una escuela privada: con eso basta, y cada familia elige centro.",
     "aif": "A favor si también se ayuda a quien cuida en casa.",
     "pib": "A favor.",
     "tic": "A favor, en un edificio que ya exista.",
-    "bif": "A favor, y gratuita.",
-    "lic": "A favor, gratuita y con horario largo. La lengua, la que elijan las familias."
+    "bif": "A favor, y con el comedor a precio social.",
+    "lic": "A favor, y con horario largo. La lengua, la que elijan las familias."
    },
    "piezas": {
     "acuerdos": {
-     "gastos": {
-      "escuelaInfantil": 200000
-     },
-     "ingresos": {
-      "cuotasEscuelaInfantil": 50000,
-      "convenioGeneralitat": 80000
-     },
-     "quienPaga": {
-      "cuotasEscuelaInfantil": "hogares",
-      "convenioGeneralitat": "generalitat"
-     }
+     "escuelaInfantil": true
     }
    },
-   "falta": "Hoy solo cuadra el presupuesto, con importes [EST]. Falta la pieza `escuelaInfantil { plazas, precio }`: lo que ahorran las familias con menores de 3 años, el empleo de las educadoras y, si se quiere, el empleo del segundo adulto del hogar."
+   "falta": "Pieza `escuelaInfantil` (escuela.mjs, 02/12): tres aulas, personal y módulo de la Generalitat con fuentes oficiales; contrata vecinos en paro. Las familias no pagan la escolarización (gratuita en la Comunitat Valenciana, Orden 14/2024), así que no ahorran cuota: ganan una plaza en el pueblo. No se modela el comedor ni que un adulto del hogar pase a trabajar (en el pueblo, todos los hogares con menores de 3 años ya tienen a sus adultos ocupados)."
   },
   {
    "id": "lic-guarda-rural",

@@ -15,6 +15,7 @@
 
 import { aguaMunicipal } from "./agua-municipal.mjs";
 import { aprobarPoligono, avanzaPoligono } from "./poligono.mjs";
+import { abrirEscuela, cuentasEscuela } from "./escuela.mjs";
 import { P as P_BASE, GRUPOS, GRUPO_EMPRESAS } from "./parametros.mjs";
 import { EMPRESAS, AYTO } from "./datos-partida.mjs";
 import { azarHogar } from "./azar.mjs";
@@ -231,7 +232,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
       if (n.congelar) e.congelarPrecio = n.parte ?? 1;
       else e.precioPropio = (e.precioPropio ?? 1) * (1 + n.cambio * (n.parte ?? 1));
     }
-    else if (n.tipo === "abono") est.abono = { extra: (est.abono?.extra || 0) + 12 * n.cambioMensual, parte: n.parteUsuarios ?? P.usuariosTren };
+    // «pagaAyto»: esa rebaja la paga el ayuntamiento, cada año que dure, por cada usuario (Q6, 02/12); si no, la paga otra administración
+    else if (n.tipo === "abono") est.abono = { extra: (est.abono?.extra || 0) + 12 * n.cambioMensual, ayto: (est.abono?.ayto || 0) + (n.pagaAyto ? 12 * n.cambioMensual : 0), parte: n.parteUsuarios ?? P.usuariosTren };
     else if (n.tipo === "euribor") { est.euribor = n.valor; est.euriborDic = n.diciembre ?? n.valor; }   // media del año y euríbor de diciembre: con este se revisan las cuotas en enero (decisión de Jordi, 30/11)
     else if (n.tipo === "pedidos") {                                           // dura
       const e = est.empresas.find(x => x.id === n.empresa);
@@ -276,6 +278,7 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
         reciboAntes: a.antes.reciboMedio, reciboDespues: a.despues.reciboMedio, beneficioEmpresa: a.antes.beneficioEmpresa }; }
   }
   if (acuerdos.poligono) aprobarPoligono(est, acuerdos.poligono);   // ampliar el polígono (poligono.mjs)
+  if (acuerdos.escuelaInfantil) abrirEscuela(est);                   // escuela infantil municipal (escuela.mjs): dura hasta que se cambie
   if (acuerdos.ibiBonificacion !== undefined) est.ayto.ibiBonificacion = acuerdos.ibiBonificacion ? { ...acuerdos.ibiBonificacion } : null;
   if (acuerdos.gastos) Object.assign(est.ayto.extra.gastos, acuerdos.gastos);     // € de este año, a precios corrientes
   if (acuerdos.ingresos) Object.assign(est.ayto.extra.ingresos, acuerdos.ingresos);
@@ -418,6 +421,7 @@ function cerrarAnio(est, noticias, acuerdos) {
   const emp = cuentasEmpresas(est, localNeto);
   cerrarEmpresas(est, emp);
   avanzaPoligono(est, est.flujos);
+  if (est.escuela && est.escuela.desde === est.anio && est.flujos) est.flujos.escuela = est.escuela.aviso;
   const cajasAnio = cerrarCajas(est, emp);   // contabilidad: caja y deuda de cada empresa
   // 11. Ayuntamiento
   const ay = est.ayto, I = ay.ingresos, G = ay.gastos, k = est.idx.ipcAcum;
@@ -443,6 +447,12 @@ function cerrarAnio(est, noticias, acuerdos) {
   };
   if (est.aguaMuni) gas.agua = est.aguaMuni.gastos * k;      // y el coste del servicio
   for (const [c, v] of Object.entries(ay.extra.gastos)) gas[c] = (gas[c] || 0) + v;
+  // escuela infantil: su personal va con el del ayuntamiento; lo demás, aparte; la Generalitat paga cada aula (escuela.mjs)
+  const escuela = cuentasEscuela(est);
+  if (escuela) { gas.personal += escuela.personal; gas.escuelaInfantil = (gas.escuelaInfantil || 0) + escuela.otros; ing.escuelaGV = (ing.escuelaGV || 0) + escuela.modulo; }
+  // abono de tren pagado por el ayuntamiento: lo que se ahorran sus usuarios, cada año
+  const abonoAyto = suma(res, r => (r.abonoAyto || 0) * r.factor);
+  if (abonoAyto > 0) gas.abonoTransporte = (gas.abonoTransporte || 0) + abonoAyto;
   const ayudas = suma(res, r => r.ayudaMunicipal * r.factor);
   if (ayudas > 0) gas.ayudas = ayudas;
   ay.extra = { ingresos: {}, gastos: {} }; ay.ayuda = null; est.pagoExtra = 0;              // los acuerdos de gasto valen para el año en que se votan
@@ -472,7 +482,7 @@ function cerrarAnio(est, noticias, acuerdos) {
   ay.computableAnt = computable;
 
   // 12. Cierre: indicadores y comprobaciones
-  const r = indicadores(est, res, emp, { ing, gas, ingresos, gastos, saldo, deuda: ay.deuda, deudaAnt, ibiHogares, ibiResto: ibiTotal - ibiHogares, corrientes, avisos });
+  const r = indicadores(est, res, emp, { ing, gas, ingresos, gastos, saldo, deuda: ay.deuda, deudaAnt, ibiHogares, ibiResto: ibiTotal - ibiHogares, corrientes, avisos, escuela });
   r.noticias = clon(noticias); r.acuerdos = clon(acuerdos);
   // contabilidad stock-flujo: las dos matrices del año y la cuenta con el exterior, que sale de ellas y cuadra al euro
   if (P.cuentas && P.cuentas.activa) {
@@ -520,6 +530,7 @@ function calcularHogar(h, est, { simular = false } = {}) {
   // los tramos del IRPF y los umbrales de gasto se actualizan con la inflación ya conocida (la de años anteriores)
   const P = est.P, escala = P.deflactarIrpf ? est.idx.tramos : 1;
   let bruta = 0, cot = 0, impuesto = 0;
+  const irregular = {};   // ingresos irregulares por situación: solo se informan (para separarlos en pantalla); no cambian ningún cálculo
   const origen = { salarios: 0, autonomos: 0, pensiones: 0, desempleo: 0, otrasPrestaciones: 0, otros: 0 };
   for (const [i, p] of h.personas.entries()) {
     // ingresos irregulares del año (horas extra, bajas, meses sin trabajo, un mal año del negocio): suben o bajan un poco,
@@ -527,6 +538,7 @@ function calcularHogar(h, est, { simular = false } = {}) {
     const amp = P.choqueTransitorio[p.situacion] || 0;
     const ing = (p.ingreso || 0) * (1 + amp * azarHogar(h.id, i, est.anio));
     if (!ing) continue;
+    if (amp) irregular[p.situacion] = (irregular[p.situacion] || 0) + ing - (p.ingreso || 0);
     let c = 0;
     if (p.situacion === "asalariado") { c = ing * P.cotTrab; origen.salarios += ing; }
     else if (p.situacion === "autonomo") { c = P.cuotaAutonomo * est.idx.ipcAcum; origen.autonomos += ing; }
@@ -565,8 +577,8 @@ function calcularHogar(h, est, { simular = false } = {}) {
   if (est.aguaMuni && est.aguaMuni.cambio[h.id]) { const c = Math.max(-gasto.energia * 0.5, est.aguaMuni.cambio[h.id] * est.idx.ipcAcum); gasto.energia += c; basico += c; }   // agua municipal
   if (h.comunidadEnergetica && est.ahorroLuzHogares) { const a = Math.min(est.ahorroLuzHogares.euros * est.precios.energia, 0.5 * gasto.energia); gasto.energia -= a; basico -= a; }
   // abono de Cercanías (noticia «abono»): lo pagan quienes trabajan o estudian fuera y van en tren (sorteo fijo por persona)
-  let tren = 0;
-  if (est.abono) h.personas.forEach((p, i) => { if (((p.lugar === "fuera" && (p.situacion === "asalariado" || p.situacion === "autonomo")) || (p.situacion === "estudiante" && p.edad >= 16)) && (azarHogar(h.id, 500 + i, 0) + 1) / 2 < est.abono.parte) tren += est.abono.extra; });
+  let tren = 0, abonoAyto = 0;
+  if (est.abono) h.personas.forEach((p, i) => { if (((p.lugar === "fuera" && (p.situacion === "asalariado" || p.situacion === "autonomo")) || (p.situacion === "estudiante" && p.edad >= 16)) && (azarHogar(h.id, 500 + i, 0) + 1) / 2 < est.abono.parte) { tren += est.abono.extra; abonoAyto -= est.abono.ayto || 0; } });
   gasto.transporte += tren; basico += tren;
   const libre = neta - vivienda - ibi - basico;
   // lo que el hogar gastaría de lo que le queda si no tuviera en cuenta el año pasado
@@ -600,7 +612,7 @@ function calcularHogar(h, est, { simular = false } = {}) {
   if (!simular) { h.depositos = depositos; h.extraAnterior = extra; h.nivelAnterior = nivelExtra(est); h.netaAnterior = neta; }
   return {
     id: h.id, nombre: h.nombre, factor: h.factor, personas: h.personas.length, u,
-    bruta, cot, irpf: impuesto, neta, ayudaMunicipal, extra, imv: imv.ingresoMinimo, infancia: imv.infancia, vivienda, ibi, ibiBonificado, basico, gasto, consumo, ahorro, local, iva, origen,
+    bruta, cot, irpf: impuesto, neta, ayudaMunicipal, extra, imv: imv.ingresoMinimo, infancia: imv.infancia, vivienda, ibi, ibiBonificado, basico, gasto, consumo, ahorro, local, iva, origen, irregular, abonoAyto,
     hipVariable: v.tenencia === "hipoteca" && v.hipoteca.tipo === "variable",
     rentaUC: neta / u, esfuerzo: neta > 0 ? vivienda / neta : 1,
     apuro: libre < 0, dificultades: libre < 0 && depositos < 0,

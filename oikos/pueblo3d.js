@@ -1104,8 +1104,52 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     M("hoja|#3e6a30").color.copy(VERDE_NARANJO).lerp(SECO, falta);
     M("agua|#5f93a7").color.copy(AGUA).lerp(TURBIA, Math.max(0, Math.min(1, (0.45 - a.reserva) / 0.4)));
   }
+  // ---------------- la ampliación del polígono (poligono.mjs): huerta → obras → parcelas → nave (Jordi, 01/12)
+  // Al este del polígono, al final de la Av. del Polígon. Mientras el pleno no la aprueba, ahí hay huerta.
+  const extrasPol = new THREE.Group(); escena.add(extrasPol); let golpesPol = [];
+  const PX = 432, PZ = -118, PW = 70, PD = 52;   // centro y tamaño de las hectáreas recalificadas (a escala del pueblo)
+  function cajaPol(k, w, h, d, x, y, z, ry = 0) { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(k)); m.position.set(x, y, z); m.rotation.y = ry; m.castShadow = true; m.receiveShadow = true; extrasPol.add(m); return m; }
+  function cartelPol(t, w, h, x, y, z, op) { const c = cartel(t, w, h, op); c.position.set(x, y, z); extrasPol.add(c); return c; }
+  function dibujarPoligono(est) {
+    for (const g of golpesPol) golpes.splice(golpes.indexOf(g), 1); golpesPol = [];
+    extrasPol.traverse(o => { if (o.geometry) o.geometry.dispose(); }); extrasPol.clear();
+    const r = est.historia[est.historia.length - 1], p = r.poligono, fase = p ? p.fase : null;
+    const sueloPol = col => cajaPol("tierra|" + col, PW, 0.12, PD, PX, 0.06, PZ);
+    if (!fase) {   // huerta: naranjos en filas
+      sueloPol("#a88460");
+      for (let a = 0; a < 10; a++) for (let b = 0; b < 7; b++) { const x = PX - PW / 2 + 4 + a * 6.8, z = PZ - PD / 2 + 4 + b * 7;
+        cajaPol("madera|#6b4a2b", 0.3, 1.2, 0.3, x, 0.6, z); const copa = new THREE.Mesh(new THREE.IcosahedronGeometry(1.5, 0), M("hoja|#3e6a30")); copa.position.set(x, 2.0, z); copa.castShadow = true; extrasPol.add(copa); }
+    } else if (fase === "aprobado" || fase === "obras") {   // obras: tierra removida, valla, máquinas y el cartel de la obra
+      sueloPol("#9a7a55");
+      for (const [w, d, x, z] of [[PW, 0.2, PX, PZ - PD / 2], [PW, 0.2, PX, PZ + PD / 2], [0.2, PD, PX - PW / 2, PZ], [0.2, PD, PX + PW / 2, PZ]]) cajaPol("metal|#d7d2c4", w, 1.8, d, x, 0.9, z);
+      for (let i = 0; i < 6; i++) cajaPol("tierra|#7e5f3d", 7, 2 + (i % 3), 6, PX - 25 + i * 9, 1, PZ + (i % 2 ? 10 : -12));
+      cajaPol("metal|#f2b134", 6, 2.4, 3, PX - 8, 1.6, PZ, 0.4); cajaPol("metal|#f2b134", 2.4, 2.2, 2.4, PX - 8, 3.6, PZ, 0.4); cajaPol("metal|#3b3f46", 6.5, 0.5, 0.4, PX - 3.5, 3.6, PZ + 1.5, 0.4);
+      cajaPol("metal|#f2b134", 5, 2, 2.6, PX + 14, 1.2, PZ - 6, -0.3);
+      cartelPol("OBRES · AMPLIACIÓ DEL POLÍGON", 14, 2, PX, 3.4, PZ + PD / 2 + 0.3, { fondo: "#f2b134", tinta: "#1c1c1c", fuente: "bold 40px Arial", ancho: 512, alto: 80 });
+      cajaPol("metal|#3b3f46", 0.3, 4.4, 0.3, PX - 6, 2.2, PZ + PD / 2 + 0.2); cajaPol("metal|#3b3f46", 0.3, 4.4, 0.3, PX + 6, 2.2, PZ + PD / 2 + 0.2);
+    } else {   // urbanizado: asfalto, aceras, farolas y parcelas; con empresa, su nave
+      cajaPol("asfalto|#7a7c7d", PW, 0.12, PD, PX, 0.06, PZ);
+      cajaPol("asfalto|#55585b", PW, 0.14, 8, PX, 0.08, PZ);   // la calle nueva
+      for (let i = 0; i < 6; i++) { cajaPol("metal|#5e676b", 0.25, 6, 0.25, PX - PW / 2 + 6 + i * 12, 3, PZ + 4.6); cajaPol("metal|#f1f0ea", 1.4, 0.3, 0.5, PX - PW / 2 + 6 + i * 12, 6, PZ + 4.6); }
+      if (fase === "listo") {
+        for (let i = 0; i < 4; i++) cajaPol("pintura|#f1f0ea", 0.3, 0.05, 20, PX - PW / 2 + 17.5 * (i + 0.5), 0.15, PZ - 14);
+        cartelPol("PARCEL·LES EN VENDA", 10, 1.8, PX, 2.6, PZ + 6, { fondo: "#c8202a", tinta: "#fff", fuente: "bold 48px Arial", ancho: 512, alto: 90 });
+        cajaPol("metal|#3b3f46", 0.3, 3.4, 0.3, PX - 4.5, 1.7, PZ + 5.8); cajaPol("metal|#3b3f46", 0.3, 3.4, 0.3, PX + 4.5, 1.7, PZ + 5.8);
+      } else {   // ocupado: la nave de la empresa que ha llegado
+        const g = new THREE.Group(); g.position.set(PX, 0, PZ - 4); extrasPol.add(g);
+        const add = (k, w, h, d, x, y, z) => { const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), M(k)); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; g.add(m); };
+        add("nave|#cfd5d8", 44, 10, 30, 0, 5, -15); add("nave|#8f999e", 44.3, 0.6, 30.3, 0, 10.3, -15);
+        for (let k = 0; k < 3; k++) add("metal|#7d878c", 4, 4.6, 0.12, -14 + k * 14, 2.3, 0.07);
+        const c = cartel("NAU NOVA DEL POLÍGON", 18, 1.6, { fondo: "#2b5d3a", tinta: "#fff", fuente: "bold 44px Arial", ancho: 512, alto: 64 }); c.position.set(0, 8.4, 0.1); g.add(c);
+        for (let i = 0; i < 5; i++) add("camion|#e8e8e4", 2.5, 3, 8, -18 + i * 5, 1.6, 8);
+      }
+    }
+    const h = new THREE.Mesh(new THREE.BoxGeometry(PW, 8, PD)); h.position.set(PX, 4, PZ); h.updateMatrixWorld(true);
+    h.userData = { tipo: "social", id: "poligono", nombre: "Ampliación del polígono" }; golpes.push(h); golpesPol.push(h);
+  }
   function actualizar(est) {
     verClima(est.historia[est.historia.length - 1].ambiente);
+    try { dibujarPoligono(est); } catch (e) { console.warn(e); }
     { const r = est.historia[est.historia.length - 1], g = est.empresas.find(e => e.id === "gasolinera"), precio = 1.60 * (r.precios.transporte / est.historia[0].precios.transporte) * (g && g.precioPropio ? g.precioPropio : 1);
       const tx = texto("95  " + precio.toFixed(3).replace(".", ","), { fondo: "#14181b", tinta: "#ffd24a", fuente: "bold 120px monospace", ancho: 360, alto: 160 }); for (const t of totemsGas) { t.material.map = tx; t.material.needsUpdate = true; } }
     const ult = est.historia[est.historia.length - 1], primero = est.historia[0];
@@ -1179,5 +1223,9 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   window.__maquetaLista = true;
   // quieto(true): sin gente ni coches moviéndose; solo se dibuja cuando cambia algo (dispositivos de los alumnos)
   const pararVida = (s = true) => { vida = !s; pendiente = true; };
-  return { VIVIENDAS, CALLES: [...CALLES], LOCALES, social: () => social, vivienda: () => vivienda, ligarHogares: f => { kDe = f; }, marcarHogar, actualizar, irA, ver, ponerNoche, ligero, pedir, calidad, quieto: pararVida };
+  // foto(): la maqueta tal como se ve ahora, en JPEG, para la portada del periódico (revisión de atractivo, 8). Se dibuja
+  // y se copia en el mismo momento, así que no hace falta conservar el búfer de WebGL.
+  const foto = (ancho = 900) => { if (comp) comp.render(); else renderer.render(escena, cam); const o = renderer.domElement, k = Math.min(1, ancho / o.width), c = document.createElement("canvas");
+    c.width = Math.round(o.width * k); c.height = Math.round(o.height * k); c.getContext("2d").drawImage(o, 0, 0, c.width, c.height); return c.toDataURL("image/jpeg", 0.82); };
+  return { VIVIENDAS, CALLES: [...CALLES], LOCALES, social: () => social, vivienda: () => vivienda, ligarHogares: f => { kDe = f; }, marcarHogar, actualizar, irA, ver, ponerNoche, ligero, pedir, calidad, quieto: pararVida, foto };
 }

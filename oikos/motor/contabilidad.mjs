@@ -309,7 +309,7 @@ export function construirCuentas(antes, est, r = est.historia[est.historia.lengt
   mov("transfAyto", "G", "A", I.pie + I.gv + I.capital);
   for (const [k, v] of Object.entries(I)) {
     if (BASE_I.includes(k)) continue;
-    const q = quien[k];                                   // el acuerdo dice quién paga: "hogares", "empresas" o "fuera"
+    const q = quien[k] || (k === "escuelaGV" ? "generalitat" : undefined);   // el acuerdo dice quién paga: "hogares", "empresas" o "fuera"; las aulas de la escuela infantil, la Generalitat
     if (q === "hogares") tribHogares += v; else if (q === "empresas") tribEmpresas += v;
     mov("ingresosPleno", q ? sector[q] : "N", "A", v);
   }

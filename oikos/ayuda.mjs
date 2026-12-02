@@ -20,6 +20,7 @@ export const GUIA_ALUMNO = [
   { t: "Tu pantalla", p: [
     { lista: [
       "«Mi partida» (abajo): lo que toca hacer ahora. Si estás mirando otra cosa y llega algo nuevo, el botón avisa: «hay novedades».",
+      "Algunas herramientas y datos se abren a lo largo del curso, a medida que los trabajéis en clase.",
       "«Mi hogar»: la ficha de tu hogar, con sus ingresos, impuestos, vivienda, gastos y ahorro. Desde la ficha, «← Volver a mi partida».",
       "«Datos»: las cifras del pueblo, de los hogares, de las empresas, del ayuntamiento, del banco y del exterior, año a año.",
       "La maqueta: puedes moverla con el dedo o el ratón, acercarte y pulsar casas, comercios y edificios para ver su ficha. El botón ⌂ te lleva a tu casa.",
@@ -67,13 +68,20 @@ export const GUIA_ALUMNO = [
       "Buscar un dato: escribe «paro», «alquiler», «IBI», «euríbor» o el nombre de una empresa o de una familia y verás su valor, cuánto ha cambiado y cómo ha ido año a año.",
       "Ver el resumen del año: las cifras clave y lo que más ha cambiado.",
       "Comparar dos años.",
+      "«¿Por qué ha pasado?»: la cadena del año, de la noticia a las empresas, el trabajo, los hogares y el comercio, y de dónde viene el cambio de tu hogar.",
+      "«Laboratorio: ¿y si…?»: cambia una sola cosa (una propuesta, una noticia, el IBI) y mira qué habría pasado, sin tocar la partida. Debajo de cada propuesta del pleno tienes «Probar en el laboratorio».",
       "Consultar el glosario: qué significa cada palabra.",
     ]},
+  ]},
+  { t: "Tu cuaderno", p: [
+    "En «Mi partida», «Mi cuaderno» recoge tu hogar año a año, lo que votaste y dos preguntas por año: qué le ha pasado a tu hogar y por qué, y qué votaste y por qué.",
+    "Lo que escribes se guarda en tu dispositivo: usa siempre el mismo. Al final, «Imprimir o guardar en PDF» o «Descargar» para entregarlo.",
   ]},
   { t: "Consejos", p: [
     { lista: [
       "Antes de votar, mira tu ficha y la cifra de debajo de cada propuesta. Después, mira también el pueblo: a veces lo que es bueno para un hogar no lo es para todos.",
       "Anota cada año tres cifras de tu hogar: renta neta, gasto en vivienda y ahorro. Al final del curso verás su historia.",
+      "Antes de calcular el año, predice qué pasará con el paro, la pobreza y tu hogar. Piensa por qué antes de contestar: si fallas, mira «¿Por qué ha pasado?» y busca qué no tuviste en cuenta.",
       "Pregunta siempre por qué: si sube el paro, ¿qué empresa ha despedido? Si suben los precios, ¿qué ha subido?",
       "El modelo es una simplificación: sirve para pensar, no para adivinar el futuro.",
     ]},
@@ -96,9 +104,10 @@ export const GUIA_DOCENTE = [
   ]},
   { t: "Antes de la primera sesión", p: [
     { pasos: [
-      "Abre …/oikos/#docente en el ordenador del proyector y guárdalo en favoritos. Sin «#docente», la página muestra la entrada del alumnado.",
+      "Abre …/oikos/#docente en el ordenador del proyector, entra con tu usuario y tu clave (los de la web del Observatorio) y guárdalo en favoritos. Sin «#docente», la página muestra la entrada del alumnado.",
       "En la portada, «Docente: configurar la clase»: número de alumnos, curso y grupo, y tu número para la vista de prueba. Pulsa «Aplicar».",
       "En el panel del docente (a la izquierda), elige el guion: la noticia de cada año.",
+      "Debajo, elige la situación de aprendizaje en la que estáis. Decide qué ve el alumnado en su dispositivo: cada herramienta se abre cuando la SA ha trabajado sus saberes (en la SA 1, la noticia, el hogar, votar y predecir; en la SA 2, cuánto le cambia a su hogar cada propuesta; en la SA 3, el laboratorio y las empresas; en la SA 6, el paro y la pobreza; en la SA 7, los impuestos y el ayuntamiento; en la SA 8, el banco y la inflación; en la SA 9, el exterior; en la SA 10, las hipotecas). Tu proyector lo ve todo. «Todo abierto» quita el límite.",
       "Pulsa «Ensayo rápido ▸▸»: el pueblo juega solo los años que quedan, con votos simulados, y ves la tabla de cada año y cómo acabaría cada hogar. No cambia la partida.",
       "Prueba la conexión con tu móvil: «Conectar la clase», escanea el QR y entra con un número cualquiera.",
     ]},
@@ -107,7 +116,7 @@ export const GUIA_DOCENTE = [
   { t: "Conectar la clase", p: [
     "«Conectar la clase» abre una ventana con el código QR, la dirección y el código de la partida (cinco letras). Con móvil, el alumnado escanea el QR; con portátil, entra en la dirección y escribe el código y su número de lista.",
     "El cartel de arriba cuenta cuántos han entrado y tiene un botón «QR» para volver a abrir la ventana. «Copiar el enlace» copia la dirección con el código, para Aules o el correo.",
-    "Si alguien no conecta: que revise el código y espere hasta 30 segundos; si no, que recargue. Si nadie conecta, es probable que la red del centro bloquee la conexión entre dispositivos: el juego sigue funcionando en el proyector, con los votos simulados.",
+    "Si alguien no conecta: que revise el código y espere hasta 30 segundos; si no, que recargue. Si nadie conecta, es probable que la red del centro bloquee la conexión entre dispositivos: el juego sigue funcionando en el proyector. Entonces se vota a mano alzada: en las elecciones y en el pleno, «Docente: votar a mano alzada» deja escribir cuántos votan cada candidatura y qué decide cada grupo en cada propuesta. Si solo se conectan algunos, los votos a mano alzada de los demás se suman a los de los dispositivos; y si han votado menos de la mitad, el juego avisa antes de contar.",
   ]},
   { t: "Un año de juego, paso a paso", p: [
     "«Siguiente ▸» (abajo o en el panel) avanza. Cada año tiene cuatro pasos:",
@@ -118,7 +127,9 @@ export const GUIA_DOCENTE = [
       "Cómo ha ido el año. El motor calcula el año. Verás el pueblo, tu hogar en tres frases, y dos comparaciones: el mismo año sin el acuerdo del pleno y el mismo año en competencia perfecta. La maqueta cambia: carteles de alquiler y venta con el precio, cola en la oficina de empleo, locales que cierran.",
     ]},
     "Si pulsas «Siguiente» con el pleno a medias, el juego pregunta antes de calcular el año sin pleno. «Volver al pleno» deja todo como estaba.",
-    "Con la clase conectada, «Cerrar la votación» pide pulsar otra vez si faltan votos. Mientras está abierta, cada alumno ve debajo de cada propuesta cuánto le cambiaría a su hogar.",
+    "Con la clase conectada, «Cerrar la votación» pide pulsar otra vez si faltan votos. Mientras está abierta, cada alumno ve debajo de cada propuesta cuánto le cambiaría a su hogar, y el hemiciclo del proyector se va llenando con lo que decide cada grupo.",
+    "Antes de calcular el año, la clase predice: ¿el paro sube, se queda igual o baja?, ¿y la pobreza?, ¿y lo que le queda a su hogar? Cada alumno contesta en su dispositivo (sin dispositivos, a mano alzada). Al cerrar el año se ve qué parte de la clase acertó; cada alumno ve sus aciertos y su cuaderno los guarda. No hay puntos ni clasificaciones: la pregunta que importa es por qué falló quien falló.",
+    "El periódico de cada año lleva una foto de la maqueta y los titulares del año anterior: lo que aprobó el pleno, las elecciones, las gasolineras y los cambios más grandes del pueblo (paro, cierres, pobreza, alquiler, precios, ayuntamiento).",
     { nota: "El resultado de las elecciones se mantiene los años siguientes. Para repetirlas, usa «Repetir las elecciones» en el resultado del pleno." },
   ]},
   { t: "En el proyector", p: [
@@ -132,6 +143,7 @@ export const GUIA_DOCENTE = [
   { t: "Guardar y seguir otro día", p: [
     "La partida se guarda sola en este navegador cada vez que se cierra un año y cuando se elige el pleno. Al abrir el juego, la portada ofrece «Seguir la partida» o «Empezar de nuevo» (la anterior se guarda aparte por si acaso).",
     "Para seguir en otro ordenador, en el panel, «Partida → Descargar» guarda un archivo pequeño; en el otro ordenador, «Partida → Cargar archivo». El motor rehace los años y sale exactamente el mismo pueblo.",
+    "La partida guarda también su código: al seguirla otro día, la clase entra con el mismo código y cada alumno encuentra su cuaderno en su dispositivo.",
     { nota: "Consejo: descarga la partida al acabar cada sesión y guárdala en tu carpeta del curso." },
   ]},
   { t: "Las gasolineras", p: [
@@ -141,7 +153,14 @@ export const GUIA_DOCENTE = [
     { lista: [
       "«Datos»: siete pestañas (el pueblo, hogares, empresas, ayuntamiento, banco, exterior, datos y modelo), con series año a año y tablas que se pueden copiar.",
       "La maqueta: cada casa, finca, comercio y edificio tiene su ficha.",
-      "El edificio del Observatorio (o la tecla «/»): buscar un dato, el resumen del año, comparar dos años, el glosario y descargar las series para una hoja de cálculo.",
+      "El edificio del Observatorio (o la tecla «/»): buscar un dato, el resumen del año, «¿Por qué ha pasado?» (la cadena de causas del año), el laboratorio «¿y si…?», comparar dos años, la memoria del pueblo, el glosario y descargar las series para una hoja de cálculo.",
+    ]},
+  ]},
+  { t: "Evaluar", p: [
+    { lista: [
+      "«Partida → Participación»: quién ha votado en cada pleno (con la clase conectada), y un CSV con cada voto. Solo está en tu ordenador y en la partida guardada; no llega a los dispositivos.",
+      "«Mi cuaderno» del alumnado: su hogar año a año, sus votos y sus respuestas a dos preguntas por año. Lo imprimen, lo guardan en PDF o lo descargan para entregarlo.",
+      "«Partida → Memoria»: todos los años en una página, con noticias, plenos y gráficos. Para el informe final o para cerrar la última SA.",
     ]},
   ]},
   { t: "Qué hacer si…", p: [
@@ -160,7 +179,7 @@ export const GUIA_DOCENTE = [
       "Los hogares son inventados, pero sus cifras son las de hogares parecidos en las estadísticas oficiales.",
       "El voto es libre: el alumnado vota lo que quiere, no lo que le toca por su hogar. La cifra de cada propuesta es una ayuda para pensar.",
       "Deja tiempo para discutir antes de votar: es donde más se aprende.",
-      "De momento, cualquiera que escriba «#docente» abre este panel: no lo compartas con el alumnado.",
+      "En la web, el panel del docente pide usuario y clave: los mismos de la web del Observatorio. No es seguridad de verdad (todo el juego está en el navegador), pero evita que el alumnado entre por error.",
     ]},
   ]},
 ];
@@ -171,11 +190,11 @@ export const AHORA_DOCENTE = {
   noticia: { t: "Paso 1 de 4: la noticia", p: ["Lee la noticia en voz alta. «Lo que mueve en el motor» dice qué cambia en el modelo.", "Pregunta a la clase a quién le afectará y por qué antes de seguir.", "«Seguir: tu hogar ▸» pasa al paso 2."] },
   hogar: { t: "Paso 2 de 4: tu hogar", p: ["Cada alumno mira la ficha de su hogar en su dispositivo («Mi hogar»).", "Preguntas: ¿de dónde vienen sus ingresos?, ¿cuánto se va en vivienda?, ¿le afecta la noticia?", "«Siguiente ▸» abre el pleno."] },
   pleno: { t: "Paso 3 de 4: el pleno vota", p: ["El primer año, elecciones: el alumnado vota candidatura y se reparten once concejales (D'Hondt, barrera del 5 %).", "Después, tres propuestas: la presenta un personaje, responden los grupos y se vota sí, no o abstención. Los dispositivos enseñan cuánto le cambiaría a cada hogar.", "«Cerrar la votación» cuenta los votos (si faltan, pide pulsar otra vez). Luego, «Calcular el año ▸»."] },
-  anio: { t: "Paso 4 de 4: cómo ha ido el año", p: ["El motor ha calculado el año. Comenta el pueblo y pide a algunos alumnos que lean las tres frases de su hogar.", "Las comparaciones ayudan a separar causas: el mismo año sin el acuerdo del pleno y en competencia perfecta.", "La partida se ha guardado. «Siguiente ▸» pasa al año siguiente."] },
+  anio: { t: "Paso 4 de 4: cómo ha ido el año", p: ["El motor ha calculado el año. Comenta el pueblo y pide a algunos alumnos que lean las tres frases de su hogar.", "Las comparaciones ayudan a separar causas: el mismo año sin el acuerdo del pleno y en competencia perfecta. «¿Por qué ha pasado?» enseña la cadena del año.", "La partida se ha guardado. «Siguiente ▸» pasa al año siguiente."] },
 };
 export const AHORA_ALUMNO = {
   entrada: { t: "Entrar en la partida", p: ["Escribe el código de cinco letras del proyector y tu número de lista, y pulsa «Entrar».", "Usa siempre tu número: decide qué hogar sigues."] },
-  espera: { t: "Esperando", p: ["Ahora no hay nada que votar: mira el proyector.", "Mientras tanto, abre «Mi hogar» o busca datos en el Observatorio (tecla «/»)."] },
+  espera: { t: "Esperando", p: ["Ahora no hay nada que votar: mira el proyector.", "Mientras tanto, abre «Mi hogar», escribe en «Mi cuaderno» o prueba algo en el laboratorio «¿y si…?» del Observatorio (tecla «/»)."] },
   eleccion: { t: "Elecciones", p: ["Elige una candidatura en «Mi partida». En el proyector está lo que defiende cada una.", "Puedes cambiar el voto hasta que se cierre la votación."] },
   pleno: { t: "El pleno vota", p: ["Vota sí, no o abstención en cada propuesta.", "Debajo de cada una ves cuánto le cambiaría a tu hogar si solo se aprobara esa. Piensa también en el pueblo.", "Tu voto cuenta dentro de tu grupo: sus concejales votan lo que decida la mayoría."] },
   resultado: { t: "El resultado", p: ["En «Mi partida» ves qué se ha aprobado y qué votaste.", "Cuando el docente calcule el año, verás cómo le ha ido a tu hogar."] },
@@ -185,14 +204,17 @@ export const AHORA_ALUMNO = {
 // el panel, botón a botón
 export const PANEL_DOCENTE = [
   ["Guion", "La lista de noticias, una por año. Se puede cambiar en cualquier momento: afecta a los años que quedan."],
+  ["Situación de aprendizaje", "La SA en la que está la clase: decide qué se abre en el dispositivo del alumnado. El proyector lo ve todo."],
   ["Lista de años", "Resaltado, el año que toca; en gris, los ya jugados."],
   ["Siguiente ▸", "Avanza un paso: noticia, tu hogar, pleno, cómo ha ido el año."],
   ["Proyector", "Esconde los controles del docente (tecla P). En el proyector, → o espacio avanzan."],
+  ["♪ Sonido", "Sonidos breves en el proyector: la noticia, los votos, las propuestas aprobadas o rechazadas y el cierre del año. Empieza apagado."],
   ["Alumno", "La vista de prueba del alumno en este ordenador."],
   ["Ensayo rápido ▸▸", "Juega solo los años que quedan, con votos simulados, sin tocar la partida."],
   ["Conectar la clase", "Abre la partida para los dispositivos: QR, dirección y código."],
   ["Gasolineras", "El juego de mercados por equipos (SA de los mercados)."],
-  ["Partida", "Se guarda sola. «Descargar» la lleva a un archivo; «Cargar archivo» la recupera en otro ordenador."],
+  ["Partida", "Se guarda sola. «Descargar» la lleva a un archivo; «Cargar archivo» la recupera en otro ordenador. «Participación»: quién votó qué. «Memoria»: todos los años en una página."],
+  ["Votar a mano alzada", "En las ventanas de elecciones y del pleno, para cuando los dispositivos no se pueden conectar."],
   ["Barra de arriba", "Las cifras clave del pueblo al cierre del último año."],
   ["Pie", "El año y el paso en el que estáis; «Datos», «Mi hogar», «?» y «Siguiente ▸»."],
   ["Maqueta", "+ y − acercan; ⟲ todo el pueblo; ⌂ tu casa; ☾ noche; A letra grande. Pulsa cualquier edificio para ver su ficha."],
@@ -200,6 +222,7 @@ export const PANEL_DOCENTE = [
 export const PANEL_ALUMNO = [
   ["Mi partida", "Lo que toca ahora: votar, el resultado del pleno, las gasolineras y el resumen de tu hogar. Avisa si hay novedades."],
   ["Mi hogar", "La ficha de tu hogar: ingresos, impuestos, vivienda, gastos y ahorro."],
+  ["Mi cuaderno", "En «Mi partida»: tu hogar año a año, tus votos y tus respuestas, para entregar."],
   ["Datos", "Las cifras del pueblo año a año."],
   ["Maqueta", "Muévela, acércate y pulsa los edificios. ⌂ te lleva a tu casa."],
   ["?", "Esta ayuda."],
