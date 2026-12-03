@@ -114,7 +114,7 @@ export const GUIA_DOCENTE = [
   { t: "Connectar la classe", p: [
     "«Conectar la clase» obri una finestra amb el codi QR, l'adreça i el codi de la partida (cinc lletres). Amb mòbil, l'alumnat escaneja el QR; amb portàtil, entra en l'adreça i escriu el codi i el seu número de llista.",
     "El cartell de dalt compta quants han entrat i té un botó «QR» per a tornar a obrir la finestra. «Copiar el enlace» copia l'adreça amb el codi, per a Aules o el correu.",
-    "Si algú no connecta: que revise el codi i espere fins a 30 segons; si no, que recarregue. Si ningú no connecta, és probable que la xarxa del centre bloquege la connexió entre dispositius: el joc continua funcionant al projector. Aleshores es vota a mà alçada: en les eleccions i en el ple, «Docente: votar a mano alzada» deixa escriure quants voten cada candidatura i què decideix cada grup en cada proposta. Si només es connecten alguns, els vots a mà alçada dels altres se sumen als dels dispositius; i si ha votat menys de la meitat, el joc avisa abans de comptar.",
+    "Si algú no connecta: que revise el codi i espere fins a 30 segons; si no, que recarregue. Si ningú no connecta, és probable que la xarxa del centre bloquege la connexió entre dispositius: el joc continua funcionant al projector. Aleshores es vota a mà alçada: sense dispositius connectats, les finestres de les eleccions i del ple mostren directament on escriure quants voten cada candidatura i què decideix cada grup en cada proposta. El joc no vota per la classe: sense vots no compta. «Simular los votos» és només perquè el docent provet el joc. Si només es connecten alguns, els vots a mà alçada dels altres se sumen als dels dispositius; i si ha votat menys de la meitat, el joc avisa abans de comptar.",
   ]},
   { t: "Un any de joc, pas a pas", p: [
     "«Siguiente ▸» (baix o al tauler) avança. Cada any té quatre passos:",
@@ -128,6 +128,7 @@ export const GUIA_DOCENTE = [
     "Amb la classe connectada, «Cerrar la votación» demana prémer una altra vegada si falten vots. Mentre està oberta, cada alumne veu davall de cada proposta quant li canviaria a la seua llar, i l'hemicicle del projector es va omplint amb el que decideix cada grup.",
     "Abans de calcular l'any, la classe prediu: l'atur puja, es queda igual o baixa?, i la pobresa?, i el que li queda a la seua llar? Cada alumne contesta en el seu dispositiu (sense dispositius, a mà alçada). En tancar l'any es veu quina part de la classe ha encertat; cada alumne veu els seus encerts i el seu quadern els guarda. No hi ha punts ni classificacions: la pregunta que importa és per què ha fallat qui ha fallat.",
     "El periòdic de cada any porta una foto de la maqueta i els titulars de l'any anterior: el que va aprovar el ple, les eleccions, les gasolineres i els canvis més grans del poble (atur, tancaments, pobresa, lloguer, preus, ajuntament).",
+    "En tancar l'any, la càmera recorre el poble pels canvis més grans (una empresa que tanca o acomiada, la cua de l'oficina d'ocupació, el polígon, l'ajuntament), amb una etiqueta en cada lloc. Després ix el resum. «Ver el resumen ▸» o Esc el salten; al tauler es pot apagar. En pantalles amples, la notícia, el ple i la llar s'obrin a la dreta i el poble es continua veient.",
     { nota: "El resultat de les eleccions es manté els anys següents. Per a repetir-les, usa «Repetir las elecciones» en el resultat del ple." },
   ]},
   { t: "Al projector", p: [
@@ -153,6 +154,16 @@ export const GUIA_DOCENTE = [
       "La maqueta: cada casa, finca, comerç i edifici té la seua fitxa.",
       "L'edifici de l'Observatori (o la tecla «/»): buscar una dada, el resum de l'any, «¿Por qué ha pasado?» (la cadena de causes de l'any), el laboratori «¿y si…?», comparar dos anys, la memòria del poble, el glossari i descarregar les sèries per a un full de càlcul.",
     ]},
+  ]},
+  { t: "El poble es mou a soles (motor dinàmic)", p: [
+    "El poble no es queda quiet quan no hi ha notícies. La comarca, on treballa la majoria del veïnat, té anys bons i dolents. Les empreses canvien de tècnica quan els ix més barat produir d'una altra manera, i el preu del cartó gira al voltant del seu preu normal. El proveïdor de la Ford renova el seu contracte o el perd en un concurs. La gent compleix anys, es jubila, acaba d'estudiar, naix, mor i arriba de fora, si troba pis. Tot és determinista: amb les mateixes notícies i acords ix sempre el mateix poble.",
+    { lista: [
+      "«Motor del pueblo» (al tauler): el motor dinàmic es pot apagar. «El tiempo de fuera» pot ser inventat (sempre igual) o la història real de la Comunitat Valenciana entre 2006 i 2025: l'any 1 és 2006 i l'atur de la comarca és el de l'EPA de cada any. «Fuerza del trabajo» és la part de la productivitat que arriba al salari (SA 6). En aplicar, la partida es refà des de l'any 1 amb les mateixes notícies i acords.",
+      "En tancar l'any, «El tiempo de fuera» conta com va la comarca i la Ford; l'atur de la comarca al costat del del poble (des de la SA 6); qui naix, mor, es jubila i arriba; els canvis de tècnica i els concursos (des de la SA 3); i «¿Y sin la noticia?»: el mateix any sense ella.",
+      "En «Datos», la pestanya «El tiempo de fuera». En «Empresas», quina tècnica és tècnicament eficient (més unitats per treballador) i quina econòmicament eficient (més barata als salaris de hui); des de la SA 4, el preu de mercat del cartó davant del seu preu normal.",
+      "Les llars que segueix l'alumnat no perden ningú per mort. Sí que es pot jubilar algú, o emancipar-se un fill.",
+    ] },
+    { nota: "Un poble xicotet s'assembla a la seua comarca, però no és igual: mireu sempre les dues línies de l'atur, i mesureu l'efecte d'una notícia davant del mateix any sense ella." },
   ]},
   { t: "Avaluar", p: [
     { lista: [
@@ -210,17 +221,18 @@ export const PANEL_DOCENTE = [
   ["Conectar la clase", "Obri la partida per als dispositius: QR, adreça i codi."],
   ["Gasolineras", "El joc de mercats per equips (SA dels mercats)."],
   ["Partida", "Es guarda sola. «Descargar» la porta a un arxiu; «Cargar archivo» la recupera en un altre ordinador. «Participación»: qui va votar què. «Memoria»: tots els anys en una pàgina."],
-  ["Votar a mà alçada", "En les finestres d'eleccions i del ple, per a quan els dispositius no es poden connectar."],
+  ["Votació a mà alçada", "En les finestres d'eleccions i del ple: sense dispositius, és la manera de votar; amb ells, per a qui no en tinga."],
+  ["Motor del poble", "Si el poble es mou a soles (encés d'eixida): la comarca té anys bons i dolents, les empreses canvien de tècnica, la gent compleix anys, es jubila, naix i arriba de fora. «El temps de fora»: inventat (sempre igual) o la història real de la Comunitat Valenciana, 2006-2025. «Força del treball»: la part de la productivitat que arriba al salari (SA 6). En aplicar, la partida es refà des de l'any 1 amb les mateixes notícies i acords."],
   ["Barra de dalt", "Les xifres clau del poble al tancament de l'últim any."],
   ["Peu", "L'any i el pas en què esteu; «Datos», «Mi hogar», «?» i «Siguiente ▸»."],
-  ["Maqueta", "+ i − acosten; ⟲ tot el poble; ⌂ la teua casa; ☾ nit; A lletra gran. Prem qualsevol edifici per a veure'n la fitxa."],
+  ["Maqueta", "+ i − acosten; ⟲ tot el poble; ⌂ la teua casa; ☾ nit; A lletra gran; ▦ capes de dades (llars que no arriben, esforç d'habitatge, atur des de la SA 6, i la classe: com li va a cada llar). Prem qualsevol edifici per a veure'n la fitxa."],
 ];
 export const PANEL_ALUMNO = [
   ["Mi partida", "El que toca ara: votar, el resultat del ple, les gasolineres i el resum de la teua llar. Avisa si hi ha novetats."],
   ["Mi hogar", "La fitxa de la teua llar: ingressos, impostos, habitatge, despeses i estalvi."],
   ["Mi cuaderno", "En «Mi partida»: la teua llar any a any, els teus vots i les teues respostes, per a entregar."],
   ["Datos", "Les xifres del poble any a any."],
-  ["Maqueta", "Mou-la, acosta-t'hi i prem els edificis. ⌂ et porta a casa teua."],
+  ["Maqueta", "Mou-la, acosta-t'hi i prem els edificis. ⌂ et porta a casa teua. ▦ pinta el poble amb dades: on estan les llars que no arriben a final de mes, per exemple, o com li va a la teua casa."],
   ["?", "Aquesta ajuda."],
 ];
 export const ATAJOS = [
@@ -247,6 +259,9 @@ export const RECORRIDO = {
 
 // mateix ordre que el glossari en castellà (el joc els relaciona per posició)
 export const GLOSARIO = [
+  ["El temps de fora", "Com va l'economia de la comarca, on treballa la majoria del veïnat. Té anys bons i dolents encara que no hi haja notícies. En «Dades» es veu al costat de l'atur del poble: un poble xicotet s'assembla a la seua comarca, però no és igual.", "comarca cicle activitat"],
+  ["Preu normal", "El que costa produir una cosa de la millor manera de produir-la que hi ha, pagant salaris, materials i un benefici normal. El preu de mercat gira al seu voltant: si el passa, s'inverteix més i baixa; si queda per davall, s'inverteix menys i puja.", "preu de mercat cost"],
+  ["Eficiència tècnica i eficiència econòmica", "Una tècnica és tècnicament eficient si produeix més amb cada treballador; és econòmicament eficient si produeix més barat amb els salaris i els preus de hui. No sempre coincideixen: depén del que costa el treball i de quant es produeix.", "tècnica tecnologia cost"],
   ["Estalvi", "El que li queda a una llar al final de l'any després de pagar impostos, habitatge i despeses. Si és negatiu, la llar tira d'estalvis o s'endeuta.", "ahorro estalviar"],
   ["Aranzel", "Impost que paga un producte en entrar en un altre país. Encareix el que venem fora i pot fer perdre clients.", "arancel exportar"],
   ["Ajuda municipal", "Diners que l'ajuntament dona a les llars que complixen unes condicions (per exemple, poca renda). Ix del pressupost municipal.", "ayuda ajudes"],

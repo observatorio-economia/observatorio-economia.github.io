@@ -28,6 +28,7 @@ export const P = {
   // --- Mercado de bienes (diseño § 4.2) ---
   partePreciosFuera: { alim: 0.80, energia: 1.00, transporte: 0.90, hosteleria: 0.40, resto: 0.85 },
   basico: { alim: 2150, energia: 800, transporte: 500, resto: 900 },           // € por unidad de consumo, precios de partida [EST]
+  recorteComidaMax: 0.3,       // quien no llega ni con sus ahorros compra hasta un 30 % menos de su comida básica [EST] (Jordi, 02/12)
   reparto: { alim: 0.10, energia: 0.04, transporte: 0.18, hosteleria: 0.27, resto: 0.41 }, // lo que queda [EST]
   sens: { alim: -0.3, energia: -0.2, transporte: -0.3, hosteleria: -1.0, resto: -0.7 },   // % de cantidad por 1 % de precio [EST]
   local: { alim: 0.45, energia: 0.0, transporte: 0.12, hosteleria: 0.45, resto: 0.12 },   // parte que se compra en el pueblo [EST]

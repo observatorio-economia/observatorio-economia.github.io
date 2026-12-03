@@ -1,5 +1,5 @@
 /* Generado por actualizar.sh: no editar a mano. Web instalable del Observatorio. */
-const VERSION = "obs-cca9a7301c86";
+const VERSION = "obs-4c0e9b6d4b51";
 const ARCHIVOS = [
 "./",
 "actualidad/datos.json",
@@ -50,6 +50,7 @@ const ARCHIVOS = [
 "oikos/motor/costes.mjs",
 "oikos/motor/datos-empresas.mjs",
 "oikos/motor/datos-partida.mjs",
+"oikos/motor/dinamica.mjs",
 "oikos/motor/escuela.mjs",
 "oikos/motor/fase2.mjs",
 "oikos/motor/fase3.mjs",
@@ -70,6 +71,7 @@ const ARCHIVOS = [
 "oikos/motor/partidos.mjs",
 "oikos/motor/poligono.mjs",
 "oikos/motor/pruebas-coherencia.mjs",
+"oikos/motor/reguladores.mjs",
 "oikos/motor/reparto.mjs",
 "oikos/pueblo.json",
 "oikos/pueblo3d.js",

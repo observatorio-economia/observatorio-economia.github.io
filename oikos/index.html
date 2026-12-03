@@ -6,6 +6,7 @@
 <script>window.OIKOS_WEB = true;</script>
 </head>
 <body>
+<meta charset="utf-8">
 <title>Oikos 2 · prototipo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -220,8 +221,30 @@ body.alumno .docente-panel, body.alumno #cifras, body.alumno #b-sig, body.alumno
 .dado { display: inline-block; font-size: 64px; line-height: 1; animation: rodar .14s linear infinite; } .dado.parado { animation: none; }
 @keyframes rodar { 0% { transform: rotate(0); } 50% { transform: rotate(14deg) translateY(-3px); } 100% { transform: rotate(0); } }
 @media (prefers-reduced-motion: reduce) { .dado { animation: none; } }
-#codigo-sala { position: fixed; left: 50%; top: 70px; z-index: 30 !important; transform: translateX(-50%); z-index: 5; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 14px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
-#codigo-sala b { font: 700 30px/1 monospace; letter-spacing: 4px; margin-left: 6px; }
+/* revisión gráfica (02/12): el cartel del código va a la esquina de abajo a la izquierda, por debajo de las ventanas */
+#codigo-sala { position: fixed; left: 16px; top: auto; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 15 !important; transform: none; font-size: 13px !important; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 6px 14px; font-size: 15px; box-shadow: 0 3px 0 var(--ink); }
+#codigo-sala b { font: 700 22px/1 monospace; letter-spacing: 3px; margin-left: 6px; }
+/* en pantallas anchas, la noticia, el pleno y el hogar se abren a la derecha: el pueblo se sigue viendo y se puede mover */
+@media (min-width: 1280px) {
+  .velo.lateral { place-items: center end; background: linear-gradient(90deg, transparent 0 40%, #0b0f1238 75%); pointer-events: none; padding-right: 20px; }
+  .velo.lateral .ventana { pointer-events: auto; width: min(860px, 52vw); }
+  .proyector .velo.lateral .ventana { width: min(860px, calc(52vw / 1.3)); }
+}
+/* capas de datos sobre la maqueta (revisión de atractivo, 2) */
+.capa-menu { position: fixed; right: 62px; bottom: calc(74px + env(safe-area-inset-bottom, 0px)); z-index: 18; background: var(--paper); border: 2px solid var(--ink); border-radius: 10px; padding: 8px; display: flex; flex-direction: column; gap: 4px; min-width: 230px; box-shadow: 0 4px 0 var(--ink); }
+.capa-menu[hidden] { display: none; } .capa-menu b { font-size: 12px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin: 0 4px 2px; }
+.capa-menu button { text-align: left; border: 0; background: none; padding: 6px 8px; border-radius: 6px; font: 500 14px var(--f-body); color: var(--ink); cursor: pointer; } .capa-menu button[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+.capa-leyenda { position: fixed; left: 16px; bottom: calc(118px + env(safe-area-inset-bottom, 0px)); z-index: 6; background: color-mix(in srgb, var(--paper) 94%, transparent); border: 1px solid var(--rule); border-radius: 10px; padding: 8px 12px; font-size: 13px; max-width: 300px; box-shadow: 0 2px 8px #0002; }
+.capa-leyenda[hidden] { display: none; } .capa-leyenda h4 { margin: 0 0 4px; font-size: 14px; } .capa-leyenda div { display: flex; align-items: center; gap: 6px; margin: 2px 0; }
+.capa-leyenda i { width: 14px; height: 14px; border-radius: 3px; display: inline-block; flex: none; } .capa-leyenda p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
+.pin-capa { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
+@media (max-width: 520px) { .capa-leyenda { bottom: calc(160px + env(safe-area-inset-bottom, 0px)); left: 8px; right: 70px; max-width: none; } .capa-menu { bottom: calc(108px + env(safe-area-inset-bottom, 0px)); right: 60px; } }
+/* el cierre del año como recorrido por el pueblo (revisión de atractivo, 1) */
+.paseo { position: fixed; left: 50%; top: 84px; transform: translateX(-50%); z-index: 25; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; box-shadow: 0 5px 0 var(--ink); padding: 12px 18px; display: flex; align-items: center; gap: 16px; max-width: calc(100vw - 32px); }
+.paseo .et { font: 700 11px var(--f-num); letter-spacing: .1em; text-transform: uppercase; color: var(--accent); }
+.paseo #paseo-texto { font: 700 24px/1.2 var(--f-serif); } .proyector .paseo { zoom: 1.3; }
+/* gráficos: el último valor de cada serie, rotulado al final de la línea, para leerlo desde el fondo de la clase */
+.graf .fin { font: 700 12px var(--f-num); fill: var(--ink); }
 body.alumno #codigo-sala { display: none; }
 /* revisión de usabilidad (Fable, 01/12) */
 .ventana > .v-cab { position: sticky; top: 0; z-index: 2; background: var(--paper); }
@@ -242,6 +265,7 @@ body.alumno #codigo-sala { display: none; }
 body.bloqueado .docente-panel, body.bloqueado #b-sig, body.bloqueado #b-hogar, body.bloqueado #b-datos, body.bloqueado .aviso-recorrido, body.bloqueado .mapa-ctl { display: none !important; }
 .mano-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 12px; margin-top: 6px; }
 .mano-fila { display: flex; align-items: center; justify-content: space-between; gap: 8px; } .mano-n { width: 64px; font: 16px var(--f-num); padding: 4px 6px; }
+.mano-principal { border: 2px solid var(--rule); border-radius: 10px; padding: 10px 14px; margin-top: 10px; background: var(--paper); } .mano-principal h4 { margin: 0 0 4px; } .mano-principal .mano-tabla select { font-size: 1.05em; padding: 5px; }
 .mano-tabla { border-collapse: collapse; margin-top: 6px; } .mano-tabla th, .mano-tabla td { padding: 4px 8px; text-align: left; border-bottom: 1px solid var(--rule); } .mano-tabla select { font: inherit; padding: 3px; }
 .cadena { display: flex; flex-direction: column; align-items: stretch; gap: 2px; margin: 8px 0 14px; }
 .eslabon { border: 1px solid var(--rule); border-left: 4px solid var(--accent); border-radius: 8px; padding: 8px 12px; background: var(--soft); }
@@ -278,7 +302,7 @@ kbd { font: 600 13px ui-monospace, monospace; border: 1px solid var(--rule); bor
 .rec-globo { position: fixed; background: var(--paper); color: var(--ink); border-radius: 12px; padding: 14px 16px; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
 .rec-globo h4 { margin: 2px 0 6px; font-size: 17px; } .rec-globo p { margin: 0 0 10px; } .rec-n { font-size: 12px; color: var(--muted); }
 @media (prefers-reduced-motion: reduce) { .rec-foco { transition: none; } }
-.aviso-recorrido { position: fixed; right: 16px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 15;   /* por debajo de las ventanas: nunca tapa sus botones */ background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.18); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: min(440px, calc(100vw - 32px)); }
+.aviso-recorrido { position: fixed; right: 72px; bottom: calc(84px + env(safe-area-inset-bottom, 0px)); z-index: 15;   /* por debajo de las ventanas: nunca tapa sus botones */ background: var(--paper); border: 1px solid var(--rule); border-radius: 12px; padding: 10px 12px; box-shadow: 0 6px 20px rgba(0,0,0,.18); display: flex; gap: 8px; align-items: center; flex-wrap: wrap; max-width: min(440px, calc(100vw - 32px)); }
 @media print {
   body.imprimiendo > *:not(#velo) { display: none !important; }
   body.imprimiendo #velo { position: static !important; background: none !important; padding: 0 !important; display: block !important; }
@@ -340,6 +364,7 @@ import { PARTIDOS } from "./motor/partidos.mjs";
 import { NOTICIAS_MICRO } from "./motor/noticias-micro.mjs";
 import { NOTICIAS_CATALOGO, GUIONES_CATALOGO } from "./motor/noticias-catalogo.mjs";
 import { HUELLA } from "./motor/huella.mjs";
+import { P_DIN } from "./motor/dinamica.mjs";
 import * as AY_ES from "./ayuda.mjs";
 import * as AY_VA from "./ayuda-va.mjs";
 import { costeFabrica, curvaPK, curvaU, marginalFabrica, capacidadFabrica, curvasHuerta, P_FAB } from "./motor/costes.mjs";
@@ -356,6 +381,8 @@ let alCerrar = null;
 function abrir(etiqueta, titulo, cuerpo, pie, ancha, { tono = null, clase = "", foco = true, fijo = false, marca = "" } = {}) {
   const x = el("button", { type: "button", class: "x", "aria-label": "Cerrar", onclick: cerrar }, "×");
   $("ventana").className = "ventana" + (ancha ? " ancha" : "") + (clase ? " " + clase : "");
+  // la noticia, el pleno y el hogar, a un lado en pantallas anchas (revisión gráfica, 02/12)
+  $("velo").classList.toggle("lateral", tono === "pleno" || tono === "hogar" || clase === "diario");
   if (tono) $("ventana").dataset.tono = tono; else delete $("ventana").dataset.tono;
   $("ventana").dataset.marca = marca; if (fijo) $("ventana").dataset.fijo = "1"; else delete $("ventana").dataset.fijo;
   $("ventana").replaceChildren(...[el("div", { class: "v-cab" }, el("div", {}, el("div", { class: "et" }, etiqueta), el("h2", { id: "v-h" }, titulo)), x), el("div", { class: "v-cuerpo" }, cuerpo), pie ? el("div", { class: "v-pie" }, pie) : null].filter(Boolean));
@@ -369,9 +396,17 @@ document.documentElement.lang = "es";
 
 // ---------------- La maqueta 3D (estilo maqueta detallada: pueblo3d.js) ----------------
 const pueblo = await (await fetch("pueblo.json")).json();
-let est = crearPueblo({ hogares: pueblo });
+// ---------------- el motor del pueblo (Jordi, 02/12): el motor dinámico va encendido de partida; el docente puede apagarlo,
+// elegir el «tiempo de fuera» (azar fijo o la historia real 2006-2025) y la fuerza del trabajo (SA 6). Se guarda con la partida.
+const MOTOR_DEF = { dinamico: true, modo: "semilla", fuerza: 0.7 };
+let motorCfg = (() => { try { return { ...MOTOR_DEF, ...JSON.parse(localStorage.getItem("oikos2-motor") || "{}") }; } catch { return { ...MOTOR_DEF }; } })();
+// los hogares que sigue el alumnado: nadie muere en ellos (decisión de Jordi)
+const repartoGuardado = () => { try { const c = JSON.parse(localStorage.getItem("oikos2-clase") || "null") || { n: 20, curso: "2027-28" }; return repartirHogares({ pueblo, n: c.n, semilla: c.curso }); } catch { return []; } };
+const paramsMotor = (protegidos = repartoGuardado(), cfg = motorCfg) => cfg.dinamico
+  ? { reguladores: { activo: true }, din: { activa: true, protegidos: [...protegidos], reloj: { ...P_DIN.reloj, modo: cfg.modo }, salario: { ...P_DIN.salario, fuerza: +cfg.fuerza } } } : {};
+let est = crearPueblo({ hogares: pueblo, parametros: paramsMotor() });
 // el mismo pueblo, desde el año 1, con las reglas de competencia perfecta y las mismas noticias y acuerdos: para comparar
-let sombra = crearPueblo({ hogares: pueblo, parametros: MODO_PERFECTA });
+let sombra = crearPueblo({ hogares: pueblo, parametros: { ...paramsMotor(), ...MODO_PERFECTA } });
 await new Promise(r => requestAnimationFrame(() => setTimeout(r, 30)));       // que se vea la pantalla de carga antes de construir
 const hayWebGL = (() => { try { const c = document.createElement("canvas"); return !!(c.getContext("webgl2") || c.getContext("webgl")); } catch { return false; } })();
 let maqueta;
@@ -388,12 +423,19 @@ catch (e) {   // ordenadores que no pueden con el 3D: el laboratorio funciona ig
   barra.append(b); try { if (localStorage.getItem("oikos2-proyector")) b.click(); } catch {} } }
 const verEnMaqueta = d => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver(d); } }, "Ver en la maqueta");
 const VIVIENDAS = maqueta.VIVIENDAS; window.__maqueta = maqueta;
+try { if (maqueta.camara && hayWebGL) maqueta.camara(localStorage.getItem("oikos2-camara-2") || "libre"); } catch { if (maqueta.camara && hayWebGL) maqueta.camara("libre"); }
+// cada vez que la maqueta se pone al día con el año, se vuelven a pintar la capa elegida y la casa del alumno
+{ const act = maqueta.actualizar; maqueta.actualizar = e => { act.call(maqueta, e); try { pintarCapa(); } catch (er) { console.warn(er); } }; }
 const marcarEdificio = (k, texto) => maqueta.marcarHogar(k, texto, () => miHogar());
 
 // ================================================================ Oikos 2 · prototipo
 // El pueblo de 1.000 hogares (pueblo.json) y el motor 2 (motor/). Cada año: la noticia, tu hogar, el pleno vota
 // y el motor calcula el año. Todo lo que se ve sale del motor.
 const tipoHogar = new Map(pueblo.map(h => [h.id, h]));      // datos fijos (nombre, dirección, descripción)
+// con el motor dinámico llegan hogares nuevos y otros cambian de familia: sus datos salen del pueblo de este año
+const fijoDe = id => { const h = est.hogares.find(x => x.id === id), t = tipoHogar.get(id);
+  if (h && (h.llegoEn || h.antes)) return { ...(t || {}), id, nombre: h.nombre, direccion: h.direccion || (t && t.direccion) || "Vivienda nueva, 1", descripcion: h.descripcion || "", estrato: h.estrato || (t && t.estrato) || "adultos-sin-menores" };
+  return t || { id, nombre: "Hogar nuevo", direccion: "Vivienda nueva, 1", descripcion: "", estrato: "adultos-sin-menores" }; };
 
 // ---------------- la clase (el docente la configura; se recuerda en este navegador)
 const guardado = (() => { try { return JSON.parse(localStorage.getItem("oikos2-clase") || "null"); } catch { return null; } })();
@@ -407,7 +449,7 @@ const CASCO = ["C/ Major", "Pl. de l'Església", "C/ del Forn", "C/ Sant Joan", 
 const calleDe = h => h.direccion.split(",")[0];
 const callesEnsanche = [...new Set(pueblo.map(calleDe))].filter(c => !CASCO.includes(c)).sort();
 // cada hogar vive en un edificio de su calle (repartido por número)
-const edificioDe = id => { const h = tipoHogar.get(id), c = calleDe(h); let es = VIVIENDAS.filter(v => v.calles.includes(c)); if (!es.length) es = VIVIENDAS; const num = parseInt(h.direccion.split(",")[1]) || 0; return es[num % es.length]; };
+const edificioDe = id => { const h = fijoDe(id), c = calleDe(h); let es = VIVIENDAS.filter(v => v.calles.includes(c)); if (!es.length) es = VIVIENDAS; const num = parseInt(h.direccion.split(",")[1]) || 0; return es[num % es.length]; };
 maqueta.ligarHogares && maqueta.ligarHogares(id => { try { return edificioDe(id).k; } catch { return null; } });
 const hogaresDe = k => pueblo.filter(h => edificioDe(h.id).k === k);
 
@@ -432,16 +474,20 @@ function escala(min, max, n = 4) {
   return { a, b, marcas };
 }
 function grafLineas({ series, etiquetas, fmt = num, fmtEje = fmt, alto = 170, desdeCero = false, ancho = 520, ticks = 4 }) {
-  const W = ancho, H = alto, ml = ancho < 400 ? 44 : 58, mr = 14, mt = 10, mb = 24, n = etiquetas.length;
+  const rotular = ancho >= 400 && series.length <= 4;   // el último valor, al final de cada línea (revisión gráfica)
+  const W = ancho, H = alto, ml = ancho < 400 ? 44 : 58, mr = rotular ? 64 : 14, mt = 10, mb = 24, n = etiquetas.length;
   const vals = series.flatMap(s => s.valores).filter(v => v != null && isFinite(v));
   const { a, b, marcas } = escala(desdeCero ? Math.min(0, ...vals) : Math.min(...vals), Math.max(...vals), ticks);
   const X = i => n === 1 ? ml + (W - ml - mr) / 2 : ml + i * (W - ml - mr) / (n - 1), Y = v => mt + (H - mt - mb) * (1 - (v - a) / (b - a || 1));
   const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, role: "img", "aria-label": series.map(s => s.nombre + ": " + s.valores.map(fmt).join(", ")).join(". ") });
   for (const m of marcas) { svg.append(sv("line", { class: "rej", x1: ml, x2: W - mr, y1: Y(m), y2: Y(m) })); const tx = sv("text", { class: "eje", x: ml - 6, y: Y(m) + 4, "text-anchor": "end" }); tx.textContent = fmtEje(m); svg.append(tx); }
   const pasoX = Math.ceil(n / (ancho < 400 ? 4 : 8)); etiquetas.forEach((e, i) => { if (i % pasoX && i !== n - 1) return; const tx = sv("text", { class: "eje", x: X(i), y: H - 6, "text-anchor": "middle" }); tx.textContent = e; svg.append(tx); });
+  const finales = [];
   series.forEach(s => { const tramos = [[]]; s.valores.forEach((v, i) => { if (v == null || !isFinite(v)) { if (tramos.at(-1).length) tramos.push([]); } else tramos.at(-1).push([X(i), Y(v)]); });   // un hueco donde no hay dato
     tramos.filter(t => t.length > 1).forEach(t => svg.append(sv("polyline", { class: "linea", points: t.map(p => p.join(",")).join(" "), style: `stroke:${s.color}` })));
-    const ult = tramos.filter(t => t.length).at(-1); if (ult) { const [lx, ly] = ult.at(-1); svg.append(sv("circle", { class: "punto", cx: lx, cy: ly, r: 4.5, style: `fill:${s.color}` })); } });
+    const ult = tramos.filter(t => t.length).at(-1); if (ult) { const [lx, ly] = ult.at(-1); svg.append(sv("circle", { class: "punto", cx: lx, cy: ly, r: 4.5, style: `fill:${s.color}` })); if (rotular) finales.push({ x: lx, y: ly, v: s.valores.filter(v => v != null && isFinite(v)).at(-1) }); } });
+  if (rotular) { finales.sort((p, q) => p.y - q.y); for (let i = 1; i < finales.length; i++) if (finales[i].y - finales[i - 1].y < 13) finales[i].y = finales[i - 1].y + 13;
+    for (const f of finales) { const t = sv("text", { class: "fin", x: f.x + 8, y: f.y + 4 }); t.textContent = fmt(f.v); svg.append(t); } }
   const cruz = sv("line", { class: "cruz", y1: mt, y2: H - mb, visibility: "hidden" }); svg.append(cruz);
   const marcasHover = series.map(s => { const c = sv("circle", { class: "punto", r: 5, style: `fill:${s.color}`, visibility: "hidden" }); svg.append(c); return c; });
   const caja = el("div", { class: "graf" }, svg), tip = el("div", { class: "tip", hidden: true }); caja.append(tip);
@@ -590,7 +636,7 @@ function fichaVivienda(id, d = {}) {
     el("p", {}, "Suele ocurrir cuando se juntan dos cosas: alguien de la casa se queda en paro y el euríbor sube, y con él la cuota de las hipotecas a tipo variable. ¿Qué ha pasado este año en el pueblo?"),
     ilustra], null, true, { tono: "pueblo" }); }
   if (id === "mudanza") { const x = (v.salidas || []).find(y => y.id === d.hogar) || (v.salidas || [])[0]; if (!x) return;
-    const quien = tipoHogar.get(x.id), texto = x.que === "seVa" ? `La familia ${x.nombre} se va del pueblo. Al renovar el contrato le pedían ${mes(x.alquiler)}, más de lo que puede pagar, y en el pueblo no ha encontrado un piso más barato. En su piso entra un hogar que llega de València.`
+    const quien = fijoDe(x.id), texto = x.que === "seVa" ? `La familia ${x.nombre} se va del pueblo. Al renovar el contrato le pedían ${mes(x.alquiler)}, más de lo que puede pagar, y en el pueblo no ha encontrado un piso más barato. En su piso entra un hogar que llega de València.`
       : `La familia ${x.nombre} se muda a un piso más barato del pueblo (${mes(x.alquiler)}). Al renovar le pedían más de lo que puede pagar.`;
     return abrir("En la calle · vivienda", x.que === "seVa" ? "Una familia se va del pueblo" : "Una familia se muda", [el("p", {}, texto),
       el("div", { class: "grid5" }, kcaja(num(v.flujos.mudanzas || 0), "se mudan este año"), kcaja(num(v.flujos.seVan || 0), "se van del pueblo este año"), kcaja(num(v.flujos.aprietan || 0), "se quedan, pero apretándose"), kcaja(num(tot("seVan")), "se han ido desde el año 1")),
@@ -607,6 +653,23 @@ function fichaVivienda(id, d = {}) {
       el("p", {}, "La constructora empezó la promoción porque esperaba vender más caro dentro de dos años. El dueño del suelo se queda con la parte del precio esperado que no es coste de obra ni beneficio del promotor: el precio no sale del coste; el valor del suelo sale del precio esperado."),
       gPrecio(), ilustra], [el("button", { type: "button", class: "btn", onclick: () => fichaEmpresa("constr") }, "Ficha de la constructora")], true, { tono: "pueblo" }); }
 }
+// el supermercado (Jordi, 02/12: «que la escasez se vea como algo social y no físico»): estanterías llenas y hogares
+// que compran menos comida de la que necesitan; la cadena campo → industria → distribución y lo que se queda la caja
+function bloqueSuper(e) {
+  const H = est.historia, r = ult(), n = Math.round(r.hogaresRecortanComida || 0), v = e.ventas || 1, de100 = x => num(100 * x / v);
+  const s = maqueta.social && maqueta.social();
+  return el("div", {},
+    el("h3", {}, "Las estanterías, llenas"),
+    el("div", { class: "grid5" }, kcaja(num(n), n === 1 ? "hogar del pueblo compra menos comida de la que necesita" : "hogares del pueblo compran menos comida de la que necesitan"),
+      kcaja(eur(r.comidaNoComprada || 0), "de comida básica que esos hogares no compran este año"),
+      abre("pobreza") ? kcaja(pct(r.renta.pobreza), "vecinos bajo el umbral de pobreza") : null),
+    el("p", {}, `En el supermercado no falta nada: la cadena repone cada día. Aun así, ${n === 0 ? "cuando lo básico (la vivienda, la comida, la luz) no cabe en la renta de un hogar y ya no le quedan ahorros, el hogar compra menos comida, hasta un ${num(100 * (est.P.recorteComidaMax ?? 0.3))} % menos de la que necesita. Este año no le pasa a ningún hogar del pueblo." : `este año ${num(n)} ${n === 1 ? "hogar compra" : "hogares compran"} menos comida de la que ${n === 1 ? "necesita" : "necesitan"}: lo básico (la vivienda, la comida, la luz) no cabe en su renta y ya no les quedan ahorros. Recortan hasta un ${num(100 * (est.P.recorteComidaMax ?? 0.3))} % de su comida.`} Lo que les falta no es comida en la tienda: es renta para comprarla.`),
+    panel("Hogares que compran menos comida de la que necesitan", "año a año", grafLineas({ series: [{ nombre: "Hogares", valores: H.map(x => Math.round(x.hogaresRecortanComida || 0)), color: SERIE(4) }], etiquetas: H.map(x => "Año " + x.anio), fmt: num, desdeCero: true })),
+    el("h3", {}, "Del campo a la caja"),
+    el("p", {}, "Casi todo lo que vende lo compra a la central de la cadena. La central compra a la industria alimentaria, y la industria, al campo. En el pueblo hay dos eslabones de esa cadena: la cooperativa (el campo) y la bollería (la industria). Venden sobre todo fuera; el motor no sigue qué parte acaba en esta estantería."),
+    el("p", {}, `De cada 100 € que cobra la caja, ${de100(e.compras)} € pagan la mercancía, ${de100(e.personal)} € la plantilla, ${de100(e.fijos)} € el local y lo demás, y ${de100(e.beneficio)} € son el beneficio. Cada euro deja poco margen; el supermercado gana porque vende mucho.`),
+    s ? el("p", { class: "nota" }, `En la plaza de la iglesia, la cola de Càritas: ${num(s.colaCaritas)} personas.`) : null);
+}
 function fichaEmpresa(id) {
   const serie = est.historia.map(r => r.empresas.find(e => e.id === id)), e = serie[serie.length - 1], a = serie[serie.length - 2];
   const filas = [["Ventas", "ventas"], ["  en el pueblo", "ventasPueblo"], ["  fuera del pueblo", "ventasFuera"], ["Costes variables (materias, mercancía, energía)", "compras"], ["Costes de personal (salarios y cotizaciones)", "personal"], ["Costes fijos (local, máquinas, seguros)", "fijos"], ["Beneficio", "beneficio"]];
@@ -617,9 +680,10 @@ function fichaEmpresa(id) {
       panel("Plantilla", "personas que trabajan en la empresa", grafLineas({ series: [{ nombre: "Plantilla", valores: serie.map(s => s.empleo), color: SERIE(1) }], etiquetas: serie.map((s, i) => "Año " + (i + 1)), fmt: num, desdeCero: true })),
       panel("Cómo se reparte lo que vende", e.beneficio < 0 ? `Este año los costes superan a las ventas: pierde ${eur(-e.beneficio)}.` : `Año ${serie.length}: de cada 100 € que vende`,
         barraSeg([{ nombre: "Compras y energía", valor: e.compras, color: SERIE(1) }, { nombre: "Personal", valor: e.personal, color: SERIE(2) }, { nombre: "Costes fijos", valor: e.fijos, color: SERIE(3) }, { nombre: "Beneficio", valor: e.beneficio, color: SERIE(4) }]))),
+    id === "super" && !e.cerrada ? bloqueSuper(e) : null,
     tabla(["", ...serie.map(s => "Año " + (serie.indexOf(s) + 1))], filas.map(([n, c]) => ({ cells: [n, ...serie.map(s => ({ v: meur(s[c] / 1e6), cls: c === "beneficio" && s[c] < 0 ? "mal" : null }))] }))),
     el("p", { class: "nota" }, "Los costes variables suben y bajan con las ventas; los fijos, no. Si vende menos, necesita menos gente: salen primero los contratos temporales. Si pierde dinero, congela los salarios; con tres años de pérdidas, cierra."),
-    botonCSV(id + ".csv", ["Concepto", ...serie.map((s, i) => "Año " + (i + 1))], () => filas.map(([n, c]) => [n.trim(), ...serie.map(s => Math.round(s[c]))]))], [verEnMaqueta({ tipo: "emp", id })], true, { tono: "empresa" });
+    botonCSV(id + ".csv", ["Concepto", ...serie.map((s, i) => "Año " + (i + 1))], () => filas.map(([n, c]) => [n.trim(), ...serie.map(s => Math.round(s[c]))]))], [verEnMaqueta({ tipo: "emp", id }), id === "super" && maqueta.social && maqueta.social() ? el("button", { type: "button", class: "btn", onclick: () => fichaSocial("caritas") }, "La cola de Càritas") : null].filter(Boolean), true, { tono: "empresa" });
 }
 function fichaEdificio(k) {
   const v = VIVIENDAS[k], hs = hogaresDe(k), r = ult();
@@ -631,7 +695,7 @@ function fichaEdificio(k) {
 }
 const nombreEmpresa = id => (est.empresas.find(e => e.id === id) || {}).nombre || id;
 function fichaHogar(id, { titulo = "Ficha del hogar", propio = false } = {}) {
-  const h = tipoHogar.get(id), hh = est.hogares.find(x => x.id === id), x = res(id), a = ant() && res(id, ant());
+  const h = fijoDe(id), hh = est.hogares.find(x => x.id === id), x = res(id), a = ant() && res(id, ant());
   const serie = est.historia.map(r => res(id, r));
   const libre = x.neta - x.vivienda - x.ibi;
   const cab = hh.antes ? hh : h;
@@ -664,7 +728,7 @@ function miHogar() { fichaHogar(miId(), { titulo: "Tu hogar · alumno " + clase.
 
 // ================================================================ datos
 function datos(tab = "pueblo") {
-  const tabs = [["pueblo", "El pueblo"], ["hogares", "Hogares"], ["empresas", "Empresas"], ["ayto", "Ayuntamiento"], ["banco", "Banco"], ["exterior", "Exterior"], ["modelo", "Datos y modelo"]]
+  const tabs = [["pueblo", "El pueblo"], ["fuera", "El tiempo de fuera"], ["hogares", "Hogares"], ["empresas", "Empresas"], ["ayto", "Ayuntamiento"], ["banco", "Banco"], ["exterior", "Exterior"], ["modelo", "Datos y modelo"]]
     .filter(([id]) => abre({ empresas: "empresas", ayto: "ayto", banco: "banco", exterior: "exterior", modelo: "modelo" }[id] || 1));
   if (!tabs.some(([id]) => id === tab)) tab = "pueblo";
   const cab = el("div", { class: "tabs", role: "tablist" }, tabs.map(([id, t]) => el("button", { type: "button", role: "tab", "aria-selected": String(id === tab), onclick: () => datos(id) }, t)));
@@ -683,18 +747,39 @@ function datos(tab = "pueblo") {
       el("p", { class: "nota" }, "Las cifras del pueblo son la suma de sus 1.000 hogares, de sus 48 empresas y del ayuntamiento."),
       botonCSV("pueblo.csv", ["Indicador", ...H.map(s => "Año " + s.anio)], () => filas.map(([n, f]) => [n.trim(), ...H.map(f)]))];
   }
+  if (tab === "fuera") {
+    const conD = H.filter(s => s.dinamica), et = conD.map(s => s.dinamica.anioReal ? String(s.dinamica.anioReal) : "Año " + s.anio);
+    if (!r.dinamica) c = [el("p", {}, "El motor dinámico está apagado: el pueblo solo cambia con las noticias y el pleno. El docente lo enciende en su panel («Motor del pueblo»).")];
+    else {
+      const dm = s => (s.dinamica && s.dinamica.demo) || {};
+      const filas = [["Habitantes", s => num(s.pueblo.habitantes)], ["Nacimientos", s => num(dm(s).nacimientos || 0)], ["Muertes", s => num(dm(s).muertes || 0)], ["Jubilaciones", s => num(dm(s).jubilados || 0)],
+        ["Jóvenes que acaban de estudiar", s => num(dm(s).nuevosActivos || 0)], ["Hogares que llegan", s => num(dm(s).llegan || 0)], ["Hogares que no encuentran piso", s => num(dm(s).sinPiso || 0)],
+        ["Paro en la comarca", s => pct(s.dinamica.paroComarca), "paro"], ["Paro en el pueblo", s => pct(s.pueblo.tasaParo), "paro"]].filter(f => !f[2] || abre(f[2]));
+      c = [el("div", { class: "grid5" }, kcaja(conSigno(r.dinamica.brecha), "actividad de la comarca frente a lo normal"), kcaja(num(100 * r.dinamica.ford, 0), "producción de la Ford (año 1 = 100)"),
+          abre("paro") ? kcaja(pct(r.dinamica.paroComarca), "paro en la comarca") : null, kcaja(num(r.pueblo.habitantes), "habitantes")),
+        el("div", { class: "dos" },
+          panel("La economía de la comarca", "actividad frente a lo normal, en %", grafLineas({ series: [{ nombre: "Actividad", valores: conD.map(s => 100 * s.dinamica.brecha), color: SERIE(1) }, { nombre: "Ford (cambio sobre el año 1)", valores: conD.map(s => 100 * (s.dinamica.ford - 1)), color: SERIE(4) }], etiquetas: et, fmt: v => num(v, 1) + " %", ancho: 340, ticks: 4, alto: 180 })),
+          abre("paro") ? panel("El paro: la comarca y el pueblo", "% de la población activa", grafLineas({ series: [{ nombre: "Comarca", valores: conD.map(s => 100 * s.dinamica.paroComarca), color: SERIE(2) }, { nombre: "Pueblo", valores: conD.map(s => 100 * s.pueblo.tasaParo), color: SERIE(3) }], etiquetas: et, fmt: v => num(v, 1) + " %", ancho: 340, ticks: 4, alto: 180, desdeCero: true }))
+            : panel("Habitantes", "personas", grafLineas({ series: [{ nombre: "Habitantes", valores: conD.map(s => s.pueblo.habitantes), color: SERIE(3) }], etiquetas: et, fmt: num, ancho: 340, ticks: 4, alto: 180 }))),
+        tabla(["", ...et], filas.map(([n, f]) => ({ cells: [n, ...conD.map(f)] }))),
+        el("p", { class: "nota" }, r.dinamica.anioReal ? "El tiempo de fuera sigue la historia real: el paro de cada año es el de la Comunitat Valenciana (EPA del INE, 2006-2025)."
+          : "El pueblo se mueve solo, aunque no haya noticias: la comarca tiene años buenos y malos, la gente cumple años, se jubila, nace y llega de fuera. Un pueblo pequeño se parece a su comarca, pero no es igual: mirad siempre las dos líneas."),
+        botonCSV("tiempo-de-fuera.csv", ["Indicador", ...et], () => filas.map(([n, f]) => [n, ...conD.map(f)]))];
+    }
+  }
   if (tab === "hogares") {
-    const grupos = {}; r.hogares.forEach(x => { const e = tipoHogar.get(x.id).estrato; (grupos[e] ||= []).push(x); });
+    const grupos = {}; r.hogares.forEach(x => { const e = fijoDe(x.id).estrato; (grupos[e] ||= []).push(x); });
     const NOM = { "pareja-hijos": "Pareja con hijos menores", "un-adulto-hijos": "Un adulto con hijos menores", "adultos-sin-menores": "Dos adultos o más, sin menores", "persona-sola": "Persona sola de menos de 65", "mayores-pareja": "Pareja de mayores", "mayor-solo": "Persona mayor sola" };
     const umbral = 0.6 * r.renta.medianaUC;
     const filas = Object.entries(grupos).map(([e, xs]) => [NOM[e] || e, xs.length, xs.reduce((s, x) => s + x.personas, 0), xs.reduce((s, x) => s + x.neta, 0) / xs.length, xs.filter(x => x.rentaUC < umbral).reduce((s, x) => s + x.personas, 0) / xs.reduce((s, x) => s + x.personas, 0), xs.filter(x => x.ahorro < 0).length]);
     c = [tabla(["Tipo de hogar", "Hogares", "Personas", "Renta neta media", "Personas bajo el umbral de pobreza", "Gastan más de lo que ingresan"], filas.map(f => ({ cells: [f[0], num(f[1]), num(f[2]), eur(f[3]), pct(f[4]), num(f[5])] }))),
       el("p", { class: "nota" }, `Umbral de pobreza: ${eur(umbral)} al año por unidad de consumo (el 60 % de la mediana). Pulsa una casa o una finca de la maqueta para ver a cada hogar.`),
-      botonCSV("hogares.csv", ["Hogar", "Calle", "Tipo", "Personas", "Renta bruta", "Renta neta", "Vivienda", "IBI", "Consumo", "Ahorro"], () => r.hogares.map(x => { const h = tipoHogar.get(x.id); return [h.id, h.direccion, h.descripcion, x.personas, Math.round(x.bruta), Math.round(x.neta), Math.round(x.vivienda), Math.round(x.ibi), Math.round(x.consumo), Math.round(x.ahorro)]; }))];
+      botonCSV("hogares.csv", ["Hogar", "Calle", "Tipo", "Personas", "Renta bruta", "Renta neta", "Vivienda", "IBI", "Consumo", "Ahorro"], () => r.hogares.map(x => { const h = fijoDe(x.id); return [h.id, h.direccion, h.descripcion, x.personas, Math.round(x.bruta), Math.round(x.neta), Math.round(x.vivienda), Math.round(x.ibi), Math.round(x.consumo), Math.round(x.ahorro)]; }))];
   }
   if (tab === "empresas") {
     c = [tabla(["Empresa", "Mercado", "Plantilla", "Ventas", "Costes", "Beneficio", "Margen"], r.empresas.map(e => ({ id: e.id, cells: [el("button", { type: "button", class: "enlace", onclick: () => fichaEmpresa(e.id) }, e.nombre + (e.cerrada ? " (cerrada)" : "")), { cls: "izq", v: MERCADO_NOMBRE[e.mercado] || e.mercado || "" }, num(e.empleo), meur(e.ventas / 1e6), meur((e.compras + e.personal + e.fijos) / 1e6), { v: meur(e.beneficio / 1e6), cls: e.beneficio < 0 ? "mal" : null }, pct(e.margen)] }))),
       el("p", { class: "nota" }, "Pulsa una empresa para ver su estructura de costes, año a año. En un mismo mercado, cada empresa tiene sus costes: el precio lo marca la de menor coste y las demás no pueden alejarse mucho de él."),
+      ...ramasYTecnicas(r, H),
       botonCSV("empresas.csv", ["Empresa", "Plantilla", "Ventas", "Costes variables", "Personal", "Costes fijos", "Beneficio"], () => r.empresas.map(e => [e.nombre, e.empleo, Math.round(e.ventas), Math.round(e.compras), Math.round(e.personal), Math.round(e.fijos), Math.round(e.beneficio)]))];
   }
   if (tab === "ayto") {
@@ -748,21 +833,44 @@ function datos(tab = "pueblo") {
   if (tab === "modelo") {
     const HP = sombra.historia, et = H.map(s => "Año " + s.anio), dos = (t, sub, f, fmt) => panel(t, sub, grafLineas({ series: [{ nombre: "Con los datos", valores: H.map(f), color: SERIE(1) }, { nombre: "Competencia perfecta", valores: H.map((s, i) => HP[i] ? f(HP[i]) : null), color: SERIE(2) }], etiquetas: et, fmt }));
     const fab = s => s.empresas.find(e => e.id === "fabrica");
-    c = [el("p", {}, "El mismo pueblo, con las mismas noticias y los mismos acuerdos del pleno desde el año 1, de dos maneras: con las reglas que salen de los datos (precios que se mueven despacio, salarios que no bajan, paro) y con las del modelo de competencia perfecta (precios y salarios que se ajustan en el año y nadie en paro sin quererlo). ¿Cuál se parece más a lo que pasa en la realidad?"),
+    // la comparación con la competencia perfecta se abre en la SA 4 (A13); en la SA 3, solo los costes (Jordi, 02/12)
+    c = [...(abre("competencia") ? [el("p", {}, "El mismo pueblo, con las mismas noticias y los mismos acuerdos del pleno desde el año 1, de dos maneras: con las reglas que salen de los datos (precios que se mueven despacio, salarios que no bajan, paro) y con las del modelo de competencia perfecta (precios y salarios que se ajustan en el año y nadie en paro sin quererlo). ¿Cuál se parece más a lo que pasa en la realidad?"),
       el("div", { class: "dos", style: "grid-template-columns: repeat(auto-fit, minmax(300px, 1fr))" },
         dos("Personas en paro", "personas", s => s.pueblo.parados, num),
         dos("Salario real", "índice de salarios ÷ nivel de precios (año 1 = 100)", s => 100 * s.salarioIdx / s.nivel, x => num(x, 1)),
         dos("Renta neta por persona", "€ a precios del año 1", s => s.renta.porPersona / s.nivel, eur),
         dos("Personas bajo el umbral de pobreza", "% de los vecinos", s => s.renta.pobreza, x => pct(x)),
         dos("Margen de la fábrica de envases", "beneficio sobre ventas", s => fab(s) && fab(s).ventas ? fab(s).beneficio / fab(s).ventas : 0, x => pct(x)),
-        dos("Inflación", "IPC del año", s => s.anio === 1 ? est.P.inflacionPrevia : s.ipc, x => pct(x))),
+        abre("precios") ? dos("Inflación", "IPC del año", s => s.anio === 1 ? est.P.inflacionPrevia : s.ipc, x => pct(x)) : null),
       el("p", { class: "nota" }, "En el resumen de cada año está también la comparación de un solo año: el mismo punto de partida con las dos reglas. Aquí las dos historias se separan año a año."),
+] : [el("p", { class: "nota" }, "Aquí se compara el pueblo con el modelo de competencia perfecta a partir de la SA 4 (el mercado).")]),
       ...costesYMercados()];
   }
   abrir("Datos", "Los datos de Vilanova de l'Horta · año " + r.anio, [el("div", { class: "fila-b datos-herr" }, el("button", { type: "button", class: "btn", onclick: () => buscador() }, "Buscar un dato…"), el("button", { type: "button", class: "btn", onclick: () => resumenAnio() }, "Resumen del año"), el("button", { type: "button", class: "btn", onclick: () => ayuda("glosario") }, "Glosario")), cab, ...c], null, true, { tono: "pueblo" });
 }
 
 // SA 3 y SA 4: lo que dicen los datos de una empresa real frente a las curvas de los modelos (dosier micro de Fable)
+// Técnicas y ramas (motor dinámico, capa de capitales reguladores): qué técnica es técnicamente eficiente (más unidades por
+// trabajador) y cuál económicamente eficiente (menor coste por unidad a los salarios y precios de hoy); desde la SA 4, el
+// precio de mercado del cartón frente a su precio normal
+function ramasYTecnicas(r, H) {
+  if (!r.reguladores) return [];
+  const T = (r.reguladores.sectores && r.reguladores.sectores.tecnicas) || {}, out = [];
+  const NOM = { fabrica: "Fábrica de envases (millar de m²)", piezas: "Proveedor de la Ford (pieza)", horno1: "Horno de la calle Major (kilo de pan)" };
+  const filas = [];
+  for (const [id, ts] of Object.entries(T)) {
+    const pmax = Math.max(...ts.map(t => t.productividad)), cmin = Math.min(...ts.map(t => t.costeUnidad)), hoy = (est.empresas.find(e => e.id === id) || {}).tecnica;
+    for (const t of ts) filas.push({ cells: [NOM[id] || id, t.id + (t.id === hoy ? " (la de hoy)" : ""), num(t.productividad), eur(t.costeUnidad, t.costeUnidad < 100 ? 2 : 0), [t.productividad === pmax ? "técnicamente eficiente" : "", t.costeUnidad === cmin ? "económicamente eficiente" : ""].filter(Boolean).join(" · ")] });
+  }
+  if (filas.length) out.push(el("h3", {}, "Técnicas: ¿cuál es eficiente?"), tabla(["Empresa", "Técnica", "Unidades por trabajador", "Coste por unidad hoy", ""], filas),
+    el("p", { class: "nota" }, "Técnicamente eficiente: la que produce más con cada trabajador. Económicamente eficiente: la que produce más barato con los salarios y los precios de hoy. No siempre es la misma. Una empresa cambia a la más barata cuando ahorra al menos un 3 % dos años seguidos, aunque al precio de hoy gane menos."));
+  if (abre("competencia")) {
+    const conR = H.filter(s => s.reguladores && s.reguladores.sectores.carton), et = conR.map(s => "Año " + s.anio), cs = conR.map(s => s.reguladores.sectores.carton);
+    if (cs.length > 1) out.push(panel("El cartón: precio de mercado y precio normal", "€ por millar de m²", grafLineas({ series: [{ nombre: "Precio de mercado", valores: cs.map(x => x.precioMercado), color: SERIE(1) }, { nombre: "Precio normal: lo que cuesta producir en la mejor planta, con su beneficio normal", valores: cs.map(x => x.precioNatural), color: SERIE(2) }], etiquetas: et, fmt: v => eur(v), ancho: 520, ticks: 4, alto: 190 })),
+      el("p", { class: "nota" }, "Cuando el precio de mercado pasa del normal, la mejor planta gana más de lo normal: se invierte, hay más capacidad dos años después y el precio baja. Cuando queda por debajo, pasa lo contrario. El precio no se queda quieto: gira alrededor del natural."));
+  }
+  return out;
+}
 function costesYMercados() {
   // de un 40 % a casi el doble de la producción de hoy, de 4 en 4 puntos
   const max = capacidadFabrica(P_FAB).maxima, F = [];
@@ -783,12 +891,14 @@ function costesYMercados() {
       panel("Lo que rinde cada kilo de abono", "kg de naranja por kg de nitrógeno añadido, por hectárea", grafLineas({ series: [{ nombre: "Kilos de fruta", valores: Hu.map(x => x.kgPorKgN), color: SERIE(2) }], etiquetas: etH, fmt: x => num(x, 0) + " kg", desdeCero: true })),
       panel("Coste por kilo de naranja según el abono", "€ por kg y € del kilo de más", grafLineas({ series: [{ nombre: "Coste por kilo", valores: Hu.map(x => x.porKilo), color: SERIE(1) }, { nombre: "Coste del kilo de más", valores: Hu.map(x => x.kiloMas > 0.6 ? null : x.kiloMas), color: SERIE(3) }], etiquetas: etH, fmt: x => num(x, 3) + " €", desdeCero: true }))),
     el("p", { class: "nota" }, "La tierra y los árboles son fijos y solo se añade abono: cada kilo de abono rinde menos que el anterior. Los rendimientos decrecientes aparecen donde hay un factor fijo de verdad. Costes del IVIA (2009/10) sin actualizar; la dosis óptima de 200 kg de nitrógeno es [EST]."),
+    // oligopolio y monopolio: SA 4 (A13)
+    ...(abre("competencia") ? [
     el("h3", {}, "Pocas empresas: las dos gasolineras de la carretera"),
     tabla(["Situación", "Precio del litro", "Beneficio de cada una"], [["Una sola", n[0]], ["Dos sin pacto (hoy)", n[1]], ["Dos con pacto", pt], ["Tres sin pacto", n[2]]].map(([t, x]) => ({ cells: [t, num(x.precio, 3) + " €", eur(x.beneficio)] }))),
     el("p", { class: "nota" }, `Modelo de Cournot calibrado con la gasolinera del motor. Caben dos: con una tercera, todas pierden. El pacto se sostiene si al dueño le pesa el futuro lo bastante: una «paciencia» de al menos ${num(pacienciaMinima(2).minima, 2)}; con la CNMC vigilando y un programa de clemencia, ${num(pacienciaMinima(2, undefined, { conCompetencia: true }).minima, 2)}. El modelo exagera lo que baja el precio cuando abre una automática: la CNMC midió entre un 0,2 y un 0,5 %.`),
     el("h3", {}, "Una sola empresa: el supermercado"),
     tabla(["Si sube su precio, sus ventas caen…", "Subida de precio que más le conviene", "Ventas"], [-1.5, -2, -3, -4.1].map(e => { const m = mono(e); return { cells: [`${num(-e, 1)} veces más`, "+" + pct(m.cambioPrecio, 1), pct(m.cambioCantidad, 1)] }; })),
-    el("p", { class: "nota" }, "El precio lo fija la cadena para toda la zona: es lo que hace el motor. El monopolio de manual es el contraste: su resultado depende de cuánto pierde el supermercado si sube el precio, y eso no lo sabemos. Con un margen bruto del 24,5 %, el precio de hoy ya sería el de monopolio si sus ventas cayeran 4,1 veces lo que sube. El margen no distingue las dos historias; las distingue lo que pasa cuando entra un rival (INE; Lidl en Gran Canaria, 2010).")];
+    el("p", { class: "nota" }, "El precio lo fija la cadena para toda la zona: es lo que hace el motor. El monopolio de manual es el contraste: su resultado depende de cuánto pierde el supermercado si sube el precio, y eso no lo sabemos. Con un margen bruto del 24,5 %, el precio de hoy ya sería el de monopolio si sus ventas cayeran 4,1 veces lo que sube. El margen no distingue las dos historias; las distingue lo que pasa cuando entra un rival (INE; Lidl en Gran Canaria, 2010).")] : [])];
 }
 
 const MERCADO_NOMBRE = Object.fromEntries((est.mercados || []).map(m => [m.id, m.nombre]));
@@ -833,9 +943,10 @@ let noticiaAnio = GUION[0], acuerdoAnio = null, votoHecho = null;
 //   SA 4 (A13, B4, D2): competencia y mercado de la vivienda · SA 5 (C2, C3, C6): PIB, mediana · SA 6 (C5, C7, C8): paro,
 //   pobreza · SA 7 (D4-D7): impuestos y ayuntamiento · SA 8 (A20, D9, D11): banco, euríbor, inflación · SA 9 (C10, C13):
 //   exterior · SA 10 (A17, A19, A21, A22): hipotecas, morosidad y la decisión del hogar
-const SA_ABRE = { cifraPropuesta: 2, laboratorio: 3, empresas: 3, modelo: 3, competencia: 4, crecimiento: 5, paro: 6, pobreza: 6, fiscal: 7, ayto: 7, banco: 8, precios: 8, exterior: 9, finanzas: 10, decisionHogar: 10 };
+const SA_ABRE = { cifraPropuesta: 2, laboratorio: 3, empresas: 3, modelo: 3, competencia: 4, crecimiento: 5, bienestar: 5, paro: 6, pobreza: 6, fiscal: 7, ayto: 7, banco: 8, precios: 8, exterior: 9, finanzas: 10, decisionHogar: 10 };
 let saActual = (() => { try { const v = +localStorage.getItem("oikos2-sa"); return v >= 1 && v <= 99 ? v : 1; } catch { return 1; } })();
-const saVista = () => { try { if (vista !== "alumno") return 99; } catch { return 99; } return (CLIENTE.estado && CLIENTE.estado.sa) || saActual; };
+// Jordi (02/12): el proyector también sigue la SA; antes solo el dispositivo del alumno. «Todo abierto» (99) lo abre todo.
+const saVista = () => { try { if (vista !== "alumno") return saActual; } catch { return saActual; } return (CLIENTE.estado && CLIENTE.estado.sa) || saActual; };
 const abre = k => saVista() >= (typeof k === "number" ? k : (SA_ABRE[k] || 1));
 // el glosario, término a término (mismo orden en ayuda.mjs y ayuda-va.mjs)
 const GLOS_SA = [1, 9, 7, 3, 3, 4, 4, 1, 1, 7, 1, 8, 7, 1, 8, 9, 10, 7, 7, 7, 7, 8, 7, 7, 3, 5, 10, 4, 6, 5, 1, 6, 6, 7, 1, 1, 8, 6, 7, 1, 6, 7, 4, 4];
@@ -843,6 +954,90 @@ const GLOS_SA = [1, 9, 7, 3, 3, 4, 4, 1, 1, 7, 1, 8, 7, 1, 8, 9, 10, 7, 7, 7, 7,
 const SA_GRUPO = { Pueblo: 1, Trabajo: 6, Precios: 8, Banco: 8, Renta: 1, Gasto: 1, Vivienda: 1, Ayuntamiento: 7, "Producción": 5, Exterior: 9 };
 const SA_INDK = { impuestos: 7, rentaReal: 8, mediana: 5, pobreza: 6, pobEnergetica: 6, iva: 7, cuotaVar: 10, morosos: 10, tasaMora: 10 };
 const indAbierto = i => i && abre(SA_INDK[i.k] ?? SA_GRUPO[i.g] ?? 1);
+// ================================================================ capas de datos sobre la maqueta (revisión de atractivo, 2)
+// Un selector, como en un mapa: cada edificio de viviendas se tiñe según sus hogares. Hace visible la distribución, que es
+// lo que las medias esconden. Cada capa se abre en la SA que trabaja su dato. «La clase» es la casa de cada alumno, viva:
+// su color dice cómo le ha ido a su hogar este año (revisión de atractivo, 6).
+const RAMPA = ["#f6c48d", "#e5813d", "#b4421b"];   // secuencial, un solo tono: de pocos a muchos
+const ESTADO_CASA = { ahorra: ["#2f9e66", "Ahorra"], justo: ["#e0a630", "Llega justo (ahorra menos del 5 %)"], no: ["#c8412e", "Gasta más de lo que ingresa"] };
+const estadoCasa = x => x.ahorro < 0 ? "no" : x.ahorro < 0.05 * x.neta ? "justo" : "ahorra";
+const CAPAS = [
+  { id: "apuro", n: "Hogares que gastan más de lo que ingresan", sa: 1, cuenta: (h, x) => x.ahorro < 0 },
+  { id: "vivienda", n: "Esfuerzo de vivienda (más del 30 % de la renta)", sa: 1, cuenta: (h, x) => x.esfuerzo > 0.3 && x.vivienda > 0 },
+  { id: "paro", n: "Hogares con alguien en paro", sa: "paro", cuenta: h => h.personas.some(p => p.situacion === "parado") },
+  { id: "clase", n: "La clase: cómo le va a cada hogar", sa: 1 },
+];
+let capaActual = null;
+let KDE = null; const kDeHogar = id => { if (!KDE) KDE = new Map(pueblo.map(h => [h.id, edificioDe(h.id).k])); return KDE.get(id); };
+function pintarCapa() {
+  const leyenda = $("capa-leyenda"), c = CAPAS.find(x => x.id === capaActual);
+  if (!c || !abre(c.sa)) { capaActual = null; maqueta.capa && maqueta.capa(null); if (leyenda) leyenda.hidden = true; pintarMenuCapas(); return; }
+  const r = ult();
+  if (c.id === "clase") {
+    const porK = new Map();
+    for (let n = 1; n <= clase.n; n++) { const id = reparto[n - 1], x = res(id, r); if (!x) continue; const k = kDeHogar(id), e = estadoCasa(x), o = porK.get(k) || { ns: [], peor: "ahorra" };
+      o.ns.push(n); if (e === "no" || (e === "justo" && o.peor === "ahorra")) o.peor = e; porK.set(k, o); }
+    const soloYo = vista === "alumno";
+    maqueta.capa && maqueta.capa(k => porK.has(k) ? ESTADO_CASA[porK.get(k).peor][0] : null,
+      [...porK].filter(([, o]) => !soloYo || o.ns.includes(clase.alumno)).map(([k, o]) => ({ k, texto: soloYo ? "Tu casa" : o.ns.join(" · "), accion: soloYo ? () => miHogar() : () => fichaHogar(reparto[o.ns[0] - 1], { titulo: `Hogar del alumno ${o.ns[0]}` }) })));
+    const cuenta = e => [...porK.values()].reduce((s, o) => s + o.ns.filter(n => estadoCasa(res(reparto[n - 1], r)) === e).length, 0);
+    leyenda.replaceChildren(el("h4", {}, c.n), ...Object.entries(ESTADO_CASA).map(([e, [col, t]]) => el("div", {}, el("i", { style: "background:" + col }), `${t}: ${cuenta(e)} ${cuenta(e) === 1 ? "hogar" : "hogares"}`)),
+      el("p", {}, soloYo ? "Tu casa lleva su etiqueta. Si en un edificio viven varios hogares de la clase, se pinta con el peor caso." : "Cada número es un alumno. Si en un edificio viven varios hogares de la clase, se pinta con el peor caso."));
+  } else {
+    const tot = new Map(), si = new Map();
+    for (const h of est.hogares) { const x = res(h.id, r); if (!x) continue; const k = kDeHogar(h.id); tot.set(k, (tot.get(k) || 0) + 1); if (c.cuenta(h, x)) si.set(k, (si.get(k) || 0) + 1); }
+    const parte = k => (si.get(k) || 0) / (tot.get(k) || 1), tramo = k => si.get(k) ? (parte(k) <= 0.25 ? 0 : parte(k) <= 0.5 ? 1 : 2) : -1;
+    maqueta.capa && maqueta.capa(k => tramo(k) >= 0 ? RAMPA[tramo(k)] : null);
+    const nH = [...si.values()].reduce((a, b) => a + b, 0), nE = [...tot.keys()].filter(k => tramo(k) >= 0);
+    leyenda.replaceChildren(el("h4", {}, c.n), ...["Hasta 1 de cada 4 hogares del edificio", "Hasta la mitad", "Más de la mitad"].map((t, i) => el("div", {}, el("i", { style: "background:" + RAMPA[i] }), `${t}: ${nE.filter(k => tramo(k) === i).length} edificios`)),
+      el("p", {}, `En total, ${num(nH)} de ${num(est.hogares.length)} hogares. Sin color: ningún hogar del edificio.`));
+  }
+  leyenda.hidden = false; pintarMenuCapas();
+}
+function pintarMenuCapas() {
+  const m = $("capa-menu"); if (!m) return;
+  const ops = CAPAS.filter(c => abre(c.sa));
+  m.replaceChildren(el("b", {}, "Capas de datos"), el("button", { type: "button", "aria-pressed": String(!capaActual), onclick: () => { capaActual = null; m.hidden = true; pintarCapa(); } }, "Ninguna"),
+    ...ops.map(c => el("button", { type: "button", "aria-pressed": String(capaActual === c.id), onclick: () => { capaActual = c.id; m.hidden = true; pintarCapa(); } }, c.n)));
+  const b = $("b-capas"); if (b) b.setAttribute("aria-pressed", String(!!capaActual));
+}
+// el botón ▦ junto a los de la maqueta, el menú y la leyenda
+{ const barra = document.querySelector(".mapa-ctl"); if (barra && maqueta.capa) {
+  const m = el("div", { id: "capa-menu", class: "capa-menu", hidden: true, role: "menu" }); document.body.append(m, el("div", { id: "capa-leyenda", class: "capa-leyenda", hidden: true, role: "status" }));
+  barra.append(el("button", { type: "button", id: "b-capas", title: "Capas de datos sobre el pueblo", "aria-label": "Capas de datos sobre el pueblo", "aria-pressed": "false", onclick: () => { pintarMenuCapas(); m.hidden = !m.hidden; } }, "▦")); } }
+// ================================================================ el cierre del año como recorrido por el pueblo (revisión de atractivo, 1)
+// Antes del resumen, la cámara pasa por los cambios más grandes del año (hasta cuatro), con una etiqueta en cada sitio.
+// Todo sale del motor. Solo en el ordenador del docente; se puede saltar (botón o Esc) y se apaga en el panel.
+let RECORRIDO_ON = (() => { try { return localStorage.getItem("oikos2-recorrido") !== "0"; } catch { return true; } })();
+function paradasDelAnio(r, a) {
+  const out = [], cierres = (r.flujos && r.flujos.cierres) || [];
+  for (const nombre of cierres) { const e = est.empresas.find(x => x.nombre === nombre); if (e) out.push({ peso: 100, d: { tipo: "emp", id: e.id }, t: `${nombre}: cierra` }); }
+  const cambios = r.empresas.map(e => { const e0 = a.empresas.find(x => x.id === e.id); return { e, d: e0 ? e.empleo - e0.empleo : 0 }; }).filter(x => Math.abs(x.d) >= 3 && !cierres.includes(x.e.nombre)).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, 2);
+  for (const x of cambios) out.push({ peso: 50 + Math.abs(x.d), d: { tipo: "emp", id: x.e.id }, t: `${x.e.nombre}: ${x.d > 0 ? "+" : "−"}${num(Math.abs(x.d))} empleos` });
+  const dP = Math.round(r.pueblo.parados - a.pueblo.parados);
+  if (abre("paro") && Math.abs(dP) >= 3) out.push({ peso: 60 + Math.abs(dP), d: { tipo: "social", id: "labora" }, t: `Oficina de empleo: ${dP > 0 ? "+" : "−"}${num(Math.abs(dP))} personas en paro (${num(r.pueblo.parados)} en total)` });
+  const nC = Math.round(r.hogaresRecortanComida || 0), dC = nC - Math.round(a.hogaresRecortanComida || 0);
+  if (Math.abs(dC) >= 3) { const p = 58 + Math.abs(dC);
+    out.push({ peso: p, d: { tipo: "emp", id: "super" }, t: `Supermercado: las estanterías, llenas; ${num(nC)} hogares compran menos comida de la que necesitan (${dC > 0 ? "+" : "−"}${num(Math.abs(dC))})` });
+    const so = abre("pobreza") && maqueta.social && maqueta.social();
+    if (so) out.push({ peso: p - 0.5, d: { tipo: "social", id: "caritas" }, t: `Càritas: ${num(so.colaCaritas)} personas en la cola del reparto de alimentos` }); }
+  if (r.flujos && r.flujos.poligono) out.push({ peso: 70, d: { tipo: "social", id: "poligono" }, t: r.flujos.poligono.replace(/\s*\([^)]*\)/, "") });
+  if (r.flujos && r.flujos.escuela) out.push({ peso: 75, d: { tipo: "ayto" }, t: "Ayuntamiento: abre la escuela infantil municipal" });
+  const dS = r.ayuntamiento.saldo - a.ayuntamiento.saldo;
+  if (abre("ayto") && Math.abs(dS) >= 30000) out.push({ peso: 40, d: { tipo: "ayto" }, t: `Ayuntamiento: ${r.ayuntamiento.saldo < 0 ? "déficit de " + eur(-r.ayuntamiento.saldo) : "superávit de " + eur(r.ayuntamiento.saldo)}` });
+  const vistos = new Set();
+  return out.sort((p, q) => q.peso - p.peso).filter(p => { const k = JSON.stringify(p.d); if (vistos.has(k)) return false; vistos.add(k); return true; }).slice(0, 4);
+}
+async function recorridoCierre(r, a) {
+  try { if (vista === "alumno" || !RECORRIDO_ON || !hayWebGL || matchMedia("(prefers-reduced-motion: reduce)").matches) return; } catch { return; }
+  const ps = paradasDelAnio(r, a); if (!ps.length) return;
+  let saltar = false; const teclas = e => { if (e.key === "Escape" || e.key === "Enter") saltar = true; };
+  const cap = el("div", { id: "paseo-texto", "aria-live": "polite" }), caja = el("div", { class: "paseo", role: "status" }, el("div", {}, el("div", { class: "et" }, `El año ${r.anio}, en el pueblo`), cap), el("button", { type: "button", class: "btn prim", onclick: () => { saltar = true; } }, "Ver el resumen ▸"));
+  $("velo").hidden = true; document.body.append(caja); document.addEventListener("keydown", teclas);
+  const espera = ms => new Promise(ok => { const t0 = performance.now(), mira = () => (saltar || performance.now() - t0 >= ms) ? ok() : setTimeout(mira, 100); mira(); });
+  for (let i = 0; i < ps.length && !saltar; i++) { maqueta.ver(ps[i].d, 80); cap.textContent = `${ps[i].t}`; await espera(3800); }
+  document.removeEventListener("keydown", teclas); caja.remove(); $("velo").hidden = false;
+}
 // ================================================================ sonido (revisión de atractivo, 7)
 // Decisión de Jordi (02/12): apagado al empezar, con un botón. Sonidos breves hechos por el navegador (Web Audio), sin
 // archivos ni licencias: la noticia, cada voto que llega, una propuesta aprobada o rechazada y el cierre del año.
@@ -907,15 +1102,15 @@ function titularesDelAnio(k = est.historia.length - 1) {
   if (reg.gas) out.push(reg.gas.multa > 0 ? { peso: 80, t: "La CNMC multa a las gasolineras de la carretera por pactar precios", l: `El litro salió a ${num(reg.gas.precio, 3)} € de media.` }
     : { peso: 55, t: `La gasolina, a ${num(reg.gas.precio, 3)} € el litro en las gasolineras de la carretera`, l: "Sin multas de la CNMC." });
   const dP = r.pueblo.parados - a.pueblo.parados;
-  if (Math.abs(dP) >= 3) out.push({ peso: 40 + Math.min(40, Math.abs(dP)), t: dP > 0 ? `El paro sube: ${plural(dP, "persona más", "personas más")}` : `El paro baja: ${plural(-dP, "persona menos", "personas menos")}`, l: `La tasa de paro queda en el ${pct(r.pueblo.tasaParo)}.` });
+  if (abre("paro") && Math.abs(dP) >= 3) out.push({ peso: 40 + Math.min(40, Math.abs(dP)), t: dP > 0 ? `El paro sube: ${plural(dP, "persona más", "personas más")}` : `El paro baja: ${plural(-dP, "persona menos", "personas menos")}`, l: `La tasa de paro queda en el ${pct(r.pueblo.tasaParo)}.` });
   if (r.flujos && r.flujos.cierres && r.flujos.cierres.length) out.push({ peso: 75, t: `Cierra ${r.flujos.cierres.join(" y ")}`, l: "Sus trabajadores van al paro o buscan empleo fuera." });
   if (r.flujos && r.flujos.aperturas && r.flujos.aperturas.length) out.push({ peso: 65, t: `Abre ${r.flujos.aperturas.join(" y ")}`, l: "" });
   const dPob = 100 * (r.renta.pobreza - a.renta.pobreza);
-  if (Math.abs(dPob) >= 0.5) out.push({ peso: 45 + Math.min(30, 10 * Math.abs(dPob)), t: `La pobreza ${dPob > 0 ? "sube" : "baja"} ${num(Math.abs(dPob), 1)} puntos`, l: `El ${pct(r.renta.pobreza)} de los vecinos vive bajo el umbral de pobreza.` });
+  if (abre("pobreza") && Math.abs(dPob) >= 0.5) out.push({ peso: 45 + Math.min(30, 10 * Math.abs(dPob)), t: `La pobreza ${dPob > 0 ? "sube" : "baja"} ${num(Math.abs(dPob), 1)} puntos`, l: `El ${pct(r.renta.pobreza)} de los vecinos vive bajo el umbral de pobreza.` });
   if (r.viv && a.viv && a.viv.alquilerMedio) { const dA = r.viv.alquilerMedio / a.viv.alquilerMedio - 1;
     if (Math.abs(dA) >= 0.04) out.push({ peso: 40 + Math.min(30, 300 * Math.abs(dA)), t: `El alquiler ${dA > 0 ? "sube" : "baja"} un ${pct(Math.abs(dA))}`, l: `Un alquiler medio cuesta ya ${eur(r.viv.alquilerMedio / 12)} al mes.` }); }
-  if (r.ipc >= 0.035) out.push({ peso: 35 + Math.min(30, 300 * r.ipc), t: `Los precios suben un ${pct(r.ipc)}`, l: "Lo que cobra un hogar compra menos si su renta no sube igual." });
-  if (r.ayuntamiento.saldo < -50000) out.push({ peso: 35, t: `El ayuntamiento cierra el año con ${eur(-r.ayuntamiento.saldo)} de déficit`, l: "Gasta más de lo que ingresa." });
+  if (abre("precios") && r.ipc >= 0.035) out.push({ peso: 35 + Math.min(30, 300 * r.ipc), t: `Los precios suben un ${pct(r.ipc)}`, l: "Lo que cobra un hogar compra menos si su renta no sube igual." });
+  if (abre("ayto") && r.ayuntamiento.saldo < -50000) out.push({ peso: 35, t: `El ayuntamiento cierra el año con ${eur(-r.ayuntamiento.saldo)} de déficit`, l: "Gasta más de lo que ingresa." });
   return out.sort((x, y) => y.peso - x.peso).slice(0, 4);
 }
 function pasoNoticia(conLocutora = true) {
@@ -930,14 +1125,14 @@ function pasoNoticia(conLocutora = true) {
     el("p", { class: "entradilla" }, n.cuerpo),
     n.ensena && n.ensena !== n.cuerpo ? el("div", { class: "columnas" }, el("p", {}, n.ensena)) : null,
     (() => { const t = titularesDelAnio(); return t.length ? el("div", { class: "breves" }, el("h4", {}, `El año ${r.anio} en Vilanova`), t.map(x => el("p", { class: "breve" }, el("b", {}, x.t), x.l ? el("span", {}, x.l) : null))) : null; })(),
-    el("div", { class: "recuadro" }, el("b", {}, "El pueblo, hoy"), `${num(r.pueblo.habitantes)} habitantes · ${num(r.pueblo.parados)} personas en paro (${pct(r.pueblo.tasaParo)}) · inflación del último año ${pct(r.anio === 1 ? est.P.inflacionPrevia : r.ipc)} · renta neta media por hogar ${eur(r.renta.porHogar)}`),
+    el("div", { class: "recuadro" }, el("b", {}, "El pueblo, hoy"), [`${num(r.pueblo.habitantes)} habitantes`, abre("paro") ? `${num(r.pueblo.parados)} personas en paro (${pct(r.pueblo.tasaParo)})` : `${num(r.pueblo.ocupados)} personas con empleo`, abre("precios") ? `inflación del último año ${pct(r.anio === 1 ? est.P.inflacionPrevia : r.ipc)}` : null, `renta neta media por hogar ${eur(r.renta.porHogar)}`].filter(Boolean).join(" · ")),
     el("details", { class: "docente" }, el("summary", {}, "Docente: cambiar la noticia del año"), el("div", { style: "display:flex;flex-direction:column;gap:8px;margin-top:8px" }, sel, n.mueve ? el("p", { class: "nota" }, "Lo que mueve en el motor: " + n.mueve) : null))], [el("button", { type: "button", class: "btn prim", onclick: () => irPaso(1) }, "Seguir: tu hogar ▸")], true, { clase: "diario" });
 }
 // ================================================================ el pleno con partidos (dosier de Fable, 30/11)
 // Versión corta de la opción C del dosier (§ 7.2): elecciones una vez; en cada pleno, cada alumno vota sí, no o abstención
 // a cada propuesta, y los concejales de cada partido votan lo que haya decidido la mayoría de sus votantes. Se aprueba
 // lo que tiene más síes que noes; si se aprueban dos propuestas incompatibles, se aplica la que tenga más síes.
-// Prototipo: los votos de la clase se simulan con el hogar de cada alumno hasta que se conecten los dispositivos.
+// Nadie vota por el alumnado (Jordi, 02/12): con dispositivos, cada alumno vota en el suyo; sin ellos, a mano alzada.
 const PART = Object.fromEntries(PARTIDOS.partidos.map(p => [p.id, p]));
 const ORDEN_HEMI = ["bif", "tic", "pib", "sic", "vo", "aif", "lic"];          // de izquierda a derecha en el hemiciclo
 const PROP = Object.fromEntries(PARTIDOS.propuestas.filter(q => q.piezas).map(q => [q.id, q]));   // solo las que el motor sabe aplicar
@@ -1081,21 +1276,22 @@ let eleccion = null;   // { votos, esc, de: { idHogar: partido }, todos }
 // votar a mano alzada (Jordi, 01/12): si la red del centro no deja conectar los dispositivos, el docente escribe los votos de la clase
 let manoEleccion = null, manoPleno = {};
 let REGISTRO = [], registroAnio = {};   // por año: quién votó qué (solo en el ordenador del docente y en la partida guardada)
-function hacerEleccion() {
+// Nadie vota por el alumnado (Jordi, 02/12): sin dispositivos se vota a mano alzada; «simular» es solo una prueba del docente.
+function hacerEleccion(simular = false) {
   const votos = {}, de = {}, todos = {};
   const hayMano = manoEleccion && Object.values(manoEleccion).some(n => n > 0);
-  if (hayMano && !votosRealesEleccion()) {   // a mano alzada: cuentan esos votos; cada alumno queda en el grupo de su hogar
+  if (hayMano && !votosRealesEleccion() && !simular) {   // a mano alzada: cuentan esos votos; cada alumno queda en el grupo de su hogar
     reparto.forEach(id => { de[id] = partidoDe(id); }); for (const [p, n] of Object.entries(manoEleccion)) if (n > 0) votos[p] = n;
     pueblo.forEach(h => { const p = partidoDe(h.id); todos[p] = (todos[p] || 0) + 1; });
     return { votos, esc: dhondt(votos), de, todos, mano: true };
   }
   // con la clase conectada cuentan los votos de verdad; quien no vota queda en el grupo que le tocaría por su hogar
-  const reales = votosRealesEleccion();
-  reparto.forEach((id, i) => { const real = SALA.votosEleccion[i + 1], p = real || partidoDe(id); de[id] = p; if (!reales || real) votos[p] = (votos[p] || 0) + 1; });
+  const reales = votosRealesEleccion() && !simular;
+  reparto.forEach((id, i) => { const real = simular ? null : SALA.votosEleccion[i + 1], p = real || partidoDe(id); de[id] = p; if (!reales || real) votos[p] = (votos[p] || 0) + 1; });
   // con dispositivos y mano alzada a la vez, se suman: la mano alzada es de quien no tiene dispositivo (evaluación de Fable, P8)
-  if (hayMano) for (const [p, n] of Object.entries(manoEleccion)) if (n > 0) votos[p] = (votos[p] || 0) + n;
+  if (hayMano && !simular) for (const [p, n] of Object.entries(manoEleccion)) if (n > 0) votos[p] = (votos[p] || 0) + n;
   pueblo.forEach(h => { const p = partidoDe(h.id); todos[p] = (todos[p] || 0) + 1; });
-  return { votos, esc: dhondt(votos), de, todos, mano: hayMano || undefined };
+  return { votos, esc: dhondt(votos), de, todos, mano: (hayMano && !simular) || undefined, simulado: simular || undefined };
 }
 
 // ---------------- dibujos
@@ -1121,7 +1317,7 @@ const caraMini = p => el("div", { class: "retrato mini" }, retrato(PERSONAJES[p]
 // ---------------- elecciones (una vez por curso; el docente puede repetirlas)
 function pasoElecciones(siguiente) {
   cerrar();
-  return dialogo("remei", "Bon dia, Vilanova! Hoy hay elecciones municipales: siete candidaturas para once concejales. Cada alumno vota mirando su hogar.", [{ t: "Ver las candidaturas", prim: true, f: () => fichasElecciones(siguiente) }]);
+  return dialogo("remei", "Bon dia, Vilanova! Hoy hay elecciones municipales: siete candidaturas para once concejales. Cada alumno vota la que prefiera, pensando en su hogar.", [{ t: "Ver las candidaturas", prim: true, f: () => fichasElecciones(siguiente) }]);
 }
 function fichasElecciones(siguiente) {
   const fichas = ORDEN_HEMI.map(id => { const p = PART[id], rp = p.representante;
@@ -1132,20 +1328,28 @@ function fichasElecciones(siguiente) {
     el("p", {}, "Lee al menos dos candidaturas y piensa en tu hogar. Los votos se convierten en concejales con el método D'Hondt: las candidaturas con menos del 5 % de los votos se quedan fuera."),
     el("div", { class: "candidaturas" }, fichas),
     el("p", { class: "nota" }, "Partidos inventados que representan siete familias políticas de España; los nombres, las caras y las frases no son de ningún partido ni de ninguna persona real."),
-    (() => { manoEleccion = null; const ins = ORDEN_HEMI.map(p => { const i = el("input", { type: "number", min: 0, max: 60, inputmode: "numeric", "aria-label": "Votos de " + PART[p].nombre_es, class: "mano-n" });
-        i.addEventListener("input", () => { manoEleccion = manoEleccion || {}; manoEleccion[p] = Math.max(0, Math.round(+i.value || 0)); }); return el("label", { class: "mano-fila" }, chip(p), i); });
-      return el("details", { class: "docente mano" }, el("summary", {}, "Docente: votar a mano alzada"), el("p", { class: "nota" }, "Si los dispositivos no se pueden conectar, o solo algunos: pregunta candidatura por candidatura y escribe cuántos levantan la mano entre quienes no han votado con el dispositivo. Se suman a los votos de los dispositivos."), el("div", { class: "mano-grid" }, ins)); })()],
+    (() => { manoEleccion = null; const total = el("p", { class: "nota", role: "status" }, "");
+      const ins = ORDEN_HEMI.map(p => { const i = el("input", { type: "number", min: 0, max: 60, inputmode: "numeric", "aria-label": "Votos de " + PART[p].nombre_es, class: "mano-n" });
+        i.addEventListener("input", () => { manoEleccion = manoEleccion || {}; manoEleccion[p] = Math.max(0, Math.round(+i.value || 0)); const n = Object.values(manoEleccion).reduce((a, b) => a + b, 0); total.textContent = `${n} ${n === 1 ? "voto" : "votos"} en total` + (n > clase.n ? ` (la clase tiene ${clase.n} alumnos)` : ""); }); return el("label", { class: "mano-fila" }, chip(p), i); });
+      return SALA.canal
+        ? el("details", { class: "docente mano" }, el("summary", {}, "Votar a mano alzada (quien no tenga dispositivo)"), el("p", { class: "nota" }, "Pregunta candidatura por candidatura y escribe cuántos levantan la mano entre quienes no han votado con el dispositivo. Se suman a los votos de los dispositivos."), el("div", { class: "mano-grid" }, ins), total)
+        : el("div", { class: "mano-principal" }, el("h4", {}, "Votación a mano alzada"), el("p", { class: "nota" }, "Cada alumno vota una sola candidatura. Pregunta candidatura por candidatura: «¿Quién vota a…?», y escribe cuántos levantan la mano."), el("div", { class: "mano-grid" }, ins), total); })(),
+    el("details", { class: "docente" }, el("summary", {}, "Docente: probar el juego sin la clase"), el("p", { class: "nota" }, "Simular vota por cada alumno con su hogar. Sirve para probar el juego; en clase, vota el alumnado."),
+      el("button", { type: "button", class: "btn", onclick: () => { SALA.eleccionAbierta = false; SALA.alCambiar = null; escrutinio(siguiente, true); setTimeout(() => emitirEstado(), 0); } }, "Simular los votos"))],
     [SALA.canal ? (() => { const c = el("span", { class: "info" }, `Votos recibidos: ${Object.keys(SALA.votosEleccion).length} de ${clase.n}`); SALA.alCambiar = () => { c.textContent = `Votos recibidos: ${Object.keys(SALA.votosEleccion).length} de ${clase.n}`; }; return c; })() : null,
      (() => { const b = el("button", { type: "button", class: "btn prim", onclick: () => {
         // pocos votos de los dispositivos y nada a mano alzada: se avisa antes de contar (evaluación de Fable, P8)
         const llegados = Object.keys(SALA.votosEleccion).length, mano = manoEleccion && Object.values(manoEleccion).some(n => n > 0);
+        b.parentNode && b.parentNode.querySelectorAll(":scope > p.aviso").forEach(x => x.remove());
+        // sin ningún voto no se cuenta: nadie vota por el alumnado (Jordi, 02/12)
+        if (!llegados && !mano) return b.before(el("p", { class: "aviso", style: "flex-basis:100%" }, SALA.canal ? "Todavía no ha llegado ningún voto. Esperad a que voten los dispositivos o escribid los votos a mano alzada." : "Todavía no hay votos. Pregunta candidatura por candidatura y escribe cuántos levantan la mano."));
         if (SALA.canal && llegados && llegados < clase.n / 2 && !mano && !b.dataset.seguro) { b.dataset.seguro = "1"; b.textContent = `Han votado ${llegados} de ${clase.n}. Pulsa otra vez para contar solo esos votos`;
           b.before(el("p", { class: "aviso", style: "flex-basis:100%" }, `Con ${llegados} ${llegados === 1 ? "voto" : "votos"}, cada voto vale mucho. Para completar, abre «Docente: votar a mano alzada» y escribe los votos de quien no tiene dispositivo: se suman.`)); return; }
-        SALA.eleccionAbierta = false; SALA.alCambiar = null; escrutinio(siguiente); setTimeout(() => emitirEstado(), 0); } }, SALA.canal ? "Cerrar la votación y contar" : "Votar y contar"); return b; })()], true, { tono: "pleno", fijo: true });
+        SALA.eleccionAbierta = false; SALA.alCambiar = null; escrutinio(siguiente); setTimeout(() => emitirEstado(), 0); } }, SALA.canal ? "Cerrar la votación y contar" : "Contar los votos"); return b; })()], true, { tono: "pleno", fijo: true });
   SALA.eleccionAbierta = true; emitirEstado();
 }
-function escrutinio(siguiente) {
-  eleccion = hacerEleccion(); registroAnio.eleccion = { votos: { ...SALA.votosEleccion }, mano: eleccion.mano ? { ...manoEleccion } : null, reales: votosRealesEleccion(), esc: { ...eleccion.esc } }; SONIDO.tocar("aprobada"); guardarPartida();
+function escrutinio(siguiente, simular = false) {
+  eleccion = hacerEleccion(simular); registroAnio.eleccion = { votos: { ...SALA.votosEleccion }, mano: eleccion.mano ? { ...manoEleccion } : null, reales: votosRealesEleccion() && !simular, simulado: simular || undefined, esc: { ...eleccion.esc } }; SONIDO.tocar("aprobada"); guardarPartida();
   const { votos, esc, todos } = eleccion, total = Object.values(votos).reduce((a, b) => a + b, 0);
   const conVotos = ORDEN_HEMI.filter(p => votos[p]), divisores = [1, 2, 3, 4, 5, 6];
   // los once cocientes más altos son los escaños (con la barrera aplicada)
@@ -1157,7 +1361,7 @@ function escrutinio(siguiente) {
     el("details", {}, el("summary", {}, "Cómo se reparten: la tabla de D'Hondt"),
       el("p", { class: "nota" }, `Se divide el voto de cada candidatura entre 1, 2, 3… y los 11 cocientes más altos (en negrita) son los concejales. Barrera del 5 %: ${num(0.05 * total, 2)} votos.`),
       tabla(["Divisor", ...conVotos.map(p => PART[p].nombre_es)], divisores.map(d => ({ cells: [String(d), ...conVotos.map(p => (p in esc) ? (gana.has(p + d) ? el("b", {}, num(votos[p] / d, 2)) : num(votos[p] / d, 2)) : "fuera")] })))),
-    el("p", { class: "nota" }, "Si votaran los 1.000 hogares del pueblo: " + ORDEN_HEMI.map(p => `${PART[p].nombre_es} ${num(todos[p] || 0)}`).join(" · ") + (votosRealesEleccion() ? ". Votos de la clase conectada." : ". Sin la clase conectada, los votos se simulan con el hogar de cada alumno."))],
+    el("p", { class: "nota" }, "Si votaran los 1.000 hogares del pueblo: " + ORDEN_HEMI.map(p => `${PART[p].nombre_es} ${num(todos[p] || 0)}`).join(" · ") + (eleccion.simulado ? ". Votos de la clase simulados con el hogar de cada alumno (prueba del docente)." : eleccion.mano && !votosRealesEleccion() ? ". Votos de la clase a mano alzada." : eleccion.mano ? ". Votos de los dispositivos y a mano alzada." : ". Votos de la clase conectada."))],
     [el("button", { type: "button", class: "btn prim", onclick: () => { cerrar(); (siguiente || pasoPleno)(); } }, siguiente ? "Ir al pleno" : "Cerrar")], true, { tono: "pleno" });
 }
 
@@ -1176,43 +1380,57 @@ function pasoPleno(presentar = true) {
     return dialogo("remei", `Comença el ple de l'any ${ult().anio + 1}. Hi ha ${qs.length} propostes damunt la taula.`, [{ t: "Escuchar las propuestas", prim: true, f: () => hablar(0) }]);
   }
   const N = reparto.length;
-  // cada alumno vota cada propuesta; cada grupo vota con todos sus concejales lo que decide la mayoría de sus votantes
-  SALA.votosPleno = {}; SALA.plenoAbierto = true; manoPleno = {}; emitirEstado(); if (SALA.canal) calcularEfectos(qs);
+  // Nadie vota por el alumnado (Jordi, 02/12). Con la clase conectada cuentan los votos de los dispositivos; sin ella, la clase
+  // vota a mano alzada y el docente marca lo que decide cada grupo. Simular los votos es solo un botón del docente para probar.
+  SALA.votosPleno = {}; SALA.plenoAbierto = true; manoPleno = {}; let simular = false; emitirEstado(); if (SALA.canal) calcularEfectos(qs);
+  const gruposConEsc = Object.keys(eleccion.esc).filter(p => eleccion.esc[p] > 0);
   const contar = () => qs.map(q => {
-    // con la clase conectada cuentan los votos recibidos; sin ella, se simulan
-    const reales = votosRealesPleno();
-    const cuenta = {}; reparto.forEach((id, i) => { const p = eleccion.de[id], real = (SALA.votosPleno[i + 1] || {})[q.id]; if (reales && !real) return; const v = reales ? real : votoPropuesta(id, q, p); cuenta[p] = cuenta[p] || { si: 0, no: 0, abs: 0 }; cuenta[p][v]++; });
+    // cada alumno cuenta en su grupo con lo que ha votado en su dispositivo (o con su hogar, si el docente simula)
+    const cuenta = {}; reparto.forEach((id, i) => { const p = eleccion.de[id], v = (SALA.votosPleno[i + 1] || {})[q.id] || (simular ? votoPropuesta(id, q, p) : null); if (!v) return; cuenta[p] = cuenta[p] || { si: 0, no: 0, abs: 0 }; cuenta[p][v]++; });
     const grupo = {}; for (const [p, c] of Object.entries(cuenta)) { const m = Math.max(c.si, c.no, c.abs), top = ["si", "no", "abs"].filter(k => c[k] === m); grupo[p] = top.length === 1 ? top[0] : "abs"; }   // empate dentro del grupo: se abstiene
     let mano = false; for (const [p, d] of Object.entries(manoPleno)) if (d[q.id]) { grupo[p] = d[q.id]; mano = true; }   // lo que cada grupo ha decidido a mano alzada
+    const faltan = gruposConEsc.filter(p => !grupo[p]);   // grupos que aún no han decidido: si se cierra así, se abstienen
     const t = { si: 0, no: 0, abs: 0 }; for (const [p, n] of Object.entries(eleccion.esc)) t[grupo[p] || "abs"] += n;
-    return { q, cuenta, grupo, t, aprobada: t.si > t.no, mano };
+    return { q, cuenta, grupo, t, aprobada: t.si > t.no, mano, faltan };
   });
-  const contador = el("span", { class: "info" }, SALA.canal ? `Han votado 0 de ${N}` : `Sin clase conectada: los ${N} votos se simulan`);
+  const decisiones = () => contar().reduce((n, x) => n + gruposConEsc.length - x.faltan.length, 0), totalDec = gruposConEsc.length * qs.length;
+  const contador = el("span", { class: "info" }, SALA.canal ? `Han votado 0 de ${N}` : `A mano alzada: 0 de ${totalDec} decisiones de grupo`);
+  const ponerContador = () => { contador.textContent = simular ? "Votos simulados con el hogar de cada alumno (prueba del docente)" : SALA.canal ? `Han votado ${Object.keys(SALA.votosPleno).length} de ${N}` + (Object.keys(manoPleno).length ? ` · a mano alzada: ${Object.values(manoPleno).reduce((n, d) => n + Object.keys(d).length, 0)} decisiones` : "") : `A mano alzada: ${decisiones()} de ${totalDec} decisiones de grupo`; };
   const hemis = [], provs = [];
   const zona = el("div", { class: "votaciones" }, qs.map((q, i) => { hemis[i] = el("div", {}, hemiciclo(eleccion.esc, null, { W: 260, r0: 100, rc: 13 })); provs[i] = el("p", { class: "prov", "aria-live": "polite" });
     return el("div", { class: "votacion" }, el("div", { class: "cab" }, el("b", {}, `${i + 1}. ${q.titulo}`), " ", chip(q.partido)), hemis[i], provs[i], notaModelo(q)); }));
-  // con la clase conectada, el hemiciclo se va llenando con lo que decide cada grupo según los votos que llegan (revisión de atractivo, 3)
-  const pintarVivo = () => { if (!SALA.canal || !votosRealesPleno()) return; contar().forEach((x, i) => { hemis[i].replaceChildren(hemiciclo(eleccion.esc, x.grupo, { W: 260, r0: 100, rc: 13, provisional: true }));
-    provs[i].textContent = `Por ahora: sí ${x.t.si} · no ${x.t.no} · sin decidir o abstención ${x.t.abs}`; }); };
+  // el hemiciclo se va llenando con lo que decide cada grupo: con los votos que llegan o con lo que marca el docente (revisión de atractivo, 3)
+  const pintarVivo = () => { contar().forEach((x, i) => { hemis[i].replaceChildren(hemiciclo(eleccion.esc, x.grupo, { W: 260, r0: 100, rc: 13, provisional: true }));
+    provs[i].textContent = `Por ahora: sí ${x.t.si} · no ${x.t.no} · sin decidir o abstención ${x.t.abs}`; }); ponerContador(); };
   const cerrarV = el("button", { type: "button", class: "btn prim", onclick: () => {
+    const llegados = Object.keys(SALA.votosPleno).length, hayMano = Object.keys(manoPleno).length > 0;
+    cerrarV.parentNode && cerrarV.parentNode.querySelectorAll(":scope > p.aviso").forEach(x => x.remove());
+    const avisar = t => cerrarV.before(el("p", { class: "aviso", style: "flex-basis:100%" }, t));
+    // sin ningún voto no se cierra: el pleno no decide solo
+    if (!llegados && !hayMano && !simular) return avisar(SALA.canal ? "Todavía no ha llegado ningún voto. Esperad a que voten los dispositivos o votad a mano alzada (abajo, «Votar a mano alzada»)." : "Todavía no ha votado nadie. Para cada propuesta, pregunta a cada grupo y marca en la tabla lo que decide la mayoría de sus votantes.");
     // con la clase conectada y votos que faltan, se pide pulsar otra vez (revisión de usabilidad, M10)
-    const llegados = Object.keys(SALA.votosPleno).length;
     if (SALA.canal && llegados && llegados < N && !cerrarV.dataset.seguro) { cerrarV.dataset.seguro = "1"; cerrarV.textContent = `Faltan ${N - llegados} votos. Pulsa otra vez para cerrar`;
-      if (llegados < N / 2) cerrarV.before(el("p", { class: "aviso", style: "flex-basis:100%" }, `Han votado ${llegados} de ${N}: si cierras ahora, solo cuentan esos votos. Para completar, abre «Docente: votar a mano alzada» y escribe lo que decide cada grupo.`)); return; }
-    clearInterval(tm); SALA.plenoAbierto = false; SALA.alCambiar = null; setTimeout(() => emitirEstado(), 0);
-    const resultado = contar(), votantes = votosRealesPleno() ? Object.keys(SALA.votosPleno).length : N;
+      if (llegados < N / 2) avisar(`Han votado ${llegados} de ${N}: si cierras ahora, solo cuentan esos votos. Para completar, abre «Votar a mano alzada» y marca lo que decide cada grupo.`); return; }
+    const pend = contar().reduce((n, x) => n + x.faltan.length, 0);
+    if (!SALA.canal && !simular && pend && !cerrarV.dataset.seguroMano) { cerrarV.dataset.seguroMano = "1"; cerrarV.textContent = "Pulsa otra vez para cerrar";
+      return avisar(`${pend === 1 ? "Falta" : "Faltan"} ${pend} ${pend === 1 ? "decisión" : "decisiones"} de grupo. Si cierras ahora, ${pend === 1 ? "ese grupo se abstiene" : "esos grupos se abstienen"} en ${pend === 1 ? "esa propuesta" : "esas propuestas"}.`); }
+    SALA.plenoAbierto = false; SALA.alCambiar = null; setTimeout(() => emitirEstado(), 0);
+    const resultado = contar(), reales = llegados > 0;
     // dos aprobadas incompatibles: se aplica la que tenga más síes
     const aplicadas = []; [...resultado].filter(x => x.aprobada).sort((a, b) => b.t.si - a.t.si).forEach(x => { if (!aplicadas.some(y => incompatibles(x.q, y.q))) aplicadas.push(x); });
-    contador.textContent = `Votación cerrada: ${votantes} alumnos`;
-    registroAnio.pleno = { propuestas: resultado.map(x => ({ id: x.q.id, titulo: x.q.titulo, partido: x.q.partido, si: x.t.si, no: x.t.no, aprobada: x.aprobada, aplicada: aplicadas.includes(x), mano: !!x.mano })), votos: JSON.parse(JSON.stringify(SALA.votosPleno)), reales: votosRealesPleno() };
+    contador.textContent = "Votación cerrada: " + (simular ? "votos simulados" : [reales ? `${llegados} ${llegados === 1 ? "alumno" : "alumnos"} con dispositivo` : null, hayMano ? "a mano alzada" : null].filter(Boolean).join(" y "));
+    registroAnio.pleno = { propuestas: resultado.map(x => ({ id: x.q.id, titulo: x.q.titulo, partido: x.q.partido, si: x.t.si, no: x.t.no, aprobada: x.aprobada, aplicada: aplicadas.includes(x), mano: !!x.mano })), votos: JSON.parse(JSON.stringify(SALA.votosPleno)), mano: JSON.parse(JSON.stringify(manoPleno)), reales, simulado: simular || undefined };
     votoHecho = { resultado }; acuerdoAnio = { aprobadas: aplicadas.map(x => x.q), acuerdos: juntarAcuerdos(aplicadas.map(x => acuerdosDe(x.q))) };
     const quieto = matchMedia("(prefers-reduced-motion: reduce)").matches, paso_ = quieto ? 0 : 1300;
     resultado.forEach((x, i) => setTimeout(() => SONIDO.tocar(x.aprobada ? "aprobada" : "rechazada"), i * paso_ + (quieto ? 0 : 1000)));
+    const voto = g => ({ si: "sí", no: "no", abs: "abstención" })[g];
     zona.replaceChildren(...resultado.map((x, i) => el("div", { class: "votacion" }, el("div", { class: "cab" }, el("b", {}, `${i + 1}. ${x.q.titulo}`), " ", chip(x.q.partido)),
       hemiciclo(eleccion.esc, x.grupo, { W: 260, r0: 100, rc: 13, anim: !quieto, retraso: i * paso_ }),
       el("p", { class: (x.aprobada ? "ok" : "ko") + (quieto ? "" : " sello"), style: quieto ? null : `animation-delay:${i * paso_ + 950}ms` }, `Sí ${x.t.si} · No ${x.t.no} · Abstención ${x.t.abs} → ${x.aprobada ? (aplicadas.includes(x) ? "aprobada" : (() => { const o = aplicadas.find(y => incompatibles(x.q, y.q)), k = resultado.indexOf(o) + 1; return `aprobada, pero no se aplica: la propuesta ${k} cambia lo mismo y tiene ${o.t.si > x.t.si ? "más síes" : "los mismos síes y va antes"}`; })()) : "rechazada"}`),
-      el("p", { class: "nota" }, x.mano ? "Votado a mano alzada: " + Object.entries(x.grupo).filter(([p]) => (eleccion.esc[p] || 0) > 0).map(([p, g]) => `${PART[p].nombre_es}, ${({ si: "sí", no: "no", abs: "abstención" })[g]}`).join(" · ") : "Votos de la clase: " + Object.entries(x.cuenta).map(([p, c]) => `${PART[p].nombre_es} ${c.si} sí, ${c.no} no, ${c.abs} abst.`).join(" · ")))),
+      el("p", { class: "nota" }, (x.mano ? "Votado a mano alzada: " + gruposConEsc.map(p => `${PART[p].nombre_es}, ${x.grupo[p] ? voto(x.grupo[p]) : "no decide (abstención)"}`).join(" · ")
+        : (simular ? "Votos simulados: " : "Votos de la clase: ") + Object.entries(x.cuenta).map(([p, c]) => `${PART[p].nombre_es} ${c.si} sí, ${c.no} no, ${c.abs} abst.`).join(" · ")) + (x.faltan.length && !x.mano ? ` · Sin votos: ${x.faltan.map(p => PART[p].nombre_es).join(", ")} (se abstiene${x.faltan.length > 1 ? "n" : ""})` : "")))),
       el("p", { class: "aviso" }, aplicadas.length ? `Se aplica${aplicadas.length > 1 ? "n" : ""}: ${aplicadas.map(x => x.q.titulo).join("; ")}. Entra${aplicadas.length > 1 ? "n" : ""} sola${aplicadas.length > 1 ? "s" : ""} al calcular el año.` : "No se aprueba nada: el ayuntamiento sigue como estaba."));
+    manoBloque.remove();
     cerrarV.disabled = true; cerrarV.classList.remove("prim"); cerrarV.textContent = "Votación cerrada"; cerrarV.parentNode && cerrarV.parentNode.querySelectorAll(":scope > p.aviso").forEach(x => x.remove());
     // antes de calcular, la clase apuesta qué pasará (revisión de atractivo, 4)
     SALA.prediccion = { anio: ult().anio + 1, abierta: true, resp: {}, preg: predClaves(saActual) }; setTimeout(() => emitirEstado(), 0);
@@ -1222,25 +1440,31 @@ function pasoPleno(presentar = true) {
       el("p", { class: "nota" }, SALA.canal ? "Cada alumno contesta en su dispositivo. Después del cálculo se ve quién acertó." : "Apuntad cuántos eligen cada opción: después del cálculo se ve la respuesta."), cuentaPred));
     if (SALA.canal) SALA.alCambiar = () => { cuentaPred.textContent = `Predicciones recibidas: ${Object.keys(SALA.prediccion.resp).length} de ${N}`; SONIDO.tocar("voto"); };
     const seguir = el("button", { type: "button", class: "btn prim", onclick: () => { SALA.alCambiar = null; cerrar(); irPaso(3); } }, "Calcular el año ▸"); cerrarV.after(seguir); setTimeout(() => seguir.focus(), 30); } }, "Cerrar la votación");
-  // sin la clase conectada, el contador simula que van votando; con ella, cuenta los votos que llegan
-  const tm = null;
-  if (SALA.canal) { const act = () => { contador.textContent = `Han votado ${Object.keys(SALA.votosPleno).length} de ${N}`; pintarVivo(); SONIDO.tocar("voto"); }; act(); SALA.alCambiar = act; }
-  alCerrar = () => { clearInterval(tm); };
+  // con la clase conectada, el contador cuenta los votos que llegan
+  if (SALA.canal) { const act = () => { pintarVivo(); SONIDO.tocar("voto"); }; act(); SALA.alCambiar = act; }
+  alCerrar = () => {};
   const elegir = el("div", { class: "elegir" }, Object.values(PROP).map(q => el("label", {}, el("input", { type: "checkbox", checked: qs.some(x => x.id === q.id) ? true : null, value: q.id }), " ", q.titulo, " · ", PART[q.partido].nombre_es)));
+  // la tabla de la mano alzada: sin dispositivos es la forma de votar; con ellos, para quien no tiene dispositivo
+  const fila = p => el("tr", {}, el("th", { scope: "row" }, chip(p), ` ${eleccion.esc[p]}`), ...qs.map((q, i) => { const sel = el("select", { "aria-label": `${PART[p].nombre_es}, propuesta ${i + 1}` }, [["", "—"], ["si", "Sí"], ["no", "No"], ["abs", "Abst."]].map(([v, t]) => el("option", { value: v }, t)));
+    sel.addEventListener("change", () => { manoPleno[p] = manoPleno[p] || {}; if (sel.value) manoPleno[p][q.id] = sel.value; else { delete manoPleno[p][q.id]; if (!Object.keys(manoPleno[p]).length) delete manoPleno[p]; } pintarVivo(); }); return el("td", {}, sel); }));
+  const tablaMano = el("div", { class: "tabla-scroll" }, el("table", { class: "mano-tabla" }, el("thead", {}, el("tr", {}, el("th", {}, "Grupo · concejales"), ...qs.map((q, i) => el("th", {}, `Propuesta ${i + 1}`)))), el("tbody", {}, gruposConEsc.map(fila))));
+  const manoBloque = SALA.canal
+    ? el("details", { class: "docente mano" }, el("summary", {}, "Votar a mano alzada (quien no tenga dispositivo)"),
+        el("p", { class: "nota" }, "Para cada propuesta, cada grupo decide a mano alzada entre quienes no han votado con el dispositivo, y tú marcas lo que decide. Lo que marques sustituye a los votos de ese grupo; lo que dejes en «—» se cuenta con los votos que lleguen."), tablaMano)
+    : el("div", { class: "mano-principal" }, el("h4", {}, "Votación a mano alzada"),
+        el("p", { class: "nota" }, "Propuesta por propuesta, pregunta a cada grupo: «¿Quién vota sí? ¿Quién vota no?». Marca lo que decide la mayoría de sus votantes. Los concejales del grupo votan todos igual."), tablaMano);
   abrir("El pleno vota", "¿Qué hace el ayuntamiento?", [
-    el("p", {}, `Cada alumno vota sí, no o abstención a cada propuesta. Los concejales de cada grupo votan lo que haya decidido la mayoría de sus votantes. Se aprueba lo que tiene más síes que noes.`),
+    el("p", {}, SALA.canal ? "Cada alumno vota sí, no o abstención a cada propuesta en su dispositivo. Los concejales de cada grupo votan lo que haya decidido la mayoría de sus votantes. Se aprueba lo que tiene más síes que noes."
+      : "Cada alumno vota sí, no o abstención a cada propuesta, a mano alzada y dentro de su grupo. Los concejales de cada grupo votan lo que haya decidido la mayoría de sus votantes. Se aprueba lo que tiene más síes que noes."),
     ...choquesDe(qs).map(t => el("p", { class: "aviso" }, t)),
-    zona,
-    el("details", { class: "docente" }, el("summary", {}, "Docente: propuestas de este pleno y elecciones"), el("div", { style: "display:flex;flex-direction:column;gap:6px;margin-top:8px" }, elegir,
+    zona, manoBloque,
+    el("details", { class: "docente" }, el("summary", {}, "Docente: propuestas de este pleno, elecciones y prueba"), el("div", { style: "display:flex;flex-direction:column;gap:6px;margin-top:8px" }, elegir,
       el("div", { style: "display:flex;gap:8px;flex-wrap:wrap" }, el("button", { type: "button", class: "btn", onclick: () => { elegidasDocente = [...elegir.querySelectorAll("input:checked")].map(x => x.value); if (!elegidasDocente.length) elegidasDocente = null; pasoPleno(true); } }, "Usar estas propuestas"),
-        el("button", { type: "button", class: "btn", onclick: () => { eleccion = null; pasoPleno(true); } }, "Repetir las elecciones")))),
-    (() => { const grupos = Object.keys(eleccion.esc).filter(p => eleccion.esc[p] > 0);
-      const fila = p => el("tr", {}, el("th", { scope: "row" }, chip(p), ` ${eleccion.esc[p]}`), ...qs.map((q, i) => { const sel = el("select", { "aria-label": `${PART[p].nombre_es}, propuesta ${i + 1}` }, [["", "—"], ["si", "Sí"], ["no", "No"], ["abs", "Abst."]].map(([v, t]) => el("option", { value: v }, t)));
-        sel.addEventListener("change", () => { manoPleno[p] = manoPleno[p] || {}; if (sel.value) manoPleno[p][q.id] = sel.value; else delete manoPleno[p][q.id]; contador.textContent = "A mano alzada: " + Object.values(manoPleno).reduce((n, d) => n + Object.keys(d).length, 0) + " decisiones de grupo"; }); return el("td", {}, sel); }));
-      return el("details", { class: "docente mano" }, el("summary", {}, "Docente: votar a mano alzada"),
-        el("p", { class: "nota" }, "Si los dispositivos no se pueden conectar: para cada propuesta, cada grupo decide a mano alzada entre sus votantes y tú escribes lo que decide. Lo que dejes en «—» se cuenta como siempre."),
-        el("div", { class: "tabla-scroll" }, el("table", { class: "mano-tabla" }, el("thead", {}, el("tr", {}, el("th", {}, "Grupo · concejales"), ...qs.map((q, i) => el("th", {}, `${i + 1}`)))), el("tbody", {}, grupos.map(fila))))); })(),
-    el("p", { class: "nota" }, SALA.canal ? "Cuentan los votos que llegan de los dispositivos. Si no llega ninguno, se simulan." : "Sin la clase conectada, los votos se simulan con el hogar de cada alumno y la postura de su partido, salvo lo que escribas a mano alzada.")], [contador, cerrarV], true, { tono: "pleno", fijo: true });
+        el("button", { type: "button", class: "btn", onclick: () => { eleccion = null; pasoPleno(true); } }, "Repetir las elecciones"),
+        el("button", { type: "button", class: "btn", onclick: () => { simular = true; pintarVivo(); } }, "Simular los votos (solo para probar el juego)")),
+      el("p", { class: "nota" }, "Simular vota por cada alumno con su hogar y la postura de su partido. Sirve para probar el juego sin la clase; en clase, vota el alumnado.")))],
+    [contador, cerrarV], true, { tono: "pleno", fijo: true });
+  ponerContador();
 }
 
 // ================================================================ calcular el año
@@ -1342,6 +1566,28 @@ function efectoPleno(r, s, aprobadas) {
   return fr.join(" ");
 }
 let comparacion = null;
+// «El tiempo de fuera» al cerrar el año (motor dinámico): la comarca, la Ford, la gente del pueblo, las decisiones de las
+// empresas y el mismo año sin la noticia. Lo que se enseña depende de la SA: el paro, desde la SA 6; las técnicas, desde la SA 3.
+const conSigno = (x, d = 1) => (x >= 0 ? "+" : "−") + num(Math.abs(100 * x), d) + " %";
+function tiempoDeFuera(r, a, sinN) {
+  const d = r.dinamica; if (!d) return null;
+  const estado = d.brecha > 0.02 ? "va bien: produce más de lo normal" : d.brecha < -0.02 ? "va mal: produce menos de lo normal" : "va como siempre";
+  const ford = d.ford >= 1 ? `un ${num(100 * (d.ford - 1), 0)} % más` : `un ${num(100 * (1 - d.ford), 0)} % menos`;
+  const dm = d.demo, dec = (r.reguladores && r.reguladores.decisiones) || [], sin = sinN ? sinN.historia.at(-1) : null;
+  return el("div", { class: "fuera" }, el("h3", {}, "El tiempo de fuera"),
+    el("p", {}, `La economía de la comarca ${estado} (${conSigno(d.brecha)})${d.anioReal ? `, como la de la Comunitat Valenciana en ${d.anioReal}` : ""}. La planta de la Ford fabrica ${ford} que el año 1.`),
+    abre("paro") ? el("p", {}, `Paro en la comarca: ${pct(d.paroComarca)}. En el pueblo: ${pct(r.pueblo.tasaParo)}. ${d.duracion > 1.05 ? "Cada vez cuesta más salir del paro." : d.duracion < 0.95 ? "Ahora se sale antes del paro." : ""}`) : null,
+    dm ? el("p", {}, "La gente del pueblo: " + [
+      `han nacido ${num(dm.nacimientos)} ${dm.nacimientos === 1 ? "niño" : "niños"} y han muerto ${num(dm.muertes)} ${dm.muertes === 1 ? "persona" : "personas"}`,
+      dm.jubilados ? `se ${dm.jubilados === 1 ? "ha jubilado una persona" : `han jubilado ${num(dm.jubilados)}`}` : null,
+      dm.nuevosActivos ? `${num(dm.nuevosActivos)} ${dm.nuevosActivos === 1 ? "joven ha acabado de estudiar y busca" : "jóvenes han acabado de estudiar y buscan"} trabajo` : null,
+      dm.llegan ? `han llegado ${num(dm.llegan)} ${dm.llegan === 1 ? "hogar" : "hogares"} (${num(dm.personasLlegan)} personas)` + (dm.sinPiso ? `, y otros ${num(dm.sinPiso)} no han encontrado piso` : "") : dm.sinPiso ? `${num(dm.sinPiso)} hogares querían venir y no han encontrado piso` : null,
+    ].filter(Boolean).join("; ") + ".") : null,
+    ...(abre("empresas") ? dec.map(t => el("p", { class: "aviso" }, t)) : []),
+    sin ? el("p", { class: "nota" }, abre("paro")
+      ? `¿Y sin la noticia? El mismo pueblo, el mismo año, sin ella: ${num(sin.pueblo.parados)} personas en paro (con la noticia, ${num(r.pueblo.parados)}). Lo demás habría pasado igual: viene del tiempo de fuera y de cómo está hecho el pueblo.`
+      : `¿Y sin la noticia? El mismo pueblo, el mismo año, sin ella: ${num(sin.pueblo.ocupados)} vecinos con empleo (con la noticia, ${num(r.pueblo.ocupados)}). Lo demás habría pasado igual.`) : null);
+}
 function calcularElAnio() {
   const n0 = NOTICIAS[noticiaAnio];
   // una noticia puede traer acuerdos que no vota el pleno (el Estado recorta las transferencias): entran siempre
@@ -1365,6 +1611,8 @@ function calcularElAnio() {
   SALA.aplicados.push(JSON.parse(JSON.stringify({ noticias: n.noticias, acuerdos, titular: n.titular, mueve: n.mueve || "", aprobadas: acuerdoAnio ? acuerdoAnio.aprobadas.map(q => q.titulo) : [], propuestas: votoHecho ? votoHecho.resultado.map(x => x.q.id) : [] }))); setTimeout(() => emitirEstado(), 0);   // los dispositivos rehacen el mismo año (titular y aprobadas: para «¿Por qué ha pasado?»)
   guardarPartida();
   comparacion = calcularAnio(antes, { noticias: n.noticias, acuerdos: acuerdosNoticia });           // el mismo año sin el acuerdo del pleno
+  // el mismo año sin la noticia (motor dinámico): separa lo que hace la noticia de lo que habría pasado igual
+  let sinNoticia = null; try { if ((n.noticias || []).length && antes.din) sinNoticia = calcularAnio(antes, { noticias: [], acuerdos }); } catch (e) { console.warn(e); }
   // el mismo año, con las mismas noticias y acuerdos, si la economía funcionara como en competencia perfecta
   const perfecta = calcularAnio({ ...antes, P: { ...antes.P, ...MODO_PERFECTA } }, { noticias: n.noticias, acuerdos });
   try { sombra = calcularAnio(sombra, { noticias: n.noticias, acuerdos }); } catch (e) { console.warn(e); }
@@ -1374,33 +1622,39 @@ function calcularElAnio() {
   const yo = res(miId()), yoA = res(miId(), a);
   const cobran = r.hogares.filter(x => x.ayudaMunicipal > 0).length;
   abrir("Cómo ha ido el año " + r.anio, n.titular, [
-    el("div", { class: "grid5" },
-      kcaja(pct(r.ipc), "inflación del año", delta(r.ipc, a.anio === 1 ? est.P.inflacionPrevia : a.ipc, x => num(100 * x, 1) + " pt", true)),
-      kcaja(eur(r.renta.porPersona / r.nivel), "renta neta por persona, descontando la subida de precios", delta(r.renta.porPersona / r.nivel, a.renta.porPersona / a.nivel, eur)),
-      kcaja(num(r.hogaresEnergiaMas10), "hogares que gastan más del 10 % de su renta en energía", delta(r.hogaresEnergiaMas10, a.hogaresEnergiaMas10, num, true)),
-      kcaja(pct(r.renta.pobreza), "personas bajo el umbral de pobreza", delta(r.renta.pobreza, a.renta.pobreza, x => num(100 * x, 1) + " pt", true)),
-      kcaja(num(r.pueblo.parados), "personas en paro", delta(r.pueblo.parados, a.pueblo.parados, num, true)),
-      kcaja(eur(r.ayuntamiento.saldo), "saldo del ayuntamiento", delta(r.ayuntamiento.saldo, a.ayuntamiento.saldo, eur))),
+    // lo que se enseña depende de la SA (Jordi, 02/12): cada cifra aparece cuando la clase tiene el saber para leerla
+    el("div", { class: "grid5" }, ...[
+      abre("precios") ? kcaja(pct(r.ipc), "inflación del año", delta(r.ipc, a.anio === 1 ? est.P.inflacionPrevia : a.ipc, x => num(100 * x, 1) + " pt", true)) : null,
+      abre("precios") ? kcaja(eur(r.renta.porPersona / r.nivel), "renta neta por persona, descontando la subida de precios", delta(r.renta.porPersona / r.nivel, a.renta.porPersona / a.nivel, eur))
+        : kcaja(eur(r.renta.porPersona), "renta neta por persona", delta(r.renta.porPersona, a.renta.porPersona, eur)),
+      kcaja(num(r.hogaresQueNoLlegan), "hogares que gastan más de lo que ingresan", delta(r.hogaresQueNoLlegan, a.hogaresQueNoLlegan, num, true)),
+      abre("bienestar") ? kcaja(num(r.hogaresEnergiaMas10), "hogares que gastan más del 10 % de su renta en energía", delta(r.hogaresEnergiaMas10, a.hogaresEnergiaMas10, num, true)) : null,
+      abre("pobreza") ? kcaja(pct(r.renta.pobreza), "personas bajo el umbral de pobreza", delta(r.renta.pobreza, a.renta.pobreza, x => num(100 * x, 1) + " pt", true)) : null,
+      abre("paro") ? kcaja(num(r.pueblo.parados), "personas en paro", delta(r.pueblo.parados, a.pueblo.parados, num, true)) : kcaja(num(r.pueblo.ocupados), "vecinos con empleo", delta(r.pueblo.ocupados, a.pueblo.ocupados, num)),
+      abre("ayto") ? kcaja(eur(r.ayuntamiento.saldo), "saldo del ayuntamiento", delta(r.ayuntamiento.saldo, a.ayuntamiento.saldo, eur)) : null].filter(Boolean).slice(0, 5)),
     predClase ? el("div", { class: "prediccion" }, el("h4", {}, "¿Acertasteis?"), el("ol", {}, predPreg(predClase.preg).map(([k]) => el("li", {},
         `${{ paro: "La tasa de paro", pobreza: "La pobreza", renta: "La renta neta media de los hogares", hogar: "Lo que le queda al hogar del proyector" }[k]} ${textoVerdad(k, predClase.base)}.`,
         predClase.total[k] ? el("span", { class: "acierto" }, ` ${k === "hogar" ? "Acertó lo de su propio hogar" : "Acertó"} el ${pct(predClase.acierto[k] / predClase.total[k], 0)} de quienes contestaron (${predClase.acierto[k]} de ${predClase.total[k]}).`) : ""))),
       el("p", { class: "nota" }, predClase.n ? "Cada alumno ve en su dispositivo si ha acertado lo de su hogar. Antes de mirar la causa, preguntad: ¿por qué falló quien falló?" : "¿Quién acertó? Antes de mirar la causa, preguntad: ¿por qué falló quien falló?")) : null,
-    r.flujos ? el("p", {}, `Empleo: ${num(r.flujos.despidosVecinos)} vecinos han perdido el empleo y ${num(r.flujos.despidosFuera)} personas de fuera que trabajaban aquí; ${num(r.flujos.contratadosVecinos)} vecinos han encontrado trabajo en el pueblo y ${num(r.flujos.recolocados)} fuera.${r.flujos.cierres.length ? " Cierra: " + r.flujos.cierres.join(", ") + "." : ""}`) : null,
+    tiempoDeFuera(r, a, sinNoticia),
+    r.flujos && abre("paro") ? el("p", {}, `Empleo: ${num(r.flujos.despidosVecinos)} vecinos han perdido el empleo y ${num(r.flujos.despidosFuera)} personas de fuera que trabajaban aquí; ${num(r.flujos.contratadosVecinos)} vecinos han encontrado trabajo en el pueblo y ${num(r.flujos.recolocados)} fuera.${r.flujos.cierres.length ? " Cierra: " + r.flujos.cierres.join(", ") + "." : ""}`) : null,
     (() => { const cerradas = est.empresas.filter(e => e.cerrada && !antes.empresas.find(x => x.id === e.id)?.cerrada), nuevas = est.empresas.filter(e => !antes.empresas.some(x => x.id === e.id));
       const s = maqueta.social && maqueta.social(), ir = (txt, d) => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver(d); } }, txt);
       const calle = s ? [...s.conflictos.map(c => ir(c.id === "plaza" ? "Concentración en la plaza" : "Concentración: " + nombreEmpresa(c.id), { tipo: "social", id: "conflicto-" + c.id })),
-        ir(`Cola en Càritas: ${num(s.colaCaritas)} personas`, { tipo: "social", id: "caritas" }), ir(`Cola en LABORA: ${num(s.colaLabora)} personas`, { tipo: "social", id: "labora" }),
-        s.piden ? ir(`${num(s.piden)} ${s.piden === 1 ? "persona pide" : "personas piden"} en la calle`, { tipo: "social", id: "pide" }) : null,
+        abre("pobreza") ? ir(`Cola en Càritas: ${num(s.colaCaritas)} personas`, { tipo: "social", id: "caritas" }) : null, abre("paro") ? ir(`Cola en LABORA: ${num(s.colaLabora)} personas`, { tipo: "social", id: "labora" }) : null,
+        s.piden && abre("pobreza") ? ir(`${num(s.piden)} ${s.piden === 1 ? "persona pide" : "personas piden"} en la calle`, { tipo: "social", id: "pide" }) : null,
         s.obra ? ir("Hay obra en el solar", { tipo: "social", id: "obra" }) : null].filter(Boolean) : [];
-      return el("div", {}, el("h3", {}, "En la maqueta"), s && s.apagadas ? el("p", { class: "nota" }, "De noche hay más ventanas a oscuras: más hogares gastan más del 10 % de su renta en energía.") : null, el("div", { class: "cambios" }, ...calle, ...cerradas.map(e => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver({ tipo: "emp", id: e.id }); } }, "Cierra: " + e.nombre)), ...nuevas.map(e => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver({ tipo: "emp", id: e.id }); } }, "Abre: " + e.nombre)))); })(),
-    (() => { const v = r.hogares.map((x, i) => [x, a.hogares[i]]).filter(([x, y]) => x.hipVariable && y && y.vivienda > 0 && Math.abs(x.vivienda - y.vivienda) / 12 >= 5);
+      return el("div", {}, el("h3", {}, "En la maqueta"), s && s.apagadas && abre("bienestar") ? el("p", { class: "nota" }, "De noche hay más ventanas a oscuras: más hogares gastan más del 10 % de su renta en energía.") : null, el("div", { class: "cambios" }, ...calle, ...cerradas.map(e => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver({ tipo: "emp", id: e.id }); } }, "Cierra: " + e.nombre)), ...nuevas.map(e => el("button", { type: "button", class: "btn", onclick: () => { cerrar(); maqueta.ver({ tipo: "emp", id: e.id }); } }, "Abre: " + e.nombre)))); })(),
+    (() => { if (!abre("banco")) return null; const v = r.hogares.map((x, i) => [x, a.hogares[i]]).filter(([x, y]) => x.hipVariable && y && y.vivienda > 0 && Math.abs(x.vivienda - y.vivienda) / 12 >= 5);
       if (!v.length) return null; const F = suma(v, ([x]) => x.factor), m = suma(v, ([x]) => x.vivienda / 12 * x.factor) / F, mA = suma(v, ([, y]) => y.vivienda / 12 * y.factor) / F, mio = v.some(([x]) => x.id === miId());
       return el("p", {}, `Hipotecas: a ${num(F)} hogares con hipoteca variable se les revisa la cuota con el euríbor. De media pasa de ${eur(mA)} a ${eur(m)} al mes.${mio ? " Uno de ellos es el tuyo." : ""}`); })(),
     el("h3", {}, "Lo que ha hecho el pleno"),
-    ...(r.ayuntamiento.avisos || []).map(x => el("p", { class: "aviso" }, "Cuentas del ayuntamiento: " + x.texto)),
+    ...(abre("ayto") ? r.ayuntamiento.avisos || [] : []).map(x => el("p", { class: "aviso" }, "Cuentas del ayuntamiento: " + x.texto)),
     el("p", {}, acuerdoAnio && acuerdoAnio.aprobadas.length
       ? `Aprobado: ${acuerdoAnio.aprobadas.map(q => q.titulo + " (" + PART[q.partido].nombre_es + ")").join("; ")}. ${cobran ? `${num(cobran)} hogares han cobrado la ayuda (${eur(r.ayuntamiento.gas.ayudas || 0)} en total). ` : ""}${efectoPleno(r, s, acuerdoAnio.aprobadas)}`
       : (votoHecho ? "El pleno no ha aprobado nada. " : "No ha habido pleno. ") + "Lo que ha pasado en el pueblo viene de fuera y de cómo está hecha su economía."),
+    // la competencia perfecta es saber de la SA 4 (A13): antes no sale (Jordi, 02/12)
+    ...(abre("competencia") ? [
     el("h3", {}, "¿Y si fuera competencia perfecta?"),
     tabla(["", "Lo que dicen los datos", "Competencia perfecta"], [
       ["Personas en paro", num(r.pueblo.parados), num(rp.pueblo.parados)],
@@ -1409,11 +1663,12 @@ function calcularElAnio() {
       ["Renta neta por persona, a precios del año 1", eur(r.renta.porPersona / r.nivel), eur(rp.renta.porPersona / rp.nivel)],
       ["Vecinos que han perdido el empleo", num(r.flujos ? r.flujos.despidosVecinos + r.flujos.perdidosSMI : 0), num(rp.flujos ? rp.flujos.despidosVecinos + rp.flujos.perdidosSMI : 0)],
     ].map(f => ({ cells: f }))),
-    el("p", { class: "nota" }, "El mismo pueblo y el mismo año con las reglas del modelo de competencia perfecta: precios y salarios que se ajustan en el año y sin paro involuntario. ¿Cuál se parece más a lo que pasa en la realidad?"),
+    el("p", { class: "nota" }, "El mismo pueblo y el mismo año con las reglas del modelo de competencia perfecta: precios y salarios que se ajustan en el año y sin paro involuntario. ¿Cuál se parece más a lo que pasa en la realidad?"),] : []),
     el("h3", {}, "Tu hogar"),
-    el("p", { class: "resumen-hogar" }, el("b", {}, tipoHogar.get(miId()).nombre + ". "), resumenHogar(miId(), r, a).join(" ")),
+    el("p", { class: "resumen-hogar" }, el("b", {}, fijoDe(miId()).nombre + ". "), resumenHogar(miId(), r, a).join(" ")),
     el("p", { class: "nota" }, "Comparar el año con y sin el acuerdo es lo que hace el laboratorio: el mismo pueblo, el mismo año, cambiando una sola cosa.")], [el("button", { type: "button", class: "btn", onclick: () => porQueAnio() }, "¿Por qué ha pasado?"), el("button", { type: "button", class: "btn", onclick: () => resumenAnio() }, "Resumen del año"), el("button", { type: "button", class: "btn prim", onclick: () => { cerrar(); irPaso(paso + 1); } }, "Siguiente año ▸")], true, { tono: "pueblo" });
   acuerdoAnio = null; votoHecho = null; elegidasDocente = null; noticiaAnio = GUION[r.anio - 1] || "nada"; pintarPanel();
+  recorridoCierre(r, a);
 }
 
 // ================================================================ los momentos del año
@@ -1422,7 +1677,7 @@ function pasoInicio() {
   const cIn = el("input", { type: "text", value: clase.curso, "aria-label": "Curso y grupo", style: "width:9em" });
   const aIn = el("input", { type: "number", min: 1, max: clase.n, value: clase.alumno, "aria-label": "Número de alumno", style: "width:5em" });
   const aplicar = () => { clase = { n: Math.max(1, Math.min(40, +nIn.value || 20)), curso: cIn.value.trim() || "2027-28", alumno: Math.max(1, +aIn.value || 1) }; clase.alumno = Math.min(clase.alumno, clase.n); reparto = repartirHogares({ pueblo, n: clase.n, semilla: clase.curso }); guardarClase(); marcarEdificio(edificioDe(miId()).k, "Tu hogar"); pasoInicio(); };
-  const r = ult(), h = tipoHogar.get(miId());
+  const r = ult(), h = fijoDe(miId());
   const verCasa = () => { cerrar(); maqueta.irA(VIVIENDAS[edificioDe(miId()).k].pos, 95); };
   abrir("Oikos · laboratorio de economía", "Vilanova de l'Horta", [
     el("p", { class: "portada-sub" }, `Un pueblo de l'Horta con ${num(r.pueblo.habitantes)} habitantes y ${num(r.pueblo.hogares)} hogares. Año 1: las cifras de 2025.`),
@@ -1694,6 +1949,7 @@ function estadoSala() {
     gas: GAS.activo ? gasVistaPublica() : null,
     prediccion: SALA.prediccion && SALA.prediccion.abierta ? { anio: SALA.prediccion.anio, preg: SALA.prediccion.preg } : null,
     sa: saActual,   // la SA en la que está la clase: decide qué se abre en el dispositivo del alumno
+    motor: motorCfg, // el motor del pueblo (dinámico o no, el tiempo de fuera, la fuerza del trabajo)
   };
 }
 function emitirEstado(a = null) { if (SALA.canal) SALA.canal.enviar(estadoSala(), a); }
@@ -1860,8 +2116,10 @@ function recibirEnCliente(m) {
   // el mismo pueblo que el proyector: la misma clase y lo que ha pasado cada año
   if (m.curso !== clase.curso || m.n !== clase.n) { clase = { ...clase, n: m.n, curso: m.curso }; reparto = repartirHogares({ pueblo, n: clase.n, semilla: clase.curso }); }
   clase.alumno = Math.min(CLIENTE.alumno, clase.n);
+  // el motor del pueblo es el del docente: si cambia, el dispositivo rehace la partida
+  if (m.motor && JSON.stringify({ ...MOTOR_DEF, ...m.motor }) !== JSON.stringify(motorCfg)) { motorCfg = { ...MOTOR_DEF, ...m.motor }; est = crearPueblo({ hogares: pueblo, parametros: paramsMotor(reparto) }); CLIENTE.aplicadosVistos = 0; cifras(); maqueta.actualizar(est); }
   if ((m.aplicados || []).length !== CLIENTE.aplicadosVistos) {
-    if (m.aplicados.length < CLIENTE.aplicadosVistos) { est = crearPueblo({ hogares: pueblo }); CLIENTE.aplicadosVistos = 0; }
+    if (m.aplicados.length < CLIENTE.aplicadosVistos) { est = crearPueblo({ hogares: pueblo, parametros: paramsMotor(reparto) }); CLIENTE.aplicadosVistos = 0; }
     for (const a of m.aplicados.slice(CLIENTE.aplicadosVistos)) est = calcularAnio(est, a);
     CLIENTE.aplicadosVistos = m.aplicados.length; cifras(); maqueta.actualizar(est);
   }
@@ -1874,7 +2132,7 @@ function firmaFase(m) { return JSON.stringify([m.anio, m.rotulo, m.eleccion, (m.
 function misAciertos() {
   const d = leerDiario(), H = est.historia, id = miId(), out = [];
   for (let k = 1; k < H.length; k++) { const p = ((d.votos || {})[String(H[k].anio)] || {}).pred; if (!p) continue;
-    const v = verdadPrediccion(H[k], H[k - 1], id); out.push({ anio: H[k].anio, p, v, ok: PRED_PREG.filter(([q]) => p[q] && p[q] === v[q]).length, n: PRED_PREG.filter(([q]) => p[q]).length }); }
+    const v = verdadPrediccion(H[k], H[k - 1], id); const nn = PRED_PREG.filter(([q]) => p[q]).length; if (nn) out.push({ anio: H[k].anio, p, v, ok: PRED_PREG.filter(([q]) => p[q] && p[q] === v[q]).length, n: nn }); }
   return out;
 }
 function pantallaAlumno(forzar = false) {
@@ -1886,7 +2144,7 @@ function pantallaAlumno(forzar = false) {
   if (!forzar && !enPanel && (abierto ? v.dataset.marca !== "conectando" : !cambiaFase)) { $("b-partida").classList.add("novedad"); return; }   // está leyendo otra cosa: solo se avisa
   CLIENTE.firma = firma; $("b-partida").classList.remove("novedad");
   const y = enPanel && !cambiaFase ? v.scrollTop : 0;
-  const n = CLIENTE.alumno, id = miId(), h = tipoHogar.get(id), x = res(id);
+  const n = CLIENTE.alumno, id = miId(), h = fijoDe(id), x = res(id);
   const enviar = msg => CLIENTE.canal && CLIENTE.canal.enviar({ ...msg, alumno: n });
   const botones = (opciones, marcada, alPulsar) => el("div", { class: "alumno-voto fila" }, opciones.map(([val, t]) => el("button", { type: "button", class: "btn" + (val === marcada ? " prim" : ""), "aria-pressed": val === marcada ? "true" : "false", onclick: () => alPulsar(val) }, t)));
   const TXT = { si: "sí", no: "no", abs: "abstención" };
@@ -1922,7 +2180,7 @@ function pantallaAlumno(forzar = false) {
         el("ul", {}, PRED_PREG.filter(([k]) => ultA.p[k]).map(([k, t]) => el("li", {}, `${t.replace(/^¿|\?$/g, "")}: dijiste «${ultA.p[k]}» y ${textoVerdad(k, ultA.v)}. `, el("span", { class: "acierto" }, ultA.p[k] === ultA.v[k] ? "Acertaste." : "No acertaste.")))),
         ac.length > 1 ? el("p", { class: "nota" }, `En toda la partida llevas ${tot} aciertos de ${de}.`) : null)); } }
   if (!m.eleccion && !m.pleno && !m.gas && !m.resultado && !m.prediccion) partes.push(el("p", { class: "nota" }, "Ahora no hay nada que votar. Mira el proyector."));
-  partes.push(el("div", { class: "grid5" }, kcaja(eur(x.neta), "renta neta de tu hogar"), kcaja(eur(x.vivienda + x.ibi), "vivienda e IBI (el impuesto municipal de la vivienda)"), kcaja(eur(x.ahorro), "ahorro del año")),
+  partes.push(el("div", { class: "grid5" }, kcaja(eur(x.neta), "renta neta de tu hogar"), kcaja(eur(x.vivienda + x.ibi), abre("fiscal") ? "vivienda e IBI (el impuesto municipal de la vivienda)" : "vivienda"), kcaja(eur(x.ahorro), "ahorro del año")),
     el("h3", {}, m.anio > 1 ? `Cómo le ha ido el año ${m.anio} a tu hogar` : "Tu hogar"), el("p", { class: "resumen-hogar" }, resumenHogar(id).join(" ")),
     el("p", { class: "fila-b" }, m.anio > 1 ? el("button", { type: "button", class: "enlace", onclick: () => porQueAnio() }, "¿Por qué ha pasado? ▸") : null, el("button", { type: "button", class: "enlace", onclick: () => laboratorio() }, "Laboratorio: ¿y si…? ▸")));
   abrir("Oikos · tu hogar", `${h.nombre} · ${h.direccion}`, partes, [el("button", { type: "button", class: "btn", onclick: miHogarAlumno }, "Ficha de mi hogar"), el("button", { type: "button", class: "btn", onclick: cuaderno }, "Mi cuaderno")], false, { tono: "hogar", marca: "partida", foco: !enPanel });
@@ -1989,15 +2247,20 @@ function pintarPanel() {
   p.replaceChildren(
     el("h2", {}, el("span", {}, "Docente"), el("button", { type: "button", style: "font-size:13px;border:0;background:none;color:inherit;cursor:pointer", "aria-label": "Plegar o desplegar el panel", onclick: () => p.classList.toggle("plegado") }, "▾")),
     sel, el("ol", {}, lista),
-    el("label", { class: "campo", style: "margin:6px 0" }, "Situación de aprendizaje en la que estáis (decide qué ve el alumnado en su dispositivo)",
-      el("select", { "aria-label": "Situación de aprendizaje", onchange: e => { saActual = +e.target.value; try { localStorage.setItem("oikos2-sa", String(saActual)); } catch {} if (partidaElegida) guardarPartida(); emitirEstado && SALA.canal && emitirEstado(); } },
+    el("label", { class: "campo", style: "margin:6px 0" }, "Situación de aprendizaje en la que estáis (decide qué ve la clase, en el proyector y en los dispositivos)",
+      el("select", { "aria-label": "Situación de aprendizaje", onchange: e => { saActual = +e.target.value; try { localStorage.setItem("oikos2-sa", String(saActual)); } catch {} if (partidaElegida) guardarPartida(); pintarCapa(); cifras(); emitirEstado && SALA.canal && emitirEstado(); } },
         [...Array.from({ length: 10 }, (_, i) => [i + 1, `SA ${i + 1}`]), [99, "Todo abierto"]].map(([v, t]) => el("option", { value: v, selected: v === saActual ? true : null }, t)))),
+    el("label", { class: "campo", style: "flex-direction:row;align-items:center;gap:6px;margin:2px 0 6px" }, el("input", { type: "checkbox", checked: RECORRIDO_ON ? true : null, onchange: e => { RECORRIDO_ON = e.target.checked; try { localStorage.setItem("oikos2-recorrido", RECORRIDO_ON ? "1" : "0"); } catch {} } }), "Recorrido por el pueblo al cerrar el año"),
+    hayWebGL && maqueta && maqueta.camara ? el("label", { class: "campo", style: "margin:2px 0 6px" }, "Cámara de la maqueta",
+      el("select", { "aria-label": "Cámara de la maqueta", onchange: e => { const m = maqueta.camara(e.target.value); try { localStorage.setItem("oikos2-camara-2", m); } catch {} } },
+        [["libre", "Libre: por todo el pueblo, también a ras de suelo"], ["normal", "Desde arriba, como antes"]].map(([v, t]) => el("option", { value: v, selected: v === maqueta.camara() ? true : null }, t)))) : null,
+    hayWebGL && maqueta && maqueta.camara ? el("p", { class: "nota", style: "margin:0 0 6px" }, "Arrastra para moverte. Para girar, botón derecho, o Ctrl y arrastrar. La rueda acerca. Con el teclado: W A S D para moverte; Q y E para bajar y subir.") : null,
     el("div", { class: "fila-b" },
       el("button", { type: "button", class: "btn prim", onclick: () => irPaso(paso + 1) }, "Siguiente ▸"),
       el("button", { type: "button", class: "btn", title: "Vista para el proyector (tecla P)", onclick: () => ponerVista("proyector") }, "Proyector"),
       el("button", { type: "button", class: "btn", onclick: () => { ponerVista("alumno"); vistaAlumno(); } }, "Alumno")),
     el("button", { type: "button", class: "btn", style: "margin-top:6px;width:100%", title: "Juega solo los años que quedan del guion para ver cómo irían. No cambia la partida.", onclick: ensayoRapido }, "Ensayo rápido ▸▸"),
-    panelSala(), panelPartida(),
+    panelSala(), panelPartida(), panelMotor(),
     el("p", { class: "nota", style: "margin:6px 0 0" }, "En el proyector: «→» o la barra espaciadora avanzan; «P» vuelve a este panel."));
 }
 // Ensayo rápido (decisión de Jordi, 01/12): el docente ve en unos segundos cómo irían los años que quedan del guion, con las
@@ -2036,7 +2299,7 @@ function ensayoCalcular() {
       `${num(f.r.pueblo.parados)} (${pct(f.r.pueblo.tasaParo)})`, pct(f.r.ipc), eur(f.r.renta.porPersona / f.r.nivel), pct(f.r.renta.pobreza), eur(f.r.ayuntamiento.saldo)] }))),
     fin && ini ? el("p", {}, `Del año ${ini.anio} al ${fin.r.anio}: el paro pasa de ${num(ini.pueblo.parados)} a ${num(fin.r.pueblo.parados)} personas, la renta real por persona de ${eur(ini.renta.porPersona / ini.nivel)} a ${eur(fin.r.renta.porPersona / fin.r.nivel)} y la deuda del ayuntamiento de ${eur(ini.ayuntamiento.deuda)} a ${eur(fin.r.ayuntamiento.deuda)}.`) : null,
     fin ? el("details", {}, el("summary", {}, `Cómo acabaría cada hogar de la clase el año ${fin.r.anio}`),
-      ...reparto.map((id, i) => el("p", { class: "resumen-hogar" }, el("b", {}, `Alumno ${i + 1} · ${tipoHogar.get(id).nombre}. `), resumenHogar(id, fin.r, fin.a).join(" ")))) : null,
+      ...reparto.map((id, i) => el("p", { class: "resumen-hogar" }, el("b", {}, `Alumno ${i + 1} · ${fijoDe(id).nombre}. `), resumenHogar(id, fin.r, fin.a).join(" ")))) : null,
     ...filas.filter(f => f.error).map(f => el("p", { class: "aviso" }, "El ensayo se ha parado: " + f.error)),
     el("p", { class: "nota" }, "Las votaciones de verdad pueden salir distintas: los alumnos votan lo que quieren, no lo que les tocaría por su hogar. Sirve para preparar la sesión: ver qué noticias pesan más y qué propuestas suelen salir.")];
   abrir("Ensayo rápido", "Los años que quedan, sin tocar la partida", cuerpo, null, true, { tono: "pueblo" });
@@ -2051,7 +2314,7 @@ addEventListener("keydown", e => {
 // vista del alumno: su hogar y la votación del pleno. Prototipo: el voto se queda en este dispositivo; para que cuente en el
 // hemiciclo del proyector falta conectar los dispositivos (decisión pendiente de Jordi)
 function vistaAlumno() {
-  const h = tipoHogar.get(miId()), qs = propuestasAnio();
+  const h = fijoDe(miId()), qs = propuestasAnio();
   const grupoBotones = (opciones, marcada) => el("div", { class: "alumno-voto fila" }, opciones.map(([v, t]) => el("button", { type: "button", class: "btn" + (v === marcada ? " prim" : ""), onclick: e => { e.currentTarget.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("prim")); e.currentTarget.classList.add("prim"); } }, t)));
   abrir("Vista del alumno", `${h.nombre}: tu hogar y tu voto`, [
     el("p", {}, `${h.descripcion} · ${h.direccion}. Antes de votar, mira cómo le afecta cada propuesta a tu hogar.`),
@@ -2290,7 +2553,7 @@ function porQueAnio(k = est.historia.length - 1) {
   const sel = el("select", { "aria-label": "Año", onchange: () => porQueAnio(+sel.value) }, H.slice(1).map((s, i) => el("option", { value: i + 1, selected: i + 1 === k ? true : null }, "Año " + s.anio)));
   const cajas = cadenaDelAnio(r, a, apl), ch = cambioHogar(id, r, a);
   const flujo = el("div", { class: "cadena" }, cajas.flatMap(([t, ls], i) => [i ? el("div", { class: "flecha", "aria-hidden": "true" }, "↓") : null, el("div", { class: "eslabon" }, el("b", {}, t), ...ls.map(x => el("p", {}, x)))]));
-  const hogar = ch ? el("div", { class: "eslabon tu" }, el("b", {}, `${tipoHogar.get(id).nombre}: de dónde viene el cambio`),
+  const hogar = ch ? el("div", { class: "eslabon tu" }, el("b", {}, `${fijoDe(id).nombre}: de dónde viene el cambio`),
     tabla(["", "Cambio en el año"], [...ch.partes.map(([t, d]) => ({ cells: [t, el("span", { class: "d " + (d > 0 ? "bien" : "mal") }, signo(d))] })), { cells: [el("b", {}, "Le queda después de la vivienda, el IBI y lo básico"), el("b", { class: "d " + (ch.total >= 0 ? "bien" : "mal") }, signo(ch.total))] }])) : null;
   abrir("¿Por qué ha pasado?", `La cadena del año ${r.anio}`, [el("div", { class: "fila-b" }, "Año:", sel), el("p", {}, "De la noticia a los hogares: lo que más ha cambiado en cada parte del pueblo, con las cifras del modelo."), flujo,
     el("h3", {}, esAlumno() ? "Tu hogar" : `El hogar del alumno ${clase.alumno || 1}`), hogar,
@@ -2344,12 +2607,12 @@ function apuntarDiario(m) {
   if (!CLIENTE.partida) return; const d = leerDiario(), k = String(m.anioSig || m.anio + 1); d.votos = d.votos || {};
   if (m.grupos && CLIENTE.misVotos.eleccion) d.votos[k] = { ...(d.votos[k] || {}), eleccion: CLIENTE.misVotos.eleccion };
   if (m.resultado) d.votos[k] = { ...(d.votos[k] || {}), pleno: m.resultado.map(r => ({ titulo: r.titulo, voto: (CLIENTE.misVotos.pleno || {})[r.id] || null, aprobada: r.aprobada, aplicada: r.aplicada })) };
-  if (CLIENTE.misPred && CLIENTE.misPred.anio === +k) d.votos[k] = { ...(d.votos[k] || {}), pred: { ...CLIENTE.misPred.p } };
+  if (CLIENTE.misPred && CLIENTE.misPred.anio === +k && Object.keys(CLIENTE.misPred.p).length) d.votos[k] = { ...(d.votos[k] || {}), pred: { ...CLIENTE.misPred.p } };
   guardarDiario(d);
 }
 const PREGUNTAS = ["¿Qué le ha pasado a tu hogar este año y por qué?", "¿Qué votaste en el pleno y por qué? ¿Lo volverías a votar?"];
 function cuaderno() {
-  const H = est.historia, id = miId(), h = tipoHogar.get(id), d = leerDiario(); d.resp = d.resp || {};
+  const H = est.historia, id = miId(), h = fijoDe(id), d = leerDiario(); d.resp = d.resp || {};
   const TXT = { si: "sí", no: "no", abs: "abstención" };
   const anios = H.map((r, k) => { const a = k ? H[k - 1] : null, x = res(id, r), apl = k ? aplicadosVista()[k - 1] : null, v = (d.votos || {})[String(r.anio)] || {};
     return el("section", { class: "guia-sec cuaderno-anio" }, el("h3", {}, `Año ${r.anio}${r.anio === 1 ? " (2025, el punto de partida)" : ""}`),
@@ -2374,11 +2637,11 @@ function descargarCuaderno(h) {
 function registroParticipacion() {
   const TXT = { si: "sí", no: "no", abs: "abst." }, filas = [], cab = ["Año", "Alumno", "Hogar", "Grupo", "Votación", "Voto", "Resultado"];
   REGISTRO.forEach(rg => { if (!rg) return;
-    if (rg.eleccion && rg.eleccion.reales) reparto.forEach((id, i) => { const v = rg.eleccion.votos[i + 1]; filas.push([rg.anio, i + 1, tipoHogar.get(id).nombre, "", "Elecciones", v ? PART[v].nombre_es : "no votó", ""]); });
-    if (rg.pleno && rg.pleno.reales) rg.pleno.propuestas.forEach(q => reparto.forEach((id, i) => { const v = (rg.pleno.votos[i + 1] || {})[q.id]; filas.push([rg.anio, i + 1, tipoHogar.get(id).nombre, eleccion && eleccion.de[id] ? PART[eleccion.de[id]].nombre_es : "", q.titulo, v ? TXT[v] : "no votó", q.aprobada ? "aprobada" : "rechazada"]); }));
+    if (rg.eleccion && rg.eleccion.reales) reparto.forEach((id, i) => { const v = rg.eleccion.votos[i + 1]; filas.push([rg.anio, i + 1, fijoDe(id).nombre, "", "Elecciones", v ? PART[v].nombre_es : "no votó", ""]); });
+    if (rg.pleno && rg.pleno.reales) rg.pleno.propuestas.forEach(q => reparto.forEach((id, i) => { const v = (rg.pleno.votos[i + 1] || {})[q.id]; filas.push([rg.anio, i + 1, fijoDe(id).nombre, eleccion && eleccion.de[id] ? PART[eleccion.de[id]].nombre_es : "", q.titulo, v ? TXT[v] : "no votó", q.aprobada ? "aprobada" : "rechazada"]); }));
     if (rg.pleno && !rg.pleno.reales) rg.pleno.propuestas.forEach(q => filas.push([rg.anio, "—", "—", "", q.titulo, q.mano ? "a mano alzada" : "simulado", q.aprobada ? "aprobada" : "rechazada"])); });
   // participación por alumno
-  const part = reparto.map((id, i) => { let n = 0, de = 0; REGISTRO.forEach(rg => { if (rg && rg.pleno && rg.pleno.reales) rg.pleno.propuestas.forEach(q => { de++; if ((rg.pleno.votos[i + 1] || {})[q.id]) n++; }); }); return { cells: [String(i + 1), tipoHogar.get(id).nombre, de ? `${n} de ${de}` : "—"] }; });
+  const part = reparto.map((id, i) => { let n = 0, de = 0; REGISTRO.forEach(rg => { if (rg && rg.pleno && rg.pleno.reales) rg.pleno.propuestas.forEach(q => { de++; if ((rg.pleno.votos[i + 1] || {})[q.id]) n++; }); }); return { cells: [String(i + 1), fijoDe(id).nombre, de ? `${n} de ${de}` : "—"] }; });
   abrir("Docente", "Registro de participación", [el("p", {}, "Quién ha votado en cada pleno, con la clase conectada. Solo está en este ordenador y en la partida guardada; no llega a los dispositivos."),
     REGISTRO.some(rg => rg && ((rg.pleno && rg.pleno.reales) || (rg.eleccion && rg.eleccion.reales))) ? tabla(["Alumno", "Hogar", "Votos en el pleno"], part) : el("p", { class: "nota" }, "Todavía no hay votaciones con la clase conectada."),
     filas.length ? el("p", { class: "nota" }, `${filas.length} votos registrados en total.`) : null],
@@ -2521,7 +2784,7 @@ let partidaElegida = false;   // hasta que el docente elige seguir o empezar, no
 let codigoGuardado = null;    // el código de la partida guardada: la clase entra cada día con el mismo y el cuaderno no se pierde (Fable, P5)
 function datosPartida() {
   return { programa: "Oikos 2", version: 1, guardada: new Date().toISOString(), clase, guionId, anio: ult().anio,
-    aplicados: SALA.aplicados, eleccion, piezasExtra, piezasDeshacer, registro: REGISTRO, codigo: SALA.partida || codigoGuardado, sa: saActual };
+    aplicados: SALA.aplicados, eleccion, piezasExtra, piezasDeshacer, registro: REGISTRO, codigo: SALA.partida || codigoGuardado, sa: saActual, motor: motorCfg };
 }
 function leerPartidaGuardada() { try { const p = JSON.parse(localStorage.getItem(CLAVE_PARTIDA) || "null"); return p && Array.isArray(p.aplicados) ? p : null; } catch { return null; } }
 function guardarPartida() {
@@ -2539,7 +2802,9 @@ async function recuperarPartida(p) {
   abrir("Oikos · la partida", `Recuperando el año ${p.anio || p.aplicados.length + 1}`, [estado, el("p", { class: "nota" }, "El motor vuelve a calcular cada año con las mismas noticias y acuerdos: sale exactamente el mismo pueblo.")], [], false, { tono: "pueblo", fijo: true });
   clase = { n: 20, curso: "2027-28", alumno: 1, ...(p.clase || {}) }; reparto = repartirHogares({ pueblo, n: clase.n, semilla: clase.curso }); guardarClase();
   if (p.guionId && GUIONES[p.guionId]) { guionId = p.guionId; GUION = GUIONES[guionId].anios; try { localStorage.setItem("oikos2-guion", guionId); } catch {} }
-  let e = crearPueblo({ hogares: pueblo }), sb = crearPueblo({ hogares: pueblo, parametros: MODO_PERFECTA });
+  if (p.motor) { motorCfg = { ...MOTOR_DEF, ...p.motor }; try { localStorage.setItem("oikos2-motor", JSON.stringify(motorCfg)); } catch {} }
+  else { motorCfg = { ...MOTOR_DEF, dinamico: false }; }   // una partida guardada antes del motor dinámico se rehace con el motor de entonces
+  let e = crearPueblo({ hogares: pueblo, parametros: paramsMotor(reparto) }), sb = crearPueblo({ hogares: pueblo, parametros: { ...paramsMotor(reparto), ...MODO_PERFECTA } });
   for (let i = 0; i < p.aplicados.length; i++) {
     estado.textContent = `Rehaciendo el año ${i + 2} de ${p.aplicados.length + 1}…`;
     await new Promise(r => setTimeout(r, 20));
@@ -2579,6 +2844,27 @@ function cajaPartida() {
     el("div", { class: "q" }, el("b", {}, `Hay una partida guardada: año ${p.anio} cerrado`), el("span", {}, `Curso ${p.clase ? p.clase.curso : "—"} · ${p.clase ? p.clase.n : "—"} alumnos · guion «${GUIONES[p.guionId] ? GUIONES[p.guionId].nombre : p.guionId}» · guardada el ${fechaCorta(p.guardada)}`)),
     el("button", { type: "button", class: "btn prim", onclick: () => recuperarPartida(p) }, "Seguir la partida"),
     el("button", { type: "button", class: "btn", onclick: () => { try { localStorage.setItem(CLAVE_PARTIDA + "-anterior", JSON.stringify(p)); localStorage.removeItem(CLAVE_PARTIDA); } catch {} partidaElegida = true; pasoInicio(); } }, "Empezar de nuevo"));
+}
+// el motor del pueblo: dinámico o no, el tiempo de fuera y la fuerza del trabajo. Al aplicar, la partida se rehace desde el
+// año 1 con las mismas noticias y acuerdos (el motor es determinista: sale siempre lo mismo)
+function panelMotor() {
+  const nuevo = { ...motorCfg };
+  return el("details", { class: "partida" }, el("summary", {}, "Motor del pueblo"),
+    el("label", { class: "campo", style: "flex-direction:row;align-items:center;gap:6px;margin:4px 0" }, el("input", { type: "checkbox", checked: nuevo.dinamico ? true : null, onchange: e => { nuevo.dinamico = e.target.checked; } }), "El pueblo se mueve solo (motor dinámico)"),
+    el("label", { class: "campo", style: "margin:4px 0" }, "El tiempo de fuera",
+      el("select", { onchange: e => { nuevo.modo = e.target.value; } }, [["semilla", "Inventado (azar fijo, siempre igual)"], ["historia", "La historia real (Comunitat Valenciana, 2006-2025)"]].map(([v, t]) => el("option", { value: v, selected: v === nuevo.modo ? true : null }, t)))),
+    el("label", { class: "campo", style: "margin:4px 0" }, "Fuerza del trabajo: parte de la productividad que llega al salario (SA 6)",
+      el("select", { onchange: e => { nuevo.fuerza = +e.target.value; } }, [[0.5, "0,5 (España 2014-2023, BACH)"], [0.7, "0,7 (EE. UU. 1994-2011)"], [0.84, "0,84 (EE. UU. 1948-1982)"], [1, "1 (todo al salario)"]].map(([v, t]) => el("option", { value: v, selected: v === +nuevo.fuerza ? true : null }, t)))),
+    el("button", { type: "button", class: "btn", style: "width:100%;margin-top:4px", onclick: () => rehacerConMotor(nuevo) }, "Aplicar (rehace la partida desde el año 1)"),
+    el("p", { class: "nota", style: "margin:4px 0" }, "Las noticias y los acuerdos de la partida se mantienen; cambia cómo se mueve el pueblo por debajo."));
+}
+async function rehacerConMotor(nuevo) {
+  motorCfg = { ...MOTOR_DEF, ...nuevo }; try { localStorage.setItem("oikos2-motor", JSON.stringify(motorCfg)); } catch {}
+  const estado = el("p", { role: "status" }, "Rehaciendo los años…");
+  abrir("Oikos · el motor del pueblo", "Rehaciendo la partida", [estado], [], false, { tono: "pueblo", fijo: true });
+  let e = crearPueblo({ hogares: pueblo, parametros: paramsMotor(reparto) }), sb = crearPueblo({ hogares: pueblo, parametros: { ...paramsMotor(reparto), ...MODO_PERFECTA } });
+  for (let i = 0; i < SALA.aplicados.length; i++) { estado.textContent = `Rehaciendo el año ${i + 2}…`; await new Promise(r => setTimeout(r, 15)); e = calcularAnio(e, SALA.aplicados[i]); try { sb = calcularAnio(sb, SALA.aplicados[i]); } catch {} }
+  est = e; sombra = sb; comparacion = null; guardarPartida(); cifras(); maqueta.actualizar(est); pintarPanel(); emitirEstado && SALA.canal && emitirEstado(); cerrar();
 }
 function panelPartida() {
   const p = leerPartidaGuardada();

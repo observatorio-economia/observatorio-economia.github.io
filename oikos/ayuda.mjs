@@ -116,7 +116,7 @@ export const GUIA_DOCENTE = [
   { t: "Conectar la clase", p: [
     "«Conectar la clase» abre una ventana con el código QR, la dirección y el código de la partida (cinco letras). Con móvil, el alumnado escanea el QR; con portátil, entra en la dirección y escribe el código y su número de lista.",
     "El cartel de arriba cuenta cuántos han entrado y tiene un botón «QR» para volver a abrir la ventana. «Copiar el enlace» copia la dirección con el código, para Aules o el correo.",
-    "Si alguien no conecta: que revise el código y espere hasta 30 segundos; si no, que recargue. Si nadie conecta, es probable que la red del centro bloquee la conexión entre dispositivos: el juego sigue funcionando en el proyector. Entonces se vota a mano alzada: en las elecciones y en el pleno, «Docente: votar a mano alzada» deja escribir cuántos votan cada candidatura y qué decide cada grupo en cada propuesta. Si solo se conectan algunos, los votos a mano alzada de los demás se suman a los de los dispositivos; y si han votado menos de la mitad, el juego avisa antes de contar.",
+    "Si alguien no conecta: que revise el código y espere hasta 30 segundos; si no, que recargue. Si nadie conecta, es probable que la red del centro bloquee la conexión entre dispositivos: el juego sigue funcionando en el proyector. Entonces se vota a mano alzada: sin dispositivos conectados, las ventanas de las elecciones y del pleno enseñan directamente dónde escribir cuántos votan cada candidatura y qué decide cada grupo en cada propuesta. El juego no vota por la clase: sin votos no cuenta. «Simular los votos» es solo para que el docente pruebe el juego. Si solo se conectan algunos, los votos a mano alzada de los demás se suman a los de los dispositivos; y si han votado menos de la mitad, el juego avisa antes de contar.",
   ]},
   { t: "Un año de juego, paso a paso", p: [
     "«Siguiente ▸» (abajo o en el panel) avanza. Cada año tiene cuatro pasos:",
@@ -130,6 +130,7 @@ export const GUIA_DOCENTE = [
     "Con la clase conectada, «Cerrar la votación» pide pulsar otra vez si faltan votos. Mientras está abierta, cada alumno ve debajo de cada propuesta cuánto le cambiaría a su hogar, y el hemiciclo del proyector se va llenando con lo que decide cada grupo.",
     "Antes de calcular el año, la clase predice: ¿el paro sube, se queda igual o baja?, ¿y la pobreza?, ¿y lo que le queda a su hogar? Cada alumno contesta en su dispositivo (sin dispositivos, a mano alzada). Al cerrar el año se ve qué parte de la clase acertó; cada alumno ve sus aciertos y su cuaderno los guarda. No hay puntos ni clasificaciones: la pregunta que importa es por qué falló quien falló.",
     "El periódico de cada año lleva una foto de la maqueta y los titulares del año anterior: lo que aprobó el pleno, las elecciones, las gasolineras y los cambios más grandes del pueblo (paro, cierres, pobreza, alquiler, precios, ayuntamiento).",
+    "Al cerrar el año, la cámara recorre el pueblo por los cambios más grandes (una empresa que cierra o despide, la cola de la oficina de empleo, el polígono, el ayuntamiento), con una etiqueta en cada sitio. Después sale el resumen. «Ver el resumen ▸» o Esc lo saltan; en el panel se puede apagar. En pantallas anchas, la noticia, el pleno y el hogar se abren a la derecha y el pueblo se sigue viendo.",
     { nota: "El resultado de las elecciones se mantiene los años siguientes. Para repetirlas, usa «Repetir las elecciones» en el resultado del pleno." },
   ]},
   { t: "En el proyector", p: [
@@ -155,6 +156,16 @@ export const GUIA_DOCENTE = [
       "La maqueta: cada casa, finca, comercio y edificio tiene su ficha.",
       "El edificio del Observatorio (o la tecla «/»): buscar un dato, el resumen del año, «¿Por qué ha pasado?» (la cadena de causas del año), el laboratorio «¿y si…?», comparar dos años, la memoria del pueblo, el glosario y descargar las series para una hoja de cálculo.",
     ]},
+  ]},
+  { t: "El pueblo se mueve solo (motor dinámico)", p: [
+    "El pueblo no se queda quieto cuando no hay noticias. La comarca, donde trabaja la mayoría de los vecinos, tiene años buenos y malos. Las empresas cambian de técnica cuando les sale más barato producir de otra forma, y el precio del cartón gira alrededor de su precio normal. El proveedor de la Ford renueva su contrato o lo pierde en un concurso. La gente cumple años, se jubila, acaba de estudiar, nace, muere y llega de fuera, si encuentra piso. Todo es determinista: con las mismas noticias y acuerdos sale siempre el mismo pueblo.",
+    { lista: [
+      "«Motor del pueblo» (en el panel): el motor dinámico se puede apagar. «El tiempo de fuera» puede ser inventado (siempre igual) o la historia real de la Comunitat Valenciana entre 2006 y 2025: el año 1 es 2006 y el paro de la comarca es el de la EPA de cada año. «Fuerza del trabajo» es la parte de la productividad que llega al salario (SA 6). Al aplicar, la partida se rehace desde el año 1 con las mismas noticias y acuerdos.",
+      "Al cerrar el año, «El tiempo de fuera» cuenta cómo va la comarca y la Ford; el paro de la comarca junto al del pueblo (desde la SA 6); quién nace, muere, se jubila y llega; los cambios de técnica y los concursos (desde la SA 3); y «¿Y sin la noticia?»: el mismo año sin ella.",
+      "En «Datos», la pestaña «El tiempo de fuera». En «Empresas», qué técnica es técnicamente eficiente (más unidades por trabajador) y cuál económicamente eficiente (más barata a los salarios de hoy); desde la SA 4, el precio de mercado del cartón frente a su precio normal.",
+      "Los hogares que sigue el alumnado no pierden a nadie por muerte. Sí puede jubilarse alguien, o emanciparse un hijo.",
+    ] },
+    { nota: "Un pueblo pequeño se parece a su comarca, pero no es igual: mirad siempre las dos líneas del paro, y medid el efecto de una noticia frente al mismo año sin ella." },
   ]},
   { t: "Evaluar", p: [
     { lista: [
@@ -214,17 +225,18 @@ export const PANEL_DOCENTE = [
   ["Conectar la clase", "Abre la partida para los dispositivos: QR, dirección y código."],
   ["Gasolineras", "El juego de mercados por equipos (SA de los mercados)."],
   ["Partida", "Se guarda sola. «Descargar» la lleva a un archivo; «Cargar archivo» la recupera en otro ordenador. «Participación»: quién votó qué. «Memoria»: todos los años en una página."],
-  ["Votar a mano alzada", "En las ventanas de elecciones y del pleno, para cuando los dispositivos no se pueden conectar."],
+  ["Votación a mano alzada", "En las ventanas de elecciones y del pleno: sin dispositivos, es la forma de votar; con ellos, para quien no tenga."],
+  ["Motor del pueblo", "Si el pueblo se mueve solo (encendido de partida): la comarca tiene años buenos y malos, las empresas cambian de técnica, la gente cumple años, se jubila, nace y llega de fuera. «El tiempo de fuera»: inventado (siempre igual) o la historia real de la Comunitat Valenciana, 2006-2025. «Fuerza del trabajo»: la parte de la productividad que llega al salario (SA 6). Al aplicar, la partida se rehace desde el año 1 con las mismas noticias y acuerdos."],
   ["Barra de arriba", "Las cifras clave del pueblo al cierre del último año."],
   ["Pie", "El año y el paso en el que estáis; «Datos», «Mi hogar», «?» y «Siguiente ▸»."],
-  ["Maqueta", "+ y − acercan; ⟲ todo el pueblo; ⌂ tu casa; ☾ noche; A letra grande. Pulsa cualquier edificio para ver su ficha."],
+  ["Maqueta", "+ y − acercan; ⟲ todo el pueblo; ⌂ tu casa; ☾ noche; A letra grande; ▦ capas de datos (hogares que no llegan, esfuerzo de vivienda, paro desde la SA 6, y la clase: cómo le va a cada hogar). Pulsa cualquier edificio para ver su ficha."],
 ];
 export const PANEL_ALUMNO = [
   ["Mi partida", "Lo que toca ahora: votar, el resultado del pleno, las gasolineras y el resumen de tu hogar. Avisa si hay novedades."],
   ["Mi hogar", "La ficha de tu hogar: ingresos, impuestos, vivienda, gastos y ahorro."],
   ["Mi cuaderno", "En «Mi partida»: tu hogar año a año, tus votos y tus respuestas, para entregar."],
   ["Datos", "Las cifras del pueblo año a año."],
-  ["Maqueta", "Muévela, acércate y pulsa los edificios. ⌂ te lleva a tu casa."],
+  ["Maqueta", "Muévela, acércate y pulsa los edificios. ⌂ te lleva a tu casa. ▦ pinta el pueblo con datos: dónde están los hogares que no llegan a fin de mes, por ejemplo, o cómo le va a tu casa."],
   ["?", "Esta ayuda."],
 ];
 export const ATAJOS = [
@@ -252,6 +264,9 @@ export const RECORRIDO = {
 
 // glosario: [término, definición, palabras para buscarlo]
 export const GLOSARIO = [
+  ["El tiempo de fuera", "Cómo va la economía de la comarca, donde trabaja la mayoría de los vecinos. Tiene años buenos y malos aunque no haya noticias. En «Datos» se ve junto al paro del pueblo: un pueblo pequeño se parece a su comarca, pero no es igual.", "comarca ciclo actividad"],
+  ["Precio normal", "Lo que cuesta producir algo en la mejor forma de producirlo que hay, pagando salarios, materiales y un beneficio normal. El precio de mercado gira a su alrededor: si lo pasa, se invierte más y baja; si queda por debajo, se invierte menos y sube.", "precio de mercado coste"],
+  ["Eficiencia técnica y eficiencia económica", "Una técnica es técnicamente eficiente si produce más con cada trabajador; es económicamente eficiente si produce más barato con los salarios y los precios de hoy. No siempre coinciden: depende de lo que cuesta el trabajo y de cuánto se produce.", "técnica tecnología coste"],
   ["Ahorro", "Lo que le queda a un hogar al final del año después de pagar impuestos, vivienda y gastos. Si es negativo, el hogar tira de ahorros o se endeuda.", "ahorrar"],
   ["Arancel", "Impuesto que paga un producto al entrar en otro país. Encarece lo que vendemos fuera y puede hacer perder clientes.", "aranceles exportar"],
   ["Ayuda municipal", "Dinero que el ayuntamiento da a los hogares que cumplen unas condiciones (por ejemplo, poca renta). Sale del presupuesto municipal.", "ayudas"],

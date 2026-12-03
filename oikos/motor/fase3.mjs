@@ -97,7 +97,10 @@ export function mercadoVivienda(est, noticias, acuerdos, ipcAnt, resAnt) {
   const resDe = i => resAnt && resAnt[i];
   for (const [h, i] of inquilinos) {           // pisos que pasan a turísticos al acabar el contrato (cerca de la estación)
     const c = h.vivienda.contrato; if (!c || !compensa || !c.cercaEstacion || c.casero === "vecino" || c.anios + 1 < Pv.duracionContrato) continue;
-    if (u(h.id, 10, anio) < Pv.ritmoConversion * (ratioTuristico - 1 - Pv.primaConversion) / Pv.primaConversion * 5) { c.convertir = true; fl.convertidas++; V.turisticas++; }
+    // sin sorteo (como el empleo con el motor dinámico): la probabilidad de cada piso que puede pasar a turístico se acumula
+    // y, cuando llega a uno, pasa el primero de la lista. Mismo ritmo medio que antes; empieza en 0,5 (redondeo de lo esperado)
+    V.acumConversion = (V.acumConversion ?? 0.5) + Pv.ritmoConversion * (ratioTuristico - 1 - Pv.primaConversion) / Pv.primaConversion * 5;
+    if (V.acumConversion >= 1) { V.acumConversion -= 1; c.convertir = true; fl.convertidas++; V.turisticas++; }
   }
   const tension0 = (fl.desplazados + fl.convertidas - fl.entregadas * Pv.parteNuevaAlquiler) / V.parque;
   const tension = tension0 >= 0 ? tension0 : tension0 * Pv.bajadaRigida;   // los alquileres bajan mucho menos de lo que suben [PROV]

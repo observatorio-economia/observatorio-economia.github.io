@@ -14,6 +14,7 @@
 // - Inversión: amplía un 10 % la capacidad si gana dinero y trabaja por encima del 90 % (ficha 22).
 import { GRUPOS } from "./parametros.mjs";
 import { azarHogar } from "./azar.mjs";
+import { trabajoFuera } from "./dinamica.mjs";
 
 const suma = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 const trabaja = p => p.situacion === "asalariado" || p.situacion === "autonomo";
@@ -55,6 +56,8 @@ function trabajadores(est, id) {
 export function prestacionParo(est, h, p) {
   const P = est.P, k = est.idx.ipcAcum, anios = est.anio - p.paro.desde;
   const hijos = h.personas.some(q => q.edad < 18);
+  if (p.paro.sinPrestacion) return 0;                               // busca su primer empleo o acaba de llegar: no ha cotizado aquí
+  if (p.paro.inicial) return (p.ingresoBase || 0) * k;              // parado de partida (motor dinámico): cobra lo que cobraba
   if (p.paro.autonomo) return anios < P.ceseActividad.anios ? P.ceseActividad.parte * P.ceseActividad.base * 12 * k : 0;
   if (anios <= 0) {
     const min = (hijos ? P.paro.minConHijos : P.paro.min) * 12 * k, max = (hijos ? P.paro.maxConHijos : P.paro.max) * 12 * k;
@@ -73,8 +76,10 @@ export function planEmpresas(est, noticias) {
     if (e && !e.cerrada) cerrarLocal(est, e, flujos, n.clientesFuera ?? P.clientesQueSeVan);
   }
 
-  // 6a. Recolocación: quien perdió el empleo encuentra otro fuera del pueblo con una probabilidad según su edad
-  est.hogares.forEach(h => h.personas.forEach((p, i) => {
+  // 6a. Recolocación. Con el motor dinámico, sin sorteo: los puestos de cada sector de la comarca (dinamica.mjs)
+  if (P.din && P.din.activa && est.din) trabajoFuera(est, flujos);
+  // si no, quien perdió el empleo encuentra otro fuera del pueblo con una probabilidad según su edad
+  else est.hogares.forEach(h => h.personas.forEach((p, i) => {
     if (p.situacion !== "parado" || !p.paro || p.paro.desde >= anio) return;
     const prob = p.edad < 30 ? P.recolocacion.joven : p.edad < 50 ? P.recolocacion.medio : P.recolocacion.mayor;
     if (unoEntreCero(h.id, i, anio, 7) < prob) {
@@ -114,7 +119,7 @@ export function planEmpresas(est, noticias) {
     const reorg = e.reorganiza; 
     // ventas esperadas, en euros del año 1: lo que vendió en el pueblo el año pasado y los pedidos de fuera que ya conoce
     const qPueblo = e.ventasPuebloAnt / e.nivelAnt;
-    const qFuera = e.ventasFuera0 * e.pedidos;
+    const qFuera = e.ventasFuera0 * e.pedidos * (e.qIdx ?? 1);   // qIdx: capa de capitales reguladores (reguladores.mjs)
     const q = Math.min(qPueblo + qFuera, e.capacidad);
     e.qPlan = q;
     const deseada = Math.round(e.empleo0 * (P.estructura + (1 - P.estructura) * q / e.q0));
@@ -139,6 +144,8 @@ export function planEmpresas(est, noticias) {
   for (const e of est.empresas) {
     // censo de 48: un local que lleva abierto cinco años o menos cierra con dos años de pérdidas en lugar de tres
     const limite = (e.antiguedad ?? 99) + est.anio - 1 <= P.localNuevoHasta ? P.aniosHastaCierreNuevo : P.aniosHastaCierre;
+    // capa de capitales reguladores: la industria grande cierra tras varios años de pérdidas grandes (reguladores.mjs)
+    if (e.regulado && P.reguladores && P.reguladores.activo) { if (!e.cerrada && (e.aniosCrisis || 0) >= P.reguladores.cierreIndustria.anios) cerrarLocal(est, e, flujos, P.clientesQueSeVan); continue; }
     const coop = P.cierreCooperativa && P.cierreCooperativa.empresas.includes(e.id);
     if (coop) { if (!e.cerrada && (e.aniosCrisis || 0) >= P.cierreCooperativa.anios) cerrarLocal(est, e, flujos, P.clientesQueSeVan); continue; }
     if (e.cerrada || e.aniosPerdidas < limite || (e.locales || 1) > 1 || P.noCierranSolas.includes(e.id)) continue;
@@ -229,16 +236,18 @@ export function cuentasEmpresas(est, localNeto) {
     const pp = e.precioPropio ?? 1;       // noticia «precioVenta»: cambia lo que cobra a sus otros clientes y fuera, no la cantidad
     const otros = e.otrosClientes0 * est.nivel * (e.id === "bar1" || e.id === "bar" ? empleoF : 1) * pp;
     const ventasPueblo = otros + deHogares + (e.id === "constr" ? est.obraEmpresas || 0 : 0);
-    const ventasFuera = e.ventasFuera0 * est.idx.fuera * e.pedidos * (e.precioFuera ?? 1) * pp;
+    // capitales reguladores: la cantidad (qIdx) y el precio (pIdx) los da su rama; si no, el precio sigue a los de fuera
+    const volFuera = e.ventasFuera0 * est.idx.fuera * e.pedidos * (e.qIdx ?? 1) * (e.precioFuera ?? 1);
+    const ventasFuera = e.ventasFuera0 * (e.pIdx ?? est.idx.fuera) * e.pedidos * (e.qIdx ?? 1) * (e.precioFuera ?? 1) * pp;
     const volumenPueblo = ventasPueblo - otros * (1 - 1 / pp);                // a los precios de siempre
     const ventas = ventasPueblo + ventasFuera;
     // si el salario mínimo sube más que el convenio, sube el coste de la parte de la plantilla que lo cobra
     const smiExtra = smiExtraDe(est, e);
     const salario = e.salario * e.salIdx * (1 + smiExtra);
-    const compras = e.cv * (volumenPueblo + ventasFuera / ((e.precioFuera ?? 1) * pp)), personal = (e.empleo - (e.erte && e.erte.anio === est.anio ? e.erte.n : 0)) * salario * (1 + P.cotEmp), fijos = e.cf * est.nivel;
+    const compras = e.cv * (volumenPueblo + volFuera / (e.precioFuera ?? 1)), personal = (e.empleo - (e.erte && e.erte.anio === est.anio ? e.erte.n : 0)) * salario * (1 + P.cotEmp), fijos = e.cf * est.nivel;
     const dueno = (e.pagoDueno || 0) * est.idx.salario;                                      // el sueldo de su dueño vecino
     const beneficio = ventas - compras - personal - fijos - dueno;
-    const capacidadUsada = ((volumenPueblo + ventasFuera / pp) / (est.nivel)) / e.capacidad;
+    const capacidadUsada = ((volumenPueblo + volFuera) / (est.nivel)) / e.capacidad;
     return { id: e.id, nombre: e.nombre, mercado: e.mercado, locales: e.locales, empleo: e.empleo, temporales: e.temporales, salario, ventas, ventasPueblo, ventasFuera, deHogares, compras, personal, fijos, dueno, beneficio, volumenPueblo,
       margen: beneficio / ventas, va: ventas - compras, capital: e.capital, precioRel: e.precioRel, tecnica: e.tecnica || "A",
       cuotaHogares: Object.values(est.cuotaGrupo[e.id] || {})[0] ?? null, rentabilidad: beneficio / (e.capital * est.nivel), capacidadUsada, congelado: e.congeladoAnt };
@@ -257,8 +266,9 @@ export function cerrarEmpresas(est, emp) {
     const pierde = x.ventas > 0 && x.beneficio / x.ventas < P.umbralPerdidas;
     e.aniosPerdidas = !pierde ? 0 : e.anioApertura === est.anio ? e.aniosPerdidas : e.aniosPerdidas + 1;
     // cooperativas (decisión de Jordi, 30/11): solo cuenta una crisis grave, con pérdidas de más del 5 % de lo que vende
-    if (P.cierreCooperativa && P.cierreCooperativa.empresas.includes(e.id)) e.aniosCrisis = x.ventas > 0 && x.beneficio / x.ventas < -P.cierreCooperativa.perdida ? (e.aniosCrisis || 0) + 1 : 0;
-    if (x.beneficio > 0 && x.capacidadUsada > P.ampliarSi) {             // amplía la nave
+    if (e.regulado && P.reguladores && P.reguladores.activo) e.aniosCrisis = x.ventas > 0 && x.beneficio / x.ventas < -P.reguladores.cierreIndustria.perdida ? (e.aniosCrisis || 0) + 1 : 0;
+    else if (P.cierreCooperativa && P.cierreCooperativa.empresas.includes(e.id)) e.aniosCrisis = x.ventas > 0 && x.beneficio / x.ventas < -P.cierreCooperativa.perdida ? (e.aniosCrisis || 0) + 1 : 0;
+    if (x.beneficio > 0 && x.capacidadUsada > P.ampliarSi && (!e.regulado || e.ampliaSola)) {   // en la rama del cartón invierte la capa de reguladores             // amplía la nave
       const nueva = e.capacidad * P.ampliacion;
       obra += P.costeAmpliacion * nueva * est.nivel;
       e.inversionAnio = (e.inversionAnio || 0) + P.costeAmpliacion * nueva * est.nivel;   // contabilidad: lo que tiene que pagar
@@ -327,7 +337,8 @@ export function competencia(est) {
     const es = m.empresas.map(id => est.empresas.find(e => e.id === id)).filter(e => e && !e.cerrada && est.cuotaGrupo[e.id]);
     if (es.length < 2) continue;
     const reg = est.empresas.find(e => e.id === m.reguladora);
-    const iReg = reg && !reg.cerrada ? costeNormal(est, reg) / reg.costeNormal0 : 1;
+    // con la capa de capitales reguladores, el pan lo regula el precio natural del pan industrial (indiceNatural)
+    const iReg = m.indiceNatural != null ? m.indiceNatural : reg && !reg.cerrada ? costeNormal(est, reg) / reg.costeNormal0 : 1;
     for (const e of es) {
       if (e.id === m.reguladora) { e.precioRel = 1; continue; }
       // coste más margen: pasa a precio el 75 % de lo que su coste se aleja del de la reguladora, sin salir de la banda

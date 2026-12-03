@@ -21,6 +21,9 @@ import { EMPRESAS, AYTO } from "./datos-partida.mjs";
 import { azarHogar } from "./azar.mjs";
 import { prepararEmpresas, fijarReferencias, planEmpresas, prestacionParo, cuentasEmpresas, cerrarEmpresas, salariosEmpresas, prepararCompetencia, cambiarTecnica, presionPrecios, moverClientes } from "./fase2.mjs";
 import { MERCADOS, TECNICAS } from "./datos-partida.mjs";
+import { P_REG, TECNICAS_PIEZAS, anadirPiezas, prepararReguladores, referenciasReguladores, pasoReguladores, cierreReguladores } from "./reguladores.mjs";
+const TECNICAS_REG = { ...TECNICAS, piezas: TECNICAS_PIEZAS };
+import { P_DIN, P_DEMO, iniciarDinamica, pasoReloj, convenioDinamico, resumenDinamica, pasoDemografia } from "./dinamica.mjs";
 import { prepararVivienda, mercadoVivienda } from "./fase3.mjs";
 import { prepararBanco, interesesDepositos, noticiaCredito, cerrarBanco } from "./fase4.mjs";
 import { prepararExterior, noticiaExterior, cuentaExterior } from "./fase5.mjs";
@@ -73,6 +76,11 @@ export function cumpleBonificacion(h, condicion, smi = Infinity) {
 // ---------------------------------------------------------------- crear el pueblo (año 1)
 export function crearPueblo({ hogares, parametros = {} }) {
   const P = { ...clon(P_BASE), ...clon(parametros) };
+  // capa 1 del motor dinámico (capitales reguladores): apagada si no se pide; lo que se pase completa a lo de partida
+  P.reguladores = { ...clon(P_REG), ...clon(parametros.reguladores || {}) };
+  // capas 2 y 3 del motor dinámico (reloj de fuera y trabajo): apagadas si no se piden
+  P.din = { ...clon(P_DIN), ...clon(parametros.din || {}) };
+  P.din.demo = { ...clon(P_DEMO), ...clon((parametros.din && parametros.din.demo) || {}) };
   const est = {
     anio: 1, P,
     hogares: clon(hogares).map(h => {
@@ -100,6 +108,7 @@ export function crearPueblo({ hogares, parametros = {} }) {
     pagoExtra: 0,
     historia: [],
   };
+  if (P.reguladores.activo) anadirPiezas(est);   // el proveedor de la Ford solo existe con la capa de capitales reguladores
   prepararEmpresas(est);
   if (P.viv && P.viv.activa) prepararVivienda(est);
   if (P.banco && P.banco.activa) prepararBanco(est);
@@ -132,6 +141,8 @@ export function crearPueblo({ hogares, parametros = {} }) {
   fijarReferencias(est);
   est.mercados = structuredClone(MERCADOS);
   prepararCompetencia(est);
+  if (P.reguladores.activo) { referenciasReguladores(est); prepararReguladores(est); }
+  if (P.din.activa) iniciarDinamica(est);
   return est;
 }
 
@@ -197,6 +208,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   est.fotoAntes = foto(est);   // contabilidad: los saldos antes de empezar el año
   const ipcAnt = est.ipc, crecSalAnt = est.crecSalario;
   est.smiAnterior = est.idx.smi;
+  // motor dinámico, capa 4: la gente cumple años, se jubila, acaba de estudiar, nace, muere, se emancipa y llega de fuera
+  if (P.din && P.din.activa && est.din) pasoDemografia(est);
 
   // 1. Noticias y acuerdos del pleno
   const shockPrecio = Object.fromEntries(GRUPOS.map(g => [g, 0]));
@@ -245,6 +258,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
       } else e.pedidos *= 1 + n.cambio;
     }
     else if (n.tipo === "smi") est.idx.smi = n.valor;
+    // motor dinámico: estas noticias las lee el reloj de fuera (dinamica.mjs)
+    else if (P.din && P.din.activa && ["ciclo", "ford", "empleoComarca"].includes(n.tipo)) { }
     else if (n.tipo === "inflacionFuera") est.inflacionFuera = n.valor;
     else if (n.tipo === "deflactarIrpf") P.deflactarIrpf = n.valor;
     // --- IVA y pensiones como políticas de redistribución, en versión ligera (pieza propuesta por Fable, 01/12; decisión de Jordi) ---
@@ -290,6 +305,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
     orden.slice(0, acuerdos.comunidadEnergetica.hogares).forEach(([h]) => { h.comunidadEnergetica = true; });
   }
 
+  // motor dinámico: el reloj de fuera (brecha, paro de la comarca, Ford, pedidos de fuera)
+  if (P.din && P.din.activa && est.din) pasoReloj(est, [...noticias, ...(acuerdos.noticias || [])]);
   // 2. Exterior
   for (const g of GRUPOS) est.preciosFuera[g] *= 1 + est.inflacionFuera + shockPrecio[g];
   est.idx.fuera *= 1 + est.inflacionFuera;
@@ -322,7 +339,9 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   const subidaBase = Math.min(ipcAnt, P.topeConvenio) + P.convenioExceso * Math.max(0, ipcAnt - P.topeConvenio);
   const perdida = est.idx.ipcAcum * (1 + ipcAnt) / (est.idx.salario * (1 + subidaBase)) - 1;   // poder de compra aún por recuperar
   // en «competencia perfecta» no hay convenio: los salarios siguen a los precios y se mueven con el mercado de trabajo (abajo)
-  const convenio = P.modo === "perfecta" ? ipcAnt : subidaBase + (perdida > 0.005 ? P.convenioRecuperacion : 0);
+  let convenio = P.modo === "perfecta" ? ipcAnt : subidaBase + (perdida > 0.005 ? P.convenioRecuperacion : 0);
+  // motor dinámico: el convenio sigue también a la productividad (fuerza del trabajo) y al paro de la comarca (curva clásica)
+  if (P.din && P.din.activa && est.din && P.modo !== "perfecta") convenio = convenioDinamico(est, convenio);
   est.idx.salario *= 1 + convenio;
   est.crecSalario = convenio;
   salariosEmpresas(est, convenio);
@@ -364,6 +383,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   interesesDepositos(est);   // fase 4: el tipo de los depósitos a plazo sigue (poco) al euríbor
   // 7a. Mercado de la vivienda (fase 3): turismo, alquiler de referencia, renovaciones, salidas, compra y obra nueva
   mercadoVivienda(est, noticias, acuerdos, ipcAnt, est.historia[est.historia.length - 1].hogares);
+  // capa 1 del motor dinámico: ciclo, precio natural y de mercado de cada rama, técnica de cada empresa
+  if (P.reguladores && P.reguladores.activo && est.reg) pasoReguladores(est, TECNICAS_REG);
   // 5-6. Plan de las empresas y mercado de trabajo (fase 2)
   planEmpresas(est, noticias);
   // Competencia perfecta: el salario se mueve hasta que no queda paro involuntario. Con oferta de trabajo 0,2 y demanda
@@ -420,6 +441,7 @@ function cerrarAnio(est, noticias, acuerdos) {
   const obraEmpresas = est.obraEmpresas || 0;
   const emp = cuentasEmpresas(est, localNeto);
   cerrarEmpresas(est, emp);
+  const regAnio = est.reg && est.regAnio ? cierreReguladores(est, emp) : null;   // capa 1: inversión de las ramas
   avanzaPoligono(est, est.flujos);
   if (est.escuela && est.escuela.desde === est.anio && est.flujos) est.flujos.escuela = est.escuela.aviso;
   const cajasAnio = cerrarCajas(est, emp);   // contabilidad: caja y deuda de cada empresa
@@ -484,6 +506,8 @@ function cerrarAnio(est, noticias, acuerdos) {
   // 12. Cierre: indicadores y comprobaciones
   const r = indicadores(est, res, emp, { ing, gas, ingresos, gastos, saldo, deuda: ay.deuda, deudaAnt, ibiHogares, ibiResto: ibiTotal - ibiHogares, corrientes, avisos, escuela });
   r.noticias = clon(noticias); r.acuerdos = clon(acuerdos);
+  if (regAnio) r.reguladores = regAnio;
+  if (est.din) r.dinamica = resumenDinamica(est);
   // contabilidad stock-flujo: las dos matrices del año y la cuenta con el exterior, que sale de ellas y cuadra al euro
   if (P.cuentas && P.cuentas.activa) {
     r.obraLocal = obraEmpresas; r.cuentasEmpresas = cajasAnio;
@@ -580,6 +604,14 @@ function calcularHogar(h, est, { simular = false } = {}) {
   let tren = 0, abonoAyto = 0;
   if (est.abono) h.personas.forEach((p, i) => { if (((p.lugar === "fuera" && (p.situacion === "asalariado" || p.situacion === "autonomo")) || (p.situacion === "estudiante" && p.edad >= 16)) && (azarHogar(h.id, 500 + i, 0) + 1) / 2 < est.abono.parte) { tren += est.abono.extra; abonoAyto -= est.abono.ayto || 0; } });
   gasto.transporte += tren; basico += tren;
+  // Recorte de comida (Jordi, 02/12: «que la escasez se vea como algo social y no físico»). Si lo básico no cabe en la
+  // renta y los ahorros no cubren lo que falta, el hogar compra menos comida: lo que le falta, hasta un tope
+  // (P.recorteComidaMax de su comida básica) [EST]. Referencia para contrastar: IDRA (2026), encuesta de julio de 2026,
+  // pregunta G6b: entre los hogares que no viven con comodidad, recorta en «comida en general» el 24,6 % de los de renta
+  // más baja y el 6,7 % de los de renta más alta.
+  let recorteComida = 0;
+  { const falta = -(neta - vivienda - ibi - basico) - Math.max(0, h.depositos);
+    if (P.recorteComidaMax > 0 && falta > 0) { recorteComida = Math.min(falta, P.recorteComidaMax * gasto.alim); gasto.alim -= recorteComida; basico -= recorteComida; } }
   const libre = neta - vivienda - ibi - basico;
   // lo que el hogar gastaría de lo que le queda si no tuviera en cuenta el año pasado
   let objetivo = libre > 0 ? libre * propension(P.propension.map(([l, c]) => [l * est.idx.ipcAcum, c]), neta / u) : 0;
@@ -615,7 +647,7 @@ function calcularHogar(h, est, { simular = false } = {}) {
     bruta, cot, irpf: impuesto, neta, ayudaMunicipal, extra, imv: imv.ingresoMinimo, infancia: imv.infancia, vivienda, ibi, ibiBonificado, basico, gasto, consumo, ahorro, local, iva, origen, irregular, abonoAyto,
     hipVariable: v.tenencia === "hipoteca" && v.hipoteca.tipo === "variable",
     rentaUC: neta / u, esfuerzo: neta > 0 ? vivienda / neta : 1,
-    apuro: libre < 0, dificultades: libre < 0 && depositos < 0,
+    apuro: libre < 0, dificultades: libre < 0 && depositos < 0, recorteComida,
     cuadre: bruta - (cot + impuesto + vivienda + ibi + consumo + ahorro),
   };
 }
@@ -667,6 +699,8 @@ function indicadores(est, res, emp, ayto) {
     hogaresEnergiaMas10: suma(res.filter(r => r.gasto.energia > 0.10 * r.neta), r => r.factor),
     hogaresQueNoLlegan: suma(res.filter(r => r.ahorro < 0), r => r.factor),   // gastan más de lo que ingresan: tiran de ahorros
     hogaresConDificultades: suma(res.filter(r => r.dificultades), r => r.factor),   // no llegan y ya no tienen ahorros
+    hogaresRecortanComida: suma(res.filter(r => r.recorteComida > 0), r => r.factor),   // compran menos comida de la básica
+    comidaNoComprada: suma(res, r => r.recorteComida * r.factor),                        // € de comida básica que no se compran
     empresas: emp,
     ayuntamiento: { ...ayto, porHabitante: ayto.gastos / personas, pesoIBI: ayto.ing.ibi / ayto.ingresos, deudaSobreCorrientes: ayto.deuda / ayto.corrientes, reciboIBI: est.P.vcVivienda * est.idx.catastro * est.ayto.ibiTipo },
     flujo: {
