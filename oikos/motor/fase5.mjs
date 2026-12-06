@@ -28,7 +28,7 @@ export function noticiaExterior(est, n, flujos) {
       // el precio para el comprador sube (1 + ahora) / (1 + antes); la cantidad cae con la elasticidad del comercio
       const caida = 1 - Math.pow((1 + ahora) / (1 + antes), -X.elasticidadComercio);
       const parte = d.exporta * (d[n.destino] || 0);   // parte de sus ventas fuera que van a ese destino
-      e.pedidos *= 1 - caida * parte;
+      if (!est.com) e.pedidos *= 1 - caida * parte;   // con la capa de comercio (comercio.mjs), el arancel entra en el precio relativo y la cuota se mueve despacio
     }
     est.aranceles[n.destino] = n.valor;
     return true;
@@ -42,7 +42,7 @@ export function noticiaExterior(est, n, flujos) {
       e.cv += X.liquidacion * d;   // las compras se cuentan por cantidad: el coste por unidad baja con la liquidación
     }
     // los agricultores socios: sus costes (abono, agua, jornales) no bajan, así que su renta cae más que el precio
-    est.idx.agro = (est.idx.agro ?? 1) * Math.max(0.2, 1 + X.palancaAgricultor * n.cambio);
+    est.idx.agro = (est.idx.agro ?? 1) * Math.max(0.2, Math.pow(Math.max(0.01, 1 + n.cambio), X.palancaAgricultor));   // simétrica (05/12)
     return true;
   }
   if (n.tipo === "empleoComarca") {

@@ -13,7 +13,7 @@ const suma = (xs, f) => xs.reduce((s, x) => s + f(x), 0);
 
 // entrada sobre el precio y cuota máxima sobre la renta neta, según la facilidad de crédito (diseño, § 4.7, regla 5)
 export const NIVELES_CREDITO = {
-  "-1": { entrada: 0.30, cuotaMax: 0.30, nombre: "crédito cerrado" },
+  "-1": { entrada: 0.30, cuotaMax: 0.30, diferencialExtra: 0.015, nombre: "crédito cerrado" },
   "0": { entrada: 0.20, cuotaMax: 1 / 3, nombre: "normal" },
   "1": { entrada: 0.10, cuotaMax: 0.40, nombre: "crédito fácil" },
   "2": { entrada: 0.00, cuotaMax: 0.45, nombre: "crédito muy fácil (como en 2006)" },
@@ -49,10 +49,14 @@ export function interesesDepositos(est) {
   const B = est.P.banco, b = est.banco; if (!b) return;
   const eur = est.euriborAnterior ?? est.euribor;
   b.tipoPlazo = Math.max(0, B.tipoPlazo0 + B.traslacionPlazo * (eur - est.P.euribor));
+  // modo historia: los tipos y la parte a plazo reales de ese año (BCE; auditoría monetaria, 04/12)
+  const DH = est.depHist;
+  if (DH) { b.tipoPlazo = DH[1] / 100; b.tipoVistaHist = DH[0] / 100; b.partePlazoHist = DH[2]; } else { b.tipoVistaHist = null; b.partePlazoHist = null; }
+  const medio = DH ? DH[2] * DH[1] / 100 + (1 - DH[2]) * DH[0] / 100 : tipoMedio(B, b.tipoPlazo);
   for (const h of est.hogares) {
-    h.interesExtra = Math.max(0, h.depositos) * (partePlazo(B, b.tipoPlazo) * (b.tipoPlazo - B.tipoVista) - partePlazo(B, B.tipoPlazo0) * (B.tipoPlazo0 - B.tipoVista));
+    h.interesExtra = Math.max(0, h.depositos) * (medio - tipoMedio(B, B.tipoPlazo0));
     if (h.base.otrasRentas != null) {      // contabilidad: interés de los depósitos (del banco) + otras rentas (de fuera)
-      h.interesDepositos = Math.max(0, h.depositos) * tipoMedio(B, b.tipoPlazo);
+      h.interesDepositos = Math.max(0, h.depositos) * medio;
       h.rentasCapital = h.base.otrasRentas * est.idx.ipcAcum + h.interesDepositos;
     } else h.rentasCapital = (h.rentasCapital || 0) + h.interesExtra;
   }
@@ -71,6 +75,7 @@ export function cerrarBanco(est, res) {
     if (!hip) { h.impagos = 0; return; }
     if (res[i] && res[i].dificultades) { h.impagos = (h.impagos || 0) + 1; conImpago += F(h); } else h.impagos = 0;
     if (h.impagos >= 2) { morosos += F(h); capitalMoroso += hip.capital * F(h); }
+    const EJ = B.ejecucion; if (EJ && EJ.activa && h.impagos >= EJ.anios) h.ejecutar = est.anio;   // la fase 3 del año que viene ejecuta la hipoteca
   });
   const hips = est.hogares.filter(h => h.vivienda.tenencia === "hipoteca");
   const prestamosHogares = suma(hips, h => h.vivienda.hipoteca.capital * F(h));
@@ -81,13 +86,19 @@ export function cerrarBanco(est, res) {
   const prestamos = prestamosHogares + prestamosEmpresas;
   const depositos = suma(est.hogares, h => Math.max(0, h.depositos) * F(h));
   const descubiertos = suma(est.hogares, h => Math.max(0, -h.depositos) * F(h));   // hogares que han gastado más de lo que tenían: deben al banco
-  const interesesCobrados = suma(hips, h => (h.vivienda.hipoteca.intereses || 0) * F(h)) + prestamosEmpresas * (est.euriborAnterior + B.diferencialEmpresas);
-  const pp = partePlazo(B, b.tipoPlazo);
+  const interesesDescubiertos = suma(res || [], x => (x.intDesc || 0) * x.factor), interesesPolizas = est.cuentasEmpresasAnio?.intPolizas || 0;
+  const interesesCobrados = suma(hips, h => (h.vivienda.hipoteca.intereses || 0) * F(h)) + prestamosEmpresas * (est.euriborAnterior + B.diferencialEmpresas) + interesesDescubiertos + interesesPolizas;
+  const pp = b.partePlazoHist ?? partePlazo(B, b.tipoPlazo);
   // contabilidad: lo pagado por los depósitos es la suma de lo que ha cobrado cada hogar (sobre su saldo al empezar el año)
   const interesesPagados = CU ? suma(est.hogares, h => (h.interesDepositos || 0) * F(h)) : depositos * (pp * b.tipoPlazo + (1 - pp) * B.tipoVista);
   const nuevas = hips.filter(h => h.vivienda.hipoteca.nueva === est.anio);
   const prestamosNuevos = suma(nuevas, h => h.vivienda.hipoteca.capital * F(h));
-  const tasaMora = prestamos ? (capitalMoroso + B.moraEmpresas * prestamosEmpresas) / prestamos : 0;
+  // mora de las empresas: con el crédito para invertir, la deuda de las que llevan dos años o más con pérdidas (pieza 2);
+  // sin él, la cifra fija de antes
+  // (con un suelo: la morosidad normal del crédito a empresas en España, 2,9 %, que en un año sin crisis ya existe)
+  const moraEmp = CU && B.creditoInversion?.activo ? Math.max(B.moraEmpresas * prestamosEmpresas, suma(est.empresas.filter(e => !e.cerrada && (e.aniosPerdidas || 0) >= 2), e => e.deuda || 0)) : B.moraEmpresas * prestamosEmpresas;
+  const tasaMora = prestamos ? (capitalMoroso + moraEmp) / prestamos : 0;
+  const prestamosNuevosEmpresas = est.cuentasEmpresasAnio?.prestamosNuevos || 0;
   // regla 7 del diseño: con la morosidad por encima del 5 %, el banco endurece un nivel el crédito el año siguiente
   b.bajaPorMora = tasaMora > B.umbralMora && b.facilidad > -1;
   const facilidadEsteAnio = b.facilidad;
@@ -96,9 +107,9 @@ export function cerrarBanco(est, res) {
   return {
     facilidad: facilidadEsteAnio, nombreCredito: NIVELES_CREDITO[String(facilidadEsteAnio)].nombre, facilidadSiguiente: b.facilidad, bajaPorMora: b.bajaPorMora,
     entrada: NIVELES_CREDITO[String(facilidadEsteAnio)].entrada, cuotaMax: NIVELES_CREDITO[String(facilidadEsteAnio)].cuotaMax,
-    tipoPlazo: b.tipoPlazo, partePlazo: pp, tipoVista: B.tipoVista, tipoHipotecaNueva: est.euribor + est.P.diferencialHipoteca,
-    depositos, descubiertos, prestamos, prestamosHogares, prestamosEmpresas, prestamosNuevos, depositosCreados: prestamosNuevos, hipotecasNuevas: suma(nuevas, F),
-    interesesCobrados, interesesPagados, margen: interesesCobrados - interesesPagados,
+    tipoPlazo: b.tipoPlazo, partePlazo: pp, tipoVista: b.tipoVistaHist ?? B.tipoVista, tipoHipotecaNueva: est.euribor + est.P.diferencialHipoteca,
+    depositos, descubiertos, prestamos, prestamosHogares, prestamosEmpresas, prestamosNuevos, prestamosNuevosEmpresas, moraEmpresas: moraEmp, depositosCreados: prestamosNuevos, hipotecasNuevas: suma(nuevas, F),
+    interesesCobrados, interesesPagados, margen: interesesCobrados - interesesPagados, interesesDescubiertos, interesesPolizas, empresasSinPoliza: est.cuentasEmpresasAnio?.sinCredito || [],
     hogaresConImpago: conImpago, morosos, capitalMoroso, tasaMora,
     interesesExtraHogares: suma(est.hogares, h => (h.interesExtra || 0) * F(h)),
   };

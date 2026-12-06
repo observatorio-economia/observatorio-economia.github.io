@@ -187,7 +187,10 @@ export function pasoReguladores(est, tecnicas) {
   if (sc) {
     const C = R.carton, fab = est.empresas.find(e => e.id === "fabrica");
     const pNatAnt = sc.pNat, pAnt = sc.p;
-    sc.coste = costeReg(sc, C); sc.k = sc.k0 * est.idx.fuera; sc.pNat = sc.coste + rn * sc.k;
+    // (04/12) la energía la paga también el regulador, a precio mundial: su coste por unidad sube lo mismo que el de la
+    // fábrica (cvEnergia: lo que se le ha encarecido la energía por euro vendido, del año pasado). Así el precio natural, y
+    // con él el de mercado, recoge la energía cara
+    sc.coste = costeReg(sc, C) + (fab?.cvEnergia || 0) * (pAnt ?? C.precio0); sc.k = sc.k0 * est.idx.fuera; sc.pNat = sc.coste + rn * sc.k;
     sc.Dbase = (sc.Dbase ?? 1) * (1 + C.tendencia) * Math.exp(C.sensCiclo * (xG - S.ciclo.x[1])) * (est.din ? est.din.L / est.din.LAnt : 1);
     sc.D = sc.Dbase * Math.pow(pAnt / pNatAnt, -C.elasticidad);
     sc.S = sc.tuberia.shift(); sc.Sant = sc.S;                     // la capacidad que se decidió hace dos años
@@ -214,7 +217,8 @@ export function pasoReguladores(est, tecnicas) {
   const sp = S.sectores.piezas;
   if (sp) {
     const Pz = R.piezas, pz = est.empresas.find(e => e.id === "piezas");
-    sp.coste = costeReg(sp, Pz); sp.k = sp.k0 * est.idx.fuera; sp.pNat = sp.coste + rn * sp.k;
+    // la energía, como en el cartón
+    sp.coste = costeReg(sp, Pz) + (pz?.cvEnergia || 0) * sp.p; sp.k = sp.k0 * est.idx.fuera; sp.pNat = sp.coste + rn * sp.k;
     sp.F = est.produccionFord;
     if (anio >= sp.proximoConcurso && pz && !pz.cerrada) {
       // concurso: el precio pasa a ser el del regulador; si al proveedor no le salen las cuentas a ese precio, pierde volumen

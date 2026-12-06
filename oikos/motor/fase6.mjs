@@ -8,6 +8,10 @@
 // Claves [A…]: fuentes del dosier (dosier-medio-ambiente-fable-oikos-2026-11-30.md, § Fuentes). [EST] = estimación de Fable.
 // [CÁLC] = cuenta propia con cifras de una fuente abierta.
 
+// número con distribución normal, siempre el mismo para una semilla y un año (Box-Muller con un hash fijo)
+function normalFija(semilla, anio) { const u = k => { let x = Math.sin((semilla + 1) * 12.9898 + (anio + 1) * 78.233 + k * 37.719) * 43758.5453; return Math.min(0.999999, Math.max(1e-6, x - Math.floor(x))); };
+  return Math.sqrt(-2 * Math.log(u(1))) * Math.cos(2 * Math.PI * u(2)); }
+
 export const P_AMB = {
   // --- B. Emisiones directas de las empresas: gramos de CO2e por euro de valor añadido (España, 2023, precios corrientes) [A14]
   // Son emisiones propias de cada rama (alcance 1). La electricidad que compran va aparte.
@@ -45,7 +49,17 @@ export const P_AMB = {
   // --- Stocks 2 y 3: agua de riego y arbolado
   capacidadReserva: 2,        // el sistema guarda el riego de dos años normales [EST]
   reserva0: 0.6,              // reserva de partida, como parte de la capacidad [EST]
-  tendenciaAportacion: { bajo: -0.002, medio: -0.004, alto: -0.006 },   // caída anual de las aportaciones. El Júcar: −11 % en 2010-2040, −24 % en 2040-2070 y −36 % en 2070-2100 [A20]
+  // «endogeno» (decisión de Jordi, 03/12: «hace caso al motor, que es el que marca los ritmos endógenos»): sin tendencia fija;
+  // el agua sale del embalse (stock), de lo que llueve cada año (con su variación de un año a otro, con semilla fija) y de lo
+  // que se riega (las hectáreas que se cultivan). Las tendencias del Plan Hidrológico del Júcar quedan para los guiones.
+  tendenciaAportacion: { endogeno: 0, bajo: -0.002, medio: -0.004, alto: -0.006 },
+  // variación de la aportación de un año a otro (desviación típica) [EST; VERIFICAR con la serie de aportaciones del Turia de
+  // la Confederación Hidrográfica del Júcar]. Solo en el escenario «endogeno»; con semilla fija: el mismo pueblo, la misma lluvia
+  variabilidadAportacion: 0.20, semillaAgua: 7,
+  // en el escenario «endogeno», lo que llega de media frente a lo que se pide: sistema Turia, asignación agraria del plan
+  // (439 hm³) entre la demanda agraria (471 hm³) = 0,93 (Plan Hidrológico del Júcar 2022-2027, Memoria, tablas 29 y 32;
+  // abierto por Fable el 03/12) [CÁLC]
+  aportacionMedia: 0.93,   // caída anual de las aportaciones. El Júcar: −11 % en 2010-2040, −24 % en 2040-2070 y −36 % en 2070-2100 [A20]
   umbralRestriccion: 0.4,     // por debajo de esta reserva se recorta la dotación [EST]
   sensCosecha: 0.4,           // con la mitad de agua todo el año, un 20 % menos de cosecha (clementina, Moncada, 1995-1998) [A21]
   danoArbolado: 0.5,          // por debajo de media dotación el árbol se daña: pérdida de arbolado por punto que falta [EST]
@@ -133,8 +147,11 @@ export function pasoAmbiente(amb, r, { noticias = [], acuerdos = {} } = {}) {
 
   // --- stock 2: agua. Entra la aportación del año (con su tendencia) y sale el riego
   const tendencia = 1 + P.tendenciaAportacion[amb.escenario] * amb.anio;
-  const aportacion = (n("sequia")?.aportacion ?? 1) * tendencia;
-  const demanda = 1 - 0.3 * (acuerdos.riegoEficiente || 0);       // el goteo ahorra hasta un 30 % [EST]
+  const lluvia = amb.escenario === "endogeno" ? P.aportacionMedia * Math.max(0.4, 1 + P.variabilidadAportacion * normalFija(P.semillaAgua, amb.anio)) : 1;
+  const aportacion = (n("sequia")?.aportacion ?? 1) * tendencia * lluvia;
+  // lo que se riega: menos si hay goteo y si hay menos hectáreas cultivadas (campos abandonados o recalificados, suelo.mjs)
+  const haParte = r.suelo?.huerta?.ha != null ? r.suelo.huerta.ha / P.huertaHa : 1;
+  const demanda = (1 - 0.3 * (acuerdos.riegoEficiente || 0)) * haParte;       // el goteo ahorra hasta un 30 % [EST]
   const dotacion = amb.reserva >= P.umbralRestriccion ? 1 : entre(0.3 + 0.7 * amb.reserva / P.umbralRestriccion, 0.3, 1);
   amb.reserva = entre(amb.reserva + (aportacion - demanda * dotacion) / P.capacidadReserva, 0, 1);
 

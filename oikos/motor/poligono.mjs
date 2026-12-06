@@ -15,6 +15,7 @@
 //   [E1] Hectáreas de cítricos del pueblo: las de agua.mjs (200 ha) [EST].
 //   [S1] Probabilidad de que llegue una empresa cada año: 50 % [SUPUESTO del motor; no hay dato oficial para un pueblo así].
 import { azarHogar } from "./azar.mjs";
+import { recalificar } from "./suelo.mjs";
 
 export const P_POLIGONO = {
   costeUrbanizacionM2: 59,     // € por m² de sector [A1]
@@ -40,6 +41,7 @@ export function avanzaPoligono(est, flujos) {
     const coop = est.empresas.find(e => e.id === "coop");
     if (coop && !coop.cerrada) coop.pedidos *= 1 - p.hectareas / Q.huertaHa;               // menos huerta, menos naranja
     p.fase = "obras"; p.costeUrbanizacion = coste;
+    p.recalificacion = recalificar(est, p.hectareas);   // la plusvalía del suelo: mitad a vecinos, mitad fuera (suelo.mjs)
     f.poligono = `Polígono: ${p.hectareas} ha de huerta dejan de cultivarse y empieza la urbanización (${Math.round(coste / 1000)} mil €, la pagan los dueños del suelo).`;
     return;
   }
@@ -61,7 +63,7 @@ export function avanzaPoligono(est, flujos) {
 
 function abrirEmpresa(est, p) {
   const Q = P_POLIGONO, P = est.P, b = est.empresas.find(x => x.id === Q.plantilla), r0 = Q.rampa[0], id = `poligono_${est.anio + 1}`;
-  const e = { id, nombre: `Nueva industria del polígono (abre el año ${est.anio + 1})`, sector: "industria", mercado: null, grupo: null, precio: "coste+margen", locales: 1,
+  const e = { id, nombre: "Industria nueva del polígono", sector: "industria", mercado: null, grupo: null, precio: "coste+margen", locales: 1,
     empleo: 0, empleo0: b.empleo0, temporales: 0, salario: b.salario, salIdx: est.idx.salario, cv: b.cv, cf: b.cf, capital: b.capital, ventas: b.q0, loc: b.loc,
     q0: b.q0, capacidad: b.capacidad, ventasFuera0: b.ventasFuera0 * r0, pedidos: 1, otrosClientes0: 0, ventasPuebloAnt: 0, nivelAnt: est.nivel, beneficioAnt: 0,
     margenAnt: b.margenNormal, margenNormal: b.margenNormal, aniosPerdidas: 0, cerrada: false, congeladoAnt: false, parteSMI: 0, precioRel: 1,

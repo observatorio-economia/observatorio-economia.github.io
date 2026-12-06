@@ -29,6 +29,8 @@ const GUIONES = {
     6: { noticias: [...pz(NOTICIAS_AMBIENTE, "dana-horta-sud"), ...pz(NOTICIAS_CENSO, "super-vecino"), { tipo: "smi", valor: 21000 }] },
     7: { noticias: [...pz(NOTICIAS_AMBIENTE, "co2-carburantes"), { tipo: "tecnica", empresa: "fabrica", tecnica: "B" }] },
     8: { noticias: [{ tipo: "euribor", valor: 0.01 }, { tipo: "pagoExtra", meses: 0.5 }] },
+    // 03/12: con la renta más repartida (desigualdad.mjs) hace falta más presión para que algún hogar tenga que irse
+    9: { noticias: [...pz(NOTICIAS_VIVIENDA, "turisticas-valencia"), { tipo: "llegadas", hogares: 30 }, { tipo: "euribor", valor: 0.045 }] },
   }[a] || {}),
   "con acuerdos del pleno": a => ({
     2: { acuerdos: { ayuda: { importe: 600, umbralUC: 10000 }, ibiTipo: 0.0063 } },
@@ -77,7 +79,7 @@ if (todas.every(x => x.c)) {
   prueba("C5", "Balances: la riqueza financiera de cada sector es la del año anterior más su saldo del año", m.v < TOL, `peor diferencia: ${donde(m)}`);
   m = peor(x => x.c.comprobaciones.depositosHogares);
   prueba("C6", "Depósitos de los hogares: los de este año son los del año pasado más el ahorro, menos lo pagado al comprar vivienda, más lo que traen o se llevan los vecinos que llegan o se van", m.v < TOL, `peor diferencia: ${donde(m)}`);
-  m = peor(x => (x.c.balance.hipotecas - x.c.balanceAntes.hipotecas) - (fila(x.c, "hipNuevas", "H") + fila(x.c, "hipAmort", "H")));
+  m = peor(x => (x.c.balance.hipotecas - x.c.balanceAntes.hipotecas) - (fila(x.c, "hipNuevas", "H") + fila(x.c, "hipAmort", "H") + fila(x.c, "hipEjecucion", "H")));   // 04/12: y las canceladas en las ejecuciones
   prueba("C7", "Hipotecas: la deuda de este año es la del año pasado más las hipotecas nuevas menos lo amortizado", m.v < TOL && peor(x => fila(x.c, "hipSinOperacion", "H")).v < TOL, `peor diferencia: ${donde(m)}`);
   m = peor(x => { const y = x.r.ayuntamiento, v = y.movimientos; return (y.deuda - y.deudaAnt) - (v.prestamoNuevo - v.amortizacion - v.amortExtra); });
   const m2 = peor(x => { const y = x.r.ayuntamiento; return (x.c.balance.tesoreria - x.c.balance.deudaAyto) - (x.c.balanceAntes.tesoreria - x.c.balanceAntes.deudaAyto) - y.saldo - y.gas.amortizacion; });
@@ -91,8 +93,8 @@ if (todas.every(x => x.c)) {
   m = peor(x => x.r.banco ? x.r.banco.interesesPagados - fila(x.c, "intDep", "H") : 0);
   prueba("C11", "Intereses de los depósitos: lo que paga el banco es lo que cobran los hogares", m.v < TOL, `peor diferencia: ${donde(m)}`);
   m = peor(x => x.r.exterior ? x.r.exterior.saldo - (x.c.saldos.H + x.c.saldos.E + x.c.saldos.A + x.c.saldos.B) : 0);
-  const m4 = peor(x => x.r.exterior ? x.r.exterior.saldo + (x.c.balance.central - x.c.balanceAntes.central) : 0);
-  prueba("C12", "Cuenta con el exterior: cuadra al euro. Su saldo es lo que ahorran juntos hogares, empresas, ayuntamiento y banco, y es lo que baja la deuda del banco con su central", m.v < TOL && m4.v < TOL, `peor diferencia: ${donde(m)}; con la central: ${donde(m4)}`);
+  const m4 = peor(x => x.r.exterior ? x.r.exterior.saldo + (x.c.balance.central - x.c.balanceAntes.central) - ((x.c.balance.fondos || 0) - (x.c.balanceAntes.fondos || 0)) : 0);   // desde el 03/12, el resto también debe a los hogares sus fondos
+  prueba("C12", "Cuenta con el exterior: cuadra al euro. Su saldo es lo que ahorran juntos hogares, empresas, ayuntamiento y banco, y es lo que cambian la deuda del banco con su central y los fondos de los hogares", m.v < TOL && m4.v < TOL, `peor diferencia: ${donde(m)}; con la central: ${donde(m4)}`);
   m = peor(x => fila(x.c, "ibi", "A") + fila(x.c, "tributosMun", "A") + fila(x.c, "ingresosPleno", "A") + fila(x.c, "transfAyto", "A") - x.r.ayuntamiento.ingresos);
   prueba("C13", "Ayuntamiento: todo lo que ingresa lo paga alguien (hogares, empresas, Estado y Generalitat, o gente de fuera)", m.v < TOL, `peor diferencia: ${donde(m)}`);
   // lo que se ha ejercitado en las corridas (para que las pruebas no pasen en vacío)

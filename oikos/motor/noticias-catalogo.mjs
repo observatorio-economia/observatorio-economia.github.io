@@ -83,6 +83,13 @@ export const NOTICIAS_CATALOGO = [
     ensena: "Ser más productivo no es lo mismo que ganar más. La máquina baja el coste de cada kilo, pero sube el coste fijo: solo compensa si se vende bastante más. Con 130.000 kilos al año, al horno le salía más barato seguir como estaba. Sirve para calcular el punto a partir del cual compensa mecanizar.",
     evidencia: "Las tres técnicas del horno (artesano, mecanizado y masa congelada) y sus costes son las del censo del motor (datos-empresas.mjs, «tecnicas»), con cifras [EST] del expediente de evidencia. En las empresas industriales españolas que adoptan robots, la producción sube un 20-25 % en cuatro años y la parte del trabajo en los costes baja entre 5 y 7 puntos (Koch, Manuylov y Smolka, 2021) [C8]: son empresas grandes, que venden más después de invertir.",
   },
+  {
+    id: "compra-internet", bloque: 1, titulo: "Cada vez se compra más por internet: las tiendas de la comarca venden menos y los almacenes no dan abasto",
+    piezas: [{ tipo: "demandaRama", sector: "comercio", cambio: -0.15 }, { tipo: "demandaRama", sector: "logistica", cambio: 0.25 }],
+    mueve: "Desde este año, la comarca compra un 15 % menos en las tiendas y pide un 25 % más de reparto y almacenes. La ganancia del comercio cae por debajo de la normal y la de la logística sube muy por encima: el capital sale de una rama y entra en la otra, y con él los puestos de trabajo.",
+    ensena: "Nadie reparte el trabajo. El trabajo va detrás de la inversión, y la inversión va detrás de la ganancia. Los precios y las ventas son el aviso. El trabajo cambia de rama; las personas, no siempre: los puestos nuevos de los almacenes los ocupa sobre todo quien ya estaba en paro, no quien sale de las tiendas.",
+    evidencia: "Mecanismo de la competencia real (Shaikh, 2016, cap. 7) y del reparto del trabajo social por la distribución del capital (Rubin, cap. XVIII). Magnitudes [EST] del prototipo de Fable (03/12/2026); el peso del comercio electrónico en el comercio minorista, por comprobar con el INE [VERIFICAR].",
+  },
   // ------------------------------------------------------------ globalización y comercio internacional
   {
     id: "fabrica-cliente-aleman", bloque: 3, titulo: "La fábrica de envases gana un cliente en Alemania",

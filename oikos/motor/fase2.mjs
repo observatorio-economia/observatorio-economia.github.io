@@ -15,6 +15,7 @@
 import { GRUPOS } from "./parametros.mjs";
 import { azarHogar } from "./azar.mjs";
 import { trabajoFuera } from "./dinamica.mjs";
+import { sueldoEntrada } from "./desigualdad.mjs";
 
 const suma = (xs, f) => xs.reduce((a, x) => a + f(x), 0);
 const trabaja = p => p.situacion === "asalariado" || p.situacion === "autonomo";
@@ -69,7 +70,7 @@ export function prestacionParo(est, h, p) {
 
 // ---------------------------------------------------------------- pasos 5 y 6: plan de las empresas y mercado de trabajo
 export function planEmpresas(est, noticias) {
-  const P = est.P, flujos = { despidosVecinos: 0, despidosFuera: 0, contratadosVecinos: 0, contratadosFuera: 0, recolocados: 0, perdidosSMI: 0, suspendidos: 0, cierres: [] };
+  const P = est.P, flujos = { despidosVecinos: 0, despidosFuera: 0, contratadosVecinos: 0, contratadosFuera: 0, recolocados: 0, perdidosSMI: 0, afectadosSMI: 0, suspendidos: 0, cierres: [] };
   const anio = est.anio;
   for (const n of noticias.filter(n => n.tipo === "cierre")) {
     const e = est.empresas.find(x => x.id === n.empresa);
@@ -100,6 +101,7 @@ export function planEmpresas(est, noticias) {
         const e0 = p.empresa && est.empresas.find(x => x.id === p.empresa);
         const sinSuelo = p.ingresoBase * (e0 ? e0.salIdx : est.idx.salario);
         if (p.situacion !== "asalariado" || p.ingresoBase < P.smi * 0.95 || sinSuelo >= est.idx.smi) return;
+        flujos.afectadosSMI++;
         if (unoEntreCero(h.id, i, anio, 11) < prob) {
           const e = p.empresa && est.empresas.find(x => x.id === p.empresa);
           if (e) { e.empleo -= 1; if (esTemporal(p)) e.temporales -= 1; }
@@ -132,7 +134,8 @@ export function planEmpresas(est, noticias) {
       // al cambiar de técnica (o en el modo «competencia perfecta»), el ajuste es de una vez; si no, un tercio del hueco al año
       const fueraI = e.reorganiza || P.modo === "perfecta" ? resto : Math.round(resto * P.ajusteIndefinidos);
       let suspender = 0;
-      if (P.erte && !e.cierreAnunciado) suspender = Math.round((fueraT + fueraI) * P.erteParte);
+      const erteHoy = est.erteNoticia && est.erteNoticia.anio === est.anio;   // pieza «erte» (Fable, 05/12)
+      if ((P.erte || erteHoy) && !e.cierreAnunciado) suspender = Math.round((fueraT + fueraI) * (erteHoy ? est.erteNoticia.parte : P.erteParte));
       despedir(est, e, fueraT, fueraI, suspender, flujos);
     } else if (hueco < 0) {
       contratar(est, e, -hueco, flujos);
@@ -142,6 +145,9 @@ export function planEmpresas(est, noticias) {
   // 6c. Cierres: tres años seguidos de pérdidas (las empresas con varios locales cierran un local: ver entradaSalida;
   // la farmacia no cierra; supermercado, gasolinera y banco solo cierran por noticia)
   for (const e of est.empresas) {
+    // póliza agotada (decisión de Jordi, 04/12): el banco no la renueva y la empresa cierra (salvo las que solo cierran por noticia
+    // y la cooperativa, que tiene su propia regla: Jordi, 30/11)
+    if (!e.cerrada && e.sinCredito && !P.noCierranSolas.includes(e.id) && !(P.cierreCooperativa && P.cierreCooperativa.empresas.includes(e.id))) { cerrarLocal(est, e, flujos, P.clientesQueSeVan); flujos.cierresPoliza = [...(flujos.cierresPoliza || []), e.nombre]; continue; }
     // censo de 48: un local que lleva abierto cinco años o menos cierra con dos años de pérdidas en lugar de tres
     const limite = (e.antiguedad ?? 99) + est.anio - 1 <= P.localNuevoHasta ? P.aniosHastaCierreNuevo : P.aniosHastaCierre;
     // capa de capitales reguladores: la industria grande cierra tras varios años de pérdidas grandes (reguladores.mjs)
@@ -177,8 +183,8 @@ function cerrarLocal(est, e, flujos, clientesFuera) {
   e.cerrada = true; e.anioCierre = est.anio; e.empleo = 0; e.temporales = 0; flujos.cierres.push(e.nombre);
 }
 export function aParo(p, anio) {
-  p.paro = { desde: anio, salario: p.ingreso, empresa: p.empresa || null, sector: p.sector || null };
-  p.situacion = "parado"; delete p.empresa; delete p.lugar; delete p.contrato;
+  p.paro = { desde: anio, salario: p.ingreso, empresa: p.empresa || null, sector: p.sector || null, ...(p.sumergido ? { sinPrestacion: true } : {}) };   // sin contrato no hay paro (sumergida.mjs)
+  delete p.sumergido; p.situacion = "parado"; delete p.empresa; delete p.lugar; delete p.contrato;
 }
 function despedir(est, e, nTemp, nIndef, suspender, flujos, cierre = false) {
   const lista = trabajadores(est, e.id);
@@ -212,7 +218,7 @@ function contratar(est, e, n, flujos) {
   for (const x of candidatos) {
     if (hechos >= deVecinos) break;
     if (x.p.edad >= 55 && x.p.paro?.sector !== e.sector) continue;
-    const salario = e.salario * e.salIdx;
+    const salario = sueldoEntrada(est, x.p, e.salario * e.salIdx);   // su sitio en la escala de sueldos (desigualdad.mjs)
     Object.assign(x.p, { situacion: "asalariado", lugar: "pueblo", empresa: e.id, sector: e.sector, contrato: "temporal", ingresoBase: salario / e.salIdx, ingreso: salario });
     delete x.p.paro; hechos++;
   }
@@ -238,7 +244,12 @@ export function cuentasEmpresas(est, localNeto) {
     const ventasPueblo = otros + deHogares + (e.id === "constr" ? est.obraEmpresas || 0 : 0);
     // capitales reguladores: la cantidad (qIdx) y el precio (pIdx) los da su rama; si no, el precio sigue a los de fuera
     const volFuera = e.ventasFuera0 * est.idx.fuera * e.pedidos * (e.qIdx ?? 1) * (e.precioFuera ?? 1);
-    const ventasFuera = e.ventasFuera0 * (e.pIdx ?? est.idx.fuera) * e.pedidos * (e.qIdx ?? 1) * (e.precioFuera ?? 1) * pp;
+    // (04/12) la energía cara también la pagan los competidores de fuera (es un precio mundial): lo que vende fuera sube de
+    // precio el 75 % (trasladoCostes) de lo que se le ha encarecido la energía por euro vendido. Sin esto, quien vende fuera
+    // (la fábrica de envases) se comía toda la subida
+    // las que tienen capital regulador (fábrica y proveedor de la Ford) ya lo cobran en su precio de rama (reguladores.mjs)
+    const precioEnergia = e.qIdx != null ? 1 : 1 + (P.trasladoCostes ?? 0) * (e.cvEnergia || 0);
+    const ventasFuera = e.ventasFuera0 * (e.pIdx ?? est.idx.fuera) * e.pedidos * (e.qIdx ?? 1) * (e.precioFuera ?? 1) * pp * precioEnergia;
     const volumenPueblo = ventasPueblo - otros * (1 - 1 / pp);                // a los precios de siempre
     const ventas = ventasPueblo + ventasFuera;
     // si el salario mínimo sube más que el convenio, sube el coste de la parte de la plantilla que lo cobra
@@ -248,7 +259,11 @@ export function cuentasEmpresas(est, localNeto) {
     const dueno = (e.pagoDueno || 0) * est.idx.salario;                                      // el sueldo de su dueño vecino
     const beneficio = ventas - compras - personal - fijos - dueno;
     const capacidadUsada = ((volumenPueblo + volFuera) / (est.nivel)) / e.capacidad;
-    return { id: e.id, nombre: e.nombre, mercado: e.mercado, locales: e.locales, empleo: e.empleo, temporales: e.temporales, salario, ventas, ventasPueblo, ventasFuera, deHogares, compras, personal, fijos, dueno, beneficio, volumenPueblo,
+    // reposición (03/12): la parte de los costes fijos que es renovar máquinas, naves y locales (consumo de capital fijo). No
+    // cambia el beneficio ni ningún euro; en las cuentas pasa de «costes fijos» a «inversión de las empresas», y el valor añadido
+    // se mide en bruto, como en la contabilidad nacional. P.reposicion.tasa del capital, sin pasar del 90 % de los costes fijos
+    const reposicion = P.reposicion && P.reposicion.activa ? Math.min(0.9 * fijos, P.reposicion.tasa * (e.capital || 0) * est.nivel) : 0;
+    return { id: e.id, nombre: e.nombre, mercado: e.mercado, locales: e.locales, empleo: e.empleo, temporales: e.temporales, salario, ventas, ventasPueblo, ventasFuera, deHogares, compras, personal, fijos, reposicion, dueno, beneficio, volumenPueblo,
       margen: beneficio / ventas, va: ventas - compras, capital: e.capital, precioRel: e.precioRel, tecnica: e.tecnica || "A",
       cuotaHogares: Object.values(est.cuotaGrupo[e.id] || {})[0] ?? null, rentabilidad: beneficio / (e.capital * est.nivel), capacidadUsada, congelado: e.congeladoAnt };
   });
@@ -268,14 +283,19 @@ export function cerrarEmpresas(est, emp) {
     // cooperativas (decisión de Jordi, 30/11): solo cuenta una crisis grave, con pérdidas de más del 5 % de lo que vende
     if (e.regulado && P.reguladores && P.reguladores.activo) e.aniosCrisis = x.ventas > 0 && x.beneficio / x.ventas < -P.reguladores.cierreIndustria.perdida ? (e.aniosCrisis || 0) + 1 : 0;
     else if (P.cierreCooperativa && P.cierreCooperativa.empresas.includes(e.id)) e.aniosCrisis = x.ventas > 0 && x.beneficio / x.ventas < -P.cierreCooperativa.perdida ? (e.aniosCrisis || 0) + 1 : 0;
-    if (x.beneficio > 0 && x.capacidadUsada > P.ampliarSi && (!e.regulado || e.ampliaSola)) {   // en la rama del cartón invierte la capa de reguladores             // amplía la nave
+    // crédito para invertir (pieza 2): rentabilidad esperada (media de los últimos años) frente al coste del préstamo
+    e.rentHist = [...(e.rentHist || []), x.rentabilidad ?? 0].slice(-(P.banco?.creditoInversion?.aniosRentabilidad ?? 3));
+    const CI = P.banco?.creditoInversion, rentEsperada = e.rentHist.reduce((a, b) => a + b, 0) / e.rentHist.length;
+    const compensa = !CI || !CI.activo || rentEsperada > (est.euribor ?? 0) + (P.banco.diferencialEmpresas ?? 0.02);
+    const hayCredito = !CI || !CI.activo || (CI.financiable[String(est.banco ? est.banco.facilidad : 0)] ?? 0.7) > 0 || (e.caja ?? 0) > P.costeAmpliacion * e.capacidad * P.ampliacion * est.nivel;
+    if (x.beneficio > 0 && x.capacidadUsada > P.ampliarSi && (!e.regulado || e.ampliaSola) && compensa && hayCredito) {   // en la rama del cartón invierte la capa de reguladores             // amplía la nave
       const nueva = e.capacidad * P.ampliacion;
       obra += P.costeAmpliacion * nueva * est.nivel;
       e.inversionAnio = (e.inversionAnio || 0) + P.costeAmpliacion * nueva * est.nivel;   // contabilidad: lo que tiene que pagar
       e.capacidad += nueva; e.capital += P.costeAmpliacion * nueva;
     }
   }
-  est.obraEmpresas = obra * P.parteObraLocal;   // la obra la hace en parte la constructora del pueblo el año que viene
+  est.obraEmpresas = obra * P.parteObraLocal + (est.reformasHogares || 0);   // la obra la hace en parte la constructora del pueblo el año que viene (y las reformas de los hogares, motor.mjs)
 }
 // salarios de cada empresa: convenio, o congelación si el año pasado perdió dinero (como mucho un año seguido)
 export function salariosEmpresas(est, convenio) {
@@ -295,6 +315,8 @@ export const smiExtraDe = (est, e) => e.parteSMI ? Math.max(0, est.idx.smi / (es
 // para su margen normal: persistencia de 0,7, expediente, ficha 20). Devuelve una subida por grupo.
 export function presionPrecios(est, gruposEmp) {
   const P = est.P, out = {};
+  // subida del coste de la energía de cada empresa desde la última vez (se mide una vez, aunque venda en varios grupos)
+  const dEn = {}; for (const e of est.empresas) { dEn[e.id] = (e.cvEnergia || 0) - (e.cvEnergiaAnt || 0); e.cvEnergiaAnt = e.cvEnergia || 0; }
   for (const [g, ids] of Object.entries(gruposEmp)) {
     let s = 0, w = 0;
     const todos = [...new Set([...ids, ...est.empresas.filter(x => est.cuotaGrupo[x.id]?.[g] != null).map(x => x.id)])];   // y los locales nuevos
@@ -308,7 +330,8 @@ export function presionPrecios(est, gruposEmp) {
       // el margen a su nivel normal en los dos sentidos: el beneficio extraordinario desaparece en unos tres años
       const dif = (e.margenNormal ?? 0) - (e.margenAnt ?? e.margenNormal ?? 0);
       const hueco = P.modo === "perfecta" ? dif : Math.max(0, dif);
-      s += c * (P.trasladoCostes * parteSal * dSmi + P.recuperacionMargen * hueco); w += c;
+      // la energía que se encarece (recursos.mjs; decisión de Jordi, 04/12): pasa a precios el 75 % (trasladoCostes)
+      s += c * (P.trasladoCostes * parteSal * dSmi + P.trasladoCostes * (dEn[id] || 0) + P.recuperacionMargen * hueco); w += c;
       e.smiExtraAnt = smiExtraDe(est, e);
     }
     out[g] = w ? s / w : 0;
@@ -413,7 +436,10 @@ export function entradaLocales(est, emp, flujos) {
     if (m.aniosBuenos < 2) continue;
     m.aniosBuenos = 0;
     const r0 = P.rampaLocalNuevo[0], g = t.grupo, id = `${m.id}_nuevo_${est.anio + 1}`;
-    const e = { id, nombre: `${t.nombre} (abre el año ${est.anio + 1})`, sector: t.sector, mercado: m.id, grupo: g, precio: "sigue-reguladora", locales: 1,
+    // el nombre: el tipo de local y una calle del pueblo (auditoría de jugabilidad, P13, 04/12), siempre la misma para el mismo año
+    const CALLES = ["de la calle Nova", "de la plaza Major", "de la calle de la Sèquia", "de la avenida de la Estació", "de la calle del Forn", "de la calle de Sant Josep", "del camino de la Horta"];
+    const tipo = t.nombre.replace(/ nuev[oa]$/, ""), calle = CALLES[(est.anio + m.id.length) % CALLES.length];
+    const e = { id, nombre: `${tipo} ${calle}`, anioApertura: est.anio + 1, sector: t.sector, mercado: m.id, grupo: g, precio: "sigue-reguladora", locales: 1,
       empleo: 0, empleo0: t.empleo, temporales: 0, salario: t.salario, salIdx: est.idx.salario, cv: t.cv, cf: t.cf, capital: t.capital, ventas: t.ventas, loc: 1,
       q0: t.ventas, capacidad: t.ventas / t.capacidad, ventasFuera0: t.ventasFuera * r0, pedidos: 1, otrosClientes0: t.otrosClientes * r0,
       ventasPuebloAnt: (t.ventas - t.ventasFuera) * r0 * est.nivel, nivelAnt: est.nivel, beneficioAnt: 0, margenAnt: t.margenNormal, margenNormal: t.margenNormal,
