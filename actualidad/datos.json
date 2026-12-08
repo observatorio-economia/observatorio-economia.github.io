@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-08T09:33:16.397807+00:00",
+ "generado": "2026-12-08T17:46:43.729287+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -7,6 +7,11 @@
    "nombre": "Expansión",
    "salmon": true,
    "items": [
+    {
+     "titulo": "La inversión extranjera mundial se hunde un 79% desde 2015",
+     "enlace": "https://www.expansion.com/economia/2026/12/08/inversion-extranjera-mundial-hunde-79-2015.html",
+     "fecha": "2026-12-08T13:50:06+00:00"
+    },
     {
      "titulo": "El Supremo decidirá si quienes pagaron la tasa de basuras en Madrid y no recurrieron, pueden pedir la devolución",
      "enlace": "https://www.expansion.com/economia/2026/12/08/supremo-decidira-quienes-pagaron-tasa-basuras-madrid-recurrieron-pedir-devolucion.html",
@@ -26,19 +31,29 @@
      "titulo": "Los 93 requerimientos del PP al Gobierno en funciones antes del traspaso de poderes",
      "enlace": "https://www.expansion.com/economia/2026/12/07/93-requerimientos-pp-gobierno-funciones-traspaso-poderes.html",
      "fecha": "2026-12-07T20:20:22+00:00"
-    },
-    {
-     "titulo": "Trump asegura que retirará tropas de Europa, la OTAN, Ucrania y Asia si hay cierre de Gobierno",
-     "enlace": "https://www.expansion.com/economia/2026/12/07/trump-asegura-retirara-tropas-europa-otan-ucrania-asia-hay-cierre-gobierno.html",
-     "fecha": "2026-12-07T18:59:41+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:08.469082+00:00"
+   "leido": "2026-12-08T17:46:38.936181+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
+    {
+     "titulo": "Renfe, Ouigo e Iryo retrasan la venta de billetes entre Andalucía y Madrid",
+     "enlace": "https://elpais.com/economia/2026-12-08/renfe-ouigo-e-iryo-retrasan-la-venta-de-billetes-entre-andalucia-y-madrid.html",
+     "fecha": "2026-12-08T17:34:40+00:00"
+    },
+    {
+     "titulo": "Macron confirma la construcción de ocho reactores nucleares para garantizar la soberanía energética de Francia",
+     "enlace": "https://elpais.com/economia/2026-12-08/macron-confirma-la-construccion-de-ocho-reactores-nucleares-para-garantizar-la-soberania-energetica-de-francia.html",
+     "fecha": "2026-12-08T14:54:36+00:00"
+    },
+    {
+     "titulo": "Bruselas impone reglas más estrictas a los servicios en nube de Microsoft y Amazon",
+     "enlace": "https://elpais.com/economia/2026-12-08/bruselas-impone-reglas-mas-estrictas-a-los-servicios-en-nube-de-microsoft-y-amazon.html",
+     "fecha": "2026-12-08T12:19:20+00:00"
+    },
     {
      "titulo": "Cos supera con holgura su primer examen en la Eurocámara: “¿He sobrevivido?”",
      "enlace": "https://elpais.com/economia/2026-12-08/cos-supera-con-holgura-su-primer-examen-en-la-eurocamara-he-sobrevivido.html",
@@ -48,29 +63,29 @@
      "titulo": "Hacienda exige a los no residentes acreditar sus impuestos en el extranjero para poder reducirse en España el de patrimonio",
      "enlace": "https://elpais.com/economia/2026-12-08/hacienda-exige-a-los-no-residentes-acreditar-sus-impuestos-en-el-extranjero-para-poder-reducirse-en-espana-el-de-patrimonio.html",
      "fecha": "2026-12-08T04:30:01+00:00"
-    },
-    {
-     "titulo": "La justicia da la razón a una huérfana que perdió la pensión por haber cobrado el plan de jubilación de su madre fallecida",
-     "enlace": "https://elpais.com/economia/2026-12-08/la-justicia-da-la-razon-a-una-huerfana-que-perdio-la-pension-por-haber-cobrado-el-plan-de-jubilacion-de-su-madre-fallecida.html",
-     "fecha": "2026-12-08T04:30:01+00:00"
-    },
-    {
-     "titulo": "Armando Albarrán, responsable en España del bufete Gibson, Dunn & Crutcher: “El salario medio en España es bajo comparado con la UE, hay que subirlo”",
-     "enlace": "https://elpais.com/economia/negocios/2026-12-08/armando-albarran-responsable-en-espana-del-bufete-gibson-dunn-crutcher-el-salario-medio-en-espana-es-bajo-comparado-con-la-ue-hay-que-subirlo.html",
-     "fecha": "2026-12-08T04:30:00+00:00"
-    },
-    {
-     "titulo": "Los vecinos del edificio donde tengo una plaza de garaje me exigen más derramas y cuotas por no tener piso. ¿Es legal?",
-     "enlace": "https://elpais.com/economia/vivienda/consultorio/2026-12-08/los-vecinos-del-edificio-donde-tengo-una-plaza-de-garaje-me-exigen-mas-derramas-y-cuotas-por-no-tener-piso-es-legal.html",
-     "fecha": "2026-12-08T04:30:00+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:09.282265+00:00"
+   "leido": "2026-12-08T17:46:39.886072+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
+    {
+     "titulo": "Francia dispara su apuesta energética: construirá ocho nuevos reactores y elevará a 14 su programa nuclear",
+     "enlace": "https://www.elespanol.com/invertia/empresas/energia/20261208/francia-dispara-apuesta-nuclear-construira-nuevos-reactores-elevara-plan/1003744486939_0.html",
+     "fecha": "2026-12-08T13:24:17+00:00"
+    },
+    {
+     "titulo": "La Fed subirá los tipos 25 puntos básicos por segunda vez en el año para cerrar 2026",
+     "enlace": "https://www.elespanol.com/invertia/economia/bancos-centrales/20261208/fed-subira-tipos-puntos-basicos-segunda-vez-ano-cerrar/1003744486818_0.html",
+     "fecha": "2026-12-08T10:21:43+00:00"
+    },
+    {
+     "titulo": "Indra busca la subida libre al superar los 66 euros y exige una gestión eficiente del riesgo",
+     "enlace": "https://www.elespanol.com/invertia/mercados/20261208/indra-busca-subida-libre-superar-euros-exige-gestion-eficiente-riesgo/1003744486773_0.html",
+     "fecha": "2026-12-08T09:07:05+00:00"
+    },
     {
      "titulo": "Las patronales del transporte recurren de nuevo la licitación de la nueva empresa de autobuses de Renfe",
      "enlace": "https://www.elespanol.com/invertia/observatorios/movilidad/20261208/patronales-transporte-recurren-nuevo-licitacion-nueva-empresa-autobuses-renfe/1003744486786_0.html",
@@ -80,24 +95,9 @@
      "titulo": "El Ibex 35 alcanza los 19.600 puntos con la vista puesta en el relevo del BCE",
      "enlace": "https://www.elespanol.com/invertia/mercados/20261208/ibex-alcanza-puntos-vista-puesta-relevo-bce/1003744486727_0.html",
      "fecha": "2026-12-08T08:23:28+00:00"
-    },
-    {
-     "titulo": "La cartera de acciones de Eduardo Bolinches para la sesión de hoy",
-     "enlace": "https://www.elespanol.com/invertia/mercados/cartera-acciones-eduardo-bolinches-sesion-hoy/1003744486745_0.html",
-     "fecha": "2026-12-08T08:04:15+00:00"
-    },
-    {
-     "titulo": "Los niveles clave para invertir en el Ibex 35 según el análisis técnico de Eduardo Bolinches",
-     "enlace": "https://www.elespanol.com/invertia/empresas/niveles-clave-invertir-ibex-analisis-tecnico-eduardo-bolinches/1003744486735_0.html",
-     "fecha": "2026-12-08T07:48:16+00:00"
-    },
-    {
-     "titulo": "Dónde invertir en bolsa hoy: valores para aprovechar una reconquista de los 20.000 puntos",
-     "enlace": "https://www.elespanol.com/invertia/mercados/20261208/invertir-bolsa-hoy-valores-aprovechar-reconquista-puntos/1003744486730_0.html",
-     "fecha": "2026-12-08T07:26:02+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:10.156270+00:00"
+   "leido": "2026-12-08T17:46:40.394705+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,12 +114,17 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:11.730851+00:00"
+   "leido": "2026-12-08T17:46:40.847338+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Bruselas impone reglas más estrictas a los servicios en nube de Microsoft y Amazon",
+     "enlace": "https://elpais.com/economia/2026-12-08/bruselas-impone-reglas-mas-estrictas-a-los-servicios-en-nube-de-microsoft-y-amazon.html",
+     "fecha": "2026-12-08T12:19:20+00:00"
+    },
     {
      "titulo": "Trade Republic lanza una cuenta conjunta que paga el 2,53% TAE sin límite de saldo",
      "enlace": "https://cincodias.elpais.com/mercados-financieros/2026-12-08/trade-republic-lanza-una-cuenta-conjunta-que-paga-el-253-tae-sin-limite-de-saldo.html",
@@ -139,14 +144,9 @@
      "titulo": "Hacienda exige a los no residentes acreditar sus impuestos en el extranjero para poder reducirse en España el de patrimonio",
      "enlace": "https://elpais.com/economia/2026-12-08/hacienda-exige-a-los-no-residentes-acreditar-sus-impuestos-en-el-extranjero-para-poder-reducirse-en-espana-el-de-patrimonio.html",
      "fecha": "2026-12-08T04:30:01+00:00"
-    },
-    {
-     "titulo": "La Reserva Federal se dispone a subir los tipos mientras Trump vuelve a la carga para que los baje",
-     "enlace": "https://elpais.com/economia/2026-12-08/la-reserva-federal-se-dispone-a-subir-los-tipos-mientras-trump-vuelve-a-la-carga-para-que-los-baje.html",
-     "fecha": "2026-12-08T04:30:01+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:12.405199+00:00"
+   "leido": "2026-12-08T17:46:41.012364+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -178,12 +178,22 @@
      "fecha": "2026-12-06T21:35:28+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:13.762299+00:00"
+   "leido": "2026-12-08T17:46:41.681501+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Crece el escándalo Nvidia: un ejecutivo de Megaspeed, acusado en EEUU de conspirar con otros empresarios para desviar tecnología a China",
+     "enlace": "https://www.elmundo.es/economia/2026/12/08/6b183dbcfdddff481c8b4579.html",
+     "fecha": "2026-12-08T17:27:05+00:00"
+    },
+    {
+     "titulo": "Francia deja atrás décadas de política energética y avanza la construcción de ocho reactores nucleares para garantizar su soberanía",
+     "enlace": "https://www.elmundo.es/economia/2026/12/08/6b182d71fdddff1e488b459f.html",
+     "fecha": "2026-12-08T16:25:11+00:00"
+    },
     {
      "titulo": "Las dos vías de entrada laboral de inmigrantes que quiere cerrar Vox aportan casi 900.000 cotizantes a la Seguridad Social",
      "enlace": "https://www.elmundo.es/economia/2026/12/08/6b12ac1ee4d4d8e4358b4582.html",
@@ -198,28 +208,28 @@
      "titulo": "La importancia de 'calmar a las masas' para atraer capital: \"Necesitamos tener elecciones pacíficas en Europa\"",
      "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/08/6b12d15321efa0997b8b458f.html",
      "fecha": "2026-12-07T23:08:38+00:00"
-    },
-    {
-     "titulo": "Los partidarios del bitcoin se apresuran a reforzar sus defensas ante el temor a un ataque impulsado por inteligencia artificial",
-     "enlace": "https://www.elmundo.es/economia/2026/12/07/6b16b2a9fdddff1e488b457c.html",
-     "fecha": "2026-12-07T21:30:45+00:00"
-    },
-    {
-     "titulo": "Así será la gestión de Hernández de Cos al frente del BCE: actuará \"con contundencia\" ante la inflación y ve \"crítico\" que los países rebajen su deuda pública",
-     "enlace": "https://www.elmundo.es/economia/2026/12/07/6b16c4a221efa01c1d8b4590.html",
-     "fecha": "2026-12-07T15:45:51+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:14.350701+00:00"
+   "leido": "2026-12-08T17:46:42.366275+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "El reto de las pensiones: garantizar 10,6 millones de nóminas con un déficit superior a 60.000 millones anuales",
+     "titulo": "El Estado inyecta 45.616 millones extra a la Seguridad Social para pagar pensiones",
+     "enlace": "https://www.abc.es/economia/estado-inyecta-45616-millones-extra-seguridad-social-20261201110927-nt.html",
+     "fecha": "2026-12-08T12:28:51+00:00"
+    },
+    {
+     "titulo": "La ley Escrivá obliga a una revalorización récord de las pensiones mínimas",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/nuevo-umbral-pobreza-obliga-estirar-pensiones-minimas-20261208012301-nt.html",
+     "fecha": "2026-12-08T12:24:09+00:00"
+    },
+    {
+     "titulo": "El reto de las pensiones: garantizar 10,6 millones de nóminas con un déficit de 60.000 millones anuales",
      "enlace": "https://www.abc.es/economia/reto-pensiones-garantizar-millones-nominas-deficit-superior-20261208213955-nt.html",
-     "fecha": "2026-12-08T07:47:36+00:00"
+     "fecha": "2026-12-08T12:23:43+00:00"
     },
     {
      "titulo": "El fin de los topes al alquiler anticipa un vuelco en el mercado inmobiliario catalán",
@@ -230,24 +240,24 @@
      "titulo": "¿Desalojo o restauración institucional?",
      "enlace": "https://www.abc.es/economia/desalojo-restauracion-institucional-20261208013429-nt.html",
      "fecha": "2026-12-08T00:34:30+00:00"
-    },
-    {
-     "titulo": "Adiós al 'salario a convenir': las empresas ya están obligadas a decirte el sueldo antes de la entrevista",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/adios-salario-convenir-empresas-obligadas-decirte-sueldo-20261208012316-nt.html",
-     "fecha": "2026-12-08T00:23:16+00:00"
-    },
-    {
-     "titulo": "La ley Escrivá obliga a una revalorización récord de las pensiones mínimas",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/nuevo-umbral-pobreza-obliga-estirar-pensiones-minimas-20261208012301-nt.html",
-     "fecha": "2026-12-08T00:23:01+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:15.434955+00:00"
+   "leido": "2026-12-08T17:46:43.032610+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Cine | Guitarricadelafuente, sobre sus nominaciones en los Globos de Oro: \"Solo hay una primera vez\"",
+     "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/guitarricadelafuente-sobre-sus-nominaciones-en-los-globos-de-oro-solo-hay-una-primera-vez",
+     "fecha": "2026-12-08T17:23:52+00:00"
+    },
+    {
+     "titulo": "València | València impulsa un inventario para identificar y salvar los rótulos comerciales que cuentan su historia",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/valencia/valencia-impulsa-un-inventario-para-identificar-y-salvar-los-rotulos-comerciales-que-cuentan-su-historia",
+     "fecha": "2026-12-08T14:15:17+00:00"
+    },
     {
      "titulo": "Cine | De Agnès Varda a David Lynch: un libro de firmas para contar la historia de La Filmoteca de València",
      "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/de-agnes-varda-a-david-lynch-un-libro-de-firmas-para-contar-la-historia-de-la-filmoteca-de-valencia",
@@ -262,19 +272,9 @@
      "titulo": "Opinión | ¿Pueden volar juntas las aves de distinto plumaje?",
      "enlace": "https://valenciaplaza.com/valenciaplaza/opinion/pueden-volar-juntas-las-aves-de-distinto-plumaje",
      "fecha": "2026-12-08T05:00:06+00:00"
-    },
-    {
-     "titulo": "Opinión | La España que deja Pedro Sánchez",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/opinion/la-espana-que-deja-pedro-sanchez",
-     "fecha": "2026-12-08T05:00:06+00:00"
-    },
-    {
-     "titulo": "Comunitat Valenciana | El relevo en Moncloa​​​​​​​ deja a una veintena de altos cargos valencianos sin su puesto en el Gobierno",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/el-relevo-en-moncloa-deja-a-una-veintena-de-altos-cargos-valencianos-sin-su-puesto-en-el-gobierno",
-     "fecha": "2026-12-08T05:00:06+00:00"
     }
    ],
-   "leido": "2026-12-08T09:33:16.397752+00:00"
+   "leido": "2026-12-08T17:46:43.729262+00:00"
   }
  ]
 }
