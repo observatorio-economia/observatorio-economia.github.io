@@ -254,7 +254,7 @@ export function cuentasEmpresas(est, localNeto) {
     const ventas = ventasPueblo + ventasFuera;
     // si el salario mínimo sube más que el convenio, sube el coste de la parte de la plantilla que lo cobra
     const smiExtra = smiExtraDe(est, e);
-    const salario = e.salario * e.salIdx * (1 + smiExtra);
+    const salario = e.salario * e.salIdx * (1 + smiExtra) * (e.sector !== "publico" ? (est.idx.horas ?? 1) : 1);   // horas recortadas en la deflación (07/12)
     const compras = e.cv * (volumenPueblo + volFuera / (e.precioFuera ?? 1)), personal = (e.empleo - (e.erte && e.erte.anio === est.anio ? e.erte.n : 0)) * salario * (1 + P.cotEmp), fijos = e.cf * est.nivel;
     const dueno = (e.pagoDueno || 0) * est.idx.salario;                                      // el sueldo de su dueño vecino
     const beneficio = ventas - compras - personal - fijos - dueno;
@@ -286,7 +286,7 @@ export function cerrarEmpresas(est, emp) {
     // crédito para invertir (pieza 2): rentabilidad esperada (media de los últimos años) frente al coste del préstamo
     e.rentHist = [...(e.rentHist || []), x.rentabilidad ?? 0].slice(-(P.banco?.creditoInversion?.aniosRentabilidad ?? 3));
     const CI = P.banco?.creditoInversion, rentEsperada = e.rentHist.reduce((a, b) => a + b, 0) / e.rentHist.length;
-    const compensa = !CI || !CI.activo || rentEsperada > (est.euribor ?? 0) + (P.banco.diferencialEmpresas ?? 0.02);
+    const compensa = !CI || !CI.activo || rentEsperada > (est.euribor ?? 0) + (P.banco.diferencialEmpresas ?? 0.02) + ((est.primaPrestamos && est.primaPrestamos.empresas) || 0);   // (08/12) más la prima
     const hayCredito = !CI || !CI.activo || (CI.financiable[String(est.banco ? est.banco.facilidad : 0)] ?? 0.7) > 0 || (e.caja ?? 0) > P.costeAmpliacion * e.capacidad * P.ampliacion * est.nivel;
     if (x.beneficio > 0 && x.capacidadUsada > P.ampliarSi && (!e.regulado || e.ampliaSola) && compensa && hayCredito) {   // en la rama del cartón invierte la capa de reguladores             // amplía la nave
       const nueva = e.capacidad * P.ampliacion;
@@ -329,7 +329,9 @@ export function presionPrecios(est, gruposEmp) {
       // margen que falta (modo base: solo se recupera hacia arriba). En «competencia perfecta» la entrada y la salida llevan
       // el margen a su nivel normal en los dos sentidos: el beneficio extraordinario desaparece en unos tres años
       const dif = (e.margenNormal ?? 0) - (e.margenAnt ?? e.margenNormal ?? 0);
-      const hueco = P.modo === "perfecta" ? dif : Math.max(0, dif);
+      // (07/12) con la demanda floja (brecha de la comarca por debajo del umbral), no se recupera margen subiendo precios
+      const floja = est.din && P.din && P.din.precios && P.din.precios.activa && (est.din.x || 0) < (P.din.precios.sinRecuperarSi ?? -0.01);
+      const hueco = P.modo === "perfecta" ? dif : floja ? 0 : Math.max(0, dif);
       // la energía que se encarece (recursos.mjs; decisión de Jordi, 04/12): pasa a precios el 75 % (trasladoCostes)
       s += c * (P.trasladoCostes * parteSal * dSmi + P.trasladoCostes * (dEn[id] || 0) + P.recuperacionMargen * hueco); w += c;
       e.smiExtraAnt = smiExtraDe(est, e);

@@ -89,11 +89,13 @@ export const P_REG = {
 // El proveedor de piezas de la Ford: empresa nueva del polígono (Jordi, 02/12). Cifras [EST] ajustadas a la media del
 // sector de componentes (SERNAUTO, datos del sector 2025: 40.949 M€ de facturación y 203.658 empleos directos, unos
 // 201.000 € por persona; un 4 % de la facturación va a inversión en capacidad).
+// Uso de la capacidad de partida: 0,78 desde el 07/12 (antes 0,82, el máximo histórico de España). Media de la industria española,
+// 77,8 % (de 67,8 a 82,4; Eurostat, ei_bsin_q_r2; barrido de evidencia, P6). En una recesión fuerte el uso baja al 66-68 %, no menos.
 export const PIEZAS = {
   id: "piezas", nombre: "Piezas de motor del polígono (proveedor de la Ford)", sector: "industria",
   empleo: 180, salario: 34000, ventas: 36000000, loc: 0, cv: 0.64, cf: 3400000, mercado: "piezas", grupo: null,
   cuotaHogares: 0, ventasHogares: 0, ventasOtrosPueblo: 0, ventasFuera: 36000000, temporales: 18, fijosDiscontinuos: 0,
-  vecinos: 55, capacidad: 0.82, capital: 24000000, localPropio: true, locales: 1, margenNormal: 0.041,
+  vecinos: 55, capacidad: 0.78, capital: 24000000, localPropio: true, locales: 1, margenNormal: 0.041,
   precio: "cliente", precioNota: "Lo pone su único cliente, la Ford: contrato con rebaja anual y concurso cada cinco años.",
   estructura: "un cliente que compra a muchos proveedores", calle: "Av. del Polígon", antiguedad: 22, parteSMI: 0, nota: "[EST]",
 };
@@ -280,7 +282,7 @@ export function pasoReguladores(est, tecnicas) {
     const mejor = posibles.reduce((a, b) => (b.coste < a.coste ? b : a));
     e.mejorAnios = mejor.id !== e.tecnica && mejor.coste < actual.coste * (1 - R.tecnica.umbral) ? (e.mejorTec === mejor.id ? e.mejorAnios + 1 : 1) : 0;
     e.mejorTec = mejor.id;
-    registro.sectores.tecnicas = { ...(registro.sectores.tecnicas || {}), [e.id]: ev.map(x => ({ id: x.id, costeUnidad: x.coste, rentabilidad: x.r, productividad: x.productividad })) };
+    registro.sectores.tecnicas = { ...(registro.sectores.tecnicas || {}), [e.id]: ev.map(x => { const d = t.tecnicas.find(y => y.id === x.id); return { id: x.id, nombre: d.nombre, inversion: (d.inversion || 0) * (e.escala ?? 1), costeUnidad: x.coste, rentabilidad: x.r, productividad: x.productividad }; }) };   // nombre e inversión: solo registro, para el Observatorio
     if (e.mejorAnios >= R.tecnica.anios && anio - e.desdeTecnica >= R.tecnica.espera) {
       const antes = e.tecnica;
       // cambiarTecnica trabaja al tamaño de partida: lo que añade de costes fijos, capital e inversión se escala al de hoy

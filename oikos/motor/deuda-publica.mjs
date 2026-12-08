@@ -63,7 +63,7 @@ export const P_FISCAL = {
     deuda: 1.005,            // deuda de las Administraciones Públicas, 100,5 % del PIB en 2025 [D1]
     tipoMedio: 0.024,        // intereses 2,4 % del PIB entre deuda 100,5 % [D1, D2] [CÁLC]
     primario0: 0.0,          // saldo primario de partida: saldo −2,4 % más intereses 2,4 % [CÁLC]
-    ciclo: 0.6,              // lo que cambia el saldo por cada punto de brecha [EST: la Comisión Europea usa un valor cercano para España; VERIFICAR]
+    ciclo: 0.6,              // lo que cambia el saldo por cada punto de brecha de España: semielasticidad de la Comisión Europea, 0,539 (2014, cotejada en el barrido T3) y 0,597 (2019) [VERIFICAR el 0,597]
     vidaMedia: 8,            // años que tarda en renovarse la deuda: el tipo medio se acerca al nuevo 1/8 al año [EST; VERIFICAR con el Tesoro]
     plazo: 0.01,             // lo que paga de más un bono a diez años sobre el euríbor, sin prima [EST]
   },
@@ -93,7 +93,11 @@ export const P_FISCAL = {
   // al 17,3 % en 2050-2051 (+32 %), mientras los mayores de 65 pasan de una quinta parte de la población a cerca de un 30 % (+51 %)
   // [la parte de mayores, proyección del INE: VERIFICAR la cifra exacta]. 0,32 / 0,51 ≈ 0,63.
   envejecimiento: 0.63,
-  multiplicador: 1.0,        // caída de la producción por cada punto de recorte hecho por todos a la vez. Interruptor del docente: 0,5 (lo que se supuso en 2010) o 1,5 [D9]
+  // (07/12, noche, barrido T3, M7) «estado»: 0,6 en tiempos normales y 1,4 en recesión (Hernández de Cos y Moral-Benito, 2013, para España;
+  // el metaanálisis, 0,6 y +0,6 a +0,8 en recesión). INTERRUPTOR DECLARADO: un número lo deja igual siempre (Ramey y Zubairy, en contra;
+  // antes, 1,0). Recesión: la brecha de España del año anterior por debajo de cero
+  multiplicadorEstado: { normal: 0.6, recesion: 1.4 },
+  multiplicador: "estado",        // caída de la producción por cada punto de recorte hecho por todos a la vez. Interruptor del docente: 0,5 (lo que se supuso en 2010) o 1,5 [D9]
   // --- lo que mide cada medida: cuánto ahorra un 1 % de recorte en cada partida, en puntos del PIB ---
   pesos: {
     sueldos: 0.11,           // sueldos públicos, % del PIB [EST; VERIFICAR con Eurostat, D1PAY]
@@ -204,7 +208,8 @@ export function decisionesFiscales(est, noticias, acuerdos) {
   // 6. mantenimiento (inversión de la Generalitat y del Estado en lo que usa el pueblo)
   if (!hist) f.mantenimiento = acotar(f.mantenimiento * (1 - dInv), 0.1, 1.6);
   // 7. de vuelta: todos recortan a la vez y la demanda de la comarca baja (el reloj de fuera lo recoge con la noticia «ciclo»)
-  if (f.impulso && !hist) piezas.push({ tipo: "ciclo", choque: F.multiplicador * f.impulso });
+  if (f.impulso && !hist) { const ME = F.multiplicadorEstado || { normal: 0.6, recesion: 1.4 }, mult = typeof F.multiplicador === "number" ? F.multiplicador : ((est.din && (est.din.xES ?? est.din.x)) < 0 ? ME.recesion : ME.normal);
+    piezas.push({ tipo: "ciclo", choque: mult * f.impulso }); }
   // deuda: quita, mutualización y deuda de la Generalitat que se queda el Estado
   if (A.quita) { f.estado.deuda *= 1 - A.quita; f.estado.quita = { anio: est.anio, parte: A.quita }; f.estado.mercadoCerrado = true; f.estado.castigo = 5; piezas.push({ tipo: "credito", nivel: -1 }); }
   if (A.asumirDeudaGV) { const q = Math.min(A.asumirDeudaGV, f.gv.deuda); f.gv.deuda -= q; f.gv.asumida = (f.gv.asumida || 0) + q; }   // la deuda de las Administraciones Públicas no cambia: el Estado ya la debía a quien se la prestó
@@ -243,7 +248,9 @@ export function limitePolizaCrisis(est, emp) {
 // ---------------------------------------------------------------- 3. al cerrar el año: la cuenta satélite
 export function cierreFiscal(est, r) {
   const f = est.fiscal; if (!f) return null;
-  const F = est.P.fiscal, d = est.din, x = d ? d.x : 0, xAnt = d ? d.xAnt : 0;
+  // (07/12, noche) la brecha de España, no la de la comarca (la semielasticidad de la Comisión es sobre España; barrido T3, M7)
+  const F = est.P.fiscal, d = est.din, x = d ? (d.xES ?? d.x) : 0, xAnt = d ? (d.xESAnt ?? d.xAnt) : 0;
+  if (d) d.xESAnt = x;
   if (f.brecha0 == null) f.brecha0 = xAnt;
   const hist = est.P.din?.activa && est.P.din.reloj?.modo === "historia", anioReal = hist ? est.P.din.reloj.historia.primerAnio + est.anio - 2 : null;
   const g = (est.ipc || 0) + 0.015 + (x - xAnt);                     // crecimiento de lo producido, en euros: precios + tendencia + cambio de la brecha
@@ -273,6 +280,9 @@ export function cierreFiscal(est, r) {
     if (E.castigo > 0) { E.castigo--; E.mercadoCerrado = E.castigo > 0; } else E.mercadoCerrado = !E.respaldo && !E.mutualizada && E.prima > PR.cierraMercado;
     E.tipoNuevo = base + E.prima;
     E.tipoMedio += (E.tipoNuevo - E.tipoMedio) / F.estado.vidaMedia;
+    // (08/12) la prima llega a los préstamos nuevos del año que viene (dinamica.mjs › P_DIN.reloj.primaPrestamos; Neri, 2013)
+    { const PP = est.P.din?.reloj?.primaPrestamos, exc = Math.max(0, E.prima - (PP?.normal ?? 0.01));
+      est.primaPrestamos = PP && PP.activa ? { empresas: PP.empresas * exc, hogares: PP.hogares * exc, prima: E.prima } : null; }
     // Generalitat: no emite; le presta el Estado al coste del Tesoro hasta su objetivo. Lo que se pasa, lo deja sin pagar
     V.primario = F.gv.primario0 + V.estructural + F.gv.ciclo * (x - f.brecha0);
     V.intereses = V.tipoMedio * V.deuda / (1 + g);

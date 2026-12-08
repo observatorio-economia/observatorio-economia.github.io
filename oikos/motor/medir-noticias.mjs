@@ -51,7 +51,10 @@ function frases(x, y, ids, largo) {
   const dIpc = 100 * (x.ipc - y.ipc);
   if (Math.abs(dIpc) >= 0.1) f.push(`el IPC sube un ${fmt(100 * x.ipc)} % (sin la noticia, un ${fmt(100 * y.ipc)} %)`);
   const dp = x.pueblo.parados - y.pueblo.parados;
-  if (Math.abs(dp) >= 1) { const uno = Math.abs(Math.round(dp)) === 1; f.push(`hay ${ent(Math.abs(dp))} ${uno ? "parado" : "parados"} ${dp > 0 ? "más" : "menos"} (${ent(x.pueblo.parados)} en vez de ${ent(y.pueblo.parados)})`); }
+  if (Math.abs(dp) >= 1) { const uno = Math.abs(Math.round(dp)) === 1; f.push(`hay ${ent(Math.abs(dp))} ${uno ? "parado" : "parados"} ${dp > 0 ? "más" : "menos"} (${ent(x.pueblo.parados)} en vez de ${ent(y.pueblo.parados)})`);
+    // (07/12) si la noticia cambia cuánta gente vive en el pueblo, contar parados engaña: se dice también la tasa de paro
+    const dh = x.pueblo.habitantes - y.pueblo.habitantes;
+    if (Math.abs(dh) >= 0.02 * y.pueblo.habitantes) f.push(`viven ${ent(Math.abs(dh))} personas ${dh > 0 ? "más" : "menos"} en el pueblo, y la tasa de paro es del ${fmt(100 * x.pueblo.tasaParo)} % (sin la noticia, del ${fmt(100 * y.pueblo.tasaParo)} %)`); }
   const dr = pc(x.renta.neta, y.renta.neta);
   if (Math.abs(dr) >= 0.1) f.push(`la renta de los hogares, después de impuestos, ${dr > 0 ? "sube" : "baja"} un ${fmt(Math.abs(dr))} %`);
   const dc = pc(x.gasto.consumo, y.gasto.consumo);

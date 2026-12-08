@@ -3,6 +3,23 @@
 // Piezas: { tipo: "euribor", valor } · { tipo: "credito", nivel: −1…2 } · { tipo: "arancel", destino, valor }
 //         { tipo: "naranja", cambio } · { tipo: "empleoComarca", cambio }
 export const NOTICIAS_DINERO_EXTERIOR = [
+  // (07/12, noche) dos noticias de la zona del euro (barrido T3, M1 y M4): la crisis financiera es lenta y el comercio cae más que la
+  // producción; la de cierre (2020) se deshace en dos años. El tamaño, el de cada recesión de pico a valle (−5,7 % y −14,1 % trimestral;
+  // aquí, la brecha anual: −5 y −8 puntos)
+  {
+    id: "europa-recesion", titulo: "La zona del euro entra en recesión: los bancos de media Europa dejan de prestar y las empresas europeas compran menos",
+    piezas: [{ tipo: "zonaEuro", choque: -0.05, forma: "financiera" }],
+    mueve: "Lo mide el motor (mueve-medido.mjs).",
+    ensena: "Lo que pasa fuera llega a España sobre todo por lo que se le vende. En una crisis financiera el comercio cae mucho más que la producción, porque se dejan de comprar máquinas y bienes duraderos, y la recuperación es lenta.",
+    evidencia: "Zona del euro, 2008-2009: la producción cayó un 5,7 % de pico a valle y tardó siete años en recuperar el nivel; las exportaciones de bienes de España cayeron entre dos y tres veces más que el PIB de sus socios (barrido de evidencia T3, M1 y M4).",
+  },
+  {
+    id: "europa-cierra", titulo: "Una pandemia cierra media Europa: fábricas y tiendas paradas durante meses",
+    piezas: [{ tipo: "zonaEuro", choque: -0.08, forma: "cierre" }],
+    mueve: "Lo mide el motor (mueve-medido.mjs).",
+    ensena: "Una crisis de cierre no es una crisis financiera: cae mucho y deprisa, pero cuando se reabre la actividad vuelve en uno o dos años.",
+    evidencia: "Zona del euro, 2020: la producción cayó un 14,1 % en dos trimestres y recuperó el nivel en dos años (barrido de evidencia T3, M1).",
+  },
   {
     id: "bce-sube-tipos", titulo: "El BCE sube los tipos y el euríbor gana dos puntos",
     piezas: [{ tipo: "euribor", valor: 0.04187 }],
@@ -40,7 +57,7 @@ export const NOTICIAS_DINERO_EXTERIOR = [
   },
   {
     id: "comarca-cierre", titulo: "Cierra una gran fábrica de la comarca: el empleo cae un 5 %",
-    piezas: [{ tipo: "empleoComarca", cambio: -0.05 }],
+    piezas: [{ tipo: "empleoComarca", cambio: -0.05, local: true }],
     mueve: "33 vecinos que trabajan fuera pierden el empleo: el paro del pueblo pasa de 131 a 164 personas. La mayoría encuentra otro trabajo en uno o dos años; dos años después hay 139 parados (130 sin la noticia). La renta de los vecinos baja un 0,6 %. La pobreza relativa baja, del 14,0 % al 13,3 %, porque baja la renta mediana y con ella el umbral.",
     ensena: "Siete de cada diez vecinos que trabajan lo hacen fuera: lo que pasa en la comarca pesa en el pueblo más que casi cualquier empresa del pueblo. Y una tasa de pobreza relativa puede bajar en un mal año: el umbral es el 60 % de la mediana, y si la mediana baja, el umbral también.",
     evidencia: "En el pueblo trabajan fuera unas 800 personas de 1.100 ocupadas (censo del motor). El umbral de pobreza es el 60 % de la renta mediana por unidad de consumo (INE, Encuesta de Condiciones de Vida). Cuántos pierden el empleo por cada punto que cae el de la comarca es [EST].",

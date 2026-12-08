@@ -87,6 +87,11 @@ export function mercadoVivienda(est, noticias, acuerdos, ipcAnt, resAnt) {
     }
   }
   if (acuerdos.zonaTensionada != null) V.zonaTensionada = !!acuerdos.zonaTensionada;
+  // (08/12) en el modo libre, el turismo sigue a la renta de quien viaja (España y la zona del euro), si no hay noticia de turismo
+  { const R = est.P.din?.activa ? est.P.din.reloj : null, TC = R?.turismoCiclo, d = est.din;
+    if (TC && TC.activa && d && est.turismoHist == null && !noticias.some(n => n.tipo === "turismo")) {
+      const ciclo = TC.elasticidad * (TC.parteEspana * ((d.xES ?? d.x) - (d.xESPrev ?? 0)) + (1 - TC.parteEspana) * ((d.ue ?? 0) - (d.ueAnt ?? 0)));
+      crecTurismo += ciclo; V.turismoCiclo = ciclo; } }
   V.crecTurismo = crecTurismo; V.turismo *= 1 + crecTurismo;
   // 2. la alternativa turística en el pueblo: ingreso de un piso turístico frente al alquiler a una familia
   const ratioTuristico = Pv.rentabilidadTuristica0 * V.turismo ** Pv.elasticidadTuristica;
@@ -192,7 +197,8 @@ export function mercadoVivienda(est, noticias, acuerdos, ipcAnt, resAnt) {
     const localCon = (tipo, cuotaMax, entrada, ahorro) => { const cap = cuotaMax * mediana / 12 * anualidad(tipo); return Math.min(cap / (1 - entrada), cap + ahorro); };
     const extra = credito.diferencialExtra || 0;
     const tipoHist = est.din && est.din.anioReal != null ? TIPO_HIPOTECA_HIST[est.din.anioReal] : null;
-    const local = localCon(tipoHist != null ? tipoHist / 100 : est.euribor + P.diferencialHipoteca + extra, credito.cuotaMax, credito.entrada, ahorroMed);
+    const primaH = (est.primaPrestamos && est.primaPrestamos.hogares) || 0;   // (08/12) la prima de riesgo en las hipotecas nuevas
+    const local = localCon(tipoHist != null ? tipoHist / 100 : est.euribor + P.diferencialHipoteca + extra + primaH, credito.cuotaMax, credito.entrada, ahorroMed);
     // lo que se puede cobrar de alquiler: lo marca València (alquiler de referencia) y sube con el turismo (los pisos
     // turísticos suben más el precio que el alquiler: García-López y otros, 2020, Journal of Urban Economics 119) [EST]
     const fuera = V.refIdx * Math.pow(V.turismo, AN.turismo ?? 0);
@@ -206,7 +212,7 @@ export function mercadoVivienda(est, noticias, acuerdos, ipcAnt, resAnt) {
   } else gReal = expect + Pv.sensEuribor * dEuribor + Pv.sensTensionCompra * tension + Pv.arrastreValencia * extraTurismo + (Pv.sensCredito || 0) * dCredito;
   V.precio *= 1 + ipcAnt + gReal; V.crecPrecios = [V.crecPrecios[1], gReal];
   // 7. compra: entrada + gastos con los ahorros, y cuota ≤ un tercio de la renta neta
-  const tipoNuevo = est.euribor + P.diferencialHipoteca;
+  const tipoNuevo = est.euribor + P.diferencialHipoteca + ((est.primaPrestamos && est.primaPrestamos.hogares) || 0);   // (08/12) más la prima que llega a las hipotecas
   for (const [h, i] of inquilinos) {
     const r0 = resDe(i); if (!r0 || V.enVenta <= 0 || h.vivienda.tenencia !== "alquiler" || h.llegoEn === anio) continue;
     const capital = (1 - credito.entrada) * V.precio, cuota = cuotaAnual(capital, Pv.plazo, tipoNuevo);

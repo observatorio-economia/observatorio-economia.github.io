@@ -1,5 +1,5 @@
 /* Generado por actualizar.sh: no editar a mano. Web instalable del Observatorio. */
-const VERSION = "obs-113e2deb45bb";
+const VERSION = "obs-2e1dd30a964e";
 const ARCHIVOS = [
 "./",
 "actualidad/datos.json",
@@ -19,8 +19,10 @@ const ARCHIVOS = [
 "index.html",
 "libro/index.html",
 "manifest.webmanifest",
+"modelos/index.html",
 "oikos/ayuda-va.mjs",
 "oikos/ayuda.mjs",
+"oikos/hoja-etapas.mjs",
 "oikos/index.html",
 "oikos/lib/peerjs.min.js",
 "oikos/lib/qrcode.js",
@@ -59,6 +61,7 @@ const ARCHIVOS = [
 "oikos/motor/desigualdad.mjs",
 "oikos/motor/deuda-publica.mjs",
 "oikos/motor/dinamica.mjs",
+"oikos/motor/epa.mjs",
 "oikos/motor/escuela.mjs",
 "oikos/motor/fase2.mjs",
 "oikos/motor/fase3.mjs",
@@ -66,6 +69,7 @@ const ARCHIVOS = [
 "oikos/motor/fase5.mjs",
 "oikos/motor/fase6.mjs",
 "oikos/motor/gasolineras-juego.mjs",
+"oikos/motor/gasolineras-pueblo.mjs",
 "oikos/motor/huella.mjs",
 "oikos/motor/medir-noticias.mjs",
 "oikos/motor/motor.mjs",
@@ -85,6 +89,7 @@ const ARCHIVOS = [
 "oikos/motor/parametros.mjs",
 "oikos/motor/partidos.mjs",
 "oikos/motor/poligono.mjs",
+"oikos/motor/prensa-curso.mjs",
 "oikos/motor/pruebas-coherencia.mjs",
 "oikos/motor/ramas-normal.mjs",
 "oikos/motor/recursos.mjs",
@@ -119,8 +124,10 @@ const ARCHIVOS = [
 "sa04/index.html",
 "sa05/index.html",
 "sa06/index.html",
+"sa07/index.html",
 "sa08/index.html",
-"sa09/index.html"
+"sa09/index.html",
+"sa10/index.html"
 ];
 const FUENTES = "obs-fuentes";
 

@@ -87,7 +87,7 @@ export function cerrarBanco(est, res) {
   const depositos = suma(est.hogares, h => Math.max(0, h.depositos) * F(h));
   const descubiertos = suma(est.hogares, h => Math.max(0, -h.depositos) * F(h));   // hogares que han gastado más de lo que tenían: deben al banco
   const interesesDescubiertos = suma(res || [], x => (x.intDesc || 0) * x.factor), interesesPolizas = est.cuentasEmpresasAnio?.intPolizas || 0;
-  const interesesCobrados = suma(hips, h => (h.vivienda.hipoteca.intereses || 0) * F(h)) + prestamosEmpresas * (est.euriborAnterior + B.diferencialEmpresas) + interesesDescubiertos + interesesPolizas;
+  const interesesCobrados = suma(hips, h => (h.vivienda.hipoteca.intereses || 0) * F(h)) + prestamosEmpresas * (est.euriborAnterior + B.diferencialEmpresas + ((est.primaPrestamos && est.primaPrestamos.empresas) || 0)) + interesesDescubiertos + interesesPolizas;
   const pp = b.partePlazoHist ?? partePlazo(B, b.tipoPlazo);
   // contabilidad: lo pagado por los depósitos es la suma de lo que ha cobrado cada hogar (sobre su saldo al empezar el año)
   const interesesPagados = CU ? suma(est.hogares, h => (h.interesDepositos || 0) * F(h)) : depositos * (pp * b.tipoPlazo + (1 - pp) * B.tipoVista);
@@ -107,7 +107,7 @@ export function cerrarBanco(est, res) {
   return {
     facilidad: facilidadEsteAnio, nombreCredito: NIVELES_CREDITO[String(facilidadEsteAnio)].nombre, facilidadSiguiente: b.facilidad, bajaPorMora: b.bajaPorMora,
     entrada: NIVELES_CREDITO[String(facilidadEsteAnio)].entrada, cuotaMax: NIVELES_CREDITO[String(facilidadEsteAnio)].cuotaMax,
-    tipoPlazo: b.tipoPlazo, partePlazo: pp, tipoVista: b.tipoVistaHist ?? B.tipoVista, tipoHipotecaNueva: est.euribor + est.P.diferencialHipoteca,
+    tipoPlazo: b.tipoPlazo, partePlazo: pp, tipoVista: b.tipoVistaHist ?? B.tipoVista, tipoHipotecaNueva: est.euribor + est.P.diferencialHipoteca + ((est.primaPrestamos && est.primaPrestamos.hogares) || 0),
     depositos, descubiertos, prestamos, prestamosHogares, prestamosEmpresas, prestamosNuevos, prestamosNuevosEmpresas, moraEmpresas: moraEmp, depositosCreados: prestamosNuevos, hipotecasNuevas: suma(nuevas, F),
     interesesCobrados, interesesPagados, margen: interesesCobrados - interesesPagados, interesesDescubiertos, interesesPolizas, empresasSinPoliza: est.cuentasEmpresasAnio?.sinCredito || [],
     hogaresConImpago: conImpago, morosos, capitalMoroso, tasaMora,

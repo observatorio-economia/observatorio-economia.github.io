@@ -1,10 +1,10 @@
 // Pruebas de coherencia stock-flujo del motor 2 de Oikos (auditoría de Fable, 30/11/2026).
-// Uso: node pruebas-coherencia.mjs [carpeta del motor, por defecto ./motor/]
+// Uso: node pruebas-coherencia.mjs [carpeta del motor, por defecto la de este archivo (08/12)]
 // Están escritas para pegarlas en motor2/pruebas.mjs: usan `prueba(n, nombre, ok, detalle)` como allí, y solo necesitan
 // crearPueblo, calcularAnio, MODO_PERFECTA, los hogares de pueblo.json y las listas de noticias.
 // Cada año, el motor deja en historia[i].cuentas la matriz de transacciones, la de balances y las comprobaciones.
 import { readFileSync } from "node:fs";
-const dir = new URL((process.argv[2] || "./motor/").replace(/\/?$/, "/"), `file://${process.cwd()}/`);
+const dir = process.argv[2] ? new URL(process.argv[2].replace(/\/?$/, "/"), `file://${process.cwd()}/`) : new URL("./", import.meta.url);
 const { crearPueblo, calcularAnio } = await import(new URL("motor.mjs", dir));
 const { MODO_PERFECTA } = await import(new URL("parametros.mjs", dir));
 const { NOTICIAS_VIVIENDA } = await import(new URL("noticias-vivienda.mjs", dir));

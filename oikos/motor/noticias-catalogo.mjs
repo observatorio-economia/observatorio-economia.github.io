@@ -60,7 +60,8 @@ export const NOTICIAS_CATALOGO = [
   },
   {
     id: "crisis-financiera", bloque: 4, titulo: "Estalla la burbuja: los bancos cortan el crédito y las obras se paran",
-    piezas: [{ tipo: "credito", nivel: -1 }, { tipo: "pedidos", empresa: "constr", cambio: -0.35 }, { tipo: "empleoComarca", cambio: -0.06 }],
+    piezas: [{ tipo: "credito", nivel: -1 }, { tipo: "pedidos", empresa: "constr", cambio: -0.35 }, { tipo: "empleoComarca", cambio: -0.06 },
+      { tipo: "zonaEuro", choque: -0.05, forma: "financiera", incluida: true }],   // (07/12, noche) la crisis también es europea (2009: −5,4 puntos); lo que le llega a España ya va en el −6 %
     mueve: "Ese año, 40 vecinos que trabajan fuera pierden el empleo. La constructora vende un 32 % menos, pasa de ganar 462.000 € a perder 6.500 y baja de 50 a 38 empleos. El paro pasa de 131 a 179 personas y tarda cuatro años en volver a su nivel. La renta de los vecinos baja un 0,9 %. Para comprar hace falta un 30 % de entrada: en seis años compran 2 hogares en vez de 11. El precio de la vivienda queda un 4,4 % por debajo del caso sin crisis a los dos años. La promoción de 20 viviendas se retrasa un año.",
     ensena: "Una crisis financiera empieza en el crédito y acaba en el empleo. Cuando el banco deja de prestar, se compra y se construye menos; quien pierde el trabajo gasta menos, y eso llega a otras empresas. Lo que se tarda años en construir con deuda se deshace en meses.",
     evidencia: "En 2008 las viviendas iniciadas en España cayeron un 46,8 % (dosier de vivienda, [V10]). El apoyo público a la banca española sumaba 60.613 millones netos (el 5,6 % del PIB) a finales de 2015, y los bancos habían provisionado hasta 298.500 millones (Banco de España, Informe sobre la crisis financiera y bancaria en España, 2008-2014) [C18]. Los tres tamaños de la noticia (−35 % de obra, −6 % de empleo en la comarca, crédito un nivel más cerrado) son [EST].",

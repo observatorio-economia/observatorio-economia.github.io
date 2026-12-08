@@ -74,13 +74,26 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     balasto: (k, n) => { k.fillStyle = "#d0d0d0"; k.fillRect(0, 0, n, n); for (let i = 0; i < 1400; i++) { const v = 140 + rT() * 115; k.fillStyle = `rgb(${v},${v},${v})`; k.fillRect(rT() * n, rT() * n, 2 + rT() * 3, 2 + rT() * 3); } },
     madera: (k, n) => { k.fillStyle = "#e6e6e6"; k.fillRect(0, 0, n, n); for (let x = 0; x < n; x += 2) { const v = 200 + 40 * Math.sin(x * 0.35 + Math.sin(x * 0.05) * 3) * (0.4 + rT() * 0.6); k.fillStyle = `rgb(${v},${v},${v})`; k.fillRect(x, 0, 2, n); } k.fillStyle = "rgba(0,0,0,0.25)"; for (const x of [n / 3, 2 * n / 3]) k.fillRect(x, 0, 2, n); grano(k, n, 8); },
     persiana: (k, n) => { k.fillStyle = "#f2f2f2"; k.fillRect(0, 0, n, n); for (let y = 0; y < n; y += n / 16) { k.fillStyle = "rgba(0,0,0,0.22)"; k.fillRect(0, y, n, 2); k.fillStyle = "rgba(255,255,255,0.5)"; k.fillRect(0, y + 2, n, 2); } grano(k, n, 6); },
-    nave: (k, n) => { k.fillStyle = "#eeeeee"; k.fillRect(0, 0, n, n); for (let x = 0; x < n; x += n / 8) { k.fillStyle = "rgba(0,0,0,0.18)"; k.fillRect(x, 0, 3, n); k.fillStyle = "rgba(255,255,255,0.45)"; k.fillRect(x + 3, 0, 3, n); } manchas(k, n, 6, 12, 240); },
+    nave: (k, n) => {   // (08/12) panel sándwich: paneles horizontales de 1 m con un microgrecado fino y la junta marcada; algo de suciedad abajo
+      k.fillStyle = "#efefef"; k.fillRect(0, 0, n, n); const h = n / 4;
+      for (let j = 0; j < 4; j++) { const v = 238 + (rT() - 0.5) * 8; k.fillStyle = `rgb(${v},${v},${v})`; k.fillRect(0, j * h, n, h);
+        for (let y = j * h + 6; y < (j + 1) * h - 4; y += 6) { k.fillStyle = "rgba(0,0,0,0.05)"; k.fillRect(0, y, n, 1); k.fillStyle = "rgba(255,255,255,0.35)"; k.fillRect(0, y + 1, n, 1); }
+        k.fillStyle = "rgba(0,0,0,0.30)"; k.fillRect(0, j * h, n, 2); k.fillStyle = "rgba(255,255,255,0.5)"; k.fillRect(0, j * h + 2, n, 1); }
+      manchas(k, n, 6, 8, 246); grano(k, n, 5); },
+    cubierta: (k, n) => {   // (08/12) chapa grecada de las cubiertas: grecas cada 25 cm con luz y sombra
+      k.fillStyle = "#e9e9e9"; k.fillRect(0, 0, n, n); const w = n / 8;
+      for (let i = 0; i < 8; i++) { const x = i * w; const g = k.createLinearGradient(x, 0, x + w, 0); g.addColorStop(0, "#d2d2d2"); g.addColorStop(0.18, "#fafafa"); g.addColorStop(0.32, "#c8c8c8"); g.addColorStop(0.5, "#e6e6e6"); g.addColorStop(1, "#e2e2e2"); k.fillStyle = g; k.fillRect(x, 0, w, n); }
+      manchas(k, n, 5, 10, 244); grano(k, n, 6); },
+    pavimento: (k, n) => {   // (08/12) suelo de patios y espacios abiertos: losas de hormigón de 2 m, juntas finas, poco contraste
+      k.fillStyle = "#f0f0f0"; k.fillRect(0, 0, n, n); const t = n / 2;
+      for (let i = 0; i < 2; i++) for (let j = 0; j < 2; j++) { const v = 236 + (rT() - 0.5) * 12; k.fillStyle = `rgb(${v},${v},${v})`; k.fillRect(i * t + 1, j * t + 1, t - 2, t - 2); }
+      manchas(k, n, 8, 9, 244); grano(k, n, 9); k.fillStyle = "rgba(0,0,0,0.22)"; for (let i = 0; i <= 2; i++) { k.fillRect(i * t - 1, 0, 2, n); k.fillRect(0, i * t - 1, n, 2); } },
     azulejo: (k, n) => { const t = n / 8; for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const v = 238 + (rT() - 0.5) * 18; k.fillStyle = `rgb(${v},${v},${v})`; k.fillRect(i * t, j * t, t, t); } k.strokeStyle = "rgba(0,0,0,0.3)"; for (let i = 0; i <= 8; i++) { k.beginPath(); k.moveTo(i * t, 0); k.lineTo(i * t, n); k.moveTo(0, i * t); k.lineTo(n, i * t); k.stroke(); } },
   };
   DIBUJO.zocalo = DIBUJO.piedra;
   // metros de mundo que cubre cada textura y relieve
-  const TAM_TEX = { fachada: 3, hormigon: 3, asfalto: 5, acera: 1.2, plaza: 4, teja: 1.4, piedra: 2.4, zocalo: 2.4, ladrillo: 1.3, hierba: 7, tierra: 3.5, balasto: 2, madera: 1.2, persiana: 0.9, nave: 2.4, azulejo: 0.6 };
-  const RELIEVE = { acera: 0.6, plaza: 0.5, teja: 1.2, piedra: 1.0, zocalo: 1.0, ladrillo: 0.8, persiana: 0.6, nave: 0.8, balasto: 0.8, tierra: 0.6, fachada: 0.25, hormigon: 0.3, madera: 0.5, azulejo: 0.4 };
+  const TAM_TEX = { cubierta: 2, pavimento: 4, fachada: 3, hormigon: 3, asfalto: 5, acera: 1.2, plaza: 4, teja: 1.4, piedra: 2.4, zocalo: 2.4, ladrillo: 1.3, hierba: 7, tierra: 3.5, balasto: 2, madera: 1.2, persiana: 0.9, nave: 4, azulejo: 0.6 };
+  const RELIEVE = { cubierta: 0.7, pavimento: 0.3, acera: 0.6, plaza: 0.5, teja: 1.2, piedra: 1.0, zocalo: 1.0, ladrillo: 0.8, persiana: 0.6, nave: 0.8, balasto: 0.8, tierra: 0.6, fachada: 0.25, hormigon: 0.3, madera: 0.5, azulejo: 0.4 };
   function texturaDe(tipo) {
     if (!DIBUJO[tipo]) return null;
     if (!TEX.has(tipo)) { const n = ligero ? 128 : 256, [c, k] = lienzo(n); DIBUJO[tipo](k, n); const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.userData.detalle = true; TEX.set(tipo, t); }
@@ -224,8 +237,18 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   }
   function nave(ancho, fondo, alto, color, { datos, puertas = 3 } = {}) {
     B("nave|" + color, ancho, alto, fondo, 0, alto / 2, -fondo / 2);
-    B("nave|#8f999e", ancho + 0.3, 0.6, fondo + 0.3, 0, alto + 0.3, -fondo / 2);
-    for (let k = 0; k < 4; k++) B("vidrio|#9fb7c3", ancho * 0.8, 0.12, 1.4, 0, alto + 0.65, -fondo * (k + 0.5) / 4);
+    // (08/12, Jordi: «mejora las texturas de las fábricas») zócalo de hormigón prefabricado, pilares a la vista cada 8 m, una
+    // banda de ventanas arriba, cubierta de chapa grecada con lucernarios claros, extractores y una máquina de clima
+    B("hormigon|#b7b1a5", ancho + 0.12, 2.4, fondo + 0.12, 0, 1.2, -fondo / 2);
+    const pil = Math.max(2, Math.round(ancho / 8));
+    for (let k = 0; k <= pil; k++) B("metal|#6d777c", 0.35, alto - 2.4, 0.18, -ancho / 2 + k * ancho / pil, 2.4 + (alto - 2.4) / 2, 0.08, 0, 0, false);
+    for (let k = 0; k <= Math.round(fondo / 8); k++) for (const sx of [-1, 1]) B("metal|#6d777c", 0.18, alto - 2.4, 0.35, sx * (ancho / 2 + 0.08), 2.4 + (alto - 2.4) / 2, -k * fondo / Math.round(fondo / 8), 0, 0, false);
+    B("vidrio|#5f7480", ancho * 0.86, 0.9, 0.1, 0, alto - 2.9, 0.05, 0, 0, false);
+    B("cubierta|#a4abaf", ancho + 0.3, 0.6, fondo + 0.3, 0, alto + 0.3, -fondo / 2);
+    B("metal|#7b8489", ancho + 0.5, 0.25, 0.35, 0, alto + 0.62, 0.15, 0, 0, false);   // canalón
+    for (let k = 0; k < 4; k++) B("pintura|#dfe7ea", ancho * 0.8, 0.14, 1.4, 0, alto + 0.66, -fondo * (k + 0.5) / 4, 0, 0, false);   // lucernarios
+    for (let k = 0; k < 3; k++) { const ex = new THREE.CylinderGeometry(0.45, 0.55, 0.9, 10); poner("metal|#b9bfc2", ex, -ancho * 0.3 + k * ancho * 0.3, alto + 1.05, -fondo * 0.62); }
+    B("metal|#cfd4d6", 3.2, 1.6, 2.2, ancho * 0.32, alto + 1.4, -fondo * 0.85);
     for (let k = 0; k < puertas; k++) { const px = -ancho / 2 + (k + 0.5) * ancho / puertas; B("metal|#7d878c", 4.0, 4.6, 0.12, px, 2.3, 0.06, 0, 0, false); B("metal|#5e676b", 4.6, 0.3, 1.4, px, 4.9, 0.6); }
     B("nave|#c4cacd", ancho, 1.0, 0.06, 0, alto - 1.2, 0.03, 0, 0, false);
     if (datos) golpe(ancho, alto, fondo, 0, alto / 2, -fondo / 2, datos);
@@ -379,6 +402,7 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     return {
       ims,
       poner(i, p) { const ps = pose(p); for (const k in ims) ims[k].setMatrixAt(i, ps[k] || CERO); },
+      ocultar(i) { for (const k in ims) ims[k].setMatrixAt(i, CERO); },
       vestir(i, a) { const c = coloresDe(a); for (const k in ims) ims[k].setColorAt(i, c[k]); },
       fin(cuantos, colores = false) { for (const im of Object.values(ims)) { im.count = cuantos; im.instanceMatrix.needsUpdate = true; if (colores && im.instanceColor) im.instanceColor.needsUpdate = true; } },
     };
@@ -453,7 +477,7 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   const suelo = (w, d, x, z, clave, y = 0.05, h = 0.1) => B(clave, w, h, d, x, y, z, 0, 0, false);
   conMarco(0, 0, 0, () => {
     // (el suelo de hierba de 1.400 m lo sustituye la huerta del paisaje, 03/12)
-    suelo(560, 190, 60, -12, "acera|#d6cfc0", 0.0, 0.1);          // suelo urbano: aceras y patios
+    suelo(560, 190, 60, -12, "pavimento|#c9c3b6", 0.0, 0.1);      // suelo urbano: patios y espacios abiertos (las aceras van encima, 08/12)
   });
   // tramos de calle: { x1, z1, x2, z2, ancho } (asfalto con aceras)
   function calle(x1, z1, x2, z2, ancho, { arboles: conArboles = false, acera = 1.6 } = {}) {
@@ -475,6 +499,30 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   calle(23, -114, 217, -114, 12); calle(23, -50, 217, -50, 12); calle(23, 10, 380, 10, 14, { arboles: true }); calle(23, 62, 217, 62, 12);
   // polígono
   calle(217, -112, 384, -112, 12);
+  // (08/12, Jordi: «la transición entre las carreteras y los espacios peatonales no se aprecia; son dos texturas muy feas») aceras de
+  // verdad: una banda de baldosa 15 cm por encima del asfalto, con bordillo de hormigón y rigola junto a la calzada, que se corta
+  // donde cruza otra calzada. El suelo de los patios es otro (losas grandes)
+  const ACERA_Y = 0.27;
+  { const calz = tramos.map(t => { const L = Math.hypot(t.x2 - t.x1, t.z2 - t.z1), ux = (t.x2 - t.x1) / L, uz = (t.z2 - t.z1) / L;
+      return { t, ux, uz, cx: (t.x1 + t.x2) / 2, cz: (t.z1 + t.z2) / 2, medio: (L + t.ancho) / 2, semi: t.ancho / 2 - t.acera, ry: Math.atan2(t.x2 - t.x1, t.z2 - t.z1) }; });
+    const punto = (c, s, o) => [c.cx + c.ux * s + c.uz * o, c.cz + c.uz * s - c.ux * o];
+    const enOtra = (x, z, c0) => calz.some(c => c !== c0 && Math.abs((x - c.cx) * c.ux + (z - c.cz) * c.uz) <= c.medio + 0.05 && Math.abs((x - c.cx) * c.uz - (z - c.cz) * c.ux) <= c.semi + 0.05);
+    const pieza = (c, s0, s1, o, ancho, y0, y1, clave) => { const sm = (s0 + s1) / 2, [x, z] = punto(c, sm, o); conMarco(0, 0, 0, () => B(clave, ancho, y1 - y0, s1 - s0, x, (y0 + y1) / 2, z, 0, c.ry, false)); };
+    for (const c of calz) { const t = c.t; if (t.acera < 1) continue;
+      for (const lado of [-1, 1]) {
+        const oCurb = lado * (t.ancho / 2 - t.acera + 0.1), oBand = lado * (t.ancho / 2 - (t.acera - 0.2) / 2), oRig = lado * (t.ancho / 2 - t.acera - 0.15);
+        let ini = null;
+        const PASO = 0.1;   // la banda se corta justo en el borde de la otra calzada (con el bordillo de esa calle)
+        for (let s = -c.medio; s <= c.medio + 1e-6; s += PASO) {
+          const [x, z] = punto(c, s, oBand), [xc, zc] = punto(c, s, oCurb), dentro = enOtra(x, z, c) || enOtra(xc, zc, c);
+          if (!dentro && ini == null) ini = s;
+          if ((dentro || s + PASO > c.medio + 1e-6) && ini != null) { const fin = dentro ? s - PASO : c.medio;
+            if (fin - ini > 0.6) { pieza(c, ini, fin, oBand, t.acera - 0.2, 0.1, ACERA_Y, "acera|#d9d1c1"); pieza(c, ini, fin, oCurb, 0.2, 0.1, ACERA_Y + 0.006, "hormigon|#b9b5ab"); pieza(c, ini, fin, oRig, 0.3, 0.115, 0.128, "hormigon|#9d9a93"); }
+            ini = null; }
+        }
+      }
+    }
+  }
   // pasos de cebra en los cruces de calles anchas, y contenedores de reciclaje junto a la acera (amarillo, azul, verde)
   const contenedores = [];
   { const V = tramos.filter(t => t.x1 === t.x2 && t.ancho >= 12), Hz = tramos.filter(t => t.z1 === t.z2 && t.ancho >= 12);
@@ -995,8 +1043,7 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   // coches aparcados por las calles del casco y del ensanche
   for (let i = 0; i < 26; i++) { const x = elige([-120.5, -69.5, 101, 161]) + 2.0, z = entre(-100, 45); coche(x, z, 0); }
   for (let i = 0; i < 20; i++) { const z = elige([-50, 10, 62]) + 3.4, x = entre(45, 205); coche(x, z, Math.PI / 2); }
-  for (let i = 0; i < 30; i++) persona(elige([-120.5, -69.5, 31, 101]) + elige([-3.2, 3.2]), entre(-105, 50));
-  for (let i = 0; i < 20; i++) persona(entre(45, 200), elige([-50, 10]) + elige([-5, 5]));
+  // (08/12) la gente quieta de las aceras la sustituyen los vecinos que van y vienen («vecinos por la calle», más abajo)
 
   // ---------------------------------------------------------------- juntar la geometría
   construirArboles(); construirGenteYCoches();
@@ -1427,6 +1474,39 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     M("hoja|#3e6a30").color.copy(VERDE_NARANJO).lerp(SECO, falta);
     M("agua|#5f93a7").color.copy(AGUA).lerp(TURBIA, Math.max(0, Math.min(1, (0.45 - a.reserva) / 0.4)));
   }
+  // ---------------- las ampliaciones de las empresas (Jordi, 07/12: «que se vea cómo el pueblo evoluciona en lo económico»). Cuando una
+  // empresa gana dinero y trabaja por encima del 90 % de su capacidad, amplía (fase2.mjs): su capital sube. Por cada 5 % más de capital
+  // que el año 1, un módulo más detrás de su nave; el año en que amplía, el módulo nuevo sale en obras, con su cartel
+  const extrasAmpl = new THREE.Group(); escena.add(extrasAmpl);
+  // nave de cada empresa: centro (x, z), giro, ancho, fondo, alto, color y cuántos módulos caben detrás
+  const NAVES_AMPL = { fabrica: [276, -16, 0, 66, 78, 13, "#c4cbcf", 3], logis: [343, -16, 0, 62, 84, 12, "#d6d9d4", 2], bolleria: [260, 24, Math.PI, 40, 32, 10, "#e5e2da", 2],
+    alu: [305, 24, Math.PI, 34, 28, 8, "#b9c1c5", 2], constr: [350, 24, Math.PI, 30, 28, 7, "#d9c9a6", 2] };
+  function dibujarAmpliaciones(est) {
+    extrasAmpl.traverse(o => { if (o.geometry) o.geometry.dispose(); }); extrasAmpl.clear();
+    const H = est.historia, r = H[H.length - 1], r0 = H[0], ra = H.length > 1 ? H[H.length - 2] : null;
+    const de = (h, id) => h && h.empresas.find(e => e.id === id);
+    for (const [id, [cx, cz, ry, ancho, fondo, alto, color, cabe]] of Object.entries(NAVES_AMPL)) {
+      const x = de(r, id), x0 = de(r0, id), xa = de(ra, id); if (!x || !x0 || x.cerrada || !x0.capital) continue;
+      const k = Math.min(cabe, Math.floor(Math.log(Math.max(1, x.capital / x0.capital)) / Math.log(1.05)));
+
+      const enObra = xa && xa.capital > 0 && x.capital / xa.capital >= 1.03;
+      if (k <= 0 && !enObra) continue;
+      const g = new THREE.Group(); g.position.set(cx, 0, cz); g.rotation.y = ry; extrasAmpl.add(g);
+      const md = 7, mw = ancho * 0.72, mh = alto * 0.82, total = Math.min(cabe, enObra ? Math.max(k, 1) : k);
+      for (let i = 0; i < total; i++) {
+        const z = -(fondo + 1 + md / 2 + i * (md + 0.6)), nuevo = enObra && i === total - 1;   // la nave va de z = 0 (fachada) a z = −fondo
+        if (!nuevo) { const m = new THREE.Mesh(new THREE.BoxGeometry(mw, mh, md), M("nave|" + color)); m.position.set(0, mh / 2, z); m.castShadow = true; m.receiveShadow = true; g.add(m);
+          const t = new THREE.Mesh(new THREE.BoxGeometry(mw + 0.3, 0.5, md + 0.3), M("nave|#8f999e")); t.position.set(0, mh + 0.25, z); g.add(t); continue; }
+        // en obras: la estructura, una grúa y el cartel
+        for (const [px, pz] of [[-mw / 2, -md / 2], [mw / 2, -md / 2], [-mw / 2, md / 2], [mw / 2, md / 2]]) { const c = new THREE.Mesh(new THREE.BoxGeometry(0.5, mh, 0.5), M("metal|#f2b134")); c.position.set(px, mh / 2, z + pz); g.add(c); }
+        for (const pz of [-md / 2, md / 2]) { const v = new THREE.Mesh(new THREE.BoxGeometry(mw, 0.4, 0.4), M("metal|#f2b134")); v.position.set(0, mh, z + pz); g.add(v); }
+        const suelo = new THREE.Mesh(new THREE.BoxGeometry(mw, 0.15, md), M("tierra|#9a7a55")); suelo.position.set(0, 0.08, z); g.add(suelo);
+        const mastil = new THREE.Mesh(new THREE.BoxGeometry(0.8, mh + 12, 0.8), M("metal|#f2b134")); mastil.position.set(mw / 2 + 3, (mh + 12) / 2, z); mastil.castShadow = true; g.add(mastil);
+        const pluma = new THREE.Mesh(new THREE.BoxGeometry(0.6, 0.6, 22), M("metal|#f2b134")); pluma.position.set(mw / 2 + 3, mh + 12, z + 5); g.add(pluma);
+        const c = cartel("AMPLIACIÓ", 8, 1.6, { fondo: "#f2b134", tinta: "#1c1c1c", fuente: "bold 48px Arial", ancho: 512, alto: 100 }); c.position.set(0, mh + 2.2, z - md / 2 - 0.2); c.rotation.y = Math.PI; g.add(c);
+      }
+    }
+  }
   // ---------------- la ampliación del polígono (poligono.mjs): huerta → obras → parcelas → nave (Jordi, 01/12)
   // Al este del polígono, al final de la Av. del Polígon. Mientras el pleno no la aprueba, ahí hay huerta.
   const extrasPol = new THREE.Group(); escena.add(extrasPol); let golpesPol = [];
@@ -1560,7 +1640,241 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     for (const m of [bicis, cajasR]) { m.count = nRiders; m.instanceMatrix.needsUpdate = true; } ruedas.count = 2 * nRiders; ruedas.instanceMatrix.needsUpdate = true;
     if (cajasR.instanceColor) cajasR.instanceColor.needsUpdate = true;
   }
-  function moverReal(dt, t) { moverVapor(t); if (nRiders) moverRiders(dt); }
+  // ---------------------------------------------------------------- vecinos por la calle (08/12; Jordi: «un modelo más realista de los
+  // habitantes y sus comportamientos»). Antes, la gente de las aceras estaba quieta y la de la plaza iba y venía al azar. Ahora cada
+  // vecino sale de la puerta de su casa con un motivo y va por las aceras, por la red de calles, hasta su destino: al trabajo (las
+  // empresas abiertas del pueblo, según su plantilla), a la estación (quien trabaja fuera), a LABORA o a pasear (quien está en paro), a
+  // comprar (las tiendas y el súper; vuelve con la bolsa), al bar, a la plaza (los mayores, más despacio) o al colegio (un adulto con
+  // un niño de la mano). Entra, se queda un rato dentro y vuelve a casa. Si se cruzan dos conocidos, a veces se paran a hablar.
+  // Cuántos salen por cada motivo sale del motor de ese año (ocupados, quien trabaja fuera, paro, mayores, menores y lo que se gasta en
+  // el pueblo); de noche, mucha menos gente, y casi solo al bar o de vuelta. Es una ilustración: la ficha de la plaza dice qué cifra
+  // sigue cada motivo.
+  const N_CALLE = ligero ? 40 : 90;
+  const RED = (() => {
+    const T = tramos.filter(t => Math.max(Math.abs(t.x1), Math.abs(t.x2)) < 400).map(t => { const L = Math.hypot(t.x2 - t.x1, t.z2 - t.z1); return { ...t, L, ux: (t.x2 - t.x1) / L, uz: (t.z2 - t.z1) / L }; });
+    const nodos = [], nid = (x, z) => { for (const n of nodos) if (Math.abs(n.x - x) < 1 && Math.abs(n.z - z) < 1) return n.id; nodos.push({ id: nodos.length, x, z, ad: [] }); return nodos.length - 1; };
+    const sobre = T.map(t => [{ s: 0, id: nid(t.x1, t.z1) }, { s: t.L, id: nid(t.x2, t.z2) }]);
+    for (let i = 0; i < T.length; i++) for (let j = i + 1; j < T.length; j++) {
+      const a = T[i], b = T[j], den = a.ux * b.uz - a.uz * b.ux; if (Math.abs(den) < 0.2) continue;   // paralelas
+      const wx = b.x1 - a.x1, wz = b.z1 - a.z1, sa = (wx * b.uz - wz * b.ux) / den, sb = (wx * a.uz - wz * a.ux) / den;
+      const ea = b.ancho / 2 + 3, eb = a.ancho / 2 + 3;   // una calle que acaba en la acera de otra también se une a ella
+      if (sa < -ea || sa > a.L + ea || sb < -eb || sb > b.L + eb) continue;
+      const x = a.x1 + a.ux * sa, z = a.z1 + a.uz * sa, id = nid(x, z);
+      sobre[i].push({ s: Math.max(0, Math.min(a.L, sa)), id }); sobre[j].push({ s: Math.max(0, Math.min(b.L, sb)), id });
+    }
+    sobre.forEach((lista, i) => { lista.sort((p, q) => p.s - q.s); for (let k = 0; k + 1 < lista.length; k++) { const p = lista[k], q = lista[k + 1]; if (p.id === q.id) continue;
+      const d = Math.hypot(nodos[p.id].x - nodos[q.id].x, nodos[p.id].z - nodos[q.id].z); nodos[p.id].ad.push([q.id, d, i]); nodos[q.id].ad.push([p.id, d, i]); } });
+    // el punto de acera más cercano a un sitio: tramo, posición sobre él y lado
+    function puerta(x, z) { let mejor = null;
+      T.forEach((t, i) => { const s = Math.max(0, Math.min(t.L, (x - t.x1) * t.ux + (z - t.z1) * t.uz)), px = t.x1 + t.ux * s, pz = t.z1 + t.uz * s, d = Math.hypot(x - px, z - pz);
+        if (!mejor || d < mejor.d) { const lado = Math.sign((x - px) * -t.uz + (z - pz) * t.ux) || 1; mejor = { d, i, s, lado }; } });
+      const t = T[mejor.i], off = mejor.lado * (t.ancho / 2 - t.acera / 2);
+      return { ...mejor, x: t.x1 + t.ux * mejor.s - t.uz * off, z: t.z1 + t.uz * mejor.s + t.ux * off }; }
+    // de una puerta a otra por las aceras (Dijkstra sobre los cruces; la red es pequeña)
+    function ruta(A, B, lado) {
+      const tA = T[A.i], tB = T[B.i];
+      const ini = sobre[A.i].map(p => ({ id: p.id, d: Math.abs(p.s - A.s) })), fin = new Map(sobre[B.i].map(p => [p.id, Math.abs(p.s - B.s)]));
+      const dist = new Map(), prev = new Map(), abiertos = [];
+      for (const { id, d } of ini) { dist.set(id, d); abiertos.push(id); prev.set(id, null); }
+      let meta = null, mejor = Infinity;
+      while (abiertos.length) { abiertos.sort((p, q) => dist.get(p) - dist.get(q)); const u = abiertos.shift(), du = dist.get(u);
+        if (du >= mejor) break;
+        if (fin.has(u) && du + fin.get(u) < mejor) { mejor = du + fin.get(u); meta = u; }
+        for (const [v, w, ti] of nodos[u].ad) { const nd = du + w; if (nd < (dist.get(v) ?? Infinity)) { dist.set(v, nd); prev.set(v, [u, ti]); if (!abiertos.includes(v)) abiertos.push(v); } } }
+      const pts = [{ x: A.x, z: A.z }];
+      if (A.i === B.i && (meta == null || Math.abs(A.s - B.s) <= mejor)) { pts.push({ x: B.x, z: B.z }); return pts; }
+      if (meta == null) { pts.push({ x: B.x, z: B.z }); return pts; }
+      const cad = []; for (let v = meta; v != null; v = prev.get(v) ? prev.get(v)[0] : null) cad.unshift([v, prev.get(v) ? prev.get(v)[1] : A.i]);
+      // cada tramo, por su acera (a la derecha según se camina); en los cruces se cruza la calle
+      const acera = (ti, x0, z0, x1, z1) => { const t = T[ti], dx = x1 - x0, dz = z1 - z0, sg = Math.sign(dx * t.ux + dz * t.uz) || 1, off = lado * sg * (t.ancho / 2 - t.acera / 2); return [-t.uz * off, t.ux * off]; };
+      let x0 = tA.x1 + tA.ux * A.s, z0 = tA.z1 + tA.uz * A.s;
+      for (const [v, ti] of cad) { const n = nodos[v], [ox, oz] = acera(ti, x0, z0, n.x, n.z); pts.push({ x: x0 + ox, z: z0 + oz }, { x: n.x + ox, z: n.z + oz }); x0 = n.x; z0 = n.z; }
+      const xb = tB.x1 + tB.ux * B.s, zb = tB.z1 + tB.uz * B.s, [ox, oz] = acera(B.i, x0, z0, xb, zb); pts.push({ x: x0 + ox, z: z0 + oz }, { x: xb + ox, z: zb + oz }, { x: B.x, z: B.z });
+      return pts.filter((p, k, a) => !k || Math.hypot(p.x - a[k - 1].x, p.z - a[k - 1].z) > 0.05);
+    }
+    return { T, nodos, puerta, ruta };
+  })();
+  // casas (puertas) y destinos
+  const PUERTAS_CASA = VIVIENDAS.filter(v => v.ed && v.ed.frente).map(v => { const f = v.ed.frente(0); return RED.puerta(f.x, f.z); }).filter(p => p.d < 25);
+  const sitio = (x, z) => RED.puerta(x, z);
+  const DEST = { estacion: sitio(31, 64), labora: sitio(116, -28), colegio: sitio(131, 12), plaza: sitio(0, -13) };
+  const PLAZA_PUNTOS = [[-6, -16], [6, -16], [-8, 0], [8, 0], [0, -20], [-12, -8], [12, -8], [0, 6]];
+  const posLocal = id => { const L = LOCALES.get(id); return L && L.pos && (!L.abierto || L.abierto.visible !== false) ? L.pos : null; };
+  const ES_TIENDA = id => /^(com_|super|panaderia|farmacia|carniceria|fruteria|ferreteria|kiosco|estanco)/.test(id), ES_BAR = id => /^bar/.test(id);
+  // los motivos del año: pesos que salen del motor (calleDelAnio)
+  let MOTIVOS = { trabajo: 1, fuera: 1, labora: 0.2, pasea: 0.3, compras: 1, bar: 0.4, mayores: 0.6, colegio: 0.4 }, TRABAJOS = [], TIENDAS = [], BARES = [], nCalle = Math.round(N_CALLE * 0.7);
+  function calleDelAnio(r, r0) {
+    const hab = r.pueblo.habitantes, fuera = r.pueblo.trabajanFuera || 0, ocup = Math.max(0, (r.pueblo.ocupados || 0) - fuera), par = r.pueblo.parados || 0;
+    const may = (r.pueblo.mayores || 0) * hab, men = (r.pueblo.menores || 0) * hab;
+    const g = x => x.gasto.consumo * x.gasto.enElPueblo / x.nivel / x.pueblo.habitantes, gRel = g(r) / g(r0);
+    // cuántos viajes de cada tipo por cada vecino [EST: proporciones de ilustración]
+    MOTIVOS = { trabajo: ocup * 0.8, fuera: fuera * 0.7, labora: par * 0.25, pasea: par * 0.3, compras: hab * 0.12 * gRel, bar: hab * 0.05 * gRel, mayores: may * 0.25, colegio: men * 0.3 };
+    TRABAJOS = []; TIENDAS = []; BARES = [];
+    for (const e of r.empresas) { if (e.cerrada || !(e.empleo > 0)) continue; const p = posLocal(e.id); if (!p) continue; const s = sitio(p.x, p.z); if (s.d > 40) continue;
+      TRABAJOS.push([s, e.empleo]); if (ES_TIENDA(e.id)) TIENDAS.push([s, Math.max(1, e.ventas || 1)]); if (ES_BAR(e.id)) BARES.push([s, Math.max(1, e.ventas || 1)]); }
+    const total = Object.values(MOTIVOS).reduce((a, b) => a + b, 0), total0 = calleDelAnio.total0 ?? (calleDelAnio.total0 = total);
+    nCalle = Math.round(acotaV(N_CALLE * 0.75 * total / total0, 8, N_CALLE));
+    return { motivos: Object.fromEntries(Object.entries(MOTIVOS).map(([k, v]) => [k, v / total])), enLaCalle: nCalle, gastoRel: gRel, trabajos: TRABAJOS.length, tiendas: TIENDAS.length };
+  }
+  const acotaV = (v, a, b) => Math.max(a, Math.min(b, v));
+  const sortea = (pares) => { let t = azar() * pares.reduce((a, p) => a + p[1], 0); for (const p of pares) { t -= p[1]; if (t <= 0) return p[0]; } return pares.length ? pares[pares.length - 1][0] : null; };
+  const mCalle = crearMultitud(N_CALLE, true);
+  for (let i = 0; i < N_CALLE; i++) mCalle.ocultar(i); mCalle.fin(N_CALLE, false);   // al empezar, nadie en la calle
+  const vecinos = Array.from({ length: N_CALLE }, (_, i) => ({ i, estado: "fuera", t: azar() * 6, x: 0, z: 0, ry: 0, paso: azar() * 6, pts: null, k: 0, charlo: 0 }));
+  let vestirCalle = true;
+  window.__vista = (tx, tz, px, py, pz) => volar(new THREE.Vector3(tx, 0, tz), new THREE.Vector3(px, py, pz), 10);   // para las pruebas
+  window.__calle = () => { const c = {}, m = {}; for (const v of vecinos) { c[v.estado] = (c[v.estado] || 0) + 1; if (v.estado !== "fuera") m[v.motivo] = (m[v.motivo] || 0) + 1; } return { nCalle, puertas: PUERTAS_CASA.length, nodos: RED.nodos.length, tramos: RED.T.length, trabajos: TRABAJOS.length, tiendas: TIENDAS.length, bares: BARES.length, estados: c, motivos: m, lejos: vecinos.filter(v => v.estado === "va" && v.k > 1 && v.k < v.pts.length - 1 && !RED.T.some(t => { const s = Math.max(0, Math.min(t.L, (v.x - t.x1) * t.ux + (v.z - t.z1) * t.uz)); return Math.hypot(v.x - t.x1 - t.ux * s, v.z - t.z1 - t.uz * s) < t.ancho / 2 + 1; })).map(v => [v.motivo, +v.x.toFixed(1), +v.z.toFixed(1), v.k, v.pts.length]), muestra: vecinos.filter(v => v.estado === "va").slice(0, 6).map(v => [v.motivo, +v.x.toFixed(1), +v.z.toFixed(1), v.pts.length]) }; };   // para las pruebas
+  function nuevoViaje(v) {
+    if (!PUERTAS_CASA.length) return;
+    const noche_ = noche, pesos = noche_ ? { bar: MOTIVOS.bar * 2 + 1, fuera: MOTIVOS.fuera * 0.3, pasea: MOTIVOS.pasea * 0.2 } : MOTIVOS;
+    let motivo = sortea(Object.entries(pesos));
+    let dest = null, edad = "adulto";
+    if (motivo === "trabajo") dest = sortea(TRABAJOS);
+    else if (motivo === "compras") dest = sortea(TIENDAS);
+    else if (motivo === "bar") dest = sortea(BARES);
+    else if (motivo === "fuera") dest = DEST.estacion;
+    else if (motivo === "labora") dest = DEST.labora;
+    else if (motivo === "colegio") dest = DEST.colegio;
+    else { dest = DEST.plaza; if (motivo === "mayores") edad = "mayor"; }
+    if (!dest) { motivo = "pasea"; dest = DEST.plaza; }
+    const casa = PUERTAS_CASA[Math.floor(azar() * PUERTAS_CASA.length)];
+    v.motivo = motivo; v.casa = casa; v.dest = dest; v.lado = azar() < 0.5 ? 1 : -1;
+    v.a = aspecto(azar, { edad }); v.a.objeto = motivo === "colegio" ? null : v.a.objeto === "bolsa" ? null : v.a.objeto;
+    if (motivo === "trabajo" && azar() < 0.25) { v.a.chaleco = !v.a.falda; }
+    if (motivo === "fuera" && azar() < 0.5) v.a.objeto = "mochila";
+    v.v = (0.95 + azar() * 0.4) * v.a.v * (edad === "mayor" ? 0.75 : 1);
+    v.pts = RED.ruta(casa, dest, v.lado);
+    if (motivo === "pasea" || motivo === "mayores") { const [px, pz] = PLAZA_PUNTOS[Math.floor(azar() * PLAZA_PUNTOS.length)]; v.pts.push({ x: px + (azar() - 0.5) * 3, z: pz + (azar() - 0.5) * 3 }); }
+    v.k = 1; v.x = v.pts[0].x; v.z = v.pts[0].z; v.estado = "va"; v.vuelta = false; v.charlo = 0;
+    v.nino = null;
+    if (motivo === "colegio") v.nino = aspecto(azar, { edad: "nino" });
+    vestirCalle = true;
+  }
+  function volver(v) {
+    v.pts = RED.ruta(v.dest, v.casa, v.lado);
+    if (v.motivo === "pasea" || v.motivo === "mayores") v.pts.unshift({ x: v.x, z: v.z });
+    v.k = 1; v.x = v.pts[0].x; v.z = v.pts[0].z; v.estado = "va"; v.vuelta = true;
+    if (v.motivo === "compras") { v.a.objeto = "bolsa"; vestirCalle = true; }   // sale de la tienda con la bolsa
+    if (v.motivo === "colegio") v.nino = null;                                      // el niño se queda en clase
+  }
+  // la mitad de los niños van de la mano: un niño por adulto que va al colegio (en la misma multitud, en el hueco i + N/2 si cabe)
+  function moverCalle(dt) {
+    const activos = Math.min(N_CALLE, noche ? Math.round(nCalle * 0.3) : nCalle);
+    for (let n = 0; n < N_CALLE; n++) { const v = vecinos[n];
+      if (n >= activos) { if (v.estado !== "fuera") v.estado = "fuera"; continue; }
+      if (v.estado === "fuera") { v.t -= dt; if (v.t <= 0) nuevoViaje(v); continue; }
+      if (v.estado === "dentro") { v.t -= dt; if (v.t <= 0) { if (v.vuelta) { v.estado = "fuera"; v.t = 1 + azar() * 6; } else volver(v); } continue; }
+      if (v.estado === "charla") { v.t -= dt; if (v.t <= 0) v.estado = "va"; continue; }
+      // andar hacia el siguiente punto
+      let paso = v.v * dt;
+      while (paso > 0 && v.k < v.pts.length) { const p = v.pts[v.k], dx = p.x - v.x, dz = p.z - v.z, d = Math.hypot(dx, dz);
+        if (d > 1e-3) v.ry = Math.atan2(dx, dz);
+        if (d <= paso) { v.x = p.x; v.z = p.z; paso -= d; v.k++; } else { v.x += dx / d * paso; v.z += dz / d * paso; paso = 0; } }
+      v.paso += dt * v.v * 5.2 / v.a.s;
+      if (v.k >= v.pts.length) { v.estado = "dentro"; v.t = v.motivo === "trabajo" ? 20 + azar() * 25 : v.motivo === "compras" ? 5 + azar() * 8 : v.motivo === "bar" ? 15 + azar() * 20 : v.motivo === "fuera" ? 3 : 10 + azar() * 15;
+        if (v.vuelta) v.t = 0.5; }
+    }
+    // dos vecinos que se cruzan: a veces se paran a hablar (no con un niño de la mano, ni de noche)
+    if (!noche) for (let a = 0; a < activos; a++) { const p = vecinos[a]; if (p.estado !== "va" || p.nino || p.charlo > 0) continue;
+      for (let b = a + 1; b < activos; b++) { const q = vecinos[b]; if (q.estado !== "va" || q.nino || q.charlo > 0) continue;
+        if (Math.abs(p.x - q.x) < 1.6 && Math.abs(p.z - q.z) < 1.6 && azar() < 0.35) { const t = 3 + azar() * 5; p.estado = q.estado = "charla"; p.t = q.t = t; p.charlo = q.charlo = 1;
+          p.ry = Math.atan2(q.x - p.x, q.z - p.z); q.ry = p.ry + Math.PI; const dx = q.x - p.x, dz = q.z - p.z, d = Math.hypot(dx, dz) || 1; q.x = p.x + dx / d * 1.1; q.z = p.z + dz / d * 1.1; break; } } }
+    // dibujar: los adultos en 0..N-1; los niños de la mano, en los huecos libres del final
+    let libre = N_CALLE - 1;
+    const ocupado = new Set(vecinos.filter((v, n) => n < activos && v.estado !== "fuera" && v.estado !== "dentro").map(v => v.i));
+    for (let n = 0; n < N_CALLE; n++) { const v = vecinos[n];
+      if (v.hijoEn != null && (!v.nino || v.estado === "fuera" || v.estado === "dentro")) v.hijoEn = null;
+      if (!ocupado.has(n)) { if (![...vecinos].some(w => w.hijoEn === n)) mCalle.ocultar(n); continue; }
+      const anda = v.estado === "va" ? 1 : 0;
+      if (vestirCalle) mCalle.vestir(n, v.a);
+      mCalle.poner(n, { x: v.x, z: v.z, y: ACERA_Y - 0.1, ry: v.ry, a: v.a, paso: v.paso, anda, brazo: v.nino ? -0.35 : 0 });
+      if (v.nino) { while (libre > 0 && (ocupado.has(libre) || vecinos.some(w => w !== v && w.hijoEn === libre))) libre--;
+        if (libre > n) { v.hijoEn = libre; const ox = Math.cos(v.ry) * 0.7, oz = -Math.sin(v.ry) * 0.7;
+          if (vestirCalle) mCalle.vestir(libre, v.nino); mCalle.poner(libre, { x: v.x - ox, z: v.z - oz, y: ACERA_Y - 0.1, ry: v.ry, a: v.nino, paso: v.paso * 1.3, anda, brazo: -0.35 }); libre--; } } }
+    mCalle.fin(N_CALLE, vestirCalle); vestirCalle = false;
+  }
+  // ---------------------------------------------------------------- el trabajo que se ve: polígono y campo (08/12)
+  // Jordi: «mejora el movimiento en el polígono y el campo». Polígono: camiones que pasan por la avenida y paran en los muelles,
+  // carretillas que cargan palés entre la puerta de la nave y el remolque, y operarios que van y vienen del aparcamiento. Campo:
+  // tractores por los caminos de la huerta y labradores entre los naranjos; en la campaña (de noviembre a marzo) muchos más, con
+  // cajas de naranjas. Cuántos sale del motor (ventas de la fábrica y la logística, empleo del polígono, ventas de la cooperativa)
+  // y de la hora: de noche, casi nada. Es ilustración: el número es del motor; los recorridos, no.
+  const TRAB = { camiones: [], carretillas: [], operarios: [], tractores: [], labradores: [], nCam: 4, nCarr: 4, nOper: 8, nTrac: 2, nLab: 4, campana: false };
+  const matCab = new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.45, metalness: 0.2 });
+  const camCab = instR(new THREE.BoxGeometry(2.5, 2.7, 2.3), matCab, 8), camRem = instR(new THREE.BoxGeometry(2.5, 3.2, 9.5), M("camion|#e8e8e4"), 8);
+  const carCuerpo = instR(new THREE.BoxGeometry(1.15, 1.2, 2.1), M("metal|#e3b21d"), 10), carMastil = instR(new THREE.BoxGeometry(0.9, 2.4, 0.12), M("metal|#3a3d40"), 10), carPale = instR(new THREE.BoxGeometry(1.1, 0.9, 1.1), M("madera|#b58a55"), 10);
+  const tracCuerpo = instR(new THREE.BoxGeometry(1.5, 1.1, 2.8), new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 0.5 }), 4), tracCab = instR(new THREE.BoxGeometry(1.4, 1.3, 1.3), M("vidrio|#7d97a3"), 4),
+    tracRueda = instR(new THREE.CylinderGeometry(0.8, 0.8, 2.15, 14).rotateZ(Math.PI / 2), M("metal|#232526"), 8), tracRemolque = instR(new THREE.BoxGeometry(1.8, 0.8, 3.2), M("madera|#8a6a45"), 4);
+  const cajasNar = instR(new THREE.BoxGeometry(0.55, 0.32, 0.38), M("naranja|#f08a1c"), 120, false);
+  const mTrabajo = crearMultitud(ligero ? 18 : 34);
+  const EJES_POL = { este: 8.2, oeste: 12.6, x0: 24, x1: 378 };
+  const PARCELAS = []; for (let i = -12; i < 18; i++) for (let j = 0; j < 7; j++) { const x0 = -300 + i * 30, z0 = 92 + j * 30;
+    if ((x0 > -150 && x0 < -60 && j < 2) || Math.abs(x0 + 95) < 14 || (i * 7 + j * 3) % 5 === 0 || Math.abs(x0) >= 700) continue; PARCELAS.push([x0, z0]); }
+  const CAMINOS = [0, 1, 2, 3, 4, 5].map(j => 92 + j * 30 + 28.5);
+  { let s = 4242; const rf = () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; };
+    for (let i = 0; i < 8; i++) TRAB.camiones.push({ x: EJES_POL.x0 + rf() * (EJES_POL.x1 - EJES_POL.x0), dir: i % 2 ? -1 : 1, v: 9 + rf() * 4, para: 0, col: ["#2e5c8a", "#b8463a", "#f2f2ef", "#3f6b3a", "#5a5f66"][i % 5] });
+    for (let i = 0; i < 10; i++) { const xs = [...MUELLES.fabrica, ...MUELLES.logis]; TRAB.carretillas.push({ x: xs[i % xs.length] + (rf() - 0.5) * 1.5, f: rf(), v: 0.18 + rf() * 0.1, carga: rf() < 0.5 }); }
+    for (let i = 0; i < 18; i++) { const px = PLAZAS[(i * 7) % PLAZAS.length]; const nave = px[0] < 312 ? [276 + (rf() - 0.5) * 50, -95] : [343 + (rf() - 0.5) * 50, -101];
+      TRAB.operarios.push({ a: [px[0], px[1] + (px[1] < -107 ? -2.6 : 2.6)], b: nave, f: rf(), ida: rf() < 0.5, espera: rf() * 8, paso: 0, ap: aspecto(rf, { edad: "adulto", camisa: ["#2b4a6f", "#3a3f46", "#5b6b2f"][i % 3] }) }); }
+    for (let i = 0; i < 4; i++) TRAB.tractores.push({ z: CAMINOS[(i * 2 + 1) % CAMINOS.length], x: -600 + rf() * 780, dir: i % 2 ? -1 : 1, v: 2.4 + rf(), col: ["#b8312b", "#2f6b34", "#1f4f8a", "#c8962b"][i] });
+    for (let i = 0; i < 16; i++) { const [x0, z0] = PARCELAS[Math.floor(rf() * PARCELAS.length)], a = Math.floor(rf() * 5), b = Math.floor(rf() * 6);
+      TRAB.labradores.push({ x0, z0, a, b, x: x0 + 4.7 + a * 4.4, z: z0 + 2.5 + b * 4.4, t: rf() * 20, paso: 0, ap: aspecto(rf, { edad: "adulto", camisa: ["#6b7d4a", "#8a5a3a", "#3e5a6e", "#c9c2a8"][i % 4] }) }); }
+    TRAB.operarios.forEach(o => { o.ap.chaleco = true; o.ap.objeto = null; o.ap.falda = null; }); TRAB.labradores.forEach(o => { o.ap.objeto = null; o.ap.falda = null; });
+    TRAB.camiones.forEach((c, i) => camCab.setColorAt(i, new THREE.Color(c.col))); TRAB.tractores.forEach((c, i) => tracCuerpo.setColorAt(i, new THREE.Color(c.col)));
+    let k = 0; for (const o of [...TRAB.operarios.slice(0, ligero ? 10 : 18), ...TRAB.labradores.slice(0, ligero ? 8 : 16)]) { o.slot = k; mTrabajo.vestir(k, o.ap); k++; } TRAB.slots = k;
+  }
+  function trabajoDelAnio(H, r, r0) {   // cuántos de cada, con el motor
+    const vF = ventasRel(H, "fabrica"), vL = ventasRel(H, "logis"), coop = ventasRel(H, "coop") || 0;
+    const PLANT = ["fabrica", "logis", "bolleria", "alu", "constr"], emp = x => PLANT.reduce((a, id) => { const e = empDe(x, id); return a + (e && !e.cerrada ? e.empleo : 0); }, 0);
+    const eRel = emp(r) / Math.max(1, emp(r0));
+    TRAB.nCam = Math.round(acota(5 * (vF + vL) / 2, 0, 8)); TRAB.nCarr = Math.round(acota(6 * (vF + vL) / 2, 0, 10)); TRAB.nOper = Math.round(acota((ligero ? 10 : 18) * 0.6 * eRel, 0, ligero ? 10 : 18));
+    TRAB.campana = [10, 11, 0, 1, 2].includes(luzMes);
+    TRAB.nLab = Math.round(acota(TRAB.campana ? (ligero ? 8 : 16) * coop : 4 * Math.min(1, coop), 0, ligero ? 8 : 16)); TRAB.nTrac = TRAB.campana ? 4 : 2;
+    return { camiones: TRAB.nCam, carretillas: TRAB.nCarr, operarios: TRAB.nOper, labradores: TRAB.nLab, tractores: TRAB.nTrac, campana: TRAB.campana, ventasPoligono: (vF + vL) / 2, empleoPoligono: eRel, cooperativa: coop };
+  }
+  window.__trabajo = () => ({ n: { cam: TRAB.nCam, carr: TRAB.nCarr, oper: TRAB.nOper, lab: TRAB.nLab, trac: TRAB.nTrac, campana: TRAB.campana, slots: TRAB.slots }, lab: TRAB.labradores.slice(0, 4).map(o => [Math.round(o.x), Math.round(o.z)]), trac: TRAB.tractores.map(t => [Math.round(t.x), t.z]) });   // para las pruebas
+  function moverTrabajo(dt) {
+    const noct = noche ? 0.25 : 1;
+    // camiones por la avenida del polígono: van, a veces paran un rato delante de un muelle, y vuelven por el otro carril
+    const nC = Math.round(TRAB.nCam * noct); let i = 0;
+    for (const c of TRAB.camiones.slice(0, nC)) {
+      if (c.para > 0) c.para -= dt; else { c.x += c.dir * c.v * dt; if (c.x > EJES_POL.x1) { c.x = EJES_POL.x1; c.dir = -1; } if (c.x < EJES_POL.x0) { c.x = EJES_POL.x0; c.dir = 1; }
+        if (c.x > 245 && c.x < 370 && azar() < dt * 0.04) c.para = 4 + azar() * 6; }
+      const z = c.dir > 0 ? EJES_POL.este : EJES_POL.oeste, ry = c.dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      ponerI(camCab, i, c.x + c.dir * 5.4, 1.75, z, ry); ponerI(camRem, i, c.x - c.dir * 0.8, 2.05, z, ry); i++; }
+    camCab.count = camRem.count = i; camCab.instanceMatrix.needsUpdate = camRem.instanceMatrix.needsUpdate = true; if (camCab.instanceColor) camCab.instanceColor.needsUpdate = true;
+    // carretillas: de la puerta de la nave (z = −15) al remolque (z = −9.5) y vuelta, con el palé en las horquillas a la ida
+    const nK = Math.round(TRAB.nCarr * noct); i = 0;
+    for (const k of TRAB.carretillas.slice(0, nK)) { k.f += dt * k.v; if (k.f >= 1) { k.f -= 1; k.carga = !k.carga; }
+      const u = k.f < 0.5 ? k.f * 2 : 2 - k.f * 2, z = -15 + 5.2 * (k.carga ? u : 1 - u), ry = Math.PI;
+      ponerI(carCuerpo, i, k.x, 0.75, z, ry); ponerI(carMastil, i, k.x, 1.4, z + 1.1, ry); if (k.carga !== (k.f >= 0.5)) ponerI(carPale, i, k.x, 0.6, z + 1.7, ry); else ponerI(carPale, i, k.x, -5, z, 0); i++; }
+    for (const m of [carCuerpo, carMastil, carPale]) { m.count = i; m.instanceMatrix.needsUpdate = true; }
+    // tractores por los caminos de la huerta, con el remolque cargado de cajas en la campaña
+    const nT = noche ? 0 : TRAB.nTrac; i = 0;
+    for (const t of TRAB.tractores.slice(0, nT)) { t.x += t.dir * t.v * dt; if (t.x > 190) { t.x = 190; t.dir = -1; } if (t.x < -620) { t.x = -620; t.dir = 1; }
+      const ry = t.dir > 0 ? Math.PI / 2 : -Math.PI / 2, s = t.dir;
+      ponerI(tracCuerpo, i, t.x, 1.05, t.z, ry); ponerI(tracCab, i, t.x - s * 0.5, 2.25, t.z, ry);
+      ponerI(tracRueda, 2 * i, t.x - s * 0.8, 0.8, t.z, ry, 1, 1.05, 1.05); ponerI(tracRueda, 2 * i + 1, t.x + s * 1.05, 0.5, t.z, ry, 0.9, 0.62, 0.62);
+      ponerI(tracRemolque, i, t.x - s * 3.6, 0.95, t.z, ry); i++; }
+    tracCuerpo.count = tracCab.count = tracRemolque.count = i; tracRueda.count = 2 * i;
+    for (const m of [tracCuerpo, tracCab, tracRemolque, tracRueda]) m.instanceMatrix.needsUpdate = true; if (tracCuerpo.instanceColor) tracCuerpo.instanceColor.needsUpdate = true;
+    // gente: operarios (con chaleco) entre el coche y la puerta de atrás; labradores entre los naranjos
+    const nO = Math.round(TRAB.nOper * noct), nL = noche ? 0 : TRAB.nLab; let cajas = 0;
+    TRAB.operarios.forEach((o, n) => { if (o.slot == null) return; if (n >= nO) return mTrabajo.ocultar(o.slot);
+      if (o.espera > 0) { o.espera -= dt; return mTrabajo.ocultar(o.slot); }
+      const [ax, az] = o.ida ? o.a : o.b, [bx, bz] = o.ida ? o.b : o.a, d = Math.hypot(bx - ax, bz - az); o.f += dt * 1.3 / Math.max(1, d); o.paso += dt * 6;
+      if (o.f >= 1) { o.f = 0; o.ida = !o.ida; o.espera = 6 + azar() * 20; return mTrabajo.ocultar(o.slot); }
+      mTrabajo.poner(o.slot, { x: ax + (bx - ax) * o.f, z: az + (bz - az) * o.f, y: 0.05, ry: Math.atan2(bx - ax, bz - az), a: o.ap, paso: o.paso, anda: 1 }); });
+    TRAB.labradores.forEach((o, n) => { if (o.slot == null) return; if (n >= nL) return mTrabajo.ocultar(o.slot);
+      o.t -= dt; o.paso += dt * 3;
+      if (o.t <= 0) { o.b = (o.b + 1) % 6; o.t = 8 + azar() * 14; }   // al naranjo de al lado
+      const zt = o.z0 + 2.5 + o.b * 4.4, anda = Math.abs(zt - o.z) > 0.05; if (anda) o.z += Math.sign(zt - o.z) * Math.min(Math.abs(zt - o.z), dt * 1.1);
+      mTrabajo.poner(o.slot, { x: o.x, z: o.z, y: 0.12, ry: anda ? (zt > o.z ? 0 : Math.PI) : -Math.PI / 2, a: o.ap, paso: o.paso, anda: anda ? 1 : 0, brazo: anda ? 0 : 0.9 + 0.3 * Math.sin(o.paso) });
+      if (TRAB.campana && cajas < 117) for (let c = 0; c < 3; c++) ponerI(cajasNar, cajas++, o.x + 1.2, 0.28 + c * 0.33, o.z0 + 2.5 + ((o.b + 3) % 6) * 4.4); });
+    cajasNar.count = cajas; cajasNar.instanceMatrix.needsUpdate = true;
+    mTrabajo.fin(TRAB.slots, !TRAB.vestido); TRAB.vestido = true;
+  }
+  function moverReal(dt, t) { moverVapor(t); if (nRiders) moverRiders(dt); moverCalle(dt); moverTrabajo(dt); }
 
   // 2, 3 y 10: personas quietas (mayores en los bancos, niños en el patio, operarios en la obra)
   const mQuietos = crearMultitud(60, false);
@@ -1618,6 +1932,8 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
     const gRel = gastoPueblo(r) / gastoPueblo(r0);
     nPaseo = Math.round(acota(paseantes.length * (0.35 + 0.65 * gRel), 4, paseantes.length));
     real.plaza = { paseantes: nPaseo, de: paseantes.length, gastoRel: gRel };
+    real.calle = calleDelAnio(r, r0);
+    real.trabajo = trabajoDelAnio(H, r, r0);   // (08/12) el trabajo que se ve en el polígono y el campo   // (08/12) vecinos por la calle: por qué motivo sale cada uno, según el motor
     // 10 y 3: quietos
     const quietos = []; let sq = r.anio * 53 + 7; const az = () => { sq = (sq * 16807) % 2147483647; return (sq - 1) / 2147483646; };
     const may = r.pueblo.mayores * hab, may0 = r0.pueblo.mayores * hab0, men = r.pueblo.menores * hab, men0 = r0.pueblo.menores * hab0;
@@ -1697,6 +2013,7 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   function actualizar(est) {
     verClima(est.historia[est.historia.length - 1].ambiente);
     try { dibujarPoligono(est); } catch (e) { console.warn(e); }
+    try { dibujarAmpliaciones(est); } catch (e) { console.warn(e); }
     { const r = est.historia[est.historia.length - 1], g = est.empresas.find(e => e.id === "gasolinera"), precio = 1.60 * (r.precios.transporte / est.historia[0].precios.transporte) * (g && g.precioPropio ? g.precioPropio : 1);
       const tx = texto("95  " + precio.toFixed(3).replace(".", ","), { fondo: "#14181b", tinta: "#ffd24a", fuente: "bold 120px monospace", ancho: 360, alto: 160 }); for (const t of totemsGas) { t.material.map = tx; t.material.needsUpdate = true; } }
     const ult = est.historia[est.historia.length - 1], primero = est.historia[0];

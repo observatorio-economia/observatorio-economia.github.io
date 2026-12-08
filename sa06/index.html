@@ -398,6 +398,136 @@ body.obs-proj .obs-serie { font-size: 15px; }
 @media print { #c-sa3 { display: none !important; } }
 
 /* OBS-COMMON-CSS:END */
+/* ===== Contar el trabajo: las tasas (06/12/2026) ===== */
+.tz { display: flex; flex-direction: column; gap: 22px; }
+.tz-parte { display: flex; flex-direction: column; gap: 12px; }
+.tz-h3 { font-size: 19px; text-transform: none; }
+.tz-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.tz-carta { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.tz-carta.bien { border-left-color: var(--ok); } .tz-carta.mal { border-left-color: var(--bad); }
+.tz-carta .quien { font-weight: 600; } .tz-carta .que { font-family: var(--font-read); font-size: 15.5px; line-height: 1.45; }
+.tz-ops { display: flex; flex-wrap: wrap; gap: 5px; }
+.tz-ops button { font: 13.5px var(--font-body); padding: 4px 9px; min-height: 32px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; }
+.tz-ops button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tz-ops button:disabled { cursor: default; }
+.tz-por { font-size: 14px; line-height: 1.45; } .tz-por b.ok { color: var(--ok); } .tz-por b.ko { color: var(--bad); }
+.tz-cuenta { font-family: var(--font-mono); font-size: 14.5px; line-height: 1.7; }
+.tz-cuenta b { color: var(--accent); font-weight: 600; }
+.tz-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 26px; align-items: start; }
+@media (min-width: 900px) { .tz-grid { grid-template-columns: minmax(260px, 320px) minmax(0, 1fr); } }
+.tz-mandos { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.tz-mandos h4 { margin: 4px 0 0; font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.tz-num { display: flex; align-items: center; gap: 8px; justify-content: space-between; font-size: 15px; border-left: 5px solid var(--c); padding: 3px 0 3px 8px; }
+.tz-num input { width: 5.5em; font: 14px var(--font-mono); padding: 3px 5px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); }
+.tz-ev { text-align: left; font: 14px var(--font-body); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 36px; }
+.tz-ev:hover, .tz-ev:focus-visible { border-color: var(--ink); }
+.tz-fig { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.tz-figcap { font-family: var(--font-display); font-size: 17px; font-weight: 600; }
+.tz-leyenda { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 13.5px; color: var(--muted); }
+.tz-leyenda i { display: inline-block; width: 12px; height: 12px; margin-right: 6px; vertical-align: -1px; }
+.tz-barras { display: flex; flex-direction: column; gap: 10px; }
+.tz-fila { display: flex; flex-direction: column; gap: 3px; }
+.tz-fila .lab { font-size: 13.5px; color: var(--muted); }
+.tz-barra { display: flex; height: 30px; gap: 2px; }
+.tz-barra span { display: flex; align-items: center; justify-content: center; font: 600 12.5px var(--font-mono); overflow: hidden; white-space: nowrap; min-width: 0; transition: width .3s ease; }
+.tz-barra .oc { background: var(--s1); color: #fff; } .tz-barra .pa { background: var(--s2); color: #fff; } .tz-barra .in { background: var(--grid); color: var(--ink); outline: 1px solid var(--rule); outline-offset: -1px; }
+.tz-tasas { font: 13px var(--font-mono); color: var(--ink); }
+.tz-velado { filter: blur(6px); opacity: .45; pointer-events: none; user-select: none; }
+.tz-pred { border: 1px solid var(--ink); padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; background: var(--paper); }
+.tz-pred h4 { margin: 0; font-family: var(--font-display); font-size: 17px; }
+.tz-pred .q { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 15px; }
+.tz-pred .q > span:first-child { min-width: 12em; }
+.tz-pred .q button { font: 14px var(--font-body); padding: 5px 12px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; min-height: 34px; }
+.tz-pred .q button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.tz-pred .ok { color: var(--ok); font-weight: 600; } .tz-pred .ko { color: var(--bad); font-weight: 600; }
+.tz-tabla { border-collapse: collapse; font-family: var(--font-mono); font-size: 13.5px; min-width: 100%; }
+.tz-tabla th, .tz-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: right; white-space: nowrap; }
+.tz-tabla th:first-child, .tz-tabla td:first-child { text-align: left; white-space: normal; min-width: 10em; }
+.tz-tabla thead th { color: var(--muted); font-weight: 500; }
+.tz-tabla td.d { color: var(--muted); font-size: 12px; }
+.tz-como div { font-family: var(--font-read); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.tz-como code { font-family: var(--font-mono); font-size: .9em; }
+.tz-como summary { cursor: pointer; color: var(--accent); }
+@media (max-width: 899px) { .tz-fig { order: -1; } }
+@media (prefers-reduced-motion: reduce) { .tz-barra span { transition: none; } }
+/* Tipos de paro y brecha salarial (06/12/2026) */
+.tp-paso { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.tz-carta.medio { border-left-color: var(--s2); }
+.bs-fila { display: grid; grid-template-columns: 6.5em minmax(0, 1fr) 6.5em; gap: 8px; align-items: center; font-size: 14px; }
+.bs-fila .b { height: 24px; background: var(--s1); transition: width .3s ease; }
+.bs-fila .b.m { background: var(--s2); }
+.bs-fila .v { font: 13px var(--font-mono); text-align: right; }
+.bs-grupo { display: flex; flex-direction: column; gap: 5px; }
+.bs-grupo h4 { margin: 4px 0 0; font-size: 14px; font-weight: 600; }
+.bs-brecha { font: 600 13.5px var(--font-mono); color: var(--accent); }
+.tz-mandos .slider { gap: 2px; }
+@media (prefers-reduced-motion: reduce) { .bs-fila .b { transition: none; } }
+.tz-tabla.tp-t th, .tz-tabla.tp-t td { text-align: left; white-space: normal; }
+.tz-preguntas { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 4px; font-size: 15.5px; }
+/* «Explícalo» y «Copiar mi trabajo» (06/12/2026) */
+.tr-caja { border: 1px solid var(--ink); border-left: 5px solid var(--accent); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--paper, var(--bg)); }
+.tr-h { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; text-transform: none; }
+.tr-q { margin: 0; font-size: 15.5px; }
+.tr-ta { width: 100%; min-height: 6em; font: 15px var(--font-body); padding: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); resize: vertical; }
+.tr-acc { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tr-est { font-size: 14px; color: var(--ok); }
+.tr-nota { margin: 0; font-size: 13px; color: var(--muted); }
+body.obs-proj .tr-caja { display: none; }
+@media print { .tr-acc, .tr-nota { display: none; } }
+/* ===== El mapa de causas (08/12/2026): las relaciones abstractas que hay detrás de lo que pasa en Vilanova ===== */
+.mc { display: flex; flex-direction: column; gap: 18px; }
+.mc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 22px; align-items: start; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--paper); }
+.mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
+.mc-arista.neg path { stroke-dasharray: 7 5; }
+.mc-arista circle { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
+.mc-arista.on circle { stroke: var(--accent); }
+.mc-nodo rect.caja { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo { cursor: pointer; transition: opacity .25s ease; }
+.mc-nodo:focus { outline: none; }
+.mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+.mc-nodo rect.insignia { fill: var(--ink); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono); }
+.mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.mc-ficha p { margin: 0; }
+.mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
+.mc-ops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button { text-align: left; font: 14px var(--font-body); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible { border-color: var(--ink); }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mc-evid p { margin: 0; }
+.mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
+.mc-bucle .t { font-weight: 600; font-size: 15.5px; }
+.mc-bucle .cad { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; }
+.mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono); text-align: center; }
+.mc-como div { font-family: var(--font-read); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como summary { cursor: pointer; color: var(--accent); }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
+@media print { .mc-ops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
 </style>
 
 <div class="wrap">
@@ -407,6 +537,55 @@ body.obs-proj .obs-serie { font-size: 15px; }
     <h1 data-i18n="hdr.title">Dos modelos del mercado de trabajo</h1>
     <p class="lede" data-i18n-html="hdr.lede"></p>
   </header>
+
+  <!-- ===================== CONTAR EL TRABAJO: LAS TASAS (06/12/2026) ===================== -->
+  <section class="tz" id="tz" aria-labelledby="tz-h">
+    <div class="prose">
+      <span class="eyebrow" data-i18n="tz.eyebrow">Antes de los modelos</span>
+      <h2 id="tz-h" data-i18n="tz.h">Contar el trabajo: ocupados, parados e inactivos</h2>
+      <p data-i18n-html="tz.lede">La Encuesta de Población Activa (EPA) del INE pregunta cada trimestre a unas 65.000 familias qué hizo cada persona la semana anterior. Con las respuestas, cada persona de 16 años o más queda en uno de tres grupos, y con los grupos se calculan las tasas.</p>
+    </div>
+
+    <div class="tz-parte">
+      <h3 class="tz-h3" data-i18n="tz.p1.h">1 · ¿En qué grupo está cada persona?</h3>
+      <p class="small" data-i18n="tz.p1.ayuda">Elige un grupo para cada persona. Al elegir, sabrás si has acertado y por qué.</p>
+      <div class="tz-cartas" id="tz-cartas"></div>
+      <div class="tz-cuenta" id="tz-cuenta" aria-live="polite"></div>
+    </div>
+
+    <div class="tz-parte">
+      <h3 class="tz-h3" data-i18n="tz.p2.h">2 · ¿Qué pasa con las tasas si…?</h3>
+      <p class="small" data-i18n="tz.p2.ayuda">Un pueblo con estas personas de 16 años o más. Puedes cambiar las cifras. Cada cosa que pase añade una barra nueva y la de antes se queda, para comparar.</p>
+      <div class="tz-grid">
+        <div class="tz-mandos" id="tz-mandos"></div>
+        <figure class="tz-fig">
+          <figcaption class="tz-figcap" data-i18n="tz.fig">Las personas de 16 años o más, antes y después</figcaption>
+          <div class="tz-leyenda" id="tz-leyenda"></div>
+          <div class="tz-barras" id="tz-barras"></div>
+        </figure>
+      </div>
+      <div class="tz-pred" id="tz-pred" aria-live="polite" hidden></div>
+      <div class="scroll"><table class="tz-tabla" id="tz-tabla"></table></div>
+      <p class="notice" id="tz-idea" hidden></p>
+    </div>
+
+    <div class="tz-parte" id="tz-real"></div>
+
+    <details class="tz-como"><summary data-i18n="tz.como">Cómo se calcula (y las definiciones de la EPA)</summary><div id="tz-formulas"></div></details>
+  </section>
+
+  <!-- ===================== POR QUÉ SE ESTÁ EN PARO Y QUÉ SE PUEDE HACER (06/12/2026) ===================== -->
+  <section class="tz" id="tp" aria-labelledby="tp-h">
+    <div class="prose">
+      <span class="eyebrow" data-i18n="tp.eyebrow">Tipos de paro y políticas de empleo</span>
+      <h2 id="tp-h" data-i18n="tp.h">¿Por qué está en paro cada persona? ¿Qué la ayudaría?</h2>
+      <p data-i18n-html="tp.lede">No todo el paro tiene la misma causa, y por eso no todas las medidas sirven para todo. Para cada persona: primero, el tipo de paro; después, la medida que más la ayudaría.</p>
+    </div>
+    <div class="tz-cartas" id="tp-cartas"></div>
+    <div class="tz-cuenta" id="tp-cuenta" aria-live="polite"></div>
+    <div class="scroll"><table class="tz-tabla tp-t" id="tp-tabla" hidden></table></div>
+    <details class="tz-como"><summary data-i18n="tp.como">Los tipos de paro y las políticas de empleo</summary><div id="tp-formulas"></div></details>
+  </section>
 
   <section class="lt" id="lt" aria-labelledby="lt-h">
     <div class="prose">
@@ -574,6 +753,62 @@ body.obs-proj .obs-serie { font-size: 15px; }
       </table>
     </div>
     <p class="small" data-i18n="tb.q">Pregunta para cerrar: ¿qué mundo se parece más a lo que pasó en España en los años ochenta?</p>
+  </section>
+
+  <!-- ===================== EL MAPA DE CAUSAS (08/12/2026) ===================== -->
+  <section class="tz mc" id="mc" aria-labelledby="mc-h">
+    <div class="prose">
+      <span class="eyebrow" data-i18n="mc.eyebrow">Lo que hay detrás</span>
+      <h2 id="mc-h" data-i18n="mc.h">El mapa de causas del mercado de trabajo</h2>
+      <p data-i18n-html="mc.lede"></p>
+    </div>
+
+    <div class="tz-parte">
+      <h3 class="tz-h3" data-i18n="mc.p1.h">1 · Seguir una noticia por el mapa</h3>
+      <p class="small" data-i18n="mc.p1.ayuda"></p>
+      <div class="mc-ops" id="mc-rec" role="group" data-i18n-attr="aria-label:mc.p1.h"></div>
+    </div>
+
+    <div class="mc-grid">
+      <div class="mc-lienzo" id="mc-lienzo"><svg id="mc-svg" viewBox="0 0 1000 610" role="group" data-i18n-attr="aria-label:mc.aria"></svg></div>
+      <div class="mc-lado">
+        <div class="mc-paso" id="mc-paso" aria-live="polite" hidden></div>
+        <div class="mc-ficha" id="mc-ficha" aria-live="polite"></div>
+      </div>
+    </div>
+
+    <div class="tz-parte">
+      <h3 class="tz-h3" data-i18n="mc.p2.h">2 · Los bucles: ¿se refuerzan o se frenan?</h3>
+      <p class="small" data-i18n="mc.p2.ayuda"></p>
+      <div class="mc-bucles" id="mc-bucles"></div>
+      <p class="notice" id="mc-regla" hidden></p>
+    </div>
+
+    <details class="mc-como"><summary data-i18n="mc.lista">Todas las flechas, en una lista</summary>
+      <div class="scroll"><table class="mc-tabla" id="mc-tabla"></table></div>
+    </details>
+    <details class="mc-como"><summary data-i18n="mc.como">Cómo leer el mapa (y de dónde sale)</summary><div id="mc-notas"></div></details>
+  </section>
+
+  <!-- ===================== LA BRECHA SALARIAL: ¿DE DÓNDE SALE? (06/12/2026) ===================== -->
+  <section class="tz" id="bs" aria-labelledby="bs-h">
+    <div class="prose">
+      <span class="eyebrow" data-i18n="bs.eyebrow">La brecha salarial</span>
+      <h2 id="bs-h" data-i18n="bs.h">La brecha salarial: ¿de dónde sale?</h2>
+      <p data-i18n-html="bs.lede">La brecha salarial es cuánto menos cobran de media las mujeres que los hombres, en porcentaje del salario de los hombres. Se puede medir por hora o en todo el año, y sale de varias causas a la vez. Mueve cada causa y mira cuánto pesa.</p>
+    </div>
+    <div class="tz-grid">
+      <div class="tz-mandos" id="bs-mandos"></div>
+      <figure class="tz-fig">
+        <figcaption class="tz-figcap" data-i18n="bs.fig">Salario medio de hombres y mujeres</figcaption>
+        <div class="tz-leyenda" id="bs-leyenda"></div>
+        <div class="tz-barras" id="bs-barras"></div>
+      </figure>
+    </div>
+    <div class="tz-pred" id="bs-pred" aria-live="polite"></div>
+    <div class="tz-cuenta" id="bs-cuenta"></div>
+    <p class="notice" id="bs-idea"></p>
+    <details class="tz-como"><summary data-i18n="bs.como">Cómo se calcula</summary><div id="bs-formulas"></div></details>
   </section>
 
   <footer>
@@ -1308,7 +1543,7 @@ window.OBS = (() => {
       { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." },
       { code: "2.2 (◐)", es: "Entender el funcionamiento del mercado y la naturaleza de las transacciones que tienen lugar en él, analizando elementos como la oferta, la demanda, los precios, los tipos de mercado y los agentes implicados y reflexionado sobre su importancia como fuente de mejora económica y social.", va: "Entendre el funcionament del mercat i la naturalesa de les transaccions que tenen lloc en este, analitzant elements com l'oferta, la demanda, els preus, els tipus de mercat i els agents implicats, i reflexionant sobre la seua importància com a font de millora econòmica i social." }
     ],
-    uso: { es: "Proyectar en la fase de herramientas para comparar los dos modelos con los mismos cambios; el juego de negociación entre sindicato y patronal llegará después.", va: "Projectar en la fase de ferramentes per a comparar els dos models amb els mateixos canvis; el joc de negociació entre sindicat i patronal arribarà després." }
+    uso: { es: "Contar el trabajo (C7): clasificar doce personas con las definiciones de la EPA y predecir las tasas en seis casos. ¿Por qué está en paro cada persona? (C7, C8): tipo de paro y medida que más ayuda. Los dos modelos del mercado de trabajo: proyectar en la fase de herramientas para comparar los mismos cambios. La brecha salarial (C9): reparto de los empleos, jornada parcial y diferencia en el mismo puesto. Lorenz y Gini (C5), pendientes de decidir si van aquí o en la SA 7. El mapa de causas (C5, C7, E7): seguir una noticia de Oikos por las flechas (la clienta que cierra, la bajada de sueldos, la automatización, el ciclo de Goodwin) y decidir si cada bucle se refuerza o se frena; después de jugar el año, antes de la puesta en común.", va: "Comptar el treball (C7): classificar dotze persones amb les definicions de l'EPA i predir les taxes en sis casos. Per què està en atur cada persona? (C7, C8): tipus d'atur i mesura que més ajuda. Els dos models del mercat de treball: projectar en la fase de ferramentes per a comparar els mateixos canvis. La bretxa salarial (C9): repartiment de les ocupacions, jornada parcial i diferència en el mateix lloc. Lorenz i Gini (C5), pendents de decidir si van ací o en la SA 7. El mapa de causes (C5, C7, E7): seguir una notícia d'Oikos per les fletxes (la clienta que tanca, la baixada de sous, l'automatització, el cicle de Goodwin) i decidir si cada bucle es reforça o es frena; després de jugar l'any, abans de la posada en comú." }
   };
 
   // ---------------- Motor de gráficos ----------------
@@ -1775,6 +2010,895 @@ window.OBS = (() => {
     "lt.fx.g5": "<b>El centre del cicle:</b> la desocupació mitjana és <code>(força − 2) / 2 = {c} %</code> i la part dels salaris, el 60 %.",
     "lt.fx.nota": "<b>Per a pensar.</b> En el model de Goodwin, més força negociadora no puja la part mitjana dels salaris: només puja la desocupació mitjana. Shaikh (2023, cap. 14, pp. 903-909) ho assenyala com una limitació i repassa models que la corregixen (per exemple, quan les empreses responen als salaris amb tècniques noves). Les xifres són inventades per a l'aula.",
   } });
+  // =====================================================================
+  // CONTAR EL TRABAJO: LAS TASAS (06/12/2026). Definiciones de la EPA (INE): ocupados, parados, inactivos (16 años o más).
+  // 1) Clasificar doce personas. 2) Un pueblo con cifras que se pueden escribir y cosas que pasan: cada cambio añade una barra
+  //    y la de antes se queda. Antes de ver el resultado, predicción de la tasa de paro y de la tasa de empleo.
+  // =====================================================================
+  const TZ_P = [
+    ["ahmed", "oc"], ["marta", "pa"], ["lucia", "in"], ["carmen", "oc"], ["pau", "no"], ["ivan", "in"],
+    ["sara", "pa"], ["toni", "oc"], ["elena", "in"], ["david", "pa"], ["rosa", "oc"], ["josep", "in"]];
+  const TZ_EV = { crea: { oc: 30, pa: -30, in: 0 }, anima: { oc: 30, pa: 30, in: -60 }, despide: { oc: -30, pa: 30, in: 0 },
+    desanimo: { oc: 0, pa: -30, in: 30 }, jubila: { oc: -30, pa: 0, in: 30 }, cumplen: { oc: 0, pa: 0, in: 40 } };
+  const TZ0 = { oc: 540, pa: 90, in: 370 };
+  const tz = { resp: {}, hist: [{ ...TZ0, ev: null }], pend: null };
+  OBS.register({ es: {
+    "tz.eyebrow": "Antes de los modelos", "tz.h": "Contar el trabajo: ocupados, parados e inactivos",
+    "tz.lede": "La Encuesta de Población Activa (EPA) del INE pregunta cada trimestre a unas 65.000 familias qué hizo cada persona la semana anterior. Con las respuestas, cada persona de 16 años o más queda en uno de tres grupos, y con los grupos se calculan las tasas.",
+    "tz.p1.h": "1 · ¿En qué grupo está cada persona?", "tz.p1.ayuda": "Elige un grupo para cada persona. Al elegir, sabrás si has acertado y por qué.",
+    "tz.p2.h": "2 · ¿Qué pasa con las tasas si…?", "tz.p2.ayuda": "Un pueblo con estas personas de 16 años o más. Puedes cambiar las cifras. Cada cosa que pase añade una barra nueva y la de antes se queda, para comparar.",
+    "tz.fig": "Las personas de 16 años o más, antes y después", "tz.como": "Cómo se calcula (y las definiciones de la EPA)",
+    "tz.g.oc": "Ocupada", "tz.g.pa": "Parada", "tz.g.in": "Inactiva", "tz.g.no": "No cuenta",
+    "tz.gp.oc": "Ocupados", "tz.gp.pa": "Parados", "tz.gp.in": "Inactivos",
+    "tz.ok": "Bien.", "tz.ko": "No: es «{g}».",
+    "tz.q.ahmed": "Ahmed, 34 años", "tz.d.ahmed": "Trabaja en un almacén del polígono con contrato indefinido.", "tz.x.ahmed": "Trabaja a cambio de un sueldo: ocupado.",
+    "tz.q.marta": "Marta, 45 años", "tz.d.marta": "Cerró la tienda donde trabajaba. Envía currículos cada semana y podría empezar mañana.", "tz.x.marta": "No trabaja, busca empleo y está disponible: parada.",
+    "tz.q.lucia": "Lucía, 17 años", "tz.d.lucia": "Estudia 1.º de Bachillerato y no busca trabajo.", "tz.x.lucia": "Tiene 16 años o más, pero ni trabaja ni busca: inactiva (estudiante).",
+    "tz.q.carmen": "Carmen, 29 años", "tz.d.carmen": "Trabaja 10 horas a la semana de camarera. Querría trabajar más horas.", "tz.x.carmen": "Basta con haber trabajado una hora en la semana para estar ocupada. Que quiera más horas es subempleo, pero cuenta como ocupada.",
+    "tz.q.pau": "Pau, 14 años", "tz.d.pau": "Va a 3.º de ESO.", "tz.x.pau": "La EPA solo clasifica a las personas de 16 años o más: es la edad mínima legal para trabajar.",
+    "tz.q.ivan": "Iván, 40 años", "tz.d.ivan": "Perdió el empleo hace dos años. Ya no busca, porque cree que no encontrará nada.", "tz.x.ivan": "Sin buscar empleo no se es parado: es inactivo. Se le llama «desanimado». Si mucha gente se desanima, la tasa de paro baja sin que nadie encuentre trabajo.",
+    "tz.q.sara": "Sara, 23 años", "tz.d.sara": "Ha encontrado trabajo y empieza el mes que viene. Ahora no trabaja.", "tz.x.sara": "La EPA cuenta como paradas a las personas que ya han encontrado un empleo y se incorporarán en los tres meses siguientes.",
+    "tz.q.toni": "Toni, 38 años", "tz.d.toni": "Trabaja en una obra sin contrato.", "tz.x.toni": "La EPA pregunta si se ha trabajado, no si hay contrato: ocupado. Por eso recoge también parte del trabajo sin contrato.",
+    "tz.q.elena": "Elena, 52 años", "tz.d.elena": "Cuida de su madre en casa y no busca empleo.", "tz.x.elena": "El trabajo de cuidados sin sueldo no cuenta como ocupación: inactiva. ¿Es justo que no cuente?",
+    "tz.q.david": "David, 20 años", "tz.d.david": "Estudia en la universidad y busca un trabajo de fin de semana. Podría empezar ya.", "tz.x.david": "Estudiar no impide ser parado: no trabaja, busca y está disponible.",
+    "tz.q.rosa": "Rosa, 31 años", "tz.d.rosa": "Está de baja por una lesión. Volverá a su puesto en dos semanas.", "tz.x.rosa": "Tiene un empleo del que está ausente por enfermedad: ocupada.",
+    "tz.q.josep": "Josep, 68 años", "tz.d.josep": "Se jubiló hace tres años.", "tz.x.josep": "Ni trabaja ni busca: inactivo (jubilado).",
+    "tz.cuenta.falta": "Te quedan {n} personas.", "tz.aciertos": "Aciertos a la primera: {b} de {n}.",
+    "tz.cuenta": "Con estas doce personas: {oc} ocupadas, {pa} paradas y {in} inactivas; {no} no cuenta. Personas de 16 años o más: {p}. Activas: {oc} + {pa} = {a}.<br>Tasa de actividad = {a} / {p} = <b>{ta}</b> · Tasa de empleo = {oc} / {p} = <b>{te}</b> · Tasa de paro = {pa} / {a} = <b>{tp}</b>",
+    "tz.cuenta.nota": "Fíjate: la tasa de paro se divide entre las personas activas, no entre todas.",
+    "tz.m.cifras": "Las cifras de partida", "tz.m.pasa": "Qué pasa", "tz.m.volver": "Volver al principio",
+    "tz.ev.crea": "Se crean 30 empleos y los ocupan personas paradas", "tz.ev.anima": "Se crean 30 empleos y, con la noticia, 60 personas inactivas se ponen a buscar: 30 encuentran y 30 no",
+    "tz.ev.despide": "Cierra una empresa: 30 personas pierden el empleo y buscan otro", "tz.ev.desanimo": "30 personas paradas dejan de buscar porque no encuentran nada",
+    "tz.ev.jubila": "Se jubilan 30 personas ocupadas y nadie ocupa su puesto", "tz.ev.cumplen": "Cumplen 16 años 40 jóvenes que siguen estudiando",
+    "tz.inicio": "Al principio", "tz.pred.h": "Antes de mirar", "tz.pred.paro": "La tasa de paro…", "tz.pred.empleo": "La tasa de empleo…",
+    "tz.sube": "sube", "tz.baja": "baja", "tz.igual": "no cambia", "tz.comprobar": "Comprobar", "tz.saltar": "Ver sin predecir",
+    "tz.r.paro": "La tasa de paro {v}", "tz.r.empleo": "La tasa de empleo {v}", "tz.dijiste": "dijiste «{x}»",
+    "tz.t.estado": "", "tz.t.p": "16 años o más", "tz.t.ta": "Actividad", "tz.t.te": "Empleo", "tz.t.tp": "Paro",
+    "tz.tasas": "actividad {ta} · empleo {te} · paro {tp}",
+    "tz.idea.anima": "**El empleo sube y el paro también.** Se han creado empleos, pero se han puesto a buscar más personas de las que han encontrado trabajo. Por eso, para saber cómo va el empleo, la tasa de paro sola no basta: hay que mirar también la de empleo.",
+    "tz.idea.desanimo": "**El paro baja y nadie ha encontrado trabajo.** Quien deja de buscar pasa de parado a inactivo. Una tasa de paro que baja no siempre es una buena noticia.",
+    "tz.idea.jubila": "**El paro sube y no ha despedido nadie.** Hay los mismos parados, pero menos activos: la misma cifra pesa más.",
+    "tz.idea.cumplen": "**El paro no cambia, pero la actividad y el empleo bajan.** Entran en la cuenta personas que no trabajan ni buscan.",
+    "tz.idea.crea": "**El caso fácil:** más ocupados y menos parados. La tasa de paro baja y la de empleo sube.",
+    "tz.idea.despide": "**El caso fácil al revés:** menos ocupados y más parados.",
+    "tz.form": "<p><strong>Definiciones de la EPA</strong> (INE), para personas de 16 años o más y la semana anterior a la entrevista:</p><ul><li><strong>Ocupadas:</strong> han trabajado al menos una hora a cambio de un sueldo o un beneficio, o tienen un empleo del que están ausentes (enfermedad, vacaciones…).</li><li><strong>Paradas:</strong> no tienen trabajo, lo han buscado en el último mes y podrían empezar en dos semanas. También las que ya han encontrado uno al que se incorporarán en los tres meses siguientes.</li><li><strong>Inactivas:</strong> el resto (estudiantes, personas jubiladas, quien se dedica a las tareas del hogar sin buscar empleo…).</li></ul><p><code>Activos = ocupados + parados</code> · <code>Tasa de actividad = activos / población de 16 o más × 100</code> · <code>Tasa de empleo = ocupados / población de 16 o más × 100</code> · <code>Tasa de paro = parados / activos × 100</code></p><p><strong>Paro de la EPA y paro registrado no son lo mismo.</strong> El paro registrado son las personas inscritas como demandantes de empleo en los servicios públicos (LABORA en la Comunitat Valenciana). Una persona puede estar inscrita y no contar como parada en la EPA (por ejemplo, si trabaja unas horas), o al revés.</p><p>Fuente de las definiciones: INE, <a href=\"https://www.ine.es/inebaseDYN/epa30308/docs/resumetepa21.pdf\" target=\"_blank\" rel=\"noopener\">Encuesta de Población Activa (EPA). Metodología 2021. Descripción general</a>. Las personas y las cifras del pueblo son inventadas para el aula.</p>",
+    "tzr.h": "3 · ¿Y en la realidad? España, tercer trimestre de 2026",
+    "tzr.p": "Las cifras de la última EPA del INE. Con ellas puedes hacer las mismas cuentas que en el pueblo.",
+    "tzr.col.n": "Personas", "tzr.col.v": "Cambio en el trimestre",
+    "tzr.oc": "Ocupados", "tzr.pa": "Parados", "tzr.ac": "Activos (ocupados + parados)", "tzr.ta": "Tasa de actividad", "tzr.tp": "Tasa de paro",
+    "tzr.q1": "Comprueba la tasa de paro con las cifras de ocupados y parados.",
+    "tzr.q2": "En el trimestre hubo 73.600 ocupados más y 95.900 parados más. ¿Cómo pueden subir los dos a la vez? ¿De qué grupo salen esas personas? ¿A qué caso del pueblo se parece?",
+    "tzr.q3": "Con la tasa de actividad, calcula cuántas personas de 16 años o más hay en España y, después, la tasa de empleo.",
+    "tzr.q4": "La Comunitat Valenciana es donde más subió el paro en el trimestre (31.000 parados más). Busca su tasa de paro en la web del INE y compárala con la de España.",
+    "tzr.fuente": "Fuente: INE, Encuesta de Población Activa, tercer trimestre de 2026 (nota de prensa), consultada el 06/12/2026.",
+  }, va: {
+    "tzr.h": "3 · I en la realitat? Espanya, tercer trimestre de 2026",
+    "tzr.p": "Les xifres de l'última EPA de l'INE. Amb elles pots fer els mateixos comptes que en el poble.",
+    "tzr.col.n": "Persones", "tzr.col.v": "Canvi en el trimestre",
+    "tzr.oc": "Ocupats", "tzr.pa": "Aturats", "tzr.ac": "Actius (ocupats + aturats)", "tzr.ta": "Taxa d'activitat", "tzr.tp": "Taxa d'atur",
+    "tzr.q1": "Comprova la taxa d'atur amb les xifres d'ocupats i aturats.",
+    "tzr.q2": "En el trimestre hi va haver 73.600 ocupats més i 95.900 aturats més. Com poden pujar tots dos alhora? De quin grup ixen eixes persones? A quin cas del poble s'assembla?",
+    "tzr.q3": "Amb la taxa d'activitat, calcula quantes persones de 16 anys o més hi ha a Espanya i, després, la taxa d'ocupació.",
+    "tzr.q4": "La Comunitat Valenciana és on més va pujar l'atur en el trimestre (31.000 aturats més). Busca'n la taxa d'atur en la web de l'INE i compara-la amb la d'Espanya.",
+    "tzr.fuente": "Font: INE, Enquesta de Població Activa, tercer trimestre de 2026 (nota de premsa), consultada el 06/12/2026.",
+    "tz.eyebrow": "Abans dels models", "tz.h": "Comptar el treball: ocupats, aturats i inactius",
+    "tz.lede": "L'Enquesta de Població Activa (EPA) de l'INE pregunta cada trimestre a unes 65.000 famílies què va fer cada persona la setmana anterior. Amb les respostes, cada persona de 16 anys o més queda en un de tres grups, i amb els grups es calculen les taxes.",
+    "tz.p1.h": "1 · En quin grup està cada persona?", "tz.p1.ayuda": "Tria un grup per a cada persona. En triar, sabràs si l'has encertat i per què.",
+    "tz.p2.h": "2 · Què passa amb les taxes si…?", "tz.p2.ayuda": "Un poble amb estes persones de 16 anys o més. Pots canviar les xifres. Cada cosa que passe afig una barra nova i la d'abans es queda, per a comparar.",
+    "tz.fig": "Les persones de 16 anys o més, abans i després", "tz.como": "Com es calcula (i les definicions de l'EPA)",
+    "tz.g.oc": "Ocupada", "tz.g.pa": "Aturada", "tz.g.in": "Inactiva", "tz.g.no": "No compta",
+    "tz.gp.oc": "Ocupats", "tz.gp.pa": "Aturats", "tz.gp.in": "Inactius",
+    "tz.ok": "Bé.", "tz.ko": "No: és «{g}».",
+    "tz.q.ahmed": "Ahmed, 34 anys", "tz.d.ahmed": "Treballa en un magatzem del polígon amb contracte indefinit.", "tz.x.ahmed": "Treballa a canvi d'un sou: ocupat.",
+    "tz.q.marta": "Marta, 45 anys", "tz.d.marta": "Va tancar la botiga on treballava. Envia currículums cada setmana i podria començar demà.", "tz.x.marta": "No treballa, busca ocupació i està disponible: aturada.",
+    "tz.q.lucia": "Lucía, 17 anys", "tz.d.lucia": "Estudia 1r de Batxillerat i no busca treball.", "tz.x.lucia": "Té 16 anys o més, però ni treballa ni busca: inactiva (estudiant).",
+    "tz.q.carmen": "Carmen, 29 anys", "tz.d.carmen": "Treballa 10 hores a la setmana de cambrera. Voldria treballar més hores.", "tz.x.carmen": "N'hi ha prou amb haver treballat una hora en la setmana per a estar ocupada. Que vulga més hores és subocupació, però compta com a ocupada.",
+    "tz.q.pau": "Pau, 14 anys", "tz.d.pau": "Va a 3r d'ESO.", "tz.x.pau": "L'EPA només classifica les persones de 16 anys o més: és l'edat mínima legal per a treballar.",
+    "tz.q.ivan": "Iván, 40 anys", "tz.d.ivan": "Va perdre l'ocupació fa dos anys. Ja no busca, perquè creu que no trobarà res.", "tz.x.ivan": "Sense buscar ocupació no s'està aturat: és inactiu. Se li diu «desanimat». Si molta gent es desanima, la taxa d'atur baixa sense que ningú trobe treball.",
+    "tz.q.sara": "Sara, 23 anys", "tz.d.sara": "Ha trobat treball i comença el mes que ve. Ara no treballa.", "tz.x.sara": "L'EPA compta com a aturades les persones que ja han trobat una ocupació i s'hi incorporaran en els tres mesos següents.",
+    "tz.q.toni": "Toni, 38 anys", "tz.d.toni": "Treballa en una obra sense contracte.", "tz.x.toni": "L'EPA pregunta si s'ha treballat, no si hi ha contracte: ocupat. Per això recull també part del treball sense contracte.",
+    "tz.q.elena": "Elena, 52 anys", "tz.d.elena": "Cuida de sa mare a casa i no busca ocupació.", "tz.x.elena": "El treball de cures sense sou no compta com a ocupació: inactiva. És just que no compte?",
+    "tz.q.david": "David, 20 anys", "tz.d.david": "Estudia a la universitat i busca un treball de cap de setmana. Podria començar ja.", "tz.x.david": "Estudiar no impedix estar aturat: no treballa, busca i està disponible.",
+    "tz.q.rosa": "Rosa, 31 anys", "tz.d.rosa": "Està de baixa per una lesió. Tornarà al seu lloc en dues setmanes.", "tz.x.rosa": "Té una ocupació de la qual està absent per malaltia: ocupada.",
+    "tz.q.josep": "Josep, 68 anys", "tz.d.josep": "Es va jubilar fa tres anys.", "tz.x.josep": "Ni treballa ni busca: inactiu (jubilat).",
+    "tz.cuenta.falta": "Et queden {n} persones.", "tz.aciertos": "Encerts a la primera: {b} de {n}.",
+    "tz.cuenta": "Amb estes dotze persones: {oc} ocupades, {pa} aturades i {in} inactives; {no} no compta. Persones de 16 anys o més: {p}. Actives: {oc} + {pa} = {a}.<br>Taxa d'activitat = {a} / {p} = <b>{ta}</b> · Taxa d'ocupació = {oc} / {p} = <b>{te}</b> · Taxa d'atur = {pa} / {a} = <b>{tp}</b>",
+    "tz.cuenta.nota": "Fixa-t'hi: la taxa d'atur es dividix entre les persones actives, no entre totes.",
+    "tz.m.cifras": "Les xifres de partida", "tz.m.pasa": "Què passa", "tz.m.volver": "Tornar al principi",
+    "tz.ev.crea": "Es creen 30 ocupacions i les ocupen persones aturades", "tz.ev.anima": "Es creen 30 ocupacions i, amb la notícia, 60 persones inactives es posen a buscar: 30 en troben i 30 no",
+    "tz.ev.despide": "Tanca una empresa: 30 persones perden l'ocupació i en busquen una altra", "tz.ev.desanimo": "30 persones aturades deixen de buscar perquè no troben res",
+    "tz.ev.jubila": "Es jubilen 30 persones ocupades i ningú n'ocupa el lloc", "tz.ev.cumplen": "Fan 16 anys 40 joves que continuen estudiant",
+    "tz.inicio": "Al principi", "tz.pred.h": "Abans de mirar", "tz.pred.paro": "La taxa d'atur…", "tz.pred.empleo": "La taxa d'ocupació…",
+    "tz.sube": "puja", "tz.baja": "baixa", "tz.igual": "no canvia", "tz.comprobar": "Comprovar", "tz.saltar": "Veure sense predir",
+    "tz.r.paro": "La taxa d'atur {v}", "tz.r.empleo": "La taxa d'ocupació {v}", "tz.dijiste": "vas dir «{x}»",
+    "tz.t.estado": "", "tz.t.p": "16 anys o més", "tz.t.ta": "Activitat", "tz.t.te": "Ocupació", "tz.t.tp": "Atur",
+    "tz.tasas": "activitat {ta} · ocupació {te} · atur {tp}",
+    "tz.idea.anima": "**L'ocupació puja i l'atur també.** S'han creat ocupacions, però s'han posat a buscar més persones de les que han trobat treball. Per això, per a saber com va l'ocupació, la taxa d'atur sola no basta: cal mirar també la d'ocupació.",
+    "tz.idea.desanimo": "**L'atur baixa i ningú ha trobat treball.** Qui deixa de buscar passa d'aturat a inactiu. Una taxa d'atur que baixa no sempre és una bona notícia.",
+    "tz.idea.jubila": "**L'atur puja i no ha acomiadat ningú.** Hi ha els mateixos aturats, però menys actius: la mateixa xifra pesa més.",
+    "tz.idea.cumplen": "**L'atur no canvia, però l'activitat i l'ocupació baixen.** Entren en el compte persones que no treballen ni busquen.",
+    "tz.idea.crea": "**El cas fàcil:** més ocupats i menys aturats. La taxa d'atur baixa i la d'ocupació puja.",
+    "tz.idea.despide": "**El cas fàcil a l'inrevés:** menys ocupats i més aturats.",
+    "tz.form": "<p><strong>Definicions de l'EPA</strong> (INE), per a persones de 16 anys o més i la setmana anterior a l'entrevista:</p><ul><li><strong>Ocupades:</strong> han treballat almenys una hora a canvi d'un sou o un benefici, o tenen una ocupació de la qual estan absents (malaltia, vacances…).</li><li><strong>Aturades:</strong> no tenen treball, l'han buscat en l'últim mes i podrien començar en dues setmanes. També les que ja n'han trobat un al qual s'incorporaran en els tres mesos següents.</li><li><strong>Inactives:</strong> la resta (estudiants, persones jubilades, qui es dedica a les tasques de la llar sense buscar ocupació…).</li></ul><p><code>Actius = ocupats + aturats</code> · <code>Taxa d'activitat = actius / població de 16 o més × 100</code> · <code>Taxa d'ocupació = ocupats / població de 16 o més × 100</code> · <code>Taxa d'atur = aturats / actius × 100</code></p><p><strong>L'atur de l'EPA i l'atur registrat no són el mateix.</strong> L'atur registrat són les persones inscrites com a demandants d'ocupació en els servicis públics (LABORA a la Comunitat Valenciana). Una persona pot estar inscrita i no comptar com a aturada en l'EPA (per exemple, si treballa unes hores), o a l'inrevés.</p><p>Font de les definicions: INE, <a href=\"https://www.ine.es/inebaseDYN/epa30308/docs/resumetepa21.pdf\" target=\"_blank\" rel=\"noopener\">Encuesta de Población Activa (EPA). Metodología 2021. Descripción general</a>. Les persones i les xifres del poble són inventades per a l'aula.</p>"
+  } });
+  const tzRich = (k, v) => { const parts = t(k, v).split(/\*\*(.+?)\*\*/); return parts.map((p, i) => i % 2 ? el("strong", { text: p }) : p); };
+  const tzTasas = s => { const p = s.oc + s.pa + s.in, a = s.oc + s.pa; return { p, a, ta: a / p, te: s.oc / p, tp: a ? s.pa / a : NaN }; };
+  const tzPc = v => fmt(v * 100, 1) + " %";
+  const tzVa = (x, y) => Math.abs(y - x) < 0.0005 ? "igual" : y > x ? "sube" : "baja";
+  function tzCartas() {
+    const box = $("tz-cartas"); box.replaceChildren();
+    for (const [k, g] of TZ_P) {
+      const r = tz.resp[k], c = el("div", { class: "tz-carta" + (r ? (r === g ? " bien" : " mal") : "") }, el("span", { class: "quien", text: t("tz.q." + k) }), el("span", { class: "que", text: t("tz.d." + k) }));
+      const ops = el("div", { class: "tz-ops", role: "group", "aria-label": t("tz.q." + k) });
+      for (const o of ["oc", "pa", "in", "no"]) { const b = el("button", { type: "button", "aria-pressed": String(r === o), text: t("tz.g." + o) }); b.disabled = !!r;   /* un solo intento (revisión del 06/12) */
+        b.addEventListener("click", () => { tz.resp[k] = o; tzCartas(); tzCuenta(); }); ops.append(b); }
+      c.append(ops);
+      if (r) c.append(el("p", { class: "tz-por" }, r === g ? el("b", { class: "ok", text: "✓ " + t("tz.ok") + " " }) : el("b", { class: "ko", text: "✗ " + t("tz.ko", { g: t("tz.g." + g) }) + " " }), t("tz.x." + k)));
+      box.append(c);
+    }
+  }
+  function tzCuenta() {
+    const box = $("tz-cuenta"), hechas = TZ_P.filter(([k]) => tz.resp[k]).length;
+    if (hechas < TZ_P.length) { box.textContent = t("tz.cuenta.falta", { n: TZ_P.length - hechas }); return; }
+    const n = g => TZ_P.filter(x => x[1] === g).length, s = { oc: n("oc"), pa: n("pa"), in: n("in") }, r = tzTasas(s), ac = TZ_P.filter(([k, g]) => tz.resp[k] === g).length;
+    box.innerHTML = t("tz.cuenta", { oc: s.oc, pa: s.pa, in: s.in, no: n("no"), p: r.p, a: r.a, ta: tzPc(r.ta), te: tzPc(r.te), tp: tzPc(r.tp) });
+    box.append(el("br"), el("span", { class: "small", text: t("tz.cuenta.nota") }), el("br"), el("b", { text: t("tz.aciertos", { b: ac, n: TZ_P.length }) }));
+  }
+  function tzMandos() {
+    const m = $("tz-mandos"); m.replaceChildren(el("h4", { text: t("tz.m.cifras") }));
+    const s0 = tz.hist[0];
+    for (const [g, col] of [["oc", "var(--s1)"], ["pa", "var(--s2)"], ["in", "var(--rule)"]]) {
+      const i = el("input", { type: "number", min: "0", step: "10", value: String(s0[g]), "aria-label": t("tz.gp." + g) });
+      i.addEventListener("change", () => { const v = Math.max(0, Math.round(parseFloat(String(i.value).replace(",", ".")) || 0)); tz.hist = [{ ...tz.hist[0], [g]: v, ev: null }]; tz.pend = null; tzPintar(); });
+      m.append(el("label", { class: "tz-num", style: "--c:" + col }, el("span", { text: t("tz.gp." + g) }), i));
+    }
+    m.append(el("h4", { text: t("tz.m.pasa") }));
+    for (const k of Object.keys(TZ_EV)) { const b = el("button", { type: "button", class: "tz-ev", text: t("tz.ev." + k) }); b.disabled = !!tz.pend;
+      b.addEventListener("click", () => tzPasa(k)); m.append(b); }
+    const v = el("button", { type: "button", class: "btn quiet", text: t("tz.m.volver") }); v.addEventListener("click", () => { tz.hist = [{ ...TZ0, ev: null }]; tz.pend = null; tzPintar(); });
+    m.append(v);
+  }
+  function tzPasa(k) {
+    const u = tz.hist[tz.hist.length - 1], d = TZ_EV[k], s = { oc: u.oc + d.oc, pa: u.pa + d.pa, in: u.in + d.in, ev: k };
+    if (s.oc < 0 || s.pa < 0 || s.in < 0) return;
+    tz.hist.push(s); if (tz.hist.length > 7) tz.hist.splice(1, 1);
+    tz.pend = { paro: null, empleo: null }; tzPintar();
+  }
+  function tzBarras() {
+    const box = $("tz-barras"), max = Math.max(...tz.hist.map(s => s.oc + s.pa + s.in)); box.replaceChildren();
+    tz.hist.forEach((s, i) => {
+      const velo = tz.pend && i === tz.hist.length - 1, r = tzTasas(s);
+      const bar = el("div", { class: "tz-barra", role: "img", "aria-label": `${t("tz.gp.oc")} ${s.oc}, ${t("tz.gp.pa")} ${s.pa}, ${t("tz.gp.in")} ${s.in}` });
+      for (const g of ["oc", "pa", "in"]) bar.append(el("span", { class: g, style: `width:${(s[g] / max * 100).toFixed(2)}%`, text: s[g] / max > 0.06 ? String(s[g]) : "" }));
+      const fila = el("div", { class: "tz-fila" + (velo ? " tz-velado" : "") }, el("span", { class: "lab", text: i ? i + ". " + t("tz.ev." + s.ev) : t("tz.inicio") }), bar,
+        el("span", { class: "tz-tasas", text: t("tz.tasas", { ta: tzPc(r.ta), te: tzPc(r.te), tp: tzPc(r.tp) }) }));
+      box.append(fila);
+    });
+    const lg = $("tz-leyenda"); lg.replaceChildren(...["oc", "pa", "in"].map(g => el("span", {}, el("i", { style: g === "in" ? "background:var(--grid);outline:1px solid var(--rule)" : "background:var(--" + (g === "oc" ? "s1" : "s2") + ")" }), t("tz.gp." + g))));
+  }
+  function tzPred() {
+    const box = $("tz-pred"); if (!tz.pend) { box.hidden = true; box.replaceChildren(); return; }
+    box.hidden = false; box.replaceChildren(el("h4", { text: t("tz.pred.h") }));
+    const a = tzTasas(tz.hist[tz.hist.length - 2]), b = tzTasas(tz.hist[tz.hist.length - 1]);
+    for (const [k, va] of [["paro", tzVa(a.tp, b.tp)], ["empleo", tzVa(a.te, b.te)]]) {
+      const q = el("div", { class: "q" }, el("span", { text: t("tz.pred." + k) }));
+      for (const o of ["sube", "baja", "igual"]) { const bt = el("button", { type: "button", "aria-pressed": String(tz.pend[k] === o), text: t("tz." + o) }); bt.addEventListener("click", () => { tz.pend[k] = o; tzPred(); }); q.append(bt); }
+      box.append(q);
+    }
+    const c = el("button", { type: "button", class: "btn", text: t("tz.comprobar") }); c.disabled = !tz.pend.paro || !tz.pend.empleo;
+    c.addEventListener("click", () => { tz.ult = { paro: [tz.pend.paro, tzVa(a.tp, b.tp)], empleo: [tz.pend.empleo, tzVa(a.te, b.te)] }; tz.pend = null; tzPintar(); });
+    const sk = el("button", { type: "button", class: "btn quiet", text: t("tz.saltar") }); sk.addEventListener("click", () => { tz.ult = null; tz.pend = null; tzPintar(); });
+    box.append(el("div", { class: "actions" }, c, sk));
+  }
+  function tzTabla() {
+    const tb = $("tz-tabla"); tb.replaceChildren();
+    tb.append(el("thead", {}, el("tr", {}, ...["t.estado", "gp.oc", "gp.pa", "gp.in", "t.p", "t.ta", "t.te", "t.tp"].map(k => el("th", { text: t("tz." + k) })))));
+    const body = el("tbody");
+    tz.hist.forEach((s, i) => { const r = tzTasas(s), velo = tz.pend && i === tz.hist.length - 1;
+      body.append(el("tr", { class: velo ? "tz-velado" : null }, el("td", { text: i ? i + ". " + t("tz.ev." + s.ev) : t("tz.inicio") }), el("td", { text: fmt(s.oc) }), el("td", { text: fmt(s.pa) }), el("td", { text: fmt(s.in) }), el("td", { text: fmt(r.p) }), el("td", { text: tzPc(r.ta) }), el("td", { text: tzPc(r.te) }), el("td", { text: tzPc(r.tp) }))); });
+    tb.append(body);
+  }
+  function tzIdea() {
+    const p = $("tz-idea"), u = tz.hist[tz.hist.length - 1];
+    if (tz.pend || !u.ev) { p.hidden = true; return; }
+    p.hidden = false; p.replaceChildren();
+    if (tz.ult) for (const k of ["paro", "empleo"]) { const [r, v] = tz.ult[k], fr = t("tz.r." + k, { v: t("tz." + v) }); p.append(r === v ? el("span", { style: "color:var(--ok);font-weight:600", text: "✓ " + fr + ". " }) : el("span", { style: "color:var(--bad);font-weight:600", text: "✗ " + fr + " (" + t("tz.dijiste", { x: t("tz." + r) }) + "). " })); }
+    if (tz.ult) p.append(el("br"));
+    p.append(...tzRich("tz.idea." + u.ev));
+  }
+  // ¿Y en la realidad? INE, EPA 3T 2026 (nota de prensa). Solo las cifras que da la fuente; el resto lo calcula el alumnado.
+  const TZ_REAL = [["oc", 22852600, 73600], ["pa", 2591200, 95900], ["ac", 25443800, 169500]];
+  function tzReal() {
+    const box = $("tz-real"), tb = el("table", { class: "tz-tabla" }), sg = v => (v > 0 ? "+" : "−") + fmt(Math.abs(v));
+    tb.append(el("thead", {}, el("tr", {}, el("th", {}), el("th", { text: t("tzr.col.n") }), el("th", { text: t("tzr.col.v") }))));
+    const body = el("tbody");
+    for (const [k, n, v] of TZ_REAL) body.append(el("tr", {}, el("td", { text: t("tzr." + k) }), el("td", { text: fmt(n) }), el("td", { text: sg(v) })));
+    body.append(el("tr", {}, el("td", { text: t("tzr.ta") }), el("td", { text: "59,52 %" }), el("td", {})), el("tr", {}, el("td", { text: t("tzr.tp") }), el("td", { text: "10,18 %" }), el("td", {})));
+    tb.append(body);
+    const ol = el("ol", { class: "tz-preguntas" }); for (const k of ["tzr.q1", "tzr.q2", "tzr.q3", "tzr.q4"]) ol.append(el("li", { text: t(k) }));
+    box.replaceChildren(el("h3", { class: "tz-h3", text: t("tzr.h") }), el("p", { class: "small", style: "margin:0", text: t("tzr.p") }), el("div", { class: "scroll" }, tb), ol, el("p", { class: "small", style: "margin:0", text: t("tzr.fuente") }));
+  }
+  function tzPintar() { tzCartas(); tzCuenta(); tzMandos(); tzBarras(); tzPred(); tzTabla(); tzIdea(); tzReal(); $("tz-formulas").innerHTML = t("tz.form"); }
+  OBS.onLang(tzPintar);
+  tzPintar();
+
+  // =====================================================================
+  // TIPOS DE PARO Y POLÍTICAS DE EMPLEO (06/12/2026). Nueve personas: primero el tipo de paro; después, la medida
+  // que más la ayudaría. Al acabar, una tabla resumen tipo → causa → medida.
+  // =====================================================================
+  const TP_P = [["joan", "fri", "ori"], ["amparo", "est", "for"], ["nerea", "esta", "pre"], ["kevin", "cic", "dem"],
+    ["rocio", "est", "for"], ["laura", "fri", "ori"], ["sonia", "cic", "dem"], ["miguel", "esta", "pre"], ["vicent", "est", "for"]];
+  // Respuestas que también valen, si se explican: lo que está discutido entre economistas (revisión del 06/12)
+  const TP_ALT = { kevin: { t: ["est"], m: ["for"] }, sonia: { m: ["pre"] } };
+  const tpVale = (k, clave, o, bien) => o === bien ? "ok" : ((TP_ALT[k] || {})[clave] || []).includes(o) ? "alt" : "ko";
+  const TP_T = ["fri", "est", "cic", "esta"], TP_M = ["pre", "ori", "for", "dem"];
+  const tp = { r: {} };
+  OBS.register({ es: {
+    "tp.eyebrow": "Tipos de paro y políticas de empleo", "tp.h": "¿Por qué está en paro cada persona? ¿Qué la ayudaría?",
+    "tp.lede": "No todo el paro tiene la misma causa, y por eso no todas las medidas sirven para todo. Para cada persona: primero, el tipo de paro; después, la medida que más la ayudaría.",
+    "tp.como": "Los tipos de paro y las políticas de empleo",
+    "tp.paso1": "1 · Tipo de paro", "tp.paso2": "2 · ¿Qué la ayudaría más?",
+    "tp.t.fri": "Friccional", "tp.t.est": "Estructural", "tp.t.cic": "Cíclico", "tp.t.esta": "Estacional",
+    "tp.m.pre": "Prestación por desempleo", "tp.m.ori": "Orientación y ofertas de empleo", "tp.m.for": "Formación para otro oficio", "tp.m.dem": "Más demanda: gasto público, tipos de interés",
+    "tp.ok": "Bien.", "tp.ko": "No: es «{g}».",
+    "tp.q.joan": "Joan, 19 años", "tp.d.joan": "Acaba de terminar un ciclo de FP de electricidad. Lleva un mes buscando y hay ofertas, pero aún no ha encontrado la suya.",
+    "tp.q.amparo": "Amparo, 54 años", "tp.d.amparo": "Trabajó 25 años en una fábrica de azulejos que ha automatizado su línea. Las vacantes piden programar y mantener robots.",
+    "tp.q.nerea": "Nerea, 24 años", "tp.d.nerea": "Es socorrista en una playa de Castellón. De octubre a mayo no hay trabajo de lo suyo.",
+    "tp.q.kevin": "Kevin, 41 años", "tp.d.kevin": "Albañil. En 2009 se paró la construcción en toda España y las obras cerraron una tras otra.",
+    "tp.q.rocio": "Rocío, 47 años", "tp.d.rocio": "Era cajera en una oficina bancaria. Su banco ha cerrado oficinas porque casi todo se hace ya por el móvil.",
+    "tp.q.laura": "Laura, 33 años", "tp.d.laura": "Enfermera. Se ha mudado de ciudad con su pareja y busca plaza; en la nueva ciudad hay vacantes.",
+    "tp.q.sonia": "Sonia, 38 años", "tp.d.sonia": "Comercial de muebles. Con la crisis de 2012 las familias dejaron de comprar y la empresa redujo plantilla.",
+    "tp.q.miguel": "Miguel, 50 años", "tp.d.miguel": "Recoge naranja en la Ribera. Cuando acaba la campaña, en primavera, se queda sin trabajo.",
+    "tp.x.fri": "Friccional: el tiempo que se tarda en encontrar el empleo que encaja, aunque haya ofertas.",
+    "tp.x.est": "Estructural: lo que sabe hacer ya no es lo que se pide. Aquí, por un cambio técnico.",
+    "tp.x.cic": "Cíclico: la economía va mal, se compra menos y se contrata menos en muchos sectores a la vez.",
+    "tp.x.esta": "Estacional: el trabajo depende de la época del año.",
+    "tp.y.joan": "Orientación e intermediación: que las ofertas y quien busca se encuentren antes (LABORA, portales de empleo).",
+    "tp.y.amparo": "Formación para otro oficio: es una política activa. Una prestación la ayuda a vivir mientras tanto, pero no le devuelve un empleo.",
+    "tp.y.nerea": "Prestación por desempleo (política pasiva) en los meses sin trabajo. Desde la reforma laboral de 2021 también se usa el contrato fijo discontinuo.",
+    "tp.y.kevin": "Más demanda: si no se compra, no se contrata, y formar a todos para otro oficio no crea empleos. Mientras tanto, la prestación sostiene la renta.",
+    "tp.y.rocio": "Formación para otro oficio, como Amparo: la tecnología ha cambiado el empleo y no va a volver el de antes.",
+    "tp.y.laura": "Orientación e intermediación: hay plazas, solo le falta encontrar la suya.",
+    "tp.y.sonia": "Más demanda, como Kevin: cuando la economía se recupere, se volverá a contratar.",
+    "tp.y.miguel": "Prestación por desempleo entre campañas, como Nerea. ¿Qué otra cosa podría hacer el pueblo para que haya trabajo todo el año?",
+    "tp.q.vicent": "Vicent, 48 años, en 1984", "tp.d.vicent": "Trabajaba en los altos hornos de Sagunto. Con la reconversión industrial cierran y esa industria no vuelve a la comarca.",
+    "tp.y.vicent": "Formación para otro oficio y recolocación, como Amparo y Rocío. En la reconversión se combinaron prejubilaciones, prestaciones y programas de recolocación.",
+    "tp.alt": "También vale, si lo explicas.",
+    "tp.a.kevin.t": "Estructural: si piensas que la construcción había crecido demasiado antes de 2008 y no iba a volver a ese tamaño, parte de ese paro es estructural. Los economistas lo discuten: por eso conviene dar la razón.",
+    "tp.a.kevin.m": "Formación para otro oficio: tiene sentido si piensas que ese paro es estructural y la construcción no volverá a dar tanto empleo.",
+    "tp.a.sonia.m": "Prestación por desempleo: no crea empleo, pero sostiene la renta de Sonia mientras dura la crisis, y con ella parte del gasto de las familias.",
+    "tp.falta": "Te quedan {n} personas.", "tp.aciertos": "Aciertos a la primera: {t} de {n} en el tipo de paro y {m} de {n} en la medida.", "tp.hecho": "Hecho. Así queda:",
+    "tp.th.t": "Tipo", "tp.th.c": "Por qué", "tp.th.m": "Qué ayuda más", "tp.th.d": "¿Se pasa solo?",
+    "tp.c.fri": "Encontrar el empleo que encaja lleva tiempo", "tp.c.est": "Lo que se sabe hacer ya no se pide", "tp.c.cic": "La economía va mal y se compra menos", "tp.c.esta": "Depende de la época del año",
+    "tp.s.fri": "Sí, en poco tiempo", "tp.s.est": "No: puede durar años", "tp.s.cic": "Cuando se recupera la economía", "tp.s.esta": "Vuelve cada año",
+    "tp.form": "<p><strong>Políticas activas de empleo:</strong> ayudan a encontrar empleo o a crearlo: orientación, intermediación entre ofertas y demandantes, formación, ayudas a la contratación o al autoempleo. <strong>Políticas pasivas:</strong> sostienen la renta de quien está en paro: la prestación por desempleo (contributiva, según lo cotizado) y los subsidios. Las dos las regula la Ley 3/2023, de 28 de febrero, de Empleo, y la Ley General de la Seguridad Social; en la Comunitat Valenciana, las activas las gestiona LABORA.</p><p><strong>Más demanda</strong> no es una política de empleo, sino de toda la economía (fiscal o monetaria): se verá en las SA 7 y 8. En el segundo modelo de esta página, el paro depende de la demanda y de la inversión.</p><p>Las personas son inventadas para el aula; los hechos de fondo (la reconversión industrial de 1984 en Sagunto, la construcción en 2009, la crisis de 2012, el cierre de oficinas bancarias) son reales. Kevin y Sonia admiten dos respuestas, porque entre economistas está discutido.</p>"
+  }, va: {
+    "tp.eyebrow": "Tipus d'atur i polítiques d'ocupació", "tp.h": "Per què està en atur cada persona? Què l'ajudaria?",
+    "tp.lede": "No tot l'atur té la mateixa causa, i per això no totes les mesures servixen per a tot. Per a cada persona: primer, el tipus d'atur; després, la mesura que més l'ajudaria.",
+    "tp.como": "Els tipus d'atur i les polítiques d'ocupació",
+    "tp.paso1": "1 · Tipus d'atur", "tp.paso2": "2 · Què l'ajudaria més?",
+    "tp.t.fri": "Friccional", "tp.t.est": "Estructural", "tp.t.cic": "Cíclic", "tp.t.esta": "Estacional",
+    "tp.m.pre": "Prestació per desocupació", "tp.m.ori": "Orientació i ofertes d'ocupació", "tp.m.for": "Formació per a un altre ofici", "tp.m.dem": "Més demanda: despesa pública, tipus d'interés",
+    "tp.ok": "Bé.", "tp.ko": "No: és «{g}».",
+    "tp.q.joan": "Joan, 19 anys", "tp.d.joan": "Acaba de terminar un cicle d'FP d'electricitat. Fa un mes que busca i hi ha ofertes, però encara no ha trobat la seua.",
+    "tp.q.amparo": "Amparo, 54 anys", "tp.d.amparo": "Va treballar 25 anys en una fàbrica de taulells que ha automatitzat la línia. Les vacants demanen programar i mantindre robots.",
+    "tp.q.nerea": "Nerea, 24 anys", "tp.d.nerea": "És socorrista en una platja de Castelló. D'octubre a maig no hi ha treball del seu.",
+    "tp.q.kevin": "Kevin, 41 anys", "tp.d.kevin": "Paleta. El 2009 es va parar la construcció a tot Espanya i les obres van tancar una darrere l'altra.",
+    "tp.q.rocio": "Rocío, 47 anys", "tp.d.rocio": "Era caixera en una oficina bancària. El seu banc ha tancat oficines perquè quasi tot es fa ja pel mòbil.",
+    "tp.q.laura": "Laura, 33 anys", "tp.d.laura": "Infermera. S'ha mudat de ciutat amb la seua parella i busca plaça; en la nova ciutat hi ha vacants.",
+    "tp.q.sonia": "Sonia, 38 anys", "tp.d.sonia": "Comercial de mobles. Amb la crisi del 2012 les famílies van deixar de comprar i l'empresa va reduir plantilla.",
+    "tp.q.miguel": "Miguel, 50 anys", "tp.d.miguel": "Cull taronja a la Ribera. Quan acaba la campanya, a la primavera, es queda sense treball.",
+    "tp.x.fri": "Friccional: el temps que es tarda a trobar l'ocupació que encaixa, encara que hi haja ofertes.",
+    "tp.x.est": "Estructural: el que sap fer ja no és el que es demana. Ací, per un canvi tècnic.",
+    "tp.x.cic": "Cíclic: l'economia va malament, es compra menys i es contracta menys en molts sectors alhora.",
+    "tp.x.esta": "Estacional: el treball depén de l'època de l'any.",
+    "tp.y.joan": "Orientació i intermediació: que les ofertes i qui busca es troben abans (LABORA, portals d'ocupació).",
+    "tp.y.amparo": "Formació per a un altre ofici: és una política activa. Una prestació l'ajuda a viure mentrestant, però no li torna una ocupació.",
+    "tp.y.nerea": "Prestació per desocupació (política passiva) en els mesos sense treball. Des de la reforma laboral del 2021 també es fa servir el contracte fix discontinu.",
+    "tp.y.kevin": "Més demanda: si no es compra, no es contracta, i formar tothom per a un altre ofici no crea ocupacions. Mentrestant, la prestació sosté la renda.",
+    "tp.y.rocio": "Formació per a un altre ofici, com Amparo: la tecnologia ha canviat l'ocupació i no tornarà la d'abans.",
+    "tp.y.laura": "Orientació i intermediació: hi ha places, només li falta trobar la seua.",
+    "tp.y.sonia": "Més demanda, com Kevin: quan l'economia es recupere, es tornarà a contractar.",
+    "tp.y.miguel": "Prestació per desocupació entre campanyes, com Nerea. Què més podria fer el poble perquè hi haja treball tot l'any?",
+    "tp.q.vicent": "Vicent, 48 anys, en 1984", "tp.d.vicent": "Treballava en els alts forns de Sagunt. Amb la reconversió industrial tanquen i eixa indústria no torna a la comarca.",
+    "tp.y.vicent": "Formació per a un altre ofici i recol·locació, com Amparo i Rocío. En la reconversió es van combinar prejubilacions, prestacions i programes de recol·locació.",
+    "tp.alt": "També val, si ho expliques.",
+    "tp.a.kevin.t": "Estructural: si penses que la construcció havia crescut massa abans del 2008 i no tornaria a eixa grandària, part d'eixe atur és estructural. Els economistes ho discutixen: per això convé donar la raó.",
+    "tp.a.kevin.m": "Formació per a un altre ofici: té sentit si penses que eixe atur és estructural i la construcció no tornarà a donar tanta ocupació.",
+    "tp.a.sonia.m": "Prestació per desocupació: no crea ocupació, però sosté la renda de Sonia mentre dura la crisi, i amb ella part de la despesa de les famílies.",
+    "tp.falta": "Et queden {n} persones.", "tp.aciertos": "Encerts a la primera: {t} de {n} en el tipus d'atur i {m} de {n} en la mesura.", "tp.hecho": "Fet. Així queda:",
+    "tp.th.t": "Tipus", "tp.th.c": "Per què", "tp.th.m": "Què ajuda més", "tp.th.d": "Passa a soles?",
+    "tp.c.fri": "Trobar l'ocupació que encaixa porta temps", "tp.c.est": "El que se sap fer ja no es demana", "tp.c.cic": "L'economia va malament i es compra menys", "tp.c.esta": "Depén de l'època de l'any",
+    "tp.s.fri": "Sí, en poc de temps", "tp.s.est": "No: pot durar anys", "tp.s.cic": "Quan es recupera l'economia", "tp.s.esta": "Torna cada any",
+    "tp.form": "<p><strong>Polítiques actives d'ocupació:</strong> ajuden a trobar ocupació o a crear-la: orientació, intermediació entre ofertes i demandants, formació, ajudes a la contractació o a l'autoocupació. <strong>Polítiques passives:</strong> sostenen la renda de qui està en atur: la prestació per desocupació (contributiva, segons el que s'ha cotitzat) i els subsidis. Les dues les regula la Llei 3/2023, de 28 de febrer, d'Ocupació, i la Llei General de la Seguretat Social; a la Comunitat Valenciana, les actives les gestiona LABORA.</p><p><strong>Més demanda</strong> no és una política d'ocupació, sinó de tota l'economia (fiscal o monetària): es veurà en les SA 7 i 8. En el segon model d'esta pàgina, l'atur depén de la demanda i de la inversió.</p><p>Les persones són inventades per a l'aula; els fets de fons (la reconversió industrial del 1984 a Sagunt, la construcció el 2009, la crisi del 2012, el tancament d'oficines bancàries) són reals. Kevin i Sonia admeten dues respostes, perquè entre economistes està discutit.</p>"
+  } });
+  function tpPintar() {
+    const box = $("tp-cartas"); box.replaceChildren();
+    for (const [k, tipo, med] of TP_P) {
+      const r = tp.r[k] || {}, vT = r.t ? tpVale(k, "t", r.t, tipo) : null, vM = r.m ? tpVale(k, "m", r.m, med) : null, okT = vT && vT !== "ko", okM = vM && vM !== "ko";
+      const c = el("div", { class: "tz-carta" + (okT && okM ? " bien" : r.t && !okT ? " mal" : okT ? " medio" : "") }, el("span", { class: "quien", text: t("tp.q." + k) }), el("span", { class: "que", text: t("tp.d." + k) }));
+      const grupo = (lista, pre, sel, ok, clave) => { const g = el("div", { class: "tz-ops", role: "group" });
+        for (const o of lista) { const b = el("button", { type: "button", "aria-pressed": String(sel === o), text: t(pre + o) }); b.disabled = !!sel; b.addEventListener("click", () => { tp.r[k] = { ...(tp.r[k] || {}), [clave]: o }; tpPintar(); }); g.append(b); } return g; };
+      c.append(el("span", { class: "tp-paso", text: t("tp.paso1") }), grupo(TP_T, "tp.t.", r.t, okT, "t"));
+      if (r.t) c.append(el("p", { class: "tz-por" }, vT === "ok" ? el("b", { class: "ok", text: "✓ " + t("tp.ok") + " " }) : vT === "alt" ? el("b", { class: "ok", text: "✓ " + t("tp.alt") + " " }) : el("b", { class: "ko", text: "✗ " + t("tp.ko", { g: t("tp.t." + tipo) }) + " " }), vT === "alt" ? t("tp.a." + k + ".t") : t("tp.x." + tipo)));
+      if (r.t) { c.append(el("span", { class: "tp-paso", text: t("tp.paso2") }), grupo(TP_M, "tp.m.", r.m, okM, "m"));
+        if (r.m) c.append(el("p", { class: "tz-por" }, vM === "ok" ? el("b", { class: "ok", text: "✓ " + t("tp.ok") + " " }) : vM === "alt" ? el("b", { class: "ok", text: "✓ " + t("tp.alt") + " " }) : el("b", { class: "ko", text: "✗ " + t("tp.ko", { g: t("tp.m." + med) }) + " " }), vM === "alt" ? t("tp.a." + k + ".m") : t("tp.y." + k))); }
+      box.append(c);
+    }
+    const hechas = TP_P.filter(([k]) => (tp.r[k] || {}).t && (tp.r[k] || {}).m).length, tb = $("tp-tabla");
+    const acT = TP_P.filter(([k, tt]) => (tp.r[k] || {}).t && tpVale(k, "t", tp.r[k].t, tt) !== "ko").length, acM = TP_P.filter(([k, , m]) => (tp.r[k] || {}).m && tpVale(k, "m", tp.r[k].m, m) !== "ko").length;
+    $("tp-cuenta").textContent = hechas < TP_P.length ? t("tp.falta", { n: TP_P.length - hechas }) : t("tp.aciertos", { t: acT, m: acM, n: TP_P.length }) + " " + t("tp.hecho");
+    tb.hidden = hechas < TP_P.length; tb.replaceChildren();
+    if (!tb.hidden) { tb.append(el("thead", {}, el("tr", {}, ...["t", "c", "m", "d"].map(x => el("th", { text: t("tp.th." + x) })))));
+      const med = { fri: "ori", est: "for", cic: "dem", esta: "pre" };
+      tb.append(el("tbody", {}, ...TP_T.map(x => el("tr", {}, el("td", { text: t("tp.t." + x) }), el("td", { style: "text-align:left;white-space:normal", text: t("tp.c." + x) }), el("td", { style: "text-align:left;white-space:normal", text: t("tp.m." + med[x]) }), el("td", { style: "text-align:left;white-space:normal", text: t("tp.s." + x) }))))); }
+    $("tp-formulas").innerHTML = t("tp.form");
+  }
+  OBS.onLang(tpPintar);
+  tpPintar();
+
+  // =====================================================================
+  // LA BRECHA SALARIAL: ¿DE DÓNDE SALE? (06/12/2026). Dos tipos de empleo (mejor y peor pagado), jornada completa o parcial
+  // y una diferencia en el mismo puesto. Salario por hora = media de los salarios de los empleos de cada grupo (× (1 − d)
+  // para las mujeres). Salario anual = salario por hora × horas medias al año. Brecha = (H − M) / H.
+  // =====================================================================
+  const BS0 = { bH: 60, bM: 40, pH: 7, pM: 22, d: 0 }, BS_W = { alto: 20, bajo: 12 }, BS_H = { comp: 1760, parc: 880 };
+  const bs = { ...BS0, ant: null, pend: null, ult: null, ev: null };
+  OBS.register({ es: {
+    "bs.eyebrow": "La brecha salarial", "bs.h": "La brecha salarial: ¿de dónde sale?",
+    "bs.lede": "La brecha salarial es cuánto menos cobran de media las mujeres que los hombres, en porcentaje del salario de los hombres. Se puede medir por hora o en todo el año, y sale de varias causas a la vez. Mueve cada causa y mira cuánto pesa.",
+    "bs.fig": "Salario medio de hombres y mujeres", "bs.como": "Cómo se calcula",
+    "bs.h.seg": "Qué empleos tienen", "bs.bH": "Hombres en empleos mejor pagados", "bs.bM": "Mujeres en empleos mejor pagados",
+    "bs.h.jor": "Jornada", "bs.pH": "Hombres a tiempo parcial", "bs.pM": "Mujeres a tiempo parcial",
+    "bs.h.disc": "En el mismo puesto", "bs.d": "Cuánto menos cobran las mujeres por el mismo trabajo",
+    "bs.h.prueba": "Prueba", "bs.ev.seg": "Igualar los empleos", "bs.ev.jor": "Igualar la jornada", "bs.ev.volver": "Volver al principio",
+    "bs.hom": "Hombres", "bs.muj": "Mujeres", "bs.g.hora": "Por hora", "bs.g.anual": "En todo el año", "bs.brecha": "brecha {b}",
+    "bs.pred.h": "Antes de mirar", "bs.pred.hora": "La brecha por hora…", "bs.pred.anual": "La brecha anual…",
+    "bs.op.des": "desaparece", "bs.op.baja": "baja", "bs.op.igual": "no cambia", "bs.comprobar": "Comprobar", "bs.saltar": "Ver sin predecir",
+    "bs.r.hora": "La brecha por hora {v}", "bs.r.anual": "La brecha anual {v}", "bs.dijiste": "dijiste «{x}»",
+    "bs.cuenta": "Por hora: hombres {hh}, mujeres {hm} → brecha ({hh} − {hm}) / {hh} = <b>{bh}</b>.<br>Al año: hombres {ah} ({nh} horas de media), mujeres {am} ({nm} horas) → brecha <b>{ba}</b>.",
+    "bs.idea.base": "**La brecha anual es mayor que la brecha por hora** porque más mujeres trabajan a tiempo parcial: trabajan menos horas pagadas al año. ¿Por qué trabajan más mujeres que hombres a tiempo parcial?",
+    "bs.idea.igual": "**Con la misma jornada, la brecha anual es igual que la brecha por hora**: lo que queda viene de los empleos o de lo que se cobra en el mismo puesto.", "bs.idea.seg": "**Con los mismos empleos, la brecha por hora desaparece** si no hay diferencia en el mismo puesto: aquí la brecha venía de que las mujeres están más en los empleos peor pagados. La anual no desaparece: falta la jornada.",
+    "bs.idea.seg.d": "**Con los mismos empleos, la brecha por hora baja, pero no desaparece:** queda la diferencia en el mismo puesto.",
+    "bs.idea.jor": "**Con la misma jornada, la brecha por hora no cambia, pero la anual baja** hasta igualarse con la de por hora. La jornada solo pesa en lo que se cobra al año.",
+    "bs.form": "<p><strong>Salario por hora</strong> de cada grupo = <code>% en empleos mejor pagados × {wa} € + resto × {wb} €</code> (en las mujeres, menos la diferencia en el mismo puesto). <strong>Horas al año</strong> = <code>% a jornada completa × {hc} + % a tiempo parcial × {hp}</code>. <strong>Salario anual</strong> = salario por hora × horas. <strong>Brecha</strong> = <code>(salario de los hombres − salario de las mujeres) / salario de los hombres × 100</code>.</p><p>La diferencia por el mismo trabajo de igual valor está prohibida (Estatuto de los Trabajadores, art. 28, y Real Decreto 902/2020, de igualdad retributiva), pero puede darse en complementos, categorías o ascensos. Las cifras del ejemplo son inventadas para el aula; las de España están en la Encuesta de Estructura Salarial del INE.</p>"
+  }, va: {
+    "bs.eyebrow": "La bretxa salarial", "bs.h": "La bretxa salarial: d'on ix?",
+    "bs.lede": "La bretxa salarial és quant menys cobren de mitjana les dones que els hòmens, en percentatge del salari dels hòmens. Es pot mesurar per hora o en tot l'any, i ix de diverses causes alhora. Mou cada causa i mira quant pesa.",
+    "bs.fig": "Salari mitjà d'hòmens i dones", "bs.como": "Com es calcula",
+    "bs.h.seg": "Quines ocupacions tenen", "bs.bH": "Hòmens en ocupacions més ben pagades", "bs.bM": "Dones en ocupacions més ben pagades",
+    "bs.h.jor": "Jornada", "bs.pH": "Hòmens a temps parcial", "bs.pM": "Dones a temps parcial",
+    "bs.h.disc": "En el mateix lloc", "bs.d": "Quant menys cobren les dones pel mateix treball",
+    "bs.h.prueba": "Prova", "bs.ev.seg": "Igualar les ocupacions", "bs.ev.jor": "Igualar la jornada", "bs.ev.volver": "Tornar al principi",
+    "bs.hom": "Hòmens", "bs.muj": "Dones", "bs.g.hora": "Per hora", "bs.g.anual": "En tot l'any", "bs.brecha": "bretxa {b}",
+    "bs.pred.h": "Abans de mirar", "bs.pred.hora": "La bretxa per hora…", "bs.pred.anual": "La bretxa anual…",
+    "bs.op.des": "desapareix", "bs.op.baja": "baixa", "bs.op.igual": "no canvia", "bs.comprobar": "Comprovar", "bs.saltar": "Veure sense predir",
+    "bs.r.hora": "La bretxa per hora {v}", "bs.r.anual": "La bretxa anual {v}", "bs.dijiste": "vas dir «{x}»",
+    "bs.cuenta": "Per hora: hòmens {hh}, dones {hm} → bretxa ({hh} − {hm}) / {hh} = <b>{bh}</b>.<br>A l'any: hòmens {ah} ({nh} hores de mitjana), dones {am} ({nm} hores) → bretxa <b>{ba}</b>.",
+    "bs.idea.base": "**La bretxa anual és més gran que la bretxa per hora** perquè més dones treballen a temps parcial: treballen menys hores pagades a l'any. Per què treballen més dones que hòmens a temps parcial?",
+    "bs.idea.igual": "**Amb la mateixa jornada, la bretxa anual és igual que la bretxa per hora**: el que queda ve de les ocupacions o del que es cobra en el mateix lloc.", "bs.idea.seg": "**Amb les mateixes ocupacions, la bretxa per hora desapareix** si no hi ha diferència en el mateix lloc: ací la bretxa venia que les dones estan més en les ocupacions pitjor pagades. L'anual no desapareix: falta la jornada.",
+    "bs.idea.seg.d": "**Amb les mateixes ocupacions, la bretxa per hora baixa, però no desapareix:** queda la diferència en el mateix lloc.",
+    "bs.idea.jor": "**Amb la mateixa jornada, la bretxa per hora no canvia, però l'anual baixa** fins a igualar-se amb la de per hora. La jornada només pesa en el que es cobra a l'any.",
+    "bs.form": "<p><strong>Salari per hora</strong> de cada grup = <code>% en ocupacions més ben pagades × {wa} € + resta × {wb} €</code> (en les dones, menys la diferència en el mateix lloc). <strong>Hores a l'any</strong> = <code>% a jornada completa × {hc} + % a temps parcial × {hp}</code>. <strong>Salari anual</strong> = salari per hora × hores. <strong>Bretxa</strong> = <code>(salari dels hòmens − salari de les dones) / salari dels hòmens × 100</code>.</p><p>La diferència pel mateix treball d'igual valor està prohibida (Estatut dels Treballadors, art. 28, i Reial decret 902/2020, d'igualtat retributiva), però pot donar-se en complements, categories o ascensos. Les xifres de l'exemple són inventades per a l'aula; les d'Espanya són en l'Enquesta d'Estructura Salarial de l'INE.</p>"
+  } });
+  function bsCalc(s) {
+    const hh = s.bH / 100 * BS_W.alto + (1 - s.bH / 100) * BS_W.bajo, hm = (s.bM / 100 * BS_W.alto + (1 - s.bM / 100) * BS_W.bajo) * (1 - s.d / 100);
+    const nh = (1 - s.pH / 100) * BS_H.comp + s.pH / 100 * BS_H.parc, nm = (1 - s.pM / 100) * BS_H.comp + s.pM / 100 * BS_H.parc;
+    return { hh, hm, nh, nm, ah: hh * nh, am: hm * nm, bh: (hh - hm) / hh, ba: (hh * nh - hm * nm) / (hh * nh) };
+  }
+  const bsVa = (x, y) => Math.abs(y) < 0.0005 ? "des" : Math.abs(y - x) < 0.0005 ? "igual" : y < x ? "baja" : "sube";
+  function bsMandos() {
+    const m = $("bs-mandos"); m.replaceChildren();
+    const sl = (k, max) => { const out = el("output", { text: fmt(bs[k]) + " %" }); const r = el("input", { type: "range", min: "0", max: String(max), step: "1", value: String(bs[k]), "aria-label": t("bs." + k) });
+      r.addEventListener("input", () => { bs[k] = parseFloat(r.value); out.textContent = fmt(bs[k]) + " %"; bs.ev = null; bs.ult = null; bs.pend = null; bsPintar(false); });
+      return el("div", { class: "slider" }, el("div", { class: "lab" }, el("label", { text: t("bs." + k) }), out), r); };
+    m.append(el("h4", { text: t("bs.h.seg") }), sl("bH", 100), sl("bM", 100), el("h4", { text: t("bs.h.jor") }), sl("pH", 100), sl("pM", 100), el("h4", { text: t("bs.h.disc") }), sl("d", 30));
+    m.append(el("h4", { text: t("bs.h.prueba") }));
+    for (const [k, f] of [["seg", () => { bs.bM = bs.bH; }], ["jor", () => { bs.pM = bs.pH; }]]) { const b = el("button", { type: "button", class: "tz-ev", text: t("bs.ev." + k) }); b.disabled = !!bs.pend;
+      b.addEventListener("click", () => { bs.ant = bsCalc(bs); f(); bs.ev = k; bs.pend = { hora: null, anual: null }; bs.ult = null; bsPintar(); }); m.append(b); }
+    const v = el("button", { type: "button", class: "btn quiet", text: t("bs.ev.volver") }); v.addEventListener("click", () => { Object.assign(bs, BS0, { ant: null, pend: null, ult: null, ev: null }); bsPintar(); }); m.append(v);
+  }
+  function bsPintar(conMandos = true) {
+    if (conMandos) bsMandos();
+    const r = bsCalc(bs), velo = !!bs.pend, box = $("bs-barras"); box.replaceChildren();
+    for (const [g, vh, vm, b, f] of [["hora", r.hh, r.hm, r.bh, v => fmt(v, 2) + " €"], ["anual", r.ah, r.am, r.ba, v => fmt(v) + " €"]]) {
+      const fila = (n, v, cls) => el("div", { class: "bs-fila" }, el("span", { text: t(n) }), el("div", {}, el("div", { class: "b" + cls, style: `width:${(v / vh * 100).toFixed(1)}%` })), el("span", { class: "v", text: f(v) }));
+      box.append(el("div", { class: "bs-grupo" + (velo ? " tz-velado" : "") }, el("h4", { text: t("bs.g." + g) }), fila("bs.hom", vh, ""), fila("bs.muj", vm, " m"), el("span", { class: "bs-brecha", text: t("bs.brecha", { b: fmt(b * 100, 1) + " %" }) })));
+    }
+    $("bs-leyenda").replaceChildren(el("span", {}, el("i", { style: "background:var(--s1)" }), t("bs.hom")), el("span", {}, el("i", { style: "background:var(--s2)" }), t("bs.muj")));
+    const pr = $("bs-pred"); pr.replaceChildren(); pr.hidden = !bs.pend;
+    if (bs.pend) { pr.append(el("h4", { text: t("bs.pred.h") }));
+      for (const k of ["hora", "anual"]) { const q = el("div", { class: "q" }, el("span", { text: t("bs.pred." + k) }));
+        for (const o of ["des", "baja", "igual"]) { const b = el("button", { type: "button", "aria-pressed": String(bs.pend[k] === o), text: t("bs.op." + o) }); b.addEventListener("click", () => { bs.pend[k] = o; bsPintar(false); }); q.append(b); }
+        pr.append(q); }
+      const c = el("button", { type: "button", class: "btn", text: t("bs.comprobar") }); c.disabled = !bs.pend.hora || !bs.pend.anual;
+      c.addEventListener("click", () => { bs.ult = { hora: [bs.pend.hora, bsVa(bs.ant.bh, r.bh)], anual: [bs.pend.anual, bsVa(bs.ant.ba, r.ba)] }; bs.pend = null; bsPintar(); });
+      const s = el("button", { type: "button", class: "btn quiet", text: t("bs.saltar") }); s.addEventListener("click", () => { bs.pend = null; bs.ult = null; bsPintar(); });
+      pr.append(el("div", { class: "actions" }, c, s)); }
+    const cu = $("bs-cuenta"); cu.classList.toggle("tz-velado", velo);
+    cu.innerHTML = t("bs.cuenta", { hh: fmt(r.hh, 2) + " €", hm: fmt(r.hm, 2) + " €", bh: fmt(r.bh * 100, 1) + " %", ah: fmt(r.ah) + " €", am: fmt(r.am) + " €", nh: fmt(r.nh), nm: fmt(r.nm), ba: fmt(r.ba * 100, 1) + " %" });
+    const id = $("bs-idea"); id.replaceChildren(); id.hidden = velo;
+    if (bs.ult) { for (const k of ["hora", "anual"]) { const [x, v] = bs.ult[k], fr = t("bs.r." + k, { v: t("bs.op." + (v === "sube" ? "igual" : v)) });
+      id.append(x === v ? el("span", { style: "color:var(--ok);font-weight:600", text: "✓ " + fr + ". " }) : el("span", { style: "color:var(--bad);font-weight:600", text: "✗ " + fr + " (" + t("bs.dijiste", { x: t("bs.op." + x) }) + "). " })); } id.append(el("br")); }
+    id.append(...tzRich(bs.ev === "seg" ? (bs.d > 0 ? "bs.idea.seg.d" : "bs.idea.seg") : bs.ev === "jor" ? "bs.idea.jor" : (r.ba - r.bh > 0.0005 ? "bs.idea.base" : "bs.idea.igual")));
+    $("bs-formulas").innerHTML = t("bs.form", { wa: BS_W.alto, wb: BS_W.bajo, hc: fmt(BS_H.comp), hp: BS_H.parc });
+  }
+  OBS.onLang(() => bsPintar());
+  bsPintar();
+
+  // =====================================================================
+  // EL MAPA DE CAUSAS (08/12/2026). Trece magnitudes del mercado de trabajo y las flechas con signo que las unen.
+  // Lo concreto (qué empresa, cuántos parados) está en Oikos; aquí, la estructura que se repite. Tres usos:
+  // seguir una noticia paso a paso, tocar una caja (qué es, qué la mueve, dónde verla en Oikos) y los bucles
+  // (contar los signos menos: par, se refuerza; impar, se frena). Las flechas dicen hacia dónde, no cuánto.
+  // =====================================================================
+  const MC_N = { inversion: [125, 70], demanda: [425, 70], produccion: [735, 70], empleo: [885, 230], paro: [885, 425],
+    fuerza: [690, 550], salario: [425, 550], reparto: [160, 465], ganancia: [100, 272], consumo: [335, 300],
+    precios: [520, 400], productividad: [650, 228], credito: [240, 172] };
+  const MC_E = [ // [desde, hacia, signo, curvatura]
+    ["demanda", "produccion", 1, 0], ["produccion", "empleo", 1, 0], ["empleo", "paro", -1, 0], ["paro", "fuerza", -1, 0],
+    ["fuerza", "salario", 1, 0], ["salario", "reparto", 1, 0], ["productividad", "reparto", -1, 0], ["reparto", "ganancia", -1, 0],
+    ["ganancia", "inversion", 1, 0], ["inversion", "demanda", 1, 0], ["reparto", "consumo", 1, 0], ["consumo", "demanda", 1, 0],
+    ["salario", "empleo", -1, 0], ["productividad", "empleo", -1, 0], ["paro", "consumo", -1, 0], ["demanda", "precios", 1, 0],
+    ["salario", "precios", 1, 0], ["precios", "consumo", -1, 0], ["credito", "inversion", 1, 0], ["credito", "consumo", 1, 0],
+    ["paro", "credito", -1, 0]];
+  const mcK = (a, b) => a + ">" + b;
+  const MC_SIG = Object.fromEntries(MC_E.map(([a, b, s]) => [mcK(a, b), s]));
+  const MC_REC = {
+    clienta: [
+      { m: { demanda: -1 }, a: [] }, { m: { produccion: -1 }, a: ["demanda>produccion"] }, { m: { empleo: -1 }, a: ["produccion>empleo"] },
+      { m: { paro: 1 }, a: ["empleo>paro"] }, { m: { consumo: -1, demanda: -1 }, a: ["paro>consumo", "consumo>demanda"] },
+      { m: { fuerza: -1, salario: -1 }, a: ["paro>fuerza", "fuerza>salario"] }, { m: { precios: -1 }, a: ["demanda>precios", "salario>precios"] },
+      { m: { credito: -1, inversion: -1 }, a: ["paro>credito", "credito>inversion"] }, { m: {}, a: [] }],
+    sueldos: [
+      { m: { salario: -1 }, a: [] }, { m: { empleo: 1 }, a: ["salario>empleo"] },
+      { m: { reparto: -1, consumo: -1, demanda: -1 }, a: ["salario>reparto", "reparto>consumo", "consumo>demanda"] },
+      { m: { produccion: -1, empleo: -1 }, a: ["demanda>produccion", "produccion>empleo"] },
+      { m: { ganancia: 1, inversion: 1, demanda: 1 }, a: ["reparto>ganancia", "ganancia>inversion", "inversion>demanda"] },
+      { m: { precios: -1, consumo: 1 }, a: ["salario>precios", "precios>consumo"] }, { m: {}, a: [], evid: true }],
+    automatiza: [
+      { m: { productividad: 1 }, a: [] }, { m: { empleo: -1 }, a: ["productividad>empleo"] }, { m: { paro: 1 }, a: ["empleo>paro"] },
+      { m: { reparto: -1, ganancia: 1, inversion: 1 }, a: ["productividad>reparto", "reparto>ganancia", "ganancia>inversion"] },
+      { m: { consumo: -1 }, a: ["reparto>consumo"] }, { m: {}, a: [] }],
+    goodwin: [
+      { m: { paro: -1 }, a: [] }, { m: { fuerza: 1, salario: 1 }, a: ["paro>fuerza", "fuerza>salario"] },
+      { m: { reparto: 1, ganancia: -1 }, a: ["salario>reparto", "reparto>ganancia"] }, { m: { inversion: -1, demanda: -1 }, a: ["ganancia>inversion", "inversion>demanda"] },
+      { m: { produccion: -1, empleo: -1, paro: 1 }, a: ["demanda>produccion", "produccion>empleo", "empleo>paro"] }, { m: {}, a: [] }]
+  };
+  const MC_B = { paroGasto: ["empleo", "paro", "consumo", "demanda", "produccion", "empleo"],
+    goodwin: ["empleo", "paro", "fuerza", "salario", "reparto", "ganancia", "inversion", "demanda", "produccion", "empleo"],
+    kalecki: ["empleo", "paro", "fuerza", "salario", "reparto", "consumo", "demanda", "produccion", "empleo"],
+    coste: ["salario", "empleo", "paro", "fuerza", "salario"],
+    bancos: ["empleo", "paro", "credito", "inversion", "demanda", "produccion", "empleo"],
+    precios: ["demanda", "precios", "consumo", "demanda"] };
+  const mcBucleTipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (MC_SIG[mcK(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  const mc = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+
+  OBS.register({ es: {
+    "mc.eyebrow": "Lo que hay detrás", "mc.h": "El mapa de causas del mercado de trabajo",
+    "mc.lede": "En Oikos veréis lo concreto: qué empresa cierra, cuántas personas se quedan en paro, cuánto baja el sueldo. Detrás hay unas pocas relaciones que se repiten en cualquier economía. Este mapa las dibuja: <strong>cada caja es algo que sube o baja, y cada flecha, qué empuja a qué</strong>. Usadlo para explicar lo que pasa en Vilanova y lo que pasó en España en los años ochenta, cuando el paro superó el 20 %.",
+    "mc.aria": "Mapa de causas: trece magnitudes del mercado de trabajo unidas por flechas con signo más o menos",
+    "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?",
+    "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)",
+    "mc.n.demanda": "Demanda|(lo que se compra)", "mc.n.produccion": "Producción", "mc.n.empleo": "Empleo|(horas de trabajo)", "mc.n.paro": "Paro",
+    "mc.n.fuerza": "Fuerza para|negociar", "mc.n.salario": "Salario|(en euros)", "mc.n.reparto": "Parte de los salarios|en la renta",
+    "mc.n.ganancia": "Beneficios", "mc.n.inversion": "Inversión|(máquinas, naves)", "mc.n.consumo": "Consumo|de los hogares", "mc.n.precios": "Precios",
+    "mc.n.productividad": "Productividad|(lo que da cada hora)", "mc.n.credito": "Crédito|(préstamos)",
+    "mc.t.fuerza": "Fuerza para negociar de los trabajadores", "mc.t.ganancia": "Beneficios de las empresas",
+    "mc.d.demanda": "Todo lo que se compra a las empresas de la comarca: lo que gastan los hogares, lo que invierten las empresas, lo que compra el Estado y lo que se vende fuera.",
+    "mc.d.produccion": "Lo que hacen las empresas. Producen lo que esperan vender: si las ventas caen, recortan.",
+    "mc.d.empleo": "Las horas de trabajo que contratan las empresas. Antes de despedir, muchas recortan horas.",
+    "mc.d.paro": "Las personas que buscan empleo y no lo encuentran. Es la tasa de paro que habéis calculado con la EPA.",
+    "mc.d.fuerza": "Lo que pueden conseguir los trabajadores al negociar el convenio. Depende de los sindicatos, de las leyes y, sobre todo, de lo fácil que sea sustituirlos.",
+    "mc.d.salario": "Lo que se cobra por el trabajo, en euros. Se pacta en el convenio.",
+    "mc.d.reparto": "De cada 100 € que se producen, cuántos van a salarios y cuántos a beneficios. Sube si los salarios crecen más que la productividad y que los precios.",
+    "mc.d.ganancia": "Lo que les queda a las empresas después de pagar los salarios y las compras.",
+    "mc.d.inversion": "Lo que gastan las empresas en máquinas, naves y programas para producir más o de otra manera.",
+    "mc.d.consumo": "Lo que gastan los hogares en comida, ropa, ocio… Depende de lo que ganan, de los precios y de la confianza en el futuro.",
+    "mc.d.precios": "Lo que cuestan las cosas. Si suben, con el mismo salario se compra menos.",
+    "mc.d.productividad": "Lo que se produce en una hora de trabajo. Sube con mejores máquinas y mejor organización (SA 3).",
+    "mc.d.credito": "El dinero que prestan los bancos a los hogares y a las empresas.",
+    "mc.x.productividad": "En este mapa viene de fuera: de la técnica, las máquinas y la organización.",
+    "mc.x.fuerza": "Kalecki (1943): el pleno empleo es también un problema político. Con poco paro durante mucho tiempo, el despido asusta menos y los trabajadores negocian con más fuerza; por eso, decía, muchos empresarios no lo quieren, aunque venderían más.",
+    "mc.x.reparto": "De esta caja salen dos caminos con signos distintos: el del consumo (más parte para los salarios, más gasto) y el de los beneficios (menos beneficios, menos inversión). Cuál pesa más es la pregunta de Bhaduri y Marglin (1990).",
+    "mc.o.demanda": "Año 11: cierra la gran clienta de la bollería y la bollería se queda sin ventas.",
+    "mc.o.produccion": "Mirad lo que produce cada empresa del pueblo y cuánto usa de lo que podría producir.",
+    "mc.o.empleo": "Años 10 y 11: las empresas recortan horas antes de despedir.",
+    "mc.o.paro": "El paro del pueblo, de la comarca y de España, año a año.",
+    "mc.o.fuerza": "No se ve directamente: se nota en lo que sube o baja el convenio cuando hay mucho paro.",
+    "mc.o.salario": "Año 12: las empresas bajan los sueldos un 5 % «para salvar empleos»; el convenio también baja.",
+    "mc.o.reparto": "Comparad lo que cobran los hogares por su trabajo con los beneficios de las empresas.",
+    "mc.o.ganancia": "Los beneficios de cada empresa del pueblo, año a año.",
+    "mc.o.inversion": "Cuando una empresa amplía, en el mapa del pueblo se ve la nave nueva.",
+    "mc.o.consumo": "Quien pierde el empleo gasta menos y los demás ahorran por si acaso: mirad cuánto ahorran los hogares.",
+    "mc.o.precios": "Años 10 y 11: los precios bajan (deflación).",
+    "mc.o.productividad": "Año 6: una empresa del pueblo automatiza (SA 3).",
+    "mc.o.credito": "Desde el año 10, los bancos dejan de prestar (SA 5).",
+    "mc.e.demanda>produccion": "Las empresas producen lo que esperan vender.",
+    "mc.e.produccion>empleo": "Para producir más hacen falta más horas de trabajo.",
+    "mc.e.empleo>paro": "Si se crea empleo, baja el paro (si no llega más gente a buscar trabajo).",
+    "mc.e.paro>fuerza": "Con mucho paro, es más fácil sustituir a quien trabaja: se negocia con menos fuerza.",
+    "mc.e.fuerza>salario": "Con más fuerza, los convenios suben más.",
+    "mc.e.salario>reparto": "Si el salario sube más que lo que da cada hora y que los precios, sube la parte de los salarios.",
+    "mc.e.productividad>reparto": "Si cada hora da más y el salario no sube igual, baja la parte de los salarios.",
+    "mc.e.reparto>ganancia": "Lo que no va a salarios va a beneficios: si sube una parte, baja la otra.",
+    "mc.e.ganancia>inversion": "Los beneficios pagan la inversión y animan a invertir.",
+    "mc.e.inversion>demanda": "Las máquinas y las naves que se compran también son demanda.",
+    "mc.e.reparto>consumo": "Quien vive de un sueldo gasta casi todo lo que gana; de los beneficios se ahorra más.",
+    "mc.e.consumo>demanda": "Lo que gastan los hogares es la mayor parte de la demanda.",
+    "mc.e.salario>empleo": "Si contratar cuesta más, las empresas contratan menos o cambian personas por máquinas.",
+    "mc.e.productividad>empleo": "Para producir lo mismo, si cada hora da más, hacen falta menos horas.",
+    "mc.e.paro>consumo": "Quien pierde el empleo gasta menos, y quien teme perderlo ahorra por si acaso.",
+    "mc.e.demanda>precios": "Con la demanda floja, las empresas suben menos los precios o los bajan.",
+    "mc.e.salario>precios": "Las empresas trasladan a los precios parte de lo que les cuesta el trabajo.",
+    "mc.e.precios>consumo": "Con los mismos euros, si los precios suben se compra menos.",
+    "mc.e.credito>inversion": "Muchas máquinas y naves se pagan con préstamos.",
+    "mc.e.credito>consumo": "Las compras grandes de los hogares (un coche, un piso) se pagan con préstamos.",
+    "mc.e.paro>credito": "Con más paro hay más impagos y los bancos prestan menos.",
+    "mc.r.clienta": "Cierra la gran clienta de la bollería (Oikos, año 11)", "mc.r.sueldos": "Las empresas bajan los sueldos un 5 % (Oikos, año 12)",
+    "mc.r.automatiza": "Una empresa automatiza (Oikos, año 6)", "mc.r.goodwin": "Años de poco paro (el ciclo de Goodwin)",
+    "mc.r.clienta.1": "Una gran empresa de la comarca cierra y la bollería pierde a su mayor clienta: cae la demanda.",
+    "mc.r.clienta.2": "Sin ventas, la bollería produce menos.",
+    "mc.r.clienta.3": "Recorta horas y, al final, cierra: cae el empleo.",
+    "mc.r.clienta.4": "Sube el paro.",
+    "mc.r.clienta.5": "Quien pierde el empleo gasta menos, y quien lo conserva ahorra por si acaso: cae el consumo y, con él, otra vez la demanda. El golpe da la vuelta y se agranda.",
+    "mc.r.clienta.6": "Con más paro, los trabajadores negocian con menos fuerza: los salarios suben menos o bajan.",
+    "mc.r.clienta.7": "Con la demanda floja y los costes a la baja, los precios bajan.",
+    "mc.r.clienta.8": "Con más paro hay más impagos y los bancos prestan menos: cae la inversión.",
+    "mc.r.clienta.9": "Todo empuja hacia abajo. ¿Hay alguna flecha que frene la caída? Buscadla en el mapa (pista: ¿qué le pasa al consumo cuando bajan los precios?).",
+    "mc.r.sueldos.1": "Las empresas de la comarca bajan los sueldos un 5 % «para salvar empleos». Del salario salen varios caminos: seguidlos uno a uno.",
+    "mc.r.sueldos.2": "Camino 1, el salario como coste: contratar cuesta menos y las empresas pueden contratar más. Es el camino del mundo 1.",
+    "mc.r.sueldos.3": "Camino 2, el salario como demanda: baja la parte de los salarios y los hogares gastan menos. Cae la demanda.",
+    "mc.r.sueldos.4": "Con menos ventas, las empresas producen menos y contratan menos. Este camino empuja el empleo hacia abajo: al revés que el camino 1.",
+    "mc.r.sueldos.5": "Camino 3, el salario como reparto: suben los beneficios, las empresas pueden invertir más, y la inversión también es demanda.",
+    "mc.r.sueldos.6": "Camino 4, los precios: con costes más bajos, las empresas bajan los precios y cada euro compra más. Esto suaviza el camino 2.",
+    "mc.r.sueldos.7": "El empleo recibe tirones en los dos sentidos (↑↓). Las flechas dicen hacia dónde empuja cada camino, no cuánto. ¿Cuál pesa más? Eso se mide con datos.",
+    "mc.r.automatiza.1": "Una empresa compra máquinas que hacen en una hora lo que antes se hacía en dos: sube la productividad.",
+    "mc.r.automatiza.2": "Para producir lo mismo hacen falta menos horas: baja el empleo.",
+    "mc.r.automatiza.3": "Si nadie vende más, sube el paro.",
+    "mc.r.automatiza.4": "Si los salarios no suben igual que la productividad, baja la parte de los salarios y suben los beneficios, que pueden ir a inversión.",
+    "mc.r.automatiza.5": "Con menos parte para los salarios, los hogares gastan menos.",
+    "mc.r.automatiza.6": "La cuenta clave: horas de trabajo = producción ÷ productividad. Si la producción crece tanto como la productividad, el empleo no baja. Si crece menos, hacen falta menos horas: menos personas o jornadas más cortas. ¿De qué depende que se venda más?",
+    "mc.r.goodwin.1": "Años de crecimiento: el paro baja mucho.",
+    "mc.r.goodwin.2": "Con poco paro, los trabajadores negocian con más fuerza y los salarios suben.",
+    "mc.r.goodwin.3": "Si los salarios suben más que la productividad, sube su parte en la renta y bajan los beneficios.",
+    "mc.r.goodwin.4": "Con menos beneficios, las empresas invierten menos y cae la demanda.",
+    "mc.r.goodwin.5": "Se produce menos, se contrata menos y el paro vuelve a subir. El círculo se cierra: es el ciclo de Goodwin, el mundo 2 de arriba.",
+    "mc.r.goodwin.6": "Ojo: de la parte de los salarios sale otro camino, el del consumo, que empuja en sentido contrario. Si pesa más, el paro no vuelve a subir por esta vía. Es la misma pregunta que en «Las empresas bajan los sueldos».",
+    "mc.evid": "<p><strong>¿Qué dicen los estudios?</strong> Bhaduri y Marglin (1990) ordenaron este debate: una economía está «guiada por los salarios» si, al subir la parte de los salarios, crece la demanda (pesa más el camino del consumo), y «guiada por los beneficios» si cae (pesa más el de la inversión).</p><p>Para España, varios estudios encuentran que la demanda está guiada por los salarios (Onaran y Obst, 2016; Álvarez, Uxó y Febrero, 2019). Otros encuentran que moderar los salarios aumenta la actividad y el empleo (Doménech, García y Ulloa, 2018). El debate sigue abierto.</p><p>Oikos supone que en la comarca pesa más el camino de la demanda: es un supuesto del modelo, dicho en voz alta. Comprobad en Oikos qué pasa con el paro de la comarca los años 12 y 13.</p>",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.mas": "+", "mc.menos": "−", "mc.sube": "sube", "mc.baja": "baja",
+    "mc.b.paroGasto": "El paro y el gasto", "mc.b.goodwin": "El ciclo de Goodwin", "mc.b.kalecki": "El salario y el gasto", "mc.b.coste": "El salario como coste",
+    "mc.b.bancos": "Los bancos", "mc.b.precios": "Los precios",
+    "mc.b.paroGasto.x": "Si cae el empleo, cae el gasto y vuelve a caer el empleo (y al revés en los años buenos). Es el círculo vicioso de las crisis.",
+    "mc.b.goodwin.x": "Si baja el paro, el propio bucle lo hace subir después: por eso da vueltas, como un ciclo.",
+    "mc.b.kalecki.x": "Más empleo da más fuerza, más salario, más gasto y otra vez más empleo. Es el camino que señalaba Kalecki.",
+    "mc.b.coste.x": "Si los salarios suben, se contrata menos, sube el paro y los salarios se frenan.",
+    "mc.b.bancos.x": "Con más paro, menos préstamos, menos inversión y más paro.",
+    "mc.b.precios.x": "Si cae la demanda, bajan los precios, cada euro compra más y el consumo se recupera un poco.",
+    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa",
+    "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.",
+    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.notas": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario (cuando sube una, baja la otra).</p><p><strong>Hacia dónde, no cuánto.</strong> Cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana: eso se mide con datos. Por eso el mismo mapa sirve para el mundo 1 y para el mundo 2: cada mundo da más peso a unas flechas que a otras.</p><p><strong>Lo que se queda fuera.</strong> Las ventas a otros países están dentro de «Demanda». El Estado (impuestos, prestaciones por desempleo) se ve en la SA 7, y el dinero y los tipos de interés, en la SA 8. En Oikos, todas estas flechas están dentro del motor del juego; allí se ve lo concreto: cuántas personas, en qué empresa, qué año.</p><p><strong>Fuentes.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. y Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. y Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. y Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. y Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
+    "tr.q.mapa": "Elige una noticia de Oikos de esta SA y explica con el mapa por qué pasó lo que pasó: qué flechas recorre y si algún camino empuja en sentido contrario."
+  }, va: {
+    "mc.eyebrow": "El que hi ha darrere", "mc.h": "El mapa de causes del mercat de treball",
+    "mc.lede": "En Oikos veureu el que és concret: quina empresa tanca, quantes persones es queden en atur, quant baixa el sou. Darrere hi ha unes poques relacions que es repetixen en qualsevol economia. Este mapa les dibuixa: <strong>cada caixa és una cosa que puja o baixa, i cada fletxa, què empeny a què</strong>. Feu-lo servir per a explicar el que passa a Vilanova i el que va passar a Espanya en els anys huitanta, quan l'atur va superar el 20 %.",
+    "mc.aria": "Mapa de causes: tretze magnituds del mercat de treball unides per fletxes amb signe més o menys",
+    "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?",
+    "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)",
+    "mc.n.demanda": "Demanda|(el que es compra)", "mc.n.produccion": "Producció", "mc.n.empleo": "Ocupació|(hores de treball)", "mc.n.paro": "Atur",
+    "mc.n.fuerza": "Força per a|negociar", "mc.n.salario": "Salari|(en euros)", "mc.n.reparto": "Part dels salaris|en la renda",
+    "mc.n.ganancia": "Beneficis", "mc.n.inversion": "Inversió|(màquines, naus)", "mc.n.consumo": "Consum|de les llars", "mc.n.precios": "Preus",
+    "mc.n.productividad": "Productivitat|(el que dona cada hora)", "mc.n.credito": "Crèdit|(préstecs)",
+    "mc.t.fuerza": "Força per a negociar dels treballadors", "mc.t.ganancia": "Beneficis de les empreses",
+    "mc.d.demanda": "Tot el que es compra a les empreses de la comarca: el que gasten les llars, el que inverteixen les empreses, el que compra l'Estat i el que es ven fora.",
+    "mc.d.produccion": "El que fan les empreses. Produïxen el que esperen vendre: si les vendes cauen, retallen.",
+    "mc.d.empleo": "Les hores de treball que contracten les empreses. Abans d'acomiadar, moltes retallen hores.",
+    "mc.d.paro": "Les persones que busquen ocupació i no en troben. És la taxa d'atur que heu calculat amb l'EPA.",
+    "mc.d.fuerza": "El que poden aconseguir els treballadors en negociar el conveni. Depén dels sindicats, de les lleis i, sobretot, de com siga de fàcil substituir-los.",
+    "mc.d.salario": "El que es cobra pel treball, en euros. Es pacta en el conveni.",
+    "mc.d.reparto": "De cada 100 € que es produïxen, quants van a salaris i quants a beneficis. Puja si els salaris creixen més que la productivitat i que els preus.",
+    "mc.d.ganancia": "El que els queda a les empreses després de pagar els salaris i les compres.",
+    "mc.d.inversion": "El que gasten les empreses en màquines, naus i programes per a produir més o d'una altra manera.",
+    "mc.d.consumo": "El que gasten les llars en menjar, roba, oci… Depén del que guanyen, dels preus i de la confiança en el futur.",
+    "mc.d.precios": "El que costen les coses. Si pugen, amb el mateix salari es compra menys.",
+    "mc.d.productividad": "El que es produïx en una hora de treball. Puja amb millors màquines i millor organització (SA 3).",
+    "mc.d.credito": "Els diners que presten els bancs a les llars i a les empreses.",
+    "mc.x.productividad": "En este mapa ve de fora: de la tècnica, les màquines i l'organització.",
+    "mc.x.fuerza": "Kalecki (1943): la plena ocupació és també un problema polític. Amb poc atur durant molt de temps, l'acomiadament fa menys por i els treballadors negocien amb més força; per això, deia, molts empresaris no la volen, encara que vendrien més.",
+    "mc.x.reparto": "D'esta caixa ixen dos camins amb signes diferents: el del consum (més part per als salaris, més despesa) i el dels beneficis (menys beneficis, menys inversió). Quin pesa més és la pregunta de Bhaduri i Marglin (1990).",
+    "mc.o.demanda": "Any 11: tanca la gran clienta de la bolleria i la bolleria es queda sense vendes.",
+    "mc.o.produccion": "Mireu el que produïx cada empresa del poble i quant usa del que podria produir.",
+    "mc.o.empleo": "Anys 10 i 11: les empreses retallen hores abans d'acomiadar.",
+    "mc.o.paro": "L'atur del poble, de la comarca i d'Espanya, any rere any.",
+    "mc.o.fuerza": "No es veu directament: es nota en el que puja o baixa el conveni quan hi ha molt d'atur.",
+    "mc.o.salario": "Any 12: les empreses baixen els sous un 5 % «per a salvar ocupació»; el conveni també baixa.",
+    "mc.o.reparto": "Compareu el que cobren les llars pel seu treball amb els beneficis de les empreses.",
+    "mc.o.ganancia": "Els beneficis de cada empresa del poble, any rere any.",
+    "mc.o.inversion": "Quan una empresa amplia, en el mapa del poble es veu la nau nova.",
+    "mc.o.consumo": "Qui perd l'ocupació gasta menys i la resta estalvia per si de cas: mireu quant estalvien les llars.",
+    "mc.o.precios": "Anys 10 i 11: els preus baixen (deflació).",
+    "mc.o.productividad": "Any 6: una empresa del poble automatitza (SA 3).",
+    "mc.o.credito": "Des de l'any 10, els bancs deixen de prestar (SA 5).",
+    "mc.e.demanda>produccion": "Les empreses produïxen el que esperen vendre.",
+    "mc.e.produccion>empleo": "Per a produir més fan falta més hores de treball.",
+    "mc.e.empleo>paro": "Si es crea ocupació, baixa l'atur (si no arriba més gent a buscar treball).",
+    "mc.e.paro>fuerza": "Amb molt d'atur, és més fàcil substituir qui treballa: es negocia amb menys força.",
+    "mc.e.fuerza>salario": "Amb més força, els convenis pugen més.",
+    "mc.e.salario>reparto": "Si el salari puja més que el que dona cada hora i que els preus, puja la part dels salaris.",
+    "mc.e.productividad>reparto": "Si cada hora dona més i el salari no puja igual, baixa la part dels salaris.",
+    "mc.e.reparto>ganancia": "El que no va a salaris va a beneficis: si puja una part, baixa l'altra.",
+    "mc.e.ganancia>inversion": "Els beneficis paguen la inversió i animen a invertir.",
+    "mc.e.inversion>demanda": "Les màquines i les naus que es compren també són demanda.",
+    "mc.e.reparto>consumo": "Qui viu d'un sou gasta quasi tot el que guanya; dels beneficis s'estalvia més.",
+    "mc.e.consumo>demanda": "El que gasten les llars és la major part de la demanda.",
+    "mc.e.salario>empleo": "Si contractar costa més, les empreses contracten menys o canvien persones per màquines.",
+    "mc.e.productividad>empleo": "Per a produir el mateix, si cada hora dona més, fan falta menys hores.",
+    "mc.e.paro>consumo": "Qui perd l'ocupació gasta menys, i qui tem perdre-la estalvia per si de cas.",
+    "mc.e.demanda>precios": "Amb la demanda fluixa, les empreses pugen menys els preus o els baixen.",
+    "mc.e.salario>precios": "Les empreses traslladen als preus part del que els costa el treball.",
+    "mc.e.precios>consumo": "Amb els mateixos euros, si els preus pugen es compra menys.",
+    "mc.e.credito>inversion": "Moltes màquines i naus es paguen amb préstecs.",
+    "mc.e.credito>consumo": "Les compres grans de les llars (un cotxe, un pis) es paguen amb préstecs.",
+    "mc.e.paro>credito": "Amb més atur hi ha més impagaments i els bancs presten menys.",
+    "mc.r.clienta": "Tanca la gran clienta de la bolleria (Oikos, any 11)", "mc.r.sueldos": "Les empreses baixen els sous un 5 % (Oikos, any 12)",
+    "mc.r.automatiza": "Una empresa automatitza (Oikos, any 6)", "mc.r.goodwin": "Anys de poc atur (el cicle de Goodwin)",
+    "mc.r.clienta.1": "Una gran empresa de la comarca tanca i la bolleria perd la seua clienta més gran: cau la demanda.",
+    "mc.r.clienta.2": "Sense vendes, la bolleria produïx menys.",
+    "mc.r.clienta.3": "Retalla hores i, al final, tanca: cau l'ocupació.",
+    "mc.r.clienta.4": "Puja l'atur.",
+    "mc.r.clienta.5": "Qui perd l'ocupació gasta menys, i qui la conserva estalvia per si de cas: cau el consum i, amb ell, una altra vegada la demanda. El colp fa la volta i s'agranda.",
+    "mc.r.clienta.6": "Amb més atur, els treballadors negocien amb menys força: els salaris pugen menys o baixen.",
+    "mc.r.clienta.7": "Amb la demanda fluixa i els costos a la baixa, els preus baixen.",
+    "mc.r.clienta.8": "Amb més atur hi ha més impagaments i els bancs presten menys: cau la inversió.",
+    "mc.r.clienta.9": "Tot empeny cap avall. Hi ha alguna fletxa que frene la caiguda? Busqueu-la en el mapa (pista: què li passa al consum quan baixen els preus?).",
+    "mc.r.sueldos.1": "Les empreses de la comarca baixen els sous un 5 % «per a salvar ocupació». Del salari ixen diversos camins: seguiu-los un a un.",
+    "mc.r.sueldos.2": "Camí 1, el salari com a cost: contractar costa menys i les empreses poden contractar més. És el camí del món 1.",
+    "mc.r.sueldos.3": "Camí 2, el salari com a demanda: baixa la part dels salaris i les llars gasten menys. Cau la demanda.",
+    "mc.r.sueldos.4": "Amb menys vendes, les empreses produïxen menys i contracten menys. Este camí empeny l'ocupació cap avall: al revés que el camí 1.",
+    "mc.r.sueldos.5": "Camí 3, el salari com a repartiment: pugen els beneficis, les empreses poden invertir més, i la inversió també és demanda.",
+    "mc.r.sueldos.6": "Camí 4, els preus: amb costos més baixos, les empreses baixen els preus i cada euro compra més. Això suavitza el camí 2.",
+    "mc.r.sueldos.7": "L'ocupació rep estirades en els dos sentits (↑↓). Les fletxes diuen cap a on empeny cada camí, no quant. Quin pesa més? Això es mesura amb dades.",
+    "mc.r.automatiza.1": "Una empresa compra màquines que fan en una hora el que abans es feia en dues: puja la productivitat.",
+    "mc.r.automatiza.2": "Per a produir el mateix fan falta menys hores: baixa l'ocupació.",
+    "mc.r.automatiza.3": "Si ningú ven més, puja l'atur.",
+    "mc.r.automatiza.4": "Si els salaris no pugen igual que la productivitat, baixa la part dels salaris i pugen els beneficis, que poden anar a inversió.",
+    "mc.r.automatiza.5": "Amb menys part per als salaris, les llars gasten menys.",
+    "mc.r.automatiza.6": "El compte clau: hores de treball = producció ÷ productivitat. Si la producció creix tant com la productivitat, l'ocupació no baixa. Si creix menys, fan falta menys hores: menys persones o jornades més curtes. De què depén que es vena més?",
+    "mc.r.goodwin.1": "Anys de creixement: l'atur baixa molt.",
+    "mc.r.goodwin.2": "Amb poc atur, els treballadors negocien amb més força i els salaris pugen.",
+    "mc.r.goodwin.3": "Si els salaris pugen més que la productivitat, puja la seua part en la renda i baixen els beneficis.",
+    "mc.r.goodwin.4": "Amb menys beneficis, les empreses inverteixen menys i cau la demanda.",
+    "mc.r.goodwin.5": "Es produïx menys, es contracta menys i l'atur torna a pujar. El cercle es tanca: és el cicle de Goodwin, el món 2 de dalt.",
+    "mc.r.goodwin.6": "Compte: de la part dels salaris ix un altre camí, el del consum, que empeny en sentit contrari. Si pesa més, l'atur no torna a pujar per esta via. És la mateixa pregunta que en «Les empreses baixen els sous».",
+    "mc.evid": "<p><strong>Què diuen els estudis?</strong> Bhaduri i Marglin (1990) van ordenar este debat: una economia està «guiada pels salaris» si, en pujar la part dels salaris, creix la demanda (pesa més el camí del consum), i «guiada pels beneficis» si cau (pesa més el de la inversió).</p><p>Per a Espanya, diversos estudis troben que la demanda està guiada pels salaris (Onaran i Obst, 2016; Álvarez, Uxó i Febrero, 2019). Altres troben que moderar els salaris augmenta l'activitat i l'ocupació (Doménech, García i Ulloa, 2018). El debat continua obert.</p><p>Oikos suposa que en la comarca pesa més el camí de la demanda: és un supòsit del model, dit en veu alta. Comproveu en Oikos què passa amb l'atur de la comarca els anys 12 i 13.</p>",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.mas": "+", "mc.menos": "−", "mc.sube": "puja", "mc.baja": "baixa",
+    "mc.b.paroGasto": "L'atur i la despesa", "mc.b.goodwin": "El cicle de Goodwin", "mc.b.kalecki": "El salari i la despesa", "mc.b.coste": "El salari com a cost",
+    "mc.b.bancos": "Els bancs", "mc.b.precios": "Els preus",
+    "mc.b.paroGasto.x": "Si cau l'ocupació, cau la despesa i torna a caure l'ocupació (i al revés en els anys bons). És el cercle viciós de les crisis.",
+    "mc.b.goodwin.x": "Si baixa l'atur, el mateix bucle el fa pujar després: per això fa voltes, com un cicle.",
+    "mc.b.kalecki.x": "Més ocupació dona més força, més salari, més despesa i una altra vegada més ocupació. És el camí que assenyalava Kalecki.",
+    "mc.b.coste.x": "Si els salaris pugen, es contracta menys, puja l'atur i els salaris es frenen.",
+    "mc.b.bancos.x": "Amb més atur, menys préstecs, menys inversió i més atur.",
+    "mc.b.precios.x": "Si cau la demanda, baixen els preus, cada euro compra més i el consum es recupera un poc.",
+    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa",
+    "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.",
+    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.notas": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari (quan puja una, baixa l'altra).</p><p><strong>Cap a on, no quant.</strong> Quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya: això es mesura amb dades. Per això el mateix mapa servix per al món 1 i per al món 2: cada món dona més pes a unes fletxes que a altres.</p><p><strong>El que es queda fora.</strong> Les vendes a altres països estan dins de «Demanda». L'Estat (impostos, prestacions per desocupació) es veu en la SA 7, i els diners i els tipus d'interés, en la SA 8. En Oikos, totes estes fletxes estan dins del motor del joc; allí es veu el que és concret: quantes persones, en quina empresa, quin any.</p><p><strong>Fonts.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. i Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. i Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. i Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. i Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
+    "tr.q.mapa": "Tria una notícia d'Oikos d'esta SA i explica amb el mapa per què va passar el que va passar: quines fletxes recorre i si algun camí empeny en sentit contrari."
+  } });
+
+  const mcNom = id => t("mc.n." + id).split("|");
+  const mcTitulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : mcNom(id).filter(s => !s.startsWith("(")).join(" "); };
+  const mcCorto = id => mcNom(id).filter(s => !s.startsWith("(")).join(" ");
+  const mcCaja = id => { const ls = mcNom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  function mcBorde(id, hacia) { // punto del borde de la caja «id» en la dirección de «hacia»
+    const [x, y] = MC_N[id], { w, h } = mcCaja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9));
+    return [x + dx * s, y + dy * s];
+  }
+  function mcEstado() { // qué nodos y flechas están encendidos y con qué flechas de movimiento
+    const on = new Set(), ult = new Set(), mov = {};
+    if (mc.rec) { const pasos = MC_REC[mc.rec];
+      for (let i = 0; i <= mc.paso && i < pasos.length; i++) { for (const a of pasos[i].a) { on.add(a); if (i === mc.paso) ult.add(a); }
+        for (const [n, d] of Object.entries(pasos[i].m)) { (mov[n] = mov[n] || new Set()).add(d); } } }
+    else if (mc.foco) { const c = mc.foco; for (let i = 0; i < c.length - 1; i++) on.add(mcK(c[i], c[i + 1])); }
+    else if (mc.sel) { for (const [a, b] of MC_E) if (a === mc.sel || b === mc.sel) on.add(mcK(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(mc.rec || mc.foco || mc.sel) };
+  }
+  function mcSignos() { // dónde va el círculo del signo de cada flecha: el primer punto libre de cajas y de otros círculos
+    const puestos = [], res = {}, cajas = Object.keys(MC_N).map(id => { const [x, y] = MC_N[id], { w, h } = mcCaja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of MC_E) { const p0 = mcBorde(a, MC_N[b]), p1 = mcBorde(b, MC_N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
+      puestos.push(pt); res[mcK(a, b)] = pt; }
+    return res;
+  }
+  function mcDibujar() {
+    const svg = $("mc-svg"); svg.replaceChildren();
+    const est = mcEstado();
+    $("mc-lienzo").classList.toggle("foco", est.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) {
+      const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
+      m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs);
+    const SG = mcSignos();
+    for (const [a, b, s] of MC_E) {
+      const k = mcK(a, b), p0 = mcBorde(a, MC_N[b]), p1 = mcBorde(b, MC_N[a]);
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (est.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${est.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (est.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      const [mx, my] = SG[k];
+      const tit = sv("title", {}, `${mcTitulo(a)} → ${mcTitulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`);
+      g.append(tit, path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      svg.append(g);
+    }
+    for (const id of Object.keys(MC_N)) {
+      const [x, y] = MC_N[id], { w, h, ls } = mcCaja(id), mv = est.mov[id];
+      const flecha = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (est.nOn.has(id) ? " on" : "") + (mc.sel === id ? " sel" : ""), tabindex: "0", role: "button",
+        "aria-label": mcTitulo(id) + (flecha ? " " + flecha : ""), "aria-pressed": String(mc.sel === id) });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => { const yy = y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0);
+        g.append(sv("text", { x, y: yy, style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)); });
+      if (flecha) { const bw = 14 + flecha.length * 12;
+        g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }),
+          sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, flecha)); }
+      const elegir = () => { mc.sel = mc.sel === id ? null : id; if (!mc.rec) mc.foco = null; mcPintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.dataset.n = id;
+      g.addEventListener("click", elegir);
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g);
+    }
+  }
+  function mcFicha() {
+    const f = $("mc-ficha"); f.replaceChildren();
+    if (!mc.sel) { f.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = mc.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + mcTitulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + mcK(a, b))))) : el("p", { class: "small", text: t("mc.f.nada") });
+    f.append(el("h3", { text: mcTitulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }),
+      el("h4", { text: t("mc.f.entra") }), lista(MC_E.filter(e => e[1] === id), "entra"),
+      el("h4", { text: t("mc.f.sale") }), lista(MC_E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) f.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    f.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t("mc.o." + id) })));
+  }
+  function mcPasoPintar() {
+    const p = $("mc-paso"); p.replaceChildren(); p.hidden = !mc.rec;
+    if (!mc.rec) return;
+    const pasos = MC_REC[mc.rec], n = mc.paso, paso = pasos[n];
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "btn" : "btn quiet", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    p.append(el("span", { class: "cuenta", text: t("mc.r." + mc.rec) + " · " + t("mc.paso", { n: n + 1, m: pasos.length }) }), el("p", { class: "txt", text: t("mc.r." + mc.rec + "." + (n + 1)) }));
+    if (paso.evid) p.append(el("div", { class: "mc-evid", html: t("mc.evid") }));
+    p.append(el("div", { class: "acc" }, b("mc.ant", () => { mc.paso--; mcPintar(); }, n === 0), b("mc.sig", () => { mc.paso++; mcPintar(); }, n === pasos.length - 1),
+      b("mc.todo", () => { mc.paso = pasos.length - 1; mcPintar(); }, n === pasos.length - 1), b("mc.quitar", () => { mc.rec = null; mcPintar(); })));
+  }
+  function mcRecBotones() {
+    const box = $("mc-rec"); box.replaceChildren();
+    for (const r of Object.keys(MC_REC)) { const x = el("button", { type: "button", "aria-pressed": String(mc.rec === r), text: t("mc.r." + r) });
+      x.addEventListener("click", () => { if (mc.rec === r) { mc.rec = null; } else { mc.rec = r; mc.paso = 0; mc.foco = null; } mcPintar(); }); box.append(x); }
+  }
+  function mcBucles() {
+    const box = $("mc-bucles"); box.replaceChildren();
+    for (const [id, c] of Object.entries(MC_B)) {
+      const r = mcBucleTipo(c), resp = mc.bucles[id];
+      let cad = mcCorto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${MC_SIG[mcK(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + mcCorto(c[i + 1]);
+      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "tz-ops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp;
+        x.addEventListener("click", () => { mc.bucles[id] = o; mcPintar(); }); ops.append(x); }
+      const ver = el("button", { type: "button", "aria-pressed": String(mc.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { mc.foco = mc.foco === c ? null : c; mc.rec = null; mcPintar(); $("mc-lienzo").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      box.append(card);
+    }
+    const rg = $("mc-regla"); rg.replaceChildren(...tzRich("mc.regla")); rg.hidden = Object.keys(mc.bucles).length < 3;
+  }
+  function mcTabla() {
+    const tb = $("mc-tabla"); tb.replaceChildren();
+    tb.append(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, MC_E.map(([a, b, s]) => el("tr", {}, el("td", { text: mcTitulo(a) }), el("td", { text: mcTitulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + mcK(a, b)) })))));
+    $("mc-notas").innerHTML = t("mc.notas");
+  }
+  function mcPintar() { mcRecBotones(); mcDibujar(); mcPasoPintar(); mcFicha(); mcBucles(); }
+  OBS.onLang(() => { mcPintar(); mcTabla(); });
+  mcPintar(); mcTabla();
+
+  // =====================================================================
+  // «EXPLÍCALO» Y «COPIAR MI TRABAJO» (06/12/2026, revisión didáctica). Al final de cada herramienta: una pregunta,
+  // un cuadro para explicarlo con sus palabras y un botón que copia (o descarga) el trabajo: la explicación y lo que
+  // muestran las predicciones y los resultados. No se envía nada a ningún sitio; el texto se guarda solo en este navegador.
+  // Uso: trabajoMontar([[idDelContenedor, clave], ...]); las preguntas son las claves «tr.q.<clave>».
+  // =====================================================================
+  OBS.register({ es: {
+    "tr.h": "Explícalo con tus palabras", "tr.ph": "Escribe aquí tu explicación…", "tr.copiar": "Copiar mi trabajo", "tr.bajar": "Descargarlo",
+    "tr.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "tr.mal": "No se ha podido copiar: usa «Descargarlo».",
+    "tr.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "tr.t.resp": "Lo que he hecho", "tr.t.expl": "Mi explicación", "tr.t.vacio": "(sin escribir)",
+    "tr.q.sistemas": "¿Qué cambia entre el caso A y el caso B de la camiseta? ¿Qué tiene de bueno y de malo que nadie decida el total?",
+    "tr.q.frases": "Escribe una frase positiva y una normativa sobre una noticia de esta semana, y explica la diferencia.",
+    "tr.q.decidir": "Piensa en una decisión tuya de esta semana: ¿cuál fue su coste de oportunidad? ¿Contaste algo que ya estaba pagado?",
+    "tr.q.cb": "¿Cerrarías los institutos? Di qué fila te ha hecho decidir y qué se queda fuera de la cuenta.",
+    "tr.q.ef": "¿Por qué la técnica con robots solo es la más barata cuando suben los salarios?",
+    "tr.q.mercado": "Explica por qué ha cambiado el precio: qué curva se ha movido, hacia dónde y por qué.",
+    "tr.q.ela": "¿Por qué a una gasolinera le puede convenir subir el precio y a una heladería con otras tres al lado, no?",
+    "tr.q.interv": "Con la intervención que has probado, ¿quién gana y quién pierde? ¿Cambia la respuesta en los dos apartados?",
+    "tr.q.fallos": "¿Por qué el mercado produce de más cuando hay contaminación? ¿Qué cambia el impuesto?",
+    "tr.q.tasas": "¿Cómo puede subir la tasa de paro aunque se cree empleo? Usa uno de los casos.",
+    "tr.q.tipos": "Elige una persona y explica su tipo de paro y la medida que la ayudaría. Si es un caso discutido, da tu razón.",
+    "tr.q.brecha": "¿De dónde sale la brecha en el ejemplo? ¿Qué parte crees que pesa más en la realidad y cómo lo comprobarías?",
+    "tr.q.deuda": "¿Por qué el mismo recorte se juzga de manera distinta en los dos apartados? ¿Qué mando cambia más el resultado?",
+    "tr.q.fiscal": "¿Por qué el déficit sube en una crisis aunque nadie decida gastar más?",
+    "tr.q.impuestos": "Explica la diferencia entre tipo marginal y tipo medio con el ejemplo de Ana, y di qué impuesto reparte más.",
+    "tr.q.pensiones": "¿Qué manera de cuadrar las cuentas elegirías y a quién le tocaría? Separa lo que es dato de lo que es opinión."
+  }, va: {
+    "tr.h": "Explica-ho amb les teues paraules", "tr.ph": "Escriu ací la teua explicació…", "tr.copiar": "Copiar el meu treball", "tr.bajar": "Descarregar-lo",
+    "tr.ok": "Copiat. Apega'l on et diga el teu professor o professora.", "tr.mal": "No s'ha pogut copiar: fes servir «Descarregar-lo».",
+    "tr.nota": "No s'envia enlloc: es queda en este navegador fins que el copies.",
+    "tr.t.resp": "El que he fet", "tr.t.expl": "La meua explicació", "tr.t.vacio": "(sense escriure)",
+    "tr.q.sistemas": "Què canvia entre el cas A i el cas B de la samarreta? Què té de bo i de roín que ningú decidisca el total?",
+    "tr.q.frases": "Escriu una frase positiva i una normativa sobre una notícia d'esta setmana, i explica la diferència.",
+    "tr.q.decidir": "Pensa en una decisió teua d'esta setmana: quin en va ser el cost d'oportunitat? Vas comptar alguna cosa que ja estava pagada?",
+    "tr.q.cb": "Tancaries els instituts? Digues quina fila t'ha fet decidir i què es queda fora del compte.",
+    "tr.q.ef": "Per què la tècnica amb robots només és la més barata quan pugen els salaris?",
+    "tr.q.mercado": "Explica per què ha canviat el preu: quina corba s'ha mogut, cap a on i per què.",
+    "tr.q.ela": "Per què a una gasolinera li pot convindre pujar el preu i a una gelateria amb tres més al costat, no?",
+    "tr.q.interv": "Amb la intervenció que has provat, qui guanya i qui perd? Canvia la resposta en els dos apartats?",
+    "tr.q.fallos": "Per què el mercat produïx de més quan hi ha contaminació? Què canvia l'impost?",
+    "tr.q.tasas": "Com pot pujar la taxa d'atur encara que es cree ocupació? Fes servir un dels casos.",
+    "tr.q.tipos": "Tria una persona i explica el seu tipus d'atur i la mesura que l'ajudaria. Si és un cas discutit, dona la teua raó.",
+    "tr.q.brecha": "D'on ix la bretxa en l'exemple? Quina part creus que pesa més en la realitat i com ho comprovaries?",
+    "tr.q.deuda": "Per què la mateixa retallada es jutja de manera diferent en els dos apartats? Quin comandament canvia més el resultat?",
+    "tr.q.fiscal": "Per què el dèficit puja en una crisi encara que ningú decidisca gastar més?",
+    "tr.q.impuestos": "Explica la diferència entre tipus marginal i tipus mitjà amb l'exemple d'Ana, i digues quin impost repartix més.",
+    "tr.q.pensiones": "Quina manera de quadrar els comptes triaries i a qui li tocaria? Separa el que és dada del que és opinió."
+  } });
+  function trabajoMontar(lista) {
+    const mk = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (v != null) n.setAttribute(k, v); } n.append(...kids); return n; };
+    const guardar = (k, v) => { try { localStorage.setItem("obs-trabajo-" + k, v); } catch (e) {} };
+    const leer = k => { try { return localStorage.getItem("obs-trabajo-" + k) || ""; } catch (e) { return ""; } };
+    const cajas = [];
+    for (const [id, clave] of lista) {
+      const cont = document.getElementById(id); if (!cont) continue;
+      const destino = cont.querySelectorAll(":scope > .block").length ? [...cont.querySelectorAll(":scope > .block")].pop() : cont;
+      const h = mk("h3", { class: "tr-h" }), q = mk("p", { class: "tr-q" }), ta = mk("textarea", { class: "tr-ta", rows: "4" }), est = mk("span", { class: "tr-est", "aria-live": "polite" });
+      ta.value = leer(location.pathname + "#" + clave); ta.addEventListener("input", () => guardar(location.pathname + "#" + clave, ta.value));
+      const texto = () => {
+        const titulo = (cont.querySelector("h2") || {}).textContent || "", fecha = new Date().toLocaleDateString(OBS.lang() === "va" ? "ca-ES" : "es-ES");
+        const partes = [...cont.querySelectorAll('[id$="-pred"], [id$="-veredicto"], [id$="-cuenta"], [id$="-idea"], [id$="-saldo"], [id$="-res"]')]
+          .filter(n => n.offsetParent !== null && !n.closest(".tr-caja")).map(n => n.innerText.trim()).filter(Boolean);
+        return [document.title + " · " + titulo.trim() + " · " + fecha, "", OBS.t("tr.h") + ": " + q.textContent, "", "— " + OBS.t("tr.t.resp") + " —", partes.join("\n\n") || "—", "", "— " + OBS.t("tr.t.expl") + " —", ta.value.trim() || OBS.t("tr.t.vacio")].join("\n");
+      };
+      const bc = mk("button", { type: "button", class: "btn small" }), bd = mk("button", { type: "button", class: "btn quiet small" });
+      bc.addEventListener("click", async () => { const s = texto(); try { await navigator.clipboard.writeText(s); est.textContent = OBS.t("tr.ok"); }
+        catch (e) { const x = mk("textarea"); x.value = s; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} x.remove(); est.textContent = OBS.t(ok ? "tr.ok" : "tr.mal"); } });
+      bd.addEventListener("click", () => { const a = mk("a", { href: URL.createObjectURL(new Blob([texto()], { type: "text/plain;charset=utf-8" })), download: "mi-trabajo-" + clave + ".txt" }); document.body.append(a); a.click(); a.remove(); });
+      const caja = mk("div", { class: "tr-caja", "data-obs-trabajo": clave }, h, q, ta, mk("div", { class: "tr-acc" }, bc, bd, est), mk("p", { class: "tr-nota" }));
+      destino.append(caja);
+      const pinta = () => { h.textContent = OBS.t("tr.h"); q.textContent = OBS.t("tr.q." + clave); ta.placeholder = OBS.t("tr.ph"); ta.setAttribute("aria-label", OBS.t("tr.h")); bc.textContent = OBS.t("tr.copiar"); bd.textContent = OBS.t("tr.bajar"); caja.querySelector(".tr-nota").textContent = OBS.t("tr.nota"); est.textContent = ""; };
+      pinta(); cajas.push(pinta);
+    }
+    OBS.onLang(() => cajas.forEach(f => f()));
+  }
+
+  trabajoMontar([["tz", "tasas"], ["tp", "tipos"], ["mc", "mapa"], ["bs", "brecha"]]);
   OBS.apply();
   OBS.onLang(() => { $("play").textContent = timer ? t("tl.pause") : t("tl.play"); render(); ltParar(); ltPintar(); });
   ltPintar();

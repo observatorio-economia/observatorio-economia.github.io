@@ -1109,6 +1109,103 @@ export const PARTIDOS = {
     }
    },
    "falta": "Funciona con lo que hay: el motor suma 45.000 € de gasto y resta otros 45.000 €; el saldo no cambia (comprobado con pueblo.json). Importes [EST]. El motor no tiene robos ni ningún indicador de seguridad, así que no puede decir si la medida sirve: haría falta, como mínimo, un dato fijo en la ficha del pueblo (denuncias al año) para comparar el coste con el problema. Igual que en vo-bajar-ibi, no se ve qué empeora al recortar. Palanca nueva: «seguridad» no está entre las doce."
+  },
+  {
+   "id": "pib-ayuda-paro",
+   "partido": "pib",
+   "palanca": "ayudasSociales",
+   "titulo": "Ayuda de 900 € este año a los hogares con menos renta",
+   "bocadillo_es": "Con la crisis hay familias del pueblo que se han quedado sin ningún sueldo. Propongo una ayuda de 900 € este año para los hogares con menos renta, pagada con el ahorro que el ayuntamiento tiene en el banco.",
+   "bocadillo_va": "Amb la crisi hi ha famílies del poble que s'han quedat sense cap sou. Propose una ajuda de 900 € enguany per a les llars amb menys renda, pagada amb l'estalvi que l'ajuntament té al banc.",
+   "respuestas": {
+    "vo": "Una ayuda directa y temporal, bien; pero que no se convierta en un gasto fijo que acaben pagando los hijos.",
+    "aif": "Mejor que la reparta servicios sociales caso a caso, empezando por las familias con hijos y los mayores solos.",
+    "tic": "A favor; y que una parte sirva para bajar la factura de la luz de esas casas.",
+    "bif": "A favor, y que llegue sola, sin papeleo: quien está en paro no puede perder meses en ventanillas.",
+    "sic": "Sí, pero gestionada por los servicios sociales del pueblo, que conocen cada caso.",
+    "lic": "Ayudar a quien lo pasa mal, sí: por un tiempo, con seguimiento y con las mismas reglas para todos los empadronados."
+   },
+   "piezas": {
+    "acuerdos": {
+     "ayuda": {
+      "importe": 900,
+      "umbralUC": 9000
+     }
+    }
+   },
+   "falta": "(08/12) Se paga con la tesorería del ayuntamiento: el saldo del año empeora en lo que cueste. Umbral de renta por unidad de consumo [EST]."
+  },
+{
+   "id": "vo-recortar-gasto",
+   "partido": "vo",
+   "palanca": "serviciosPublicos",
+   "titulo": "Recortar 80.000 € de gasto sin subir impuestos",
+   "bocadillo_es": "Si entra menos dinero, hay que gastar menos, como hace cualquier familia. Propongo recortar 80.000 € en publicidad, cargos de confianza y contratos que se pueden renegociar, sin subir ningún impuesto.",
+   "bocadillo_va": "Si entren menys diners, cal gastar menys, com fa qualsevol família. Propose retallar 80.000 € en publicitat, càrrecs de confiança i contractes que es poden renegociar, sense apujar cap impost.",
+   "respuestas": {
+    "aif": "A favor: no gastar más de lo que entra es lo que haría cualquier casa del pueblo.",
+    "pib": "Revisar contratos, sí; pero si el recorte toca la limpieza o la biblioteca, lo pagan quienes menos tienen.",
+    "tic": "Depende de dónde se recorte: cambiar el alumbrado por uno eficiente ahorra; cerrar servicios, no.",
+    "bif": "En contra: detrás de cada contrato que se recorta hay un sueldo de alguien del pueblo.",
+    "sic": "Antes de recortar, compartir servicios con los pueblos vecinos; y que no paguen la banda ni las fiestas.",
+    "lic": "A favor: primero los cargos y la publicidad, y después lo demás."
+   },
+   "piezas": {
+    "acuerdos": {
+     "gastos": {
+      "ajusteGasto": -80000
+     }
+    }
+   },
+   "falta": "(08/12) El motor resta 80.000 € de gasto del año; no sabe qué servicio se deja de dar ni a quién afecta."
+  },
+{
+   "id": "pib-subir-ibi",
+   "partido": "pib",
+   "palanca": "ibi",
+   "inversa": true,
+   "titulo": "Subir el IBI del 0,60 % al 0,66 % para mantener los servicios",
+   "bocadillo_es": "Con menos dinero del Estado, o subimos un poco el IBI o cerramos servicios. Propongo pasar del 0,60 al 0,66 %: unos 35 € al año por casa, y mantenemos la limpieza, la biblioteca y las ayudas.",
+   "bocadillo_va": "Amb menys diners de l'Estat, o apugem una mica l'IBI o tanquem serveis. Propose passar del 0,60 al 0,66 %: uns 35 € a l'any per casa, i mantenim la neteja, la biblioteca i les ajudes.",
+   "respuestas": {
+    "vo": "En contra: el dinero rinde más en el bolsillo de quien lo gana; antes hay que gastar mejor.",
+    "aif": "En contra: la casa es el ahorro de toda una vida; que se ajuste el ayuntamiento antes que las familias.",
+    "tic": "Mejor un recargo a los pisos vacíos de quien tiene muchos que subirlo a todos por igual.",
+    "bif": "A favor de mantener los servicios; y que pague más quien tiene cuatro o más pisos.",
+    "sic": "Ni subir ni bajar a ciegas: primero, reclamar a la Generalitat y al Estado lo que nos toca.",
+    "lic": "En contra: el IBI se paga aunque el año haya ido mal; recortad cargos antes."
+   },
+   "piezas": {
+    "acuerdos": {
+     "ibiTipo": 0.0066
+    }
+   },
+   "falta": "(08/12) Unos 35 € por casa: el doble de lo que calcula pib-ayuda-600 para 0,03 puntos [CÁLC aproximado]. La propuesta va en contra de la palanca «Bajar el tipo del IBI» (inversa): quien está a favor de bajarlo vota en contra."
+  },
+{
+   "id": "tic-bono-energia",
+   "partido": "tic",
+   "palanca": "ayudasSociales",
+   "titulo": "250 € para la factura de la luz y el gas a los hogares con menos renta",
+   "bocadillo_es": "Este invierno hay vecinos que tendrán que elegir entre comer o calentarse. Propongo 250 € para la factura de los hogares con menos renta, y el año que viene, aislar sus casas para que gasten menos.",
+   "bocadillo_va": "Este hivern hi ha veïns que hauran de triar entre menjar o escalfar-se. Propose 250 € per a la factura de les llars amb menys renda i, l'any que ve, aïllar les seues cases perquè gasten menys.",
+   "respuestas": {
+    "vo": "Mejor una ayuda sencilla y temporal que diez programas; pero que se pague recortando otro gasto.",
+    "aif": "Que llegue primero a los mayores solos y a las familias con hijos, a través de servicios sociales.",
+    "pib": "A favor: nadie del pueblo debería pasar frío en su casa.",
+    "bif": "A favor, y que el año que viene la energía sea del pueblo, con placas y una cooperativa.",
+    "sic": "Sí, si la reparten los servicios sociales, que conocen cada caso.",
+    "lic": "Por un tiempo y con seguimiento, sí; que no se convierta en una paga para siempre."
+   },
+   "piezas": {
+    "acuerdos": {
+     "ayuda": {
+      "importe": 250,
+      "umbralUC": 10000
+     }
+    }
+   },
+   "falta": "(08/12) El motor la trata como una ayuda municipal de 250 € (no sabe en qué se gasta). El aislamiento del año siguiente no está en el motor."
   }
  ]
 };

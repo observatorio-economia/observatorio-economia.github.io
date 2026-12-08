@@ -14,6 +14,8 @@
 // 11 ayuntamiento · 12 cierre. Lo que una cosa provoca «de vuelta» llega al año siguiente.
 
 import { aguaMunicipal } from "./agua-municipal.mjs";
+import { epaDelAnio } from "./epa.mjs";
+import { abrirEstacion, anotarRegimen, registroGasolineras, empezarMonopolio, P_GAS_PUEBLO } from "./gasolineras-pueblo.mjs";
 import { aprobarPoligono, avanzaPoligono } from "./poligono.mjs";
 import { abrirEscuela, cuentasEscuela } from "./escuela.mjs";
 import { P as P_BASE, GRUPOS, GRUPO_EMPRESAS } from "./parametros.mjs";
@@ -33,7 +35,7 @@ import { P_SUELO, sueloUrbano, pasoHuerta } from "./suelo.mjs";   // el suelo y 
 import { P_SERVICIOS, serviciosPublicos, relevoPublico } from "./servicios-publicos.mjs";   // sanidad y educación en el pueblo (03/12)
 import { P_RAMASN, pasoRamasN } from "./ramas-normal.mjs";   // más ramas con precio normal y productividad (Fable, 03/12; decisión de Jordi, 03/12)
 import { P_COM, prepararComercio, noticiaComercio, pasoComercio } from "./comercio.mjs";   // capa de comercio (Fable, 03/12; en el motor desde el 03/12)
-import { P_DIN, P_DEMO, P_CUIDADOS, anotarHistorias, iniciarDinamica, pasoReloj, convenioDinamico, resumenDinamica, pasoDemografia, relevoAutonomos, pasoInactividad, P_INACTIVIDAD } from "./dinamica.mjs";
+import { P_DIN, P_DEMO, P_CUIDADOS, anotarHistorias, iniciarDinamica, pasoReloj, pasoExterior, convenioDinamico, resumenDinamica, pasoDemografia, relevoAutonomos, pasoInactividad, P_INACTIVIDAD } from "./dinamica.mjs";
 import { prepararVivienda, mercadoVivienda } from "./fase3.mjs";
 import { prepararBanco, interesesDepositos, noticiaCredito, cerrarBanco } from "./fase4.mjs";
 import { prepararExterior, noticiaExterior, cuentaExterior } from "./fase5.mjs";
@@ -136,7 +138,8 @@ export function crearPueblo({ hogares, parametros = {} }) {
   P.servicios = { ...clon(P_SERVICIOS), ...clon(parametros.servicios || {}) };
   P.suelo = { ...clon(P_SUELO), ...clon(parametros.suelo || {}) };
   P.desigualdad = { ...clon(P_DESIGUALDAD), ...clon(parametros.desigualdad || {}) };
-  P.inactividad = { ...clon(P_INACTIVIDAD), ...clon(parametros.inactividad || {}) };   // salir del mercado de trabajo antes de los 66 (dinamica.mjs, 04/12)
+  P.inactividad = { ...clon(P_INACTIVIDAD), ...clon(parametros.inactividad || {}) };
+  P.gasPueblo = { ...clon(P_GAS_PUEBLO), ...clon(parametros.gasPueblo || {}) };   // una gasolinera hasta que abra la segunda (gasolineras-pueblo.mjs, 07/12)   // salir del mercado de trabajo antes de los 66 (dinamica.mjs, 04/12)
   const hogaresPartida = clon(hogares);
   if (P.din.activa && P.din.reloj?.modo === "historia" && P.din.reloj.historia?.piramide2005) piramide2005(hogaresPartida, P.din.reloj.historia.piramide2005);
   dispersar(hogaresPartida, P);
@@ -190,6 +193,8 @@ export function crearPueblo({ hogares, parametros = {} }) {
     est.pesosIPC = Object.fromEntries(GRUPOS.map(g => [g, gastoG2[g] / total2]));
     calibrarEmpresas(est, prueba2);
   }
+  // la gasolinera, sola en el pueblo hasta que abra la segunda: precio y litros de monopolio (gasolineras-pueblo.mjs, 07/12)
+  empezarMonopolio(est, moverClientes);
   // IAE: lo pagan las empresas que facturan más de un millón (TRLRHL, art. 82.1.c), según lo que venden [SIMPLIFICADO].
   // Si una cierra, el ayuntamiento deja de cobrarlo (decisión de Jordi, 01/12). El IBI de su nave o local lo sigue pagando el dueño del inmueble.
   // (el reparto se hace con las ventas del año 1, en el ayuntamiento del primer año: ver apartado 11)
@@ -348,7 +353,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
     }
     else if (n.tipo === "smi") est.idx.smi = n.valor;
     // motor dinámico: estas noticias las lee el reloj de fuera (dinamica.mjs)
-    else if (P.din && P.din.activa && ["ciclo", "ford", "empleoComarca", "demandaRama"].includes(n.tipo)) { }
+    else if (P.din && P.din.activa && ["ciclo", "ford", "empleoComarca", "demandaRama", "zonaEuro"].includes(n.tipo)) { }
+    else if (n.tipo === "zonaEuro") { }   // sin el motor dinámico, la zona del euro no existe (07/12, noche)
     else if (n.tipo === "inflacionFuera") est.inflacionFuera = n.valor;
     else if (n.tipo === "deflactarIrpf") P.deflactarIrpf = n.valor;
     // --- IVA y pensiones como políticas de redistribución, en versión ligera (pieza propuesta por Fable, 01/12; decisión de Jordi) ---
@@ -391,6 +397,9 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
     else if (n.tipo === "avalIco") est.avalIco = est.anio;
     // { tipo: "ahorroForzoso", parte }: ese año los hogares gastan esa parte menos de lo que gastarían (no pueden salir a gastar) y lo guardan
     else if (n.tipo === "ahorroForzoso") est.ahorroForzoso = { anio: est.anio, parte: n.parte };
+    // gasolineras del pueblo (gasolineras-pueblo.mjs, 07/12): abre otra estación; lo que hizo la clase en el juego (solo se anota)
+    else if (n.tipo === "estacion") shockPrecio.transporte += abrirEstacion(est, n, moverClientes);
+    else if (n.tipo === "gasRegimen") anotarRegimen(est, n);
     else throw new Error("Noticia desconocida: " + n.tipo);
   }
   if (acuerdos.ibiTipo != null) est.ayto.ibiTipo = acuerdos.ibiTipo;
@@ -410,6 +419,9 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   if (acuerdos.ingresos) Object.assign(est.ayto.extra.ingresos, acuerdos.ingresos);
   // Ayuda municipal del año a los hogares con poca renta: { importe: € por hogar, umbralUC: € de renta neta por unidad de consumo }
   est.ayto.ayuda = acuerdos.ayuda ? { ...acuerdos.ayuda } : null;
+  // (08/12, Jordi: «más agencia a los jugadores») lo que decide cada alumno para su hogar este año: { id: { gasto, donde, ahorro } }.
+  // Solo cambia ese hogar (y, sumado, un poco el pueblo). Lo reparte calcularHogar; se lee de nuevo cada año
+  est.decisiones = acuerdos.hogares && typeof acuerdos.hogares === "object" ? acuerdos.hogares : {};
   // comunidad energética (fase 6): entran los hogares con menos renta por unidad de consumo del año pasado
   if (acuerdos.comunidadEnergetica) {
     const prev = est.historia[est.historia.length - 1].hogares, orden = est.hogares.map((h, i) => [h, prev[i] ? prev[i].rentaUC : 1e9]).sort((a, b) => a[1] - b[1]);
@@ -421,26 +433,36 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   if (est.com) pasoComercio(est);   // capa de comercio: cuotas por mercado según el precio relativo (comercio.mjs)
   // lo que se vende fuera crece con la renta real de la Unión Europea (decisión de Jordi, 03/12, 22:55; parametros.mjs)
   const DF = P.demandaFuera;
-  if (DF && DF.activa && P.din && P.din.activa) for (const e of est.empresas) if (!e.cerrada && e.ventasFuera0 > 0) e.pedidos *= Math.pow(1 + DF.crecimiento, DF.elasticidad[e.id] ?? DF.elasticidadOtras);
-  // 2. Exterior
-  for (const g of GRUPOS) est.preciosFuera[g] *= 1 + est.inflacionFuera + shockPrecio[g];
-  est.idx.fuera *= 1 + est.inflacionFuera;
+  // (07/12, noche) y con el ciclo de la zona del euro: lo que cambian sus compras este año (dinamica.mjs › exportUE; barrido T3, M4)
+  if (DF && DF.activa && P.din && P.din.activa) { const cUE = (est.din && est.din.exportUE) || 0;
+    for (const e of est.empresas) if (!e.cerrada && e.ventasFuera0 > 0) { const el = DF.elasticidad[e.id] ?? DF.elasticidadOtras; e.pedidos *= Math.pow(1 + DF.crecimiento, el) * Math.max(0.5, 1 + el * cUE); } }
+  // 2. Exterior. Los precios siguen a la demanda: con la brecha de la comarca negativa suben menos (o bajan); ver P_DIN.precios (07/12)
+  const PD = P.din && P.din.activa && est.din && P.din.precios && P.din.precios.activa ? P.din.precios : null;
+  // (08/12) escala: con «espana», lo que viene de fuera sigue a la demanda de España y la parte local, a la de la comarca (una empresa
+  // de la comarca que cierra no baja los precios de lo que se hace en otra parte); con «comarca», todo sigue a la comarca (antes)
+  const xFuera = PD && PD.escala === "espana" ? (est.din.xES ?? est.din.x ?? 0) : (est.din?.x || 0);
+  const brechaPrecios = PD ? PD.curva * Math.min(0, xFuera) : 0;   // solo cuando la demanda está por debajo de lo normal
+  const brechaLocal = PD ? PD.curva * Math.min(0, est.din.x || 0) : 0;
+  est.brechaPrecios = brechaPrecios;
+  for (const g of GRUPOS) est.preciosFuera[g] *= 1 + est.inflacionFuera + brechaPrecios + shockPrecio[g];
+  est.idx.fuera *= 1 + est.inflacionFuera + brechaPrecios;
 
   // 3. Precios en el pueblo: parte de fuera + parte local (salarios del año anterior)
   const nivelAnt = est.nivel;
   const presion = est.mercados ? presionPrecios(est, GRUPO_EMPRESAS) : {};
   for (const g of GRUPOS) {
-    const subidaFuera = est.inflacionFuera + shockPrecio[g];
+    const subidaFuera = est.inflacionFuera + brechaPrecios + shockPrecio[g];
     // efecto indirecto: la energía del año pasado encarece este año el resto (expediente de evidencia, R2)
     const indirecto = g === "energia" ? 0 : P.energiaIndirecta * est.subidaEnergiaAnt;
     // la parte local sigue a los salarios, pero de lo que suban por encima de lo normal solo pasa a precios el 75 %:
     // el resto lo absorbe el margen de las empresas (expediente de evidencia, ficha 8: «el margen cede»)
-    const local = est.inflacionFuera + (P.modo === "perfecta" ? 1 : P.trasladoCostes) * (crecSalAnt - est.inflacionFuera);
+    const local = est.inflacionFuera + brechaLocal + (P.modo === "perfecta" ? 1 : P.trasladoCostes) * (crecSalAnt - est.inflacionFuera);
     // y lo que sube el precio del comercio del pueblo (salario mínimo, márgenes que se recuperan), en la parte que se compra aquí
     est.precios[g] *= 1 + P.partePreciosFuera[g] * subidaFuera + (1 - P.partePreciosFuera[g]) * local + indirecto + P.local[g] * (presion[g] || 0) + ((est.rn && est.rn.extraPrecio[g]) || 0);
   }
   if (est.ivaSalto) { for (const [g, d] of Object.entries(est.ivaSalto)) est.precios[g] *= 1 + d; delete est.ivaSalto; }   // pieza «iva»: el precio con IVA cambia de una vez
   est.subidaEnergiaAnt = shockPrecio.energia;
+  if (P.din && P.din.activa && est.din) pasoExterior(est);   // (08/12) el saldo exterior de España, con los precios del año
   est.nivel = suma(GRUPOS, g => est.pesosIPC[g] * est.precios[g]);
   est.ipc = est.nivel / nivelAnt - 1;
   // precio congelado (noticia «precioVenta» con «congelar»): la parte congelada se queda en el precio del año pasado
@@ -456,7 +478,17 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
   // en «competencia perfecta» no hay convenio: los salarios siguen a los precios y se mueven con el mercado de trabajo (abajo)
   let convenio = P.modo === "perfecta" ? ipcAnt : subidaBase + (perdida > 0.005 ? P.convenioRecuperacion : 0);
   // motor dinámico: el convenio sigue también a la productividad (fuerza del trabajo) y al paro de la comarca (curva clásica)
-  if (P.din && P.din.activa && est.din && P.modo !== "perfecta") convenio = convenioDinamico(est, convenio);
+  const deflAntes = est.deflAnios || 0;   // años seguidos con el IPC negativo hasta el año pasado (07/12)
+  if (P.din && P.din.activa && est.din && P.modo !== "perfecta") convenio = convenioDinamico(est, convenio, deflAntes);
+  est.deflAnios = est.ipc < 0 ? deflAntes + 1 : 0;
+  // la deflación (07/12, opción A): con los precios bajando, las empresas recortan horas según la brecha de la comarca; el recorte no
+  // se deshace mientras los precios bajan y se recupera a medias cada año cuando dejan de bajar. Cobra menos quien trabaja en lo privado
+  const DFL = P.din && P.din.activa && est.din && P.din.deflacion && P.din.deflacion.activa && P.modo !== "perfecta" ? P.din.deflacion : null;
+  if (DFL) {
+    const antes = 1 - (est.idx.horas ?? 1);
+    const corte = est.ipc < 0 ? Math.max(antes, Math.min(DFL.horasMax, DFL.horasPorBrecha * Math.max(0, -(est.din.x || 0)))) : antes * (1 - DFL.recuperaHoras);
+    est.idx.horas = corte < 0.001 ? 1 : 1 - corte;
+  }
   if (est.convenioHist != null && P.modo !== "perfecta") { convenio = est.convenioHist; est.convenioHist = null; }   // modo historia, desde 2014: la subida real de los convenios
   est.idx.salario *= 1 + convenio;
   est.crecSalario = convenio;
@@ -496,6 +528,8 @@ export function calcularAnio(estAnterior, { noticias = [], acuerdos = {} } = {})
         if (est.idx.salPub != null && (p.empresa === "publico-ayto" || p.empresa === "publico-gv" || (!p.empresa && p.sector === "publico"))) p.ingreso *= est.idx.salPub;
         if (p.ingresoBase >= P.smi) p.ingreso = Math.max(p.ingreso, est.idx.smi); // suelo: salario mínimo (jornada completa)
         if (p.cuida) p.ingreso *= p.cuida.factor;            // reducción de jornada por cuidado de un menor (dinamica.mjs, 5)
+        if (p.jornadaFactor) p.ingreso *= p.jornadaFactor;   // jornada parcial de quien entró a trabajar durante la partida (dinamica.mjs, 07/12)
+        if (est.idx.horas != null && est.idx.horas < 1 && !(p.empresa === "publico-ayto" || p.empresa === "publico-gv" || (!p.empresa && p.sector === "publico"))) p.ingreso *= est.idx.horas;   // horas recortadas en la deflación (07/12)
       } else if (p.situacion === "autonomo") {
         p.ingreso = p.ingresoBase * est.idx.salario;
         if (p.sector === "agricultura" && !p.empresa) p.ingreso *= (est.idx.agro ?? 1) * (est.agroCosecha ?? 1);   // fase 5: los socios de la cooperativa cobran según el precio de la naranja
@@ -574,7 +608,9 @@ function cerrarAnio(est, noticias, acuerdos) {
       const RC = P.relevoCredito;
       if (RC && RC.activa) {
         const f = est.relevoHipHist != null ? est.relevoHipHist / RC.refHistoria : (RC.factor[String(est.banco ? est.banco.facilidad : 0)] ?? 1);
-        const amortH = Math.max(0, hip.cuota - hip.intereses), relevoLleno = hip.capital * est.ipc + amortH;
+        // las deudas en euros no bajan con los precios (Fisher, 1933): con el IPC negativo, el saldo no se ajusta a la baja (07/12)
+        const ajusteP = P.din && P.din.deflacion && P.din.deflacion.activa && est.ipc < 0 ? 0 : est.ipc;
+        const amortH = Math.max(0, hip.cuota - hip.intereses), relevoLleno = hip.capital * ajusteP + amortH;
         hip.capital = Math.max(0, hip.capital - amortH + f * relevoLleno);
       } else hip.capital *= 1 + est.ipc;
     } else {
@@ -606,9 +642,15 @@ function cerrarAnio(est, noticias, acuerdos) {
   { const viviendas = suma(res, r => r.factor), transp = suma(res, r => (r.gasto.transporte || 0) * r.factor) || 1, habitantes = suma(est.hogares, h => h.personas.length * h.factor);
     const basura = (AYTO.tasaBasuraHab || 0) * habitantes * k / viviendas, coches = I.vehiculos * k * ((est.P.cuentas && est.P.cuentas.pagadores && est.P.cuentas.pagadores.vehiculos && est.P.cuentas.pagadores.vehiculos.hogares) ?? 0.85);
     for (const r of res) { r.tasaBasura = basura; r.impuestoCoche = coches * (r.gasto.transporte || 0) / transp; } }
+  // (08/12, tarea 21) la participación en los ingresos del Estado (PIE) sigue a los ingresos del Estado, que crecen con la renta
+  // en euros (precios y productividad), no solo con los precios: en los municipios de menos de 75.000 habitantes («modelo de
+  // variables»), la del año anterior se multiplica por el índice de evolución de los ingresos tributarios del Estado (TRLRHL, RDL
+  // 2/2004, arts. 121 y 123; Ministerio de Hacienda, «Participación del resto de municipios en los tributos del Estado»). Aquí, con el índice de los sueldos (est.idx.salario), el mismo
+  // que mueve el personal. Antes, con los precios: el personal crecía con los sueldos y los ingresos con los precios, y el
+  // ayuntamiento entraba en déficit solo (revisión del 05/12). P.pieConSueldos = false vuelve a lo de antes
   const ing = {
     ibi: ibiTotal, vehiculos: I.vehiculos * k, iae: I.iae * k * (1 - suma(est.empresas.filter(e => e.cerrada), e => e.parteIAE || 0)), plusvalia: I.plusvalia * k, icio: ay.tipoIcio * (ay.obraAnual * est.nivel + obraEmpresas),
-    tasas: I.tasas * k, pie: I.pie * k * (est.fiscal ? est.fiscal.transf.pie : 1), gv: I.gv * k * (est.fiscal ? est.fiscal.transf.gv : 1), patrimoniales: I.patrimoniales * k, capital: I.capital * k * (est.fiscal ? est.fiscal.transf.gv : 1),   // PROTOTIPO fiscal: transferencias que bajan
+    tasas: I.tasas * k, pie: I.pie * (P.pieConSueldos === false ? k : est.idx.salario) * (est.fiscal ? est.fiscal.transf.pie : 1), gv: I.gv * k * (est.fiscal ? est.fiscal.transf.gv : 1), patrimoniales: I.patrimoniales * k, capital: I.capital * k * (est.fiscal ? est.fiscal.transf.gv : 1),   // PROTOTIPO fiscal: transferencias que bajan
   };
   if (est.aguaMuni) ing.agua = est.aguaMuni.ingresos * k;   // el suministro de agua, si lo gestiona el ayuntamiento
   for (const [c, v] of Object.entries(ay.extra.ingresos)) ing[c] = (ing[c] || 0) + v;
@@ -677,6 +719,8 @@ function cerrarAnio(est, noticias, acuerdos) {
   r.fiscal = cierreFiscal(est, r);   // PROTOTIPO fiscal: deuda, prima, plazo de pago y deterioro del año
   r.suelo = P.suelo && P.suelo.activo ? { urbano: sueloUrbano(est), huerta: est.huertaAnio || null, recalificacion: est.suelo?.recalificacion?.anio === est.anio ? clon(est.suelo.recalificacion) : null } : null;   // colegio, instituto compartido, consultorio y escuela infantil, con su gasto
   r.trasvase = anotarHistorias(est);   // pieza C de las ramas: qué hace cada persona cada año y quién cambia de rama   // hombres y mujeres: horas de trabajo de casa y pagado (sexo.mjs)
+  r.epa = epaDelAnio(est);   // la EPA del pueblo: solo cuenta (epa.mjs, 06/12/2026)
+  r.gasolineras = registroGasolineras(est, r);   // monopolio y oligopolio del carburante: solo cuenta (gasolineras-pueblo.mjs, 07/12/2026)
   // contabilidad stock-flujo: las dos matrices del año y la cuenta con el exterior, que sale de ellas y cuadra al euro
   if (P.cuentas && P.cuentas.activa) {
     r.obraLocal = obraEmpresas; r.cuentasEmpresas = cajasAnio;
@@ -829,7 +873,12 @@ function calcularHogar(h, est, { simular = false } = {}) {
       let expuesta = 0;
       for (const p of h.personas) if ((p.situacion === "asalariado" && p.sector !== "publico") || p.situacion === "autonomo") expuesta += (p.ingreso || 0) * (p.contrato === "temporal" ? C5.pesoTemporal : 1);
       const riesgo = Math.min(1, expuesta / bruta);
-      precaucion = Math.max(-C5.topePrecaucion, Math.min(C5.topePrecaucion, C5.lambda * (u - uN) * riesgo));
+      // (07/12, barrido de evidencia P12) forma «subida»: el ahorro por precaución sigue al miedo a perder el empleo (la subida del paro,
+      // que se apaga si deja de subir: dinamica.mjs › d.miedo) más una parte pequeña del nivel; forma «nivel»: la de antes
+      const pr = C5.precaucionForma === "subida"
+        ? (C5.lambdaSubida * (est.din.miedo || 0) + C5.lambdaNivel * (u - uN)) * riesgo
+        : C5.lambda * (u - uN) * riesgo;
+      precaucion = Math.max(-C5.topePrecaucion, Math.min(C5.topePrecaucion, pr));
       objetivo *= 1 - precaucion;
     }
     if (est.ahorroForzoso && est.ahorroForzoso.anio === est.anio) objetivo *= 1 - est.ahorroForzoso.parte;   // pieza «ahorroForzoso» (Fable, 05/12)
@@ -843,6 +892,9 @@ function calcularHogar(h, est, { simular = false } = {}) {
     const saldo = libre - extra;                                   // ahorro del año con ese gasto
     if (extra > objetivo && h.depositos + saldo < 0) extra = Math.max(objetivo, libre + h.depositos);
   }
+  // (08/12) la decisión del alumno sobre el gasto que no es básico: apretarse (−15 %), como siempre o darse un gusto (+10 %)
+  const D = (!simular && est.decisiones && est.decisiones[h.id]) || null;
+  if (D && D.gasto === "menos") extra *= 0.85; else if (D && D.gasto === "mas") extra *= 1.10;
   // pasado el límite del descubierto, el hogar recorta lo que gasta además de lo básico
   let recorteLimite = 0;
   if (DB) { const prov = h.depositos + libre - extra; if (prov < -limiteDesc) { recorteLimite = Math.min(extra, -limiteDesc - prov); extra -= recorteLimite; } }
@@ -861,7 +913,8 @@ function calcularHogar(h, est, { simular = false } = {}) {
   const consumo = basico + extra + imp - prima + adelanto;
   const ahorro = neta - vivienda - ibi - consumo - intDesc - prima;
   const siniestro = siniestroHogar(est, h);   // una inundación: reparar la casa (lo paga el seguro, si hay)
-  const local = Object.fromEntries(GRUPOS.map(g => [g, (gasto[g] - (g === "transporte" ? tren : 0)) * P.local[g]]));   // el abono se paga a Renfe: nada se queda en el pueblo
+  const kLocal = D && D.donde === "pueblo" ? 1.2 : D && D.donde === "fuera" ? 0.7 : 1;   // (08/12) comprar en el pueblo o fuera
+  const local = Object.fromEntries(GRUPOS.map(g => [g, (gasto[g] - (g === "transporte" ? tren : 0)) * (kLocal === 1 ? P.local[g] : Math.min(0.98, P.local[g] * kLocal))]));   // el abono se paga a Renfe: nada se queda en el pueblo
   const iva = suma(GRUPOS, g => gasto[g] * P.iva[g] / (1 + P.iva[g]));
   const cap = capitalHogar(est, h); anotarCapital(h, cap, simular);   // estafas y criptomonedas (ampliaciones.mjs)
   let depositos = h.depositos + ahorro + siniestro.indemnizacion - siniestro.reparacion - cap.estafa - cap.criptoCompra + cap.criptoVenta, relevoAhorro = 0;
@@ -876,6 +929,9 @@ function calcularHogar(h, est, { simular = false } = {}) {
   const DR = C5 && C5.destinoRelevo;
   if (DR && relevoAhorro > 0) { fondosCompra = relevoAhorro * DR.fondos; reformas = relevoAhorro * DR.reformas; relevoAhorro -= fondosCompra; }
   if (DR && depositos < 0 && (h.fondos || 0) > 0) { rescate = Math.min(h.fondos, -depositos); depositos += rescate; }
+  // (08/12) la decisión del alumno sobre el ahorro: pasar una quinta parte de los depósitos a fondos (bolsa), o sacar los fondos al banco
+  if (DR && D && D.ahorro === "fondos" && depositos > 0) { const x = 0.2 * depositos; fondosCompra += x; depositos -= x; }
+  else if (DR && D && D.ahorro === "banco" && (h.fondos || 0) - rescate > 0) { const x = h.fondos - rescate; rescate += x; depositos += x; }
   if (!simular && DR) h.fondos = (h.fondos || 0) + fondosCompra - rescate;
   // pasado el límite: la fase 3 del año que viene lo muda o lo saca del pueblo. Si aún no pedía las prestaciones, antes llega a
   // los servicios sociales: desde ahora pide el IMV y la renta valenciana, y tiene un año de margen (04/12)
@@ -923,7 +979,7 @@ function indicadores(est, res, emp, ayto) {
       unipersonales: suma(H.filter(h => h.personas.length === 1), F) / suma(H, F),
       ocupados, parados, tasaParo: parados / (ocupados + parados), trabajanPueblo: cuenta(p => p.lugar === "pueblo"), trabajanFuera: cuenta(p => p.lugar === "fuera"),
     },
-    precios: { ...est.precios }, nivel: est.nivel, ipc: est.ipc, euribor: est.euribor, smi: est.idx.smi, salarioIdx: est.idx.salario,
+    precios: { ...est.precios }, nivel: est.nivel, ipc: est.ipc, euribor: est.euribor, smi: est.idx.smi, salarioIdx: est.idx.salario, horasDeflacion: est.idx.horas ?? 1, convenio: est.crecSalario,
     renta: {
       bruta, neta, porPersona: neta / personas, porHogar: neta / suma(H, F), brutaPorPersona: bruta / personas,
       origen: Object.fromEntries(Object.entries(origen).map(([k, v]) => [k, v / bruta])),

@@ -90,14 +90,152 @@ const SMI_RATIO = { 2005: 0.362, 2006: 0.385, 2007: 0.392, 2008: 0.384, 2009: 0.
 const CONVENIO_HIST = { 2014: 0.50, 2015: 0.80, 2016: 1.01, 2017: 1.50, 2018: 1.73, 2019: 2.26, 2020: 1.74, 2021: 1.69, 2022: 3.21, 2023: 3.71 };
 export const CREDITO_HIST = { 2005: 2, 2006: 2, 2007: 2, 2008: 0, 2009: -1, 2010: -1, 2011: -1, 2012: -1, 2013: -1 };
 export const facilidadHistoria = anio => CREDITO_HIST[anio] ?? 0;
+// (07/12, noche, barrido T3) paro de España, % de la población activa (Eurostat, une_rt_a, 15-74 años, en datos-reales.json); 2006-2008
+// [VERIFICAR con la misma tabla: la descarga empieza en 2009]
+export const PARO_ES = { 2006: 8.5, 2007: 8.2, 2008: 11.3, 2009: 17.9, 2010: 19.9, 2011: 21.4, 2012: 24.8, 2013: 26.1, 2014: 24.5, 2015: 22.1, 2016: 19.6, 2017: 17.2, 2018: 15.3,
+  2019: 14.1, 2020: 15.5, 2021: 14.9, 2022: 13.0, 2023: 12.2, 2024: 11.4, 2025: 10.5 };
+// brecha de producción de la zona del euro (ZE-20), % de la tendencia: filtro de Hodrick-Prescott (lambda 100) sobre el PIB real anual de
+// Eurostat. Cuenta descriptiva del revisor (barrido T3, medida-t3-salida.txt), no una estimación oficial
+// (08/12) saldo de la cuenta corriente de España, % del PIB: media de los cuatro trimestres (OCDE, Balance of Payments BPM6,
+// «Current Account: Balance», % del PIB, desestacionalizado; FRED, serie ESPB6BLTT02STSAQ, consultada el 08/12/2026) [CÁLC]
+export const SALDO_EXT_ES = { 2005: -7.1, 2006: -8.7, 2007: -9.3, 2008: -8.7, 2009: -4.0, 2010: -3.6, 2011: -2.7, 2012: 0.1, 2013: 2.0, 2014: 1.8,
+  2015: 2.1, 2016: 3.2, 2017: 2.8, 2018: 1.9, 2019: 2.2, 2020: 1.1, 2021: 0.8, 2022: 0.4, 2023: 2.8, 2024: 3.2 };
+export const BRECHA_ZE = { 2006: 1.9, 2007: 3.7, 2008: 3.2, 2009: -2.2, 2010: -0.9, 2011: 0.1, 2012: -1.5, 2013: -2.5, 2014: -2.0, 2015: -0.9, 2016: -0.2, 2017: 1.3,
+  2018: 1.8, 2019: 2.2, 2020: -5.3, 2021: -0.5, 2022: 1.7, 2023: 0.7, 2024: 0.4, 2025: 0.1 };
 export const PARO_CV = { 2006: 8.33, 2007: 8.74, 2008: 11.99, 2009: 20.76, 2010: 22.86, 2011: 23.99, 2012: 27.19, 2013: 28.05, 2014: 25.82,
   2015: 22.78, 2016: 20.61, 2017: 18.17, 2018: 15.59, 2019: 14.11, 2020: 16.19, 2021: 15.92, 2022: 13.18, 2023: 12.6, 2024: 12.6, 2025: 11.6 };
 
 export const P_DIN = {
+  jornadaParcial: { activa: true, factor: 1000 / 1760 },   // quien entra a jornada parcial cobra por sus horas (07/12; sexo.mjs › horasPagadas)
+  // los precios siguen a la demanda (07/12, Jordi: «un cierre del crédito y un crac deberían llevar a una deflación»). Con la brecha
+  // de actividad de la comarca por debajo de lo normal, los precios de fuera y la parte local suben menos (curva: puntos de
+  // inflación por punto de brecha negativa; con la brecha positiva no se añade nada, para no mover la inflación normal del pueblo),
+  // y las empresas no recuperan margen subiendo precios mientras la demanda está floja
+  // [EST: pendiente moderada de una curva de Phillips de precios; comprobar con estudios de la zona del euro, VERIFICAR]
+  // (08/12) «escala»: «comarca» (antes: todos los precios siguen a la brecha de la comarca) o «espana» (lo que se compra fuera del pueblo
+  // sigue a la brecha de España; la parte local, a la de la comarca). La pendiente de 0,25 queda en el borde de arriba del rango de la
+  // zona del euro (0,05-0,24 por punto de brecha, inflación subyacente; BCE, Occasional Paper 280, 2021); aquí solo actúa hacia abajo
+  precios: { activa: true, curva: 0.25, sinRecuperarSi: -0.01, escala: "comarca" },
+  // la deflación en los hogares (07/12, opción A de Jordi; datos de EE. UU. de 1929-1933: Ohanian, 2006, FRB Minneapolis; Wheelock, 2008,
+  // FRB St. Louis Review). Primero se recortan horas y los sueldos se congelan; desde el segundo año seguido de precios bajando y con paro
+  // por encima de lo normal, el convenio puede bajar en euros (menos que los precios). Las deudas en euros no bajan con los precios.
+  //   horasPorBrecha: horas que se pierden por punto de brecha negativa de la comarca, solo en los años en que bajan los precios [EST];
+  //   horasMax: el recorte de horas más grande (US: las horas por persona ocupada cayeron mucho más; el golpe del pueblo es menor) [EST];
+  //   recuperaHoras: la parte del recorte que se recupera cada año cuando los precios dejan de bajar [EST];
+  //   convenioNegativoDesde: años seguidos con el IPC negativo para que el convenio pueda bajar en euros.
+  // Solo con precios bajando: en las demás crisis el ajuste sigue siendo el empleo (y los ERTE de las noticias). [SIMPLIFICADO]
+  deflacion: { activa: true, horasPorBrecha: 2, horasMax: 0.10, recuperaHoras: 0.5, convenioNegativoDesde: 2 },
   activa: false,
   reloj: {
-    rho: 0.7,                // inercia de la brecha de actividad [EST]
-    kappa: 0.5,              // cuánto mueve la ganancia neta (desviación) a la brecha del año siguiente [EST]
+    rho: 0.7,                // inercia de la brecha de actividad [EST]. Recoge sin decirlo parte del acelerador: la demanda de un año
+                             // empuja la del siguiente (barrido de evidencia del 07/12, S2)
+    kappa: 0.5,              // cuánto mueve la ganancia neta (desviación) a la brecha del año siguiente [EST: estimación propia, sin
+                             // equivalente directo en los estudios; Shaikh, p. 874, da la forma, no la cifra]. Prueba de sensibilidad del
+                             // barrido (S2): las conclusiones del curso no deben cambiar de signo con kappa entre 0,25 y 1
+    // cierre de la demanda (barrido de evidencia del 07/12, S1: la evidencia sobre la economía entera está DIVIDIDA). Interruptor declarado:
+    //   «ganancia»: la brecha sigue a la ganancia neta (el reloj de siempre; kappa);
+    //   «salarios»: la brecha sigue a la parte de los salarios (consumo): kappaSalarios por punto (log) de parte salarial. Con 0,08 y la
+    //               inercia de 0,7, la demanda baja unos 0,27 puntos por punto (log) de parte salarial perdido a largo plazo, dentro del
+    //               rango de 0 a 0,5 del barrido (Onaran y Obst, 2016; nota del FMI) [EST];
+    //   «neutro»: el reparto no mueve la brecha.
+    // Posición de partida: «salarios» desde el 07/12, 21:25 (decisión de Jordi). SUPUESTO DECLARADO con la evidencia de España a favor:
+    // Onaran y Obst (2016): un punto más de parte de la ganancia baja el PIB un 0,45 %; Álvarez, Uxó y Febrero (2019): un punto más de
+    // parte salarial sube la demanda un 0,505 en 2010-2016 y un 0,151 en 1995-2016; metaanálisis de Dammerer y otros (2025): la demanda
+    // interior, guiada por los salarios. En contra: Doménech, García y Ulloa (2018). Depende del plazo (Blecker, 2016). El interés resta a
+    // la inversión en los tres cierres. Antes: «ganancia»
+    cierre: "salarios", kappaSalarios: 0.08,
+    // ¿la noticia «salarios» de toda la comarca llega a la parte salarial del reloj (d.sh)? Encendido desde el 07/12, 21:25, con el cierre
+    // «salarios» (con «ganancia» haría que bajar sueldos creara más empleo del que dan los estudios). La parte que llega es la que no se
+    // traslada a los precios: 1 − trasladoCostes · peso del trabajo (0,6) = 0,55 [CÁLC]
+    salariosAlCiclo: true, salariosAlReparto: 0.55,
+    // acelerador (barrido, S2: lo más firme para explicar la inversión es la demanda o la utilización): parte del cambio de la brecha del
+    // año pasado que se suma a la de este. Apagado de partida (0): con 0,2 la economía sin noticias ya se mueve más de lo que dan los
+    // datos (prueba de realismo, desviación típica del crecimiento); necesita recalibrar rho y sigma a la vez [EST]
+    acelerador: 0,
+    // del crédito al empleo (barrido de evidencia del 07/12, P10; 07/12 por la noche). Con el crédito cerrado, la brecha de la comarca baja
+    // «brecha» por año, con un año de retraso (el efecto no se ve el primer año). Fuente de la dirección y del retraso: Bentolila, Jansen,
+    // Jiménez y Ruano (2018), Journal of the European Economic Association 16(3), con el registro de crédito de España: estar atado a un
+    // banco débil costó 2,2 puntos de empleo de 2006 a 2010, y el efecto no fue significativo hasta 2010. Los autores avisan de que no se
+    // puede pasar a toda la economía: el tamaño en la comarca es un SUPUESTO DECLARADO. Con 0,003, cuatro años de crédito cerrado dejan el
+    // empleo de la comarca unos 0,6 puntos por debajo (la mitad o menos de lo de las empresas atadas al banco) [EST]. Solo en el modo
+    // «semilla»: en el modo «historia», el paro real ya lo lleva dentro
+    // (07/12, noche) y al revés, con el crédito fácil la brecha sube, con el mismo año de retraso y la mitad de fuerza («brechaFacil»): la
+    // expansión del crédito sube el empleo de lo que no se vende fuera y agranda la recesión que viene después (Mian, Sufi y Verner, 2020,
+    // Journal of Finance 75(2), 949-994: EE. UU. en los ochenta y 56 países). El tamaño, SUPUESTO DECLARADO [EST]
+    creditoEmpleo: { activa: true, brecha: 0.003, brechaFacil: 0.0015 },
+    // la demanda de fuera en una crisis de dentro (07/12, noche; decisión de Jordi: demanda guiada por los salarios, y lo que tira en la
+    // recuperación es la demanda de fuera). Cuando la demanda de la comarca cae, sus empresas venden más fuera: el año siguiente la brecha
+    // recupera «vent» por punto de brecha negativa. Fuente de la dirección: Almunia, Antràs, López-Rodríguez y Morales (2021), American
+    // Economic Review 111(11), con empresas españolas de 2002 a 2013: la caída de las ventas en España empujó las exportaciones (elasticidad
+    // de −1,6 en la empresa) y explica algo más de la mitad del «milagro exportador» de 2009-2013. Que las exportaciones españolas siguen a la
+    // renta de los socios y no al coste laboral: Álvarez, Uxó y Febrero (2019). Tamaño [CÁLC]: las exportaciones de España crecieron un 24 %
+    // en volumen de 2009 a 2013 (Eurostat, nama_10_gdp, P6); la mitad, un 12 % en cuatro años, son unos 0,8 puntos de PIB al año con un peso
+    // de la exportación de algo más de una cuarta parte, frente a una brecha de unos −6 puntos: 0,12 por punto. Solo en el modo «semilla»
+    ventaFuera: { activa: true, vent: 0.12 },
+    // ---- España y la zona del euro (07/12, noche; Jordi: «dale a 1 y 2»; barrido T3, BARRIDO-T3.md). El reloj es la economía de
+    // España: Okun 0,85 es de España (−0,79 a −0,93), y la Comunitat Valenciana sigue a España con pendiente 1,0-1,2 y correlación 0,98
+    // (M2). La comarca es España más sus noticias (la Ford, el empleo de la comarca). Peso de la comarca frente a España: 1, SUPUESTO
+    // DECLARADO (no hay evidencia por debajo de la comunidad autónoma)
+    // APAGADO desde el 08/12, 00:40 (Jordi: «volver a hacer el pueblo autosuficiente como antes»; la ampliación a España y Europa, aparcada): sin España, la brecha del reloj vuelve a ser solo la de la comarca y la deuda del Estado la sigue a ella
+    espana: { activa: false, paroNormal: 0.12,           // paro de equilibrio de España: 12,0 % (Comisión Europea, 2025); rango 12-19 % según el método. SUPUESTO DECLARADO
+              paroNormalHistoria: 0.135 }, // en 2006, 13,5 % (Comisión Europea; M6)
+    // la zona del euro: brecha con inercia y sacudidas (M1: inercia 0,6, rango 0,55-0,7; sacudida de un año normal 0,9 puntos, rango 0,8-1,2;
+    // cuenta del revisor con AMECO). Las noticias «zonaEuro» la mueven: «financiera» (lenta: se deshace con la inercia, y el comercio cae
+    // 2,5 veces la producción mientras dura) o «cierre» (como 2020: se deshace al año siguiente). En el modo historia, la brecha real (BRECHA_ZE)
+    // A España llega por las exportaciones: peso de la exportación 0,3 [EST: unas tres décimas de lo producido, Eurostat P6 y B1GQ] por la
+    // elasticidad a la demanda de los socios (M4: 0,8-1,1) y por el múltiplo del comercio (1, o 2,5 en las recesiones financieras: M4).
+    // «factorComun»: lo que se mueve España con la zona del euro más allá del comercio. INTERRUPTOR DECLARADO (M2: dividida); apagado
+    // factorComun 0,45 desde el 07/12, 23:34 (Jordi: «de acuerdo»): con él, España se mueve 1,2 veces la zona del euro el primer año de una
+    // recesión financiera, dentro del rango de los datos (1,2-2,5; M2). INTERRUPTOR DECLARADO: la causa (finanzas comunes o crédito y vivienda
+    // propios) está dividida
+    // APAGADO desde el 08/12, 00:40 (Jordi: «volver a hacer el pueblo autosuficiente como antes»; la ampliación a España y Europa, aparcada). Con la zona del euro apagada, las noticias «zonaEuro» que no van «incluidas» en otra noticia llegan a la comarca como una
+    // sacudida de demanda del tamaño que le llegaba por las exportaciones y el factor común (y la de «cierre» se deshace al año siguiente)
+    zonaEuro: { activa: false, rho: 0.6, sigma: 0.009, semilla: "zona-euro", pesoExport: 0.3, elasticidad: 1.0, multiploFinanciera: 2.5, aniosFinanciera: 3, factorComun: 0.45 },
+    // el BCE: «A» (noticias, de partida) o «B» (regla). Valores de B [EST], con el suelo observado del tipo de depósito
+    // (08/12) con «vuelta» y «neutro»: una regla solo en diferencias no vuelve nunca (con la inflación en el objetivo y la zona del euro
+    // quieta, el tipo se queda donde lo dejó la última crisis, en el suelo, para siempre). Cada año recorre «vuelta» de la distancia al tipo
+    // neutral: el 2 % del objetivo más un tipo real neutral de cero [EST; las estimaciones del BCE lo ponen cerca de cero: VERIFICAR con
+    // el Economic Bulletin del BCE]; «vuelta» 0,2 [EST]
+    bce: { regla: "A", objetivo: 0.02, aInflacion: 1.0, aCrecimiento: 0.5, suelo: -0.005, pasoMax: 0.02, neutro: 0.02, vuelta: 0.2 },
+    // ---- Huecos de las escalas de arriba (08/12; Jordi: «buscar los huecos del motor en las escalas superiores al ámbito local y
+    // completarlos»). Cuatro piezas; cada una, con su interruptor:
+    // 1. La inflación de la zona del euro (lo que mira el BCE). Antes era una cifra fija (la noticia «inflacionFuera»); ahora se mueve
+    //    con la brecha de la zona del euro y con la energía. Pendiente: 0,05-0,24 puntos de inflación subyacente por punto de brecha
+    //    (Koester, Lis, Nickel, Osbat y Smets, 2021, «Understanding low inflation in the euro area from 2013 to 2019», BCE, Occasional
+    //    Paper 280, sección 2: la curva está «viva», pero es «bastante plana»); aquí 0,15, el centro. Peso de la energía en el IPCA de la
+    //    zona del euro: una décima [EST; VERIFICAR con los pesos del IPCA de Eurostat, prc_hicp_inw]. Es la cifra que usa la regla B del
+    //    BCE y la que enseña la pestaña; los precios de fuera del pueblo siguen con la inflación de fuera y la brecha (motor.mjs, paso 2)
+    // APAGADO desde el 08/12, 00:40 (Jordi: «volver a hacer el pueblo autosuficiente como antes»; la ampliación a España y Europa, aparcada)
+    inflacionUE: { activa: false, pendiente: 0.15, pesoEnergia: 0.10 },
+    // 2. La prima de riesgo llega a los préstamos (el bucle entre el Estado y los bancos de 2010-2012). Antes la prima solo encarecía la
+    //    deuda del Estado. Ahora, desde el año siguiente, sube el tipo de los préstamos nuevos a empresas y de las hipotecas nuevas. En
+    //    España, con las primas de abril de 2010, los tipos de los préstamos nuevos habrían sido unos 50 puntos básicos más bajos a las
+    //    empresas y unos 30 a los hogares en diciembre de 2011 (Neri, 2013, «The impact of the sovereign debt crisis on bank lending
+    //    rates in the euro area», Banca d'Italia, Occasional Paper 170, cuadro 5). Con una subida de la prima de unos 2,5 puntos en ese
+    //    tiempo, 0,2 y 0,12 por punto de prima [CÁLC aproximado; VERIFICAR la subida de la prima frente al swap con la serie del BCE].
+    //    «normal»: la prima de los años tranquilos, que no se traslada [EST]. Solo en el modo libre: en el modo historia, el crédito de
+    //    esos años ya lleva dentro el diferencial real (fase4.mjs, crédito cerrado)
+    // ENCENDIDO (08/12, 00:52, Jordi: «mantén la de la prima de riesgo»): no necesita España; la prima sale de la cuenta del Estado con la brecha de la comarca
+    primaPrestamos: { activa: true, empresas: 0.20, hogares: 0.12, normal: 0.01 },
+    // 3. El turismo sigue a la renta de quien viaja: la mitad, de España; la otra mitad, de fuera (zona del euro) [EST]. Elasticidad 2:
+    //    las exportaciones de servicios de España, 2,7 a la renta de fuera a largo plazo (García, Gordo, Martínez-Martín y Tello, 2009,
+    //    «Una actualización de las funciones de exportación e importación de la economía española», Banco de España, Documentos
+    //    Ocasionales 0905, ecuación 5); la media de los estudios del turismo, 2,5 (Peng, Song, Crouch y Witt, 2015, «A meta-analysis
+    //    of international tourism demand elasticities», Journal of Travel Research 54(5), 611-633), más baja a corto plazo. Aquí,
+    //    2 [EST]. Solo en el modo libre y si no hay una noticia de turismo ese año (la noticia manda)
+    // APAGADO desde el 08/12, 00:40 (Jordi: «volver a hacer el pueblo autosuficiente como antes»; la ampliación a España y Europa, aparcada)
+    turismoCiclo: { activa: false, elasticidad: 2.0, parteEspana: 0.5 },
+    // 4. El saldo exterior de España (cuenta corriente, en % del PIB). Antes no existía: el pueblo tenía su comercio, pero España no
+    //    tenía cuenta con el resto del mundo. Sale de lo que se vende fuera (la zona del euro y lo que se vende fuera en las crisis),
+    //    de lo que se compra fuera (sigue a la demanda de España con elasticidad 2: García y otros, 2009, Banco de España, DO 0905:
+    //    2,18 los bienes y 1,66 los servicios, a largo plazo) y de la factura de la energía. Pesos: lo que se vende y lo que se compra
+    //    fuera, unas tres décimas del PIB cada uno [EST: en 2024, 384.465 y 424.741 millones de € de bienes, sin servicios; La Moncloa,
+    //    17/02/2025]; la energía, el 1,9 % del PIB (déficit energético de 2024: 30.443 millones de €, ibídem) [CÁLC con un PIB de unos
+    //    1,59 billones; VERIFICAR con el INE]. De partida, +3 % (2024: 3,2 %; OCDE, serie ESPB6BLTT02STSAQ en FRED, media de los cuatro
+    //    trimestres). En el modo historia, la serie real (SALDO_EXT_ES). Es un indicador: no mueve nada más (el reloj ya lleva la
+    //    demanda de fuera)
+    // APAGADO desde el 08/12, 00:40 (Jordi: «volver a hacer el pueblo autosuficiente como antes»; la ampliación a España y Europa, aparcada)
+    exterior: { activa: false, saldo0: 0.03, pesoX: 0.3, pesoM: 0.3, elasM: 2.0, facturaEnergia: 0.019 },
     sigma: 0.012,            // sacudidas de cada año (dosier de Fable, § 2.6)
     semilla: "ciclo-general",
     // puntos de paro por punto de brecha. España tiene el coeficiente de Okun más alto de 20 economías avanzadas: −0,85
@@ -106,10 +244,20 @@ export const P_DIN = {
     // documento de trabajo D-2018-01, tabla 3), que en el panel de comunidades autónomas lo encuentra mayor en las recesiones.
     okun: 0.85,
     paroNormal: 0.11,        // paro de la comarca de partida [EST]
-    subePronto: 0.9, bajaDespacio: 0.5,   // el paro sube deprisa y baja despacio (asimetría de Cutanda, 2018); la velocidad, [EST]
+    // el paro sube deprisa y baja despacio. SUPUESTO DECLARADO (barrido del 07/12, P14: la evidencia está dividida). Cutanda (2018) encuentra
+    // el coeficiente de Okun mayor en las recesiones (panel de comunidades), no las velocidades; las velocidades son [EST]
+    subePronto: 0.9, bajaDespacio: 0.5,
     durInercia: 0.6,         // duración media del paro: 0,6 de la del año anterior y 0,4 del paro del año (anexo de Fable)
-    tipos: 0.5,              // la ganancia neta baja medio punto por cada punto que sube el euríbor (cap. 13: r − i) [EST]
-    queda: 0.3,              // parte de cada sacudida que queda para siempre en el nivel (escalón) [EST]
+    // cuánto baja la ganancia neta por punto de euríbor (cap. 13: r − i). Antes 0,5; 0,15 desde el 07/12 (barrido de evidencia, S2): en
+    // España, 175 puntos básicos de euríbor restan unos 0,5 puntos al crecimiento de la inversión (Banco de España, cotejado en el
+    // barrido). Con 0,5, la brecha bajaba 0,44 puntos el primer año (la inversión es una quinta parte de lo producido: unos 2 puntos de
+    // inversión); con 0,15, unos 0,13 puntos el primer año, contando el arrastre al consumo [CÁLC]. El euríbor sigue pesando además
+    // en las hipotecas, la vivienda y la ampliación de las empresas
+    tipos: 0.15,
+    // parte de cada sacudida que queda para siempre en el nivel (escalón). SUPUESTO DECLARADO: la evidencia apoya la huella (dos de cada
+    // tres recesiones dejan menos producción; Blanchard, Cerutti y Summers, 2015, NBER w21726), pero ningún estudio da un parámetro
+    // equivalente a esta parte [EST]
+    queda: 0.3,
     ford: { beta: 2.5, rho: 0.6, sigma: 0.06, semilla: "ford-almussafes", enComarca: 0.15 },
     modo: "semilla",         // «semilla» (azar fijo, circuito endógeno) o «historia» (el paro real de la Comunitat, 2006-2025)
     // modo «historia»: el año 1 del juego es 2006. La brecha sale del paro real: brecha = (paro normal − paro) / coeficiente.
@@ -135,7 +283,21 @@ export const P_DIN = {
   // de Estructura Salarial) [VERIFICAR las cifras en la tabla del INE]; en 2010 se recortó un 5 % el sueldo público y se
   // congeló hasta 2014 (Real Decreto-ley 8/2010). Calibrado en el modo historia para que de 2009 a 2013 los sueldos nominales
   // del pueblo suban poco y la renta real de los vecinos caiga
-  salario: { fuerza: 0.7, respuesta: -0.007, productividad: 0.008, suelo: 0.015, indexacionParo: 6 },   // con 6: de 2009 a 2013 los sueldos del pueblo suben un 4,2 % en euros y bajan un 3,7 % en términos reales (antes, +10,2 % y +1,1 %)
+  // Con indexacionParo 6 y el doble de la intensidad normal del paro, la parte que sigue a los precios queda en una séptima parte
+  // (1 / (1 + 6)), no en la mitad (el comentario antiguo decía «a la mitad»; corregido el 07/12, barrido de evidencia, P8).
+  // fuerza 0,7: Shaikh, cuadro 14.3, p. 942 (EE. UU.); dentro del rango europeo del 48-80 % de la productividad que pasa a los salarios
+  // (Pasimeni, 2018, Comisión Europea; barrido, P9).
+  // forma (barrido de evidencia del 07/12, P8): «shaikh» (la de siempre) o «datos». La de siempre da la respuesta al paro al revés que los
+  // datos de España: casi plana con poco paro (0,07 puntos por punto) y un escalón al pasar del paro normal (0,77). Los datos: unos 0,25-0,30
+  // puntos de salario nominal por punto de paro en la zona del euro (Bulligan y Viviano; Pasimeni), más en las expansiones que en las
+  // recesiones en España (salario real: 0,48 frente a 0,14-0,26; Font y otros), y la indexación a los precios que se debilita con dos o tres
+  // años de retraso (los convenios siguieron por encima del 2 % hasta 2011; Izquierdo, Lacuesta y Puente). La forma «datos»:
+  //   convenio = indexación con retraso · max(suelo, IPC pasado) + fuerza · productividad − respuesta · (paro − paro normal),
+  //   respuesta 0,35 con el paro por debajo del normal y 0,20 por encima [EST, dentro de los rangos]; la indexación sigue a la intensidad
+  //   media del paro de hace dos y tres años, con fuerza «indexacionRetraso» 2 [EST].
+  // Posición de partida: «shaikh», hasta que Jordi decida y elija la serie que calibra (INE, salario medio, o convenios pactados)
+  salario: { fuerza: 0.7, respuesta: -0.007, productividad: 0.008, suelo: 0.015, indexacionParo: 6,   // con 6: de 2009 a 2013 los sueldos del pueblo suben un 4,2 % en euros y bajan un 3,7 % en términos reales (antes, +10,2 % y +1,1 %)
+            forma: "shaikh", respuestaExpansion: 0.35, respuestaRecesion: 0.20, indexacionRetraso: 2 },
   // Cuánto se separa el empleo de cada sector del empleo total cuando cambia la brecha (peso relativo = e^(s · brecha)).
   // Calibrado con la EPA de la Comunitat Valenciana (INE, tabla 4228, ocupados por sector; medias anuales), 2008 → 2013:
   // construcción −64 %, industria −28 %, servicios −9 %, total −20 %, con la brecha del modo «historia» de +1,2 % a −5,2 %.
@@ -267,21 +429,66 @@ export function pasoReloj(est, noticias) {
   const D = est.P.din, R = D.reloj, S = D.salario, d = est.din, anio = est.anio;
   // participación de los salarios de la comarca (desviación): lo que la fuerza del trabajo no recoge de la productividad,
   // y la curva clásica con la intensidad del paro del año pasado
-  const intensidad = d.u * d.dur / (R.modo === "historia" ? R.historia.paroNormal : R.paroNormal);
-  d.sh += (S.fuerza - 1) * S.productividad + S.respuesta * Math.log(intensidad);
-  // ganancia neta (desviación): menos salario y menos interés
-  const neta = -d.sh - R.tipos * (est.euribor - d.euribor0);
+  const uN = R.modo === "historia" ? R.historia.paroNormal : R.paroNormal;
+  const intensidad = d.u * d.dur / uN;
+  (d.intHist ||= []).push(intensidad); if (d.intHist.length > 4) d.intHist.shift();
+  d.sh += (S.fuerza - 1) * S.productividad + respuestaParo(S, intensidad, d.u, uN);
+  d.shTend = (d.shTend || 0) + (S.fuerza - 1) * S.productividad;   // la bajada lenta de la parte salarial (fuerza < 1), sin el ciclo
+  // (07/12, barrido S1) la noticia «salarios» de toda la comarca llega a la parte salarial, si el interruptor está encendido
+  if (R.salariosAlCiclo) for (const n of noticias) if (n.tipo === "salarios" && n.comarca) d.sh += (R.salariosAlReparto ?? 0.55) * Math.log(1 + n.cambio);
+  // ganancia neta (desviación): menos salario y menos interés. El cierre decide qué parte del reparto mueve la brecha (barrido S1)
+  // (08/12) más la prima de riesgo que llega a los préstamos de las empresas (P_DIN.reloj.primaPrestamos; deuda-publica.mjs › cierreFiscal)
+  const interes = -R.tipos * (est.euribor + ((R.primaPrestamos?.activa && est.primaPrestamos?.empresas) || 0) - d.euribor0);
+  // Con «salarios» cuenta solo la parte del ciclo (y las noticias): la bajada lenta de la parte salarial no hunde la demanda año tras
+  // año, porque en las economías reales la compensan otras demandas (crédito, exportaciones, gasto público; Stockhammer y Wildauer,
+  // 2016) que el reloj no tiene. SUPUESTO DECLARADO (07/12, noche): sin él, el paro de la comarca sube sin freno durante el curso
+  const reparto = R.cierre === "salarios" ? (R.kappaSalarios ?? 0.08) / R.kappa * (d.sh - (R.repartoSinTendencia === false ? 0 : d.shTend || 0))
+    : R.cierre === "neutro" ? 0 : -d.sh;
+  const neta = reparto + interes;
   // sacudida del año: azar fijo y noticias
   // pieza «calma» (temporalización, Fable 05/12): los años que juega la clase van sin las sacudidas del azar
   const calma = noticias.some(n => n.tipo === "calma"), azarAnio = calma ? 0 : R.sigma * normal(R.semilla, anio);
-  let sacudida = azarAnio, choqueFord = 0;
+  let sacudida = azarAnio, choqueFord = 0, sacudidaLocal = 0;
+  // (08/12) con la zona del euro apagada: lo que queda pendiente de una noticia europea de «cierre» (se deshace al año siguiente)
+  if (!(R.zonaEuro && R.zonaEuro.activa)) { sacudida += d.zePendSac || 0; d.exportUE = d.zePendExp || 0; d.zePendSac = 0; d.zePendExp = 0; }   // (07/12, noche) la parte de la comarca sola (la Ford, una empresa de la comarca que cierra): no es de España
   for (const n of noticias) {
     if (n.tipo === "ciclo") sacudida += n.choque;
-    if (n.tipo === "empleoComarca") sacudida += n.cambio / R.okun * 0.75;        // −5 % de empleo en la comarca ≈ −5 puntos de brecha
-    if (n.tipo === "ford") { choqueFord += n.cambio; sacudida += R.ford.enComarca * n.cambio; }   // «la Ford cierra una línea» arrastra a la comarca
+    if (n.tipo === "empleoComarca") { const c = n.cambio / R.okun * 0.75; sacudida += c; if (n.local) sacudidaLocal += c; }   // −5 % de empleo en la comarca ≈ −5 puntos de brecha
+    if (n.tipo === "zonaEuro" && !n.incluida && !(R.zonaEuro && R.zonaEuro.activa)) {   // (08/12) Europa apagada: llega como sacudida de demanda
+      const ZE = R.zonaEuro || {}, k = (ZE.pesoExport ?? 0.3) * (ZE.elasticidad ?? 1) * (n.forma === "financiera" ? (ZE.multiploFinanciera ?? 2.5) : 1) + (ZE.factorComun ?? 0.45);
+      sacudida += k * n.choque; if (n.forma === "cierre") d.zePendSac = (d.zePendSac || 0) - k * n.choque;
+      d.exportUE = (d.exportUE || 0) + (ZE.elasticidad ?? 1) * (n.forma === "financiera" ? (ZE.multiploFinanciera ?? 2.5) : 1) * n.choque; if (n.forma === "cierre") d.zePendExp = (d.zePendExp || 0) - (ZE.elasticidad ?? 1) * n.choque; }
+    if (n.tipo === "ford") { choqueFord += n.cambio; sacudida += R.ford.enComarca * n.cambio; sacudidaLocal += R.ford.enComarca * n.cambio; }   // «la Ford cierra una línea» arrastra a la comarca, no a España
   }
   const Hh = R.historia, anioReal = Hh.primerAnio + anio - 2, real = R.modo === "historia" ? PARO_CV[anioReal] : null;
-  d.xAnt = d.x; d.uAnt = d.u; d.LAnt = d.L;
+  // (07/12, noche) la zona del euro y lo que llega a España por las exportaciones
+  let porFuera = 0;
+  { const ZE = R.zonaEuro;
+    if (ZE && ZE.activa) {
+      d.ueAnt = d.ue || 0; const incAnt = d.ueIncl || 0; let choqueUE = d.uePend || 0, choqueIncl = d.ueInclPend || 0; d.uePend = 0; d.ueInclPend = 0;
+      // «incluida»: la noticia de España ya lleva dentro lo que le llega de Europa (la crisis financiera, la pandemia del curso). La zona del
+      // euro se mueve igual (la pestaña lo enseña y las empresas del pueblo que venden fuera lo notan), pero España no lo cuenta dos veces
+      for (const n of noticias) if (n.tipo === "zonaEuro") { choqueUE += n.choque; if (n.incluida) choqueIncl += n.choque;
+        if (n.forma === "financiera") d.ueFin = ZE.aniosFinanciera; if (n.forma === "cierre") { d.uePend -= ZE.rho * n.choque; if (n.incluida) d.ueInclPend -= ZE.rho * n.choque; } }
+      d.ue = R.modo === "historia" && BRECHA_ZE[anioReal] != null ? BRECHA_ZE[anioReal] / 100 : ZE.rho * (d.ue || 0) + (calma ? 0 : ZE.sigma * normal(ZE.semilla, anio)) + choqueUE;
+      d.ueIncl = R.modo === "historia" ? 0 : ZE.rho * incAnt + choqueIncl;
+      const multiplo = (d.ueFin || 0) > 0 ? ZE.multiploFinanciera : 1; if (d.ueFin > 0) d.ueFin--;
+      d.exportUE = ZE.elasticidad * multiplo * (d.ue - d.ueAnt);   // lo que cambian las ventas a la zona del euro, en tanto por uno
+      porFuera = (ZE.pesoExport * ZE.elasticidad * multiplo + (ZE.factorComun || 0)) * ((d.ue - d.ueIncl) - (d.ueAnt - incAnt));
+      // el BCE (barrido T3, M3): A, lo deciden las noticias (de partida); B, una regla en diferencias sobre la inflación y el crecimiento de la
+      // zona del euro, con suelo en −0,5 % (Hartmann y Smets, 2018: 0,3-0,5 por trimestre y punto; aquí, por año, «aInflacion» y «aCrecimiento»
+      // [EST]). Las noticias del BCE mandan el año que llegan; el respaldo a la deuda sigue siendo una noticia
+      // (08/12) la inflación de la zona del euro: la de fuera, más la brecha y la energía (P_DIN.reloj.inflacionUE)
+      { const IU = R.inflacionUE, energia = noticias.filter(n => n.tipo === "precioFuera" && n.grupo === "energia").reduce((a, n) => a + (n.subida || 0), 0);
+        d.inflUE = (est.inflacionFuera ?? 0.02) + (IU && IU.activa && R.modo !== "historia" ? IU.pendiente * d.ue + IU.pesoEnergia * energia : 0); }
+      const BC = R.bce;
+      if (BC && BC.regla === "B" && R.modo !== "historia" && !noticias.some(n => n.tipo === "euribor")) {
+        const dif = BC.aInflacion * ((d.inflUE ?? est.inflacionFuera ?? 0.02) - BC.objetivo) + BC.aCrecimiento * (d.ue - d.ueAnt) + (BC.vuelta ?? 0) * ((BC.neutro ?? 0.02) - est.euribor);
+        est.euribor = Math.max(BC.suelo, est.euribor + Math.max(-BC.pasoMax, Math.min(BC.pasoMax, dif)));
+      }
+      d.porZonaEuro = porFuera;
+    } }
+  d.xAnt2 = d.xAnt; d.xAnt = d.x; d.uAnt = d.u; d.LAnt = d.L;
   if (real != null) {
     // la historia real: el paro de la Comunitat de ese año; la brecha sale de él; las noticias empujan además
     d.anioReal = anioReal;
@@ -307,13 +514,34 @@ export function pasoReloj(est, noticias) {
     d.L *= 1 + R.queda * (d.x - d.xAnt);
     d.dur = R.durInercia * d.dur + (1 - R.durInercia) * d.uAnt / Hh.paroNormal;
   } else {
-    d.x = R.rho * d.x + R.kappa * neta + sacudida;
-    d.L *= 1 + R.queda * sacudida;
+    // (07/12, barrido P10) el crédito cerrado del año pasado frena la brecha de este
+    const CE = R.creditoEmpleo, fAnt = d.facilidadAnt ?? 0;
+    const credito = CE && CE.activa ? CE.brecha * Math.min(0, fAnt) + (CE.brechaFacil ?? 0) * Math.max(0, fAnt) : 0;
+    const acel = (R.acelerador || 0) * (d.xAnt - (d.xAnt2 ?? d.xAnt));
+    const VF = R.ventaFuera, fuera = VF && VF.activa ? VF.vent * Math.max(0, -d.xAnt) : 0;   // (07/12) vender fuera cuando dentro no se vende
+    d.x = R.rho * d.x + R.kappa * neta + sacudida + credito + acel + fuera + porFuera;
+    d.ventaFuera = fuera;
+    d.L *= 1 + R.queda * (sacudida + credito);
+    d.creditoBrecha = credito;
     // el paro de la comarca: sube deprisa y baja despacio
     const objetivo = R.paroNormal - R.okun * d.x;
     d.u = acotar(d.u + (objetivo > d.u ? R.subePronto : R.bajaDespacio) * (objetivo - d.u), 0.04, 0.35);
     d.dur = R.durInercia * d.dur + (1 - R.durInercia) * d.uAnt / R.paroNormal;
   }
+  // (07/12, noche) la economía de España es la de la comarca sin lo que solo le pasa a la comarca (se deshace con la misma inercia)
+  d.xLoc = (real != null ? 0 : R.rho * (d.xLoc || 0)) + (real != null ? 0 : sacudidaLocal);
+  d.xESPrev = d.xES ?? 0; d.uePrev = d.ueAnt ?? 0;
+  // (08/12) lo que se vende fuera en las crisis, como nivel (puntos de PIB), para el saldo exterior
+  d.xVF = real != null ? 0 : R.rho * (d.xVF || 0) + (d.ventaFuera || 0);
+  d.expUE = (d.expUE || 0) + (d.exportUE || 0);
+  if (R.espana && R.espana.activa === false) { d.xES = null; d.uES = null; }
+  else { const EP = R.espana || {}; d.xES = real != null && PARO_ES[anioReal] != null ? ((EP.paroNormalHistoria ?? 0.135) - PARO_ES[anioReal] / 100) / Hh.coeficiente : d.x - d.xLoc; }
+  // (07/12, noche) el paro de España: en el modo historia, el real (Eurostat); si no, sigue a la brecha con Okun, como la comarca, con su
+  // paro de equilibrio (supuesto declarado). Aviso del barrido T3: en el modo historia la brecha sale del paro de la Comunitat con un
+  // coeficiente de 2,5, no con Okun; son dos relaciones distintas en el mismo motor (declarado)
+  if (!(R.espana && R.espana.activa === false)) { const EP = R.espana || { paroNormal: 0.12 };
+    if (real != null && PARO_ES[anioReal] != null) d.uES = PARO_ES[anioReal] / 100;
+    else { const obj = EP.paroNormal - R.okun * d.xES, u0 = d.uES ?? EP.paroNormal; d.uES = acotar(u0 + (obj > u0 ? R.subePronto : R.bajaDespacio) * (obj - u0), 0.04, 0.35); } }
   // la Ford: su propio reloj, ligado a la brecha
   // (en el modo «historia», sin sacudidas propias: no hay serie oficial de la producción de Almussafes)
   d.z = R.ford.rho * d.z + (real != null || calma ? 0 : R.ford.sigma * normal(R.ford.semilla, anio)) + choqueFord;
@@ -326,6 +554,9 @@ export function pasoReloj(est, noticias) {
     e.pedidos *= Math.max(0.2, (1 + s * d.x) * d.L) / Math.max(0.2, (1 + s * d.xAnt) * d.LAnt);
   }
   d.intensidad = intensidad;
+  d.facilidadAnt = est.banco ? est.banco.facilidad : 0;
+  // (07/12, barrido P12) el miedo a perder el empleo: sigue a la subida del paro, no a su nivel, y se apaga si el paro deja de subir
+  { const C5 = est.P.consumo5, pers = C5?.miedoPersiste ?? 0.5; d.miedo = pers * (d.miedo || 0) + (d.u - d.uAnt); }
   pasoRamas(est, noticias);
   for (const [id, rama] of Object.entries(enlazadas)) {   // pieza B: los pedidos siguen a la demanda de su rama
     const e = est.empresas.find(k => k.id === id), r = d.ramas?.[rama]; if (!e || e.cerrada || e.regulado || !r) continue;
@@ -437,20 +668,57 @@ export function trabajoFuera(est, flujos) {
   d.flujos = f;
 }
 
+// la respuesta del salario al paro: la curva clásica (Shaikh) o la forma de los datos (barrido de evidencia del 07/12, P8)
+function respuestaParo(S, intensidad, u, uN) {
+  if (S.forma === "datos") return -(u < uN ? S.respuestaExpansion : S.respuestaRecesion) * (u - uN);
+  return S.respuesta * Math.log(intensidad);
+}
 // ---------------------------------------------------------------- 3. el convenio con la curva clásica (Shaikh, cap. 14)
-export function convenioDinamico(est, convenioBase) {
+export function convenioDinamico(est, convenioBase, deflAnios = 0) {
   const S = est.P.din.salario, d = est.din;
-  // con mucho paro, la parte del convenio que sigue a los precios (y su suelo) se debilita: con el doble del paro normal,
-  // a la mitad (decisión de Jordi, 03/12, 23:32: sueldos en la crisis). Ver «indexacionParo» en P_DIN.salario
-  const int = Math.max(0.2, d.intensidad ?? 1), fi = 1 / (1 + (S.indexacionParo ?? 0) * Math.max(0, int - 1));
-  const c = fi * Math.max(S.suelo, convenioBase) + S.fuerza * S.productividad + S.respuesta * Math.log(int);
-  return Math.max(0, c);   // el salario nominal no baja
+  if (S.forma === "datos") {
+    const R = est.P.din.reloj, uN = R.modo === "historia" ? R.historia.paroNormal : R.paroNormal;
+    const h = d.intHist || [], previas = h.slice(0, -1).slice(-2);        // intensidad de hace dos y tres años (la última es la del año pasado)
+    const intRet = previas.length ? previas.reduce((a, x) => a + x, 0) / previas.length : 1;
+    const DFd = est.P.din.deflacion, bajaD = DFd && DFd.activa && deflAnios >= (DFd.convenioNegativoDesde ?? 2) && convenioBase < 0;
+    const fiD = bajaD ? 1 : 1 / (1 + (S.indexacionRetraso ?? 2) * Math.max(0, intRet - 1));
+    const sueloD = convenioBase < 0 ? 0 : S.suelo;
+    const cD = fiD * (bajaD ? convenioBase : Math.max(sueloD, convenioBase)) + S.fuerza * S.productividad + respuestaParo(S, 1, d.uAnt ?? d.u, uN);
+    if (bajaD && (d.intensidad ?? 1) > 1) return cD;
+    return Math.max(0, cD);
+  }
+  // con mucho paro, la parte del convenio que sigue a los precios (y su suelo) se debilita: con el doble de la intensidad normal, a una
+  // séptima parte con indexacionParo 6 (decisión de Jordi, 03/12, 23:32: sueldos en la crisis). Ver «indexacionParo» en P_DIN.salario
+  const int = Math.max(0.2, d.intensidad ?? 1), DFi = est.P.din.deflacion;
+  // (07/12, opción A) el paro frena que los sueldos sigan a los precios cuando suben, no cuando bajan: en la deflación larga, la
+  // parte del convenio que sigue a los precios va entera hacia abajo
+  const bajaEntera = DFi && DFi.activa && deflAnios >= (DFi.convenioNegativoDesde ?? 2) && convenioBase < 0;
+  const fi = bajaEntera ? 1 : 1 / (1 + (S.indexacionParo ?? 0) * Math.max(0, int - 1));
+  // (07/12) con los precios bajando (el IPC del año pasado negativo), el convenio se congela: no hay suelo de subida
+  const suelo = convenioBase < 0 ? 0 : S.suelo;
+  const c = fi * (bajaEntera ? convenioBase : Math.max(suelo, convenioBase)) + S.fuerza * S.productividad + S.respuesta * Math.log(int);
+  // el salario nominal no baja, salvo en la deflación larga (07/12, opción A): desde el segundo año seguido con el IPC negativo y con
+  // el paro por encima de lo normal, el convenio sigue a los precios hacia abajo (la productividad lo frena: bajan menos que los precios)
+  const DF = est.P.din.deflacion;
+  if (DF && DF.activa && deflAnios >= (DF.convenioNegativoDesde ?? 2) && int > 1) return c;
+  return Math.max(0, c);
 }
 
 // ---------------------------------------------------------------- lo que se enseña
+// (08/12) el saldo exterior de España, después de los precios del año (motor.mjs, paso 2). Ver P_DIN.reloj.exterior
+export function pasoExterior(est) {
+  const d = est.din, R = est.P.din?.reloj, EX = R?.exterior; if (!d || !EX || !EX.activa) return;
+  if (d.anioReal != null && R.modo === "historia") { d.saldoExt = SALDO_EXT_ES[d.anioReal] != null ? SALDO_EXT_ES[d.anioReal] / 100 : null; return; }
+  const pE = est.preciosFuera?.energia && est.idx?.fuera ? est.preciosFuera.energia / est.idx.fuera : 1;
+  if (d.pE0 == null) d.pE0 = pE;
+  const ZE = R.zonaEuro || {}, exp = EX.pesoX * (d.expUE || 0) + (d.xVF || 0), imp = EX.pesoM * EX.elasM * (d.xES ?? d.x);
+  d.saldoExt = EX.saldo0 + exp - imp - EX.facturaEnergia * (pE / d.pE0 - 1);
+  d.primaPrest = est.primaPrestamos || null;
+}
+
 export function resumenDinamica(est) {
   const d = est.din; if (!d) return null;
-  return { anioReal: d.anioReal ?? null, brecha: d.x, nivel: d.L, paroComarca: d.u, duracion: d.dur, participacionSalarial: d.sh, ford: Math.exp(d.a), ...d.flujos, demo: d.demoAnio || null,
+  return { anioReal: d.anioReal ?? null, brecha: d.x, nivel: d.L, paroComarca: d.u, paroEspana: d.uES ?? null, brechaEspana: d.xES ?? null, brechaZonaEuro: d.ue ?? null, porZonaEuro: d.porZonaEuro ?? null, inflacionZonaEuro: d.inflUE ?? null, saldoExterior: d.saldoExt ?? null, primaPrestamos: d.primaPrest ?? null, duracion: d.dur, participacionSalarial: d.sh, ford: Math.exp(d.a), ...d.flujos, demo: d.demoAnio || null,
     ramas: d.ramas ? Object.fromEntries(Object.entries(d.ramas).map(([s, r]) => [s, { demanda: r.D, capacidad: r.K, uso: r.D / r.K, tasa: r.tasa, inversion: r.g, puestos: r.puestos }])) : null };
 }
 
@@ -551,8 +819,8 @@ export function pasoDemografia(est) {
         const C = M.carrera && M.carrera.activa ? M.carrera : null, anios = C ? p.cot ?? 0 : Infinity;
         const pct = !C ? 1 : anios < C.minimoAnios ? 0 : Math.min(1, C.pctMinimo + (1 - C.pctMinimo) * (anios - C.minimoAnios) / (C.aniosCompleta - C.minimoAnios));
         const pension = pct === 0 ? C.noContributiva * k : Math.min(M.pensionMax * k, Math.max(M.pensionMin * k, M.tasaSustitucion * ultimo * pct));
-        p.pensionNueva = { anio, anios, pct };
-        for (const c of ["empresa", "lugar", "contrato", "sector", "paro", "erte", "alta", "cuida", "jornada"]) delete p[c];
+        p.pensionNueva = { anio, anios, pct, ultimo, pension, tipo: pct === 0 ? "noContributiva" : "jubilacion" };   // último sueldo y pensión del primer año: solo se anotan (reto de las pensiones, 06/12)
+        for (const c of ["empresa", "lugar", "contrato", "sector", "paro", "erte", "alta", "cuida", "jornada", "jornadaFactor"]) delete p[c];
         Object.assign(p, { situacion: "pensionista", ingresoBase: pension / (k * (est.idx.pensiones ?? 1)), ingreso: pension });
         fl.jubilados++;
       }
@@ -569,8 +837,10 @@ export function pasoDemografia(est) {
     // parcial se acaban más a menudo, y con la parte de la EPA en las altas la jornada parcial iba bajando (del 20 al 14 % en 20 años)
     for (const p of quedan) { if (p.situacion === "asalariado" && !p.jornada) { const s = p.sexo === "H" ? "H" : "M";
         const J = jornadaPueblo || (jornadaPueblo = contarJornada(est));
-        if (J.parcial[s] < F_SEXO.parcial[s] * J.ocupados[s]) { p.jornada = "parcial"; J.parcial[s]++; } else p.jornada = "completa"; J.ocupados[s]++; }
-      else if (p.situacion !== "asalariado" && p.jornada) delete p.jornada; }
+        // 07/12: quien entra a jornada parcial cobra por las horas que trabaja (1.000 de 1.760 al año, como en sexo.mjs › horasPagadas);
+        // antes cobraba el sueldo de la jornada completa. Quien ya era parcial el año 1 tiene el sueldo de la EPA (sexo.mjs) y no lleva factor
+        if (J.parcial[s] < F_SEXO.parcial[s] * J.ocupados[s]) { p.jornada = "parcial"; if (est.P.din.jornadaParcial?.activa) p.jornadaFactor = est.P.din.jornadaParcial.factor; J.parcial[s]++; } else p.jornada = "completa"; J.ocupados[s]++; }
+      else if (p.situacion !== "asalariado" && p.jornada) { delete p.jornada; delete p.jornadaFactor; } }
     // quien redujo la jornada para cuidar vuelve a la jornada completa cuando el menor cumple los años de la regla
     for (const p of quedan) if (p.cuida && (anio >= p.cuida.hasta || p.situacion !== "asalariado")) { delete p.cuida; fl.vuelven = (fl.vuelven || 0) + 1; }
     // nacimientos: cada hogar que puede tenerlos los acumula; cuando llega a uno, nace un niño
@@ -795,14 +1065,22 @@ export function pasoInactividad(est) {
         acc[clave] = (acc[clave] || 0) + I.conPension[sx][t];
         const ultimo = p.situacion === "parado" ? (p.paro ? p.paro.salario : 0) : (p.ingreso || 0);
         dejaPuesto(p);
-        for (const c of ["empresa", "lugar", "contrato", "sector", "paro", "erte", "alta", "cuida", "jornada"]) delete p[c];
+        for (const c of ["empresa", "lugar", "contrato", "sector", "paro", "erte", "alta", "cuida", "jornada", "jornadaFactor"]) delete p[c];
         if (acc[clave] >= 1) {
           acc[clave] -= 1;
           const anios = p.cot ?? 0;
           let pension;
-          if (a0 >= 60 && anios >= I.aniosAnticipada && C) { const pct = Math.min(1, C.pctMinimo + (1 - C.pctMinimo) * (anios - C.minimoAnios) / (C.aniosCompleta - C.minimoAnios)); pension = I.anticipada * Math.min(M.pensionMax * k, Math.max(M.pensionMin * k, M.tasaSustitucion * ultimo * pct)); }
-          else pension = Math.max((C ? C.noContributiva : M.pensionMin) * k, I.incapacidad * ultimo);
-          Object.assign(p, { situacion: "pensionista", ingresoBase: pension / (k * (est.idx.pensiones ?? 1)), ingreso: pension, pensionNueva: { anio: est.anio, anios, pct: null, antes: true } });
+          let tipo;
+          if (a0 >= 60 && anios >= I.aniosAnticipada && C) { const pct = Math.min(1, C.pctMinimo + (1 - C.pctMinimo) * (anios - C.minimoAnios) / (C.aniosCompleta - C.minimoAnios)); pension = I.anticipada * Math.min(M.pensionMax * k, Math.max(M.pensionMin * k, M.tasaSustitucion * ultimo * pct)); tipo = "anticipada"; }
+          else {
+            // incapacidad permanente: hace falta un mínimo cotizado (LGSS, art. 195.3; comprobado el 07/12/2026): con menos de 31 años,
+            // un tercio del tiempo desde los 16; desde los 31, un cuarto del tiempo desde los 20, con un mínimo de cinco años.
+            // Sin ese mínimo, pensión no contributiva [SIMPLIFICADO: no se mira la regla del quinto en los diez últimos años]
+            const minimo = p.edad < 31 ? (p.edad - 16) / 3 : Math.max(5, (p.edad - 20) / 4);
+            if (!C || anios >= minimo) { pension = Math.max((C ? C.noContributiva : M.pensionMin) * k, I.incapacidad * ultimo); tipo = "incapacidad"; }
+            else { pension = C.noContributiva * k; tipo = "noContributiva"; }
+          }
+          Object.assign(p, { situacion: "pensionista", ingresoBase: pension / (k * (est.idx.pensiones ?? 1)), ingreso: pension, pensionNueva: { anio: est.anio, anios, pct: null, antes: true, tipo, ultimo, pension } });
           sale.pension++;
         } else {
           Object.assign(p, { situacion: "inactivo", ingreso: 0, ingresoBase: 0, ultimoSalario: ultimo, ultimoIdx: est.idx.salario });

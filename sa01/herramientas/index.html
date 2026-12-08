@@ -507,6 +507,131 @@ body.obs-proj .roundbar .rk { font-size: 34px; }
 body.obs-proj .roundbar .arrow { width: 60px; height: 60px; }
 body.obs-proj .select-wrap select { font-size: 22px; }
 body.obs-proj table { font-size: 17px; }
+/* ===== Tarjetas para clasificar y tablas de decisión (06/12/2026) ===== */
+.cl { display: flex; flex-direction: column; gap: 18px; }
+.cl-h3 { font-size: 19px; }
+.cl-cartas { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 10px; }
+.cl-carta { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.cl-carta.bien { border-left-color: var(--ok); } .cl-carta.mal { border-left-color: var(--bad); }
+.cl-carta .quien { font-weight: 600; } .cl-carta .que { font-family: var(--font-read, var(--font-body)); font-size: 15.5px; line-height: 1.45; }
+.cl-tag { font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.cl-ops { display: flex; flex-wrap: wrap; gap: 5px; }
+.cl-ops button { font: 13.5px var(--font-body); padding: 4px 9px; min-height: 32px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 0; }
+.cl-ops button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.cl-ops button:disabled { cursor: default; }
+.cl-por { font-size: 14px; line-height: 1.45; margin: 0; } .cl-por b.ok { color: var(--ok); } .cl-por b.ko { color: var(--bad); }
+.cl-cuenta { font-family: var(--font-mono); font-size: 14.5px; line-height: 1.7; }
+.cl-cuenta b { color: var(--accent); font-weight: 600; }
+.cl-tabla { border-collapse: collapse; font-size: 14.5px; min-width: 100%; }
+.cl-tabla th, .cl-tabla td { padding: 6px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: middle; }
+.cl-tabla thead th { color: var(--muted); font-weight: 500; font-size: 13px; }
+.cl-tabla td.n, .cl-tabla th.n { text-align: right; font-family: var(--font-mono); white-space: nowrap; }
+.cl-tabla tfoot td { font-weight: 600; border-top: 2px solid var(--ink); }
+.cl-tabla input[type="text"] { width: 100%; min-width: 9em; font: 14px var(--font-body); padding: 4px 6px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); }
+.cl-tabla input[type="number"] { width: 6.5em; font: 14px var(--font-mono); padding: 4px 6px; border: 1px solid var(--ink); background: var(--bg); color: var(--ink); text-align: right; }
+.cl-tabla button.x { border: 0; background: none; color: var(--muted); cursor: pointer; font-size: 16px; min-width: 32px; min-height: 32px; }
+.cl-mejor { background: var(--accent-soft); }
+.cl-mini { font: 600 14px var(--font-body); padding: 7px 12px; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; border-radius: 0; }
+.cl-mini[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.cl-fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.cl-slider { display: flex; flex-direction: column; gap: 4px; max-width: 520px; }
+.cl-slider .lab { display: flex; justify-content: space-between; gap: 10px; font-size: 14.5px; }
+.cl-slider output { font-family: var(--font-mono); }
+.cl-slider input { width: 100%; accent-color: var(--accent); }
+.cl-veredicto { font-size: 17px; border-left: 5px solid var(--accent); padding: 6px 0 6px 12px; }
+.cl-veredicto strong { font-weight: 700; }
+.cl-velado { filter: blur(6px); opacity: .45; pointer-events: none; user-select: none; }
+.cl-como div { display: flex; flex-direction: column; gap: 8px; padding-top: 8px; font-size: 15.5px; line-height: 1.55; }
+.cl-como summary { cursor: pointer; color: var(--accent); }
+.cl-como code { font-family: var(--font-mono); font-size: .9em; }
+.cl-sis { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 10px; }
+.cl-sis .q { border: 1px solid var(--rule); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; background: var(--paper, var(--bg)); }
+.cl-sis .q h4 { margin: 0; font-size: 15.5px; }
+.cl-matriz td.n b { display: inline-block; min-width: 1.6em; padding: 1px 6px; background: var(--accent-soft); }
+/* «Explícalo» y «Copiar mi trabajo» (06/12/2026) */
+.tr-caja { border: 1px solid var(--ink); border-left: 5px solid var(--accent); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; background: var(--paper, var(--bg)); }
+.tr-h { margin: 0; font-family: var(--font-display); font-size: 17px; font-weight: 600; text-transform: none; }
+.tr-q { margin: 0; font-size: 15.5px; }
+.tr-ta { width: 100%; min-height: 6em; font: 15px var(--font-body); padding: 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); resize: vertical; }
+.tr-acc { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; }
+.tr-est { font-size: 14px; color: var(--ok); }
+.tr-nota { margin: 0; font-size: 13px; color: var(--muted); }
+body.obs-proj .tr-caja { display: none; }
+@media print { .tr-acc, .tr-nota { display: none; } }
+/* MAPA-CSS-INI */
+/* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
+.mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
+.mc-env > summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-display, inherit); font-size: 18px; font-weight: 600; color: var(--ink); list-style-position: inside; }
+.mc-env[open] > summary { border-bottom: 1px solid var(--rule); }
+.mc { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+.mc-prosa { max-width: 72ch; display: flex; flex-direction: column; gap: 8px; }
+.mc-h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 22px; }
+.mc-lede { margin: 0; font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; }
+.mc-parte { display: flex; flex-direction: column; gap: 10px; }
+.mc-h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 18px; text-transform: none; }
+.mc-small { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.mc-ops, .mc-bops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button, .mc-bops button { text-align: left; font: 14px var(--font-body, inherit); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"], .mc-bops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible, .mc-bops button:hover, .mc-bops button:focus-visible { border-color: var(--ink); }
+.mc-bops button:disabled { cursor: default; }
+.mc-btn { font: 600 14px var(--font-body, inherit); padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; min-height: 40px; }
+.mc-btn.q { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.mc-btn:disabled { opacity: .45; cursor: default; }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--bg); }
+.mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
+.mc-arista.neg path { stroke-dasharray: 7 5; }
+.mc-arista circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono, monospace); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
+.mc-arista.on circle { stroke: var(--accent); }
+.mc-nodo rect.caja { fill: var(--paper, var(--bg)); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo { cursor: pointer; transition: opacity .25s ease; }
+.mc-nodo:focus { outline: none; }
+.mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft, var(--bg)); }
+.mc-nodo rect.insignia { fill: var(--ink); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono, monospace); }
+.mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.mc-ficha p { margin: 0; }
+.mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper, var(--bg)); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mc-evid p { margin: 0; }
+.mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
+.mc-bucle .t { font-weight: 600; font-size: 15.5px; }
+.mc-bucle .cad { font-family: var(--font-mono, monospace); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; margin: 0; }
+.mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-notice { margin: 0; border-left: 3px solid var(--accent); background: var(--bg); padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.mc-scroll { overflow-x: auto; }
+.mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono, monospace); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono, monospace); text-align: center; }
+.mc-como > summary { cursor: pointer; color: var(--accent); }
+.mc-como div { font-family: var(--font-read, inherit); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como p { margin: 0; }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
+@media print { .mc-ops, .mc-bops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+.mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-acc { margin: 4px 0; }
+/* MAPA-CSS-FIN */
 </style>
 
 <div class="wrap">
@@ -518,6 +643,8 @@ body.obs-proj table { font-size: 17px; }
       <span class="select-wrap"><select id="tool">
         <option value="arroz" data-i18n="tool.arroz">El juego del arroz</option>
         <option value="flujo" data-i18n="tool.flujo">El flujo de la renta</option>
+        <option value="sistemas" data-i18n="tool.sistemas">Los sistemas económicos</option>
+        <option value="frases" data-i18n="tool.frases">Positiva o normativa</option>
       </select></span>
     </div>
     <h1 id="h1"></h1>
@@ -605,6 +732,35 @@ body.obs-proj table { font-size: 17px; }
     <div class="actions" data-obs-docente><button type="button" class="btn quiet small" id="clear-votes" data-i18n="vote.clear">Borrar los votos</button></div>
   </section>
 
+  <!-- ===================== SISTEMAS ECONÓMICOS · LAS TRES PREGUNTAS (06/12/2026) ===================== -->
+  <section class="view" id="view-sistemas-preguntas" role="tabpanel" hidden>
+    <div class="block cl">
+      <div class="prose">
+        <h2 data-i18n="si.h">¿Quién decide qué se produce, cómo y para quién?</h2>
+        <p data-i18n="si.p">Toda sociedad tiene que responder tres preguntas: qué producir, cómo producirlo y para quién. Puede hacerlo la familia o la costumbre, alguien que lo organiza y lo reparte, o cada uno por su cuenta comprando y vendiendo. Empieza por una camiseta.</p>
+      </div>
+      <div class="cl-carta" id="si-camiseta"></div>
+      <h3 class="cl-h3" data-i18n="si.cartas.h">Y en España, ¿cómo se decide cada cosa?</h3>
+      <div class="cl-cartas" id="si-cartas"></div>
+      <div class="cl-cuenta" id="si-cuenta" aria-live="polite"></div>
+      <div class="scroll"><table class="cl-tabla cl-matriz" id="si-matriz" hidden></table></div>
+      <p class="notice" id="si-concl" hidden></p>
+    </div>
+  </section>
+
+  <!-- ===================== POSITIVA O NORMATIVA (06/12/2026) ===================== -->
+  <section class="view" id="view-frases-clasificar" role="tabpanel" hidden>
+    <div class="block cl">
+      <div class="prose">
+        <h2 data-i18n="fr.h">¿Se puede comprobar o es una opinión?</h2>
+        <p data-i18n="fr.p">Una frase de economía positiva dice cómo son las cosas y se puede comprobar con datos (aunque resulte falsa). Una frase normativa dice cómo deberían ser: es un juicio de valor y no se resuelve con datos. Clasifica cada frase.</p>
+      </div>
+      <div class="cl-cartas" id="fr-cartas"></div>
+      <div class="cl-cuenta" id="fr-cuenta" aria-live="polite"></div>
+      <details class="cl-como"><summary data-i18n="fr.como">Pistas para distinguirlas</summary><div id="fr-pistas"></div></details>
+    </div>
+  </section>
+
   <!-- ===================== FLUJO · PIZARRA ===================== -->
   <section class="view" id="view-flujo-pizarra" role="tabpanel" hidden>
     <div id="pizarra-host" class="block">
@@ -662,6 +818,9 @@ body.obs-proj table { font-size: 17px; }
   </section>
 
 
+    <!-- MAPA-INI -->
+  <details class="mc-env" id="mc-env"></details>
+<!-- MAPA-FIN -->
   <footer>
     <span data-i18n-html="foot.arroz">Juego del arroz: reglas, rentas y raciones del material de la SA 1 (sesión 1). Las cifras son del juego, no datos históricos; reproducen el patrón que describe Amartya Sen en <em>Poverty and Famines</em> (1981), cap. 6.</span>
     <span data-i18n="foot.store">Lo que se escribe aquí se guarda solo en este navegador, para no perderlo si se recarga la página.</span>
@@ -1974,8 +2133,20 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
         { code: "3.2", es: "Diferenciar los costes y beneficios que se generan en el flujo circular de la renta para cada uno de los agentes económicos, estableciendo relaciones entre ellos y determinando su repercusión en el desarrollo económico y bienestar social.", va: "Diferenciar els costos i beneficis que es generen en el flux circular de la renda per a cada un dels agents econòmics, establint relacions entre estos i determinant-ne la repercussió en el desenrotllament econòmic i benestar social." }
       ],
       ses: "fi.flujo.ses", uso: "fi.flujo.uso"
+    },
+    sistemas: {
+      saberes: [{ code: "A16", es: "La organización económica y los sistemas económicos; valoración y comparación.", va: "L'organització econòmica i els sistemes econòmics; valoració i comparació." }],
+      criterios: [{ code: "1.1", es: "Comprender la realidad económica actual, analizando la repercusión de las decisiones adoptadas en el ámbito económico, valorando los procesos de integración económica y estableciendo comparaciones sobre las soluciones alternativas que ofrecen los distintos sistemas.", va: "Comprendre la realitat econòmica actual, analitzant la repercussió de les decisions adoptades en l'àmbit econòmic, valorant els processos d'integració econòmica i establint comparacions sobre les solucions alternatives que oferixen els diferents sistemes." }],
+      ses: "fi.sistemas.ses", uso: "fi.sistemas.uso"
+    },
+    frases: {
+      saberes: [{ code: "D1", es: "Economía positiva y economía normativa.", va: "Economia positiva i economia normativa." }],
+      criterios: [{ code: "6.1", es: "Plantear soluciones socioeconómicas que respondan a necesidades individuales y colectivas investigando y explorando la realidad económica teniendo en cuenta diversos factores y aplicando las herramientas propias del ámbito de la economía.", va: "Plantejar solucions socioeconòmiques que responguen a necessitats individuals i col·lectives, investigant i explorant la realitat econòmica, tenint en compte diversos factors i aplicant les ferramentes pròpies de l'àmbit de l'economia." }],
+      ses: "fi.frases.ses", uso: "fi.frases.uso"
     }
   };
+  // MAPA_USO (08/12): el mapa de causas y cuándo usarlo, en la ficha de cada herramienta
+  const MAPA_USO = {"es":"El mapa de causas (al final de la página, plegado): seguir por las flechas «Mala cosecha en media Europa (Oikos, año 2)», decidir si cada bucle se refuerza o se frena y cerrar con «Explícalo con tus palabras». Cuándo: después de jugar ese año en Oikos, antes de la puesta en común.","va":"El mapa de causes (al final de la pàgina, plegat): seguir per les fletxes «Mala collita en mitja Europa (Oikos, any 2)», decidir si cada bucle es reforça o es frena i tancar amb «Explica-ho amb les teues paraules». Quan: després de jugar eixe any en Oikos, abans de la posada en comú."};
   // Ficha propia (cambia con la herramienta); usa los estilos comunes .obs-ficha
   const fichaBox = el("details", { class: "obs-ficha", id: "ficha" });
   function renderFicha() {
@@ -1987,15 +2158,15 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
         el("dt", { text: T("obs.sessions") }), el("dd", { text: T(f.ses) }),
         el("dt", { text: T("obs.saberes") }), el("dd", {}, list(f.saberes)),
         el("dt", { text: T("obs.criterios") }), el("dd", {}, list(f.criterios)),
-        el("dt", { text: T("obs.uso") }), el("dd", { text: T(f.uso) })));
+        el("dt", { text: T("obs.uso") }), el("dd", { text: T(f.uso) + " " + (MAPA_USO[OBS.lang()] || MAPA_USO.es) })));
     fichaBox.open = open;
   }
 
   // =====================================================================
   // NAVEGACIÓN: herramienta (desplegable) → pestañas
   // =====================================================================
-  const TOOLS = { arroz: ["mercado", "votar"], flujo: ["pizarra"] };
-  const TABKEY = { mercado: "tab.mercado", votar: "tab.votar", pizarra: "tab.pizarra" };
+  const TOOLS = { arroz: ["mercado", "votar"], flujo: ["pizarra"], sistemas: ["preguntas"], frases: ["clasificar"] };   // sistemas y frases: 06/12/2026
+  const TABKEY = { mercado: "tab.mercado", votar: "tab.votar", pizarra: "tab.pizarra", preguntas: "tab.preguntas", clasificar: "tab.clasificar" };
   const ALLVIEWS = Object.entries(TOOLS).flatMap(([t, vs]) => vs.map(v => t + "-" + v));
   let tool = "arroz", tab = "mercado";
   const lastTab = store.get("sa1-lasttab") || { arroz: "mercado", flujo: "pizarra" };
@@ -2267,6 +2438,236 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   const bar = $("obs-bar");
   OBS.register({ es: { "casa": "El juego lo maneja el profesor en clase. Aquí puedes ver cómo acabó cada ronda." },
     va: { "casa": "El joc el porta el professor a classe. Ací pots veure com va acabar cada ronda." } });
+  // =====================================================================
+  // SISTEMAS ECONÓMICOS: LAS TRES PREGUNTAS · POSITIVA O NORMATIVA (06/12/2026)
+  // =====================================================================
+  const SI_C = [["moviles", "que", "mer"], ["insti", "que", "org"], ["robots", "como", "mer"], ["vertidos", "como", "org"], ["piso", "quien", "mer"],
+    ["pension", "quien", "org"], ["paella", "que", "fam"], ["tareas", "como", "fam"], ["medico", "quien", "org"]];
+  const SI_D = ["fam", "org", "mer"], SI_Q = ["que", "como", "quien"];
+  // La camiseta (Rubin, Ensayos, pp. 62-63, adaptado; propuesta de Fable del 24/11): las mismas máquinas, dos maneras de organizarse
+  const SI_CAM = [["maq", "nada", ["nada", "mas", "mod"]], ["quien", "nadie", ["teje", "nadie", "estado"]], ["cuando", "vender", ["antes", "vender", "nunca"]]];
+  const FR_C = [["salmin", "pos"], ["vivienda", "nor"], ["paroj", "pos"], ["futbol", "nor"], ["tabaco", "pos"], ["habit", "pos"], ["bajarimp", "nor"], ["ricos", "nor"], ["ipc", "pos"], ["desig", "nor"]];
+  const s1 = { si: {}, cam: {}, fr: {} };
+  OBS.register({ es: {
+    "tool.sistemas": "Los sistemas económicos", "tool.frases": "Positiva o normativa", "tab.preguntas": "Las tres preguntas", "tab.clasificar": "Clasificar frases",
+    "sistemas.h1": "Los sistemas económicos", "sistemas.lede": "Qué producir, cómo y para quién: quién lo decide en España y cómo sería otro sistema.",
+    "frases.h1": "Economía positiva y normativa", "frases.lede": "Distinguir lo que se puede comprobar con datos de lo que es un juicio de valor.",
+    "fi.sistemas.ses": "Fase de herramientas, cuando se comparan los sistemas económicos.", "fi.sistemas.uso": "Empezar por la camiseta en parejas; después, las tarjetas en voz alta, y para cerrar, el cuadro «Explícalo con tus palabras» como pregunta del debate. Fondo (guía docente): Rubin, Ensayos sobre la teoría marxista del valor (1928), pp. 62-63 (la camiseta), 116-117 (repartir el trabajo es común a toda sociedad; en el mercado nadie controla el conjunto), 196 y 205 (cada productor sabe si acertó al vender) [VERIFICAR páginas en la edición usada]; se usa su pregunta, no su teoría del valor. Lectura rival: Hayek (1945), «The Use of Knowledge in Society»: que nadie controle el conjunto es lo que los precios resuelven bien, porque reúnen información que ningún planificador tendría.",
+    "fi.frases.ses": "Cuando se presenta el método de la economía; se retoma cada vez que se lea una noticia.", "fi.frases.uso": "Clasificar las diez frases en parejas y discutir las que dividan a la clase; después, pedir una frase de cada tipo sobre la noticia del día.",
+    "si.h": "¿Quién decide qué se produce, cómo y para quién?", "si.p": "Toda sociedad tiene que responder tres preguntas: qué producir, cómo producirlo y para quién. Puede hacerlo la familia o la costumbre, alguien que lo organiza y lo reparte, o cada uno por su cuenta comprando y vendiendo. Empieza por una camiseta.",
+    "si.cartas.h": "Y en España, ¿cómo se decide cada cosa?",
+    "si.cam.h": "Una camiseta, dos maneras de organizarse", "si.cam.p": "Para hacer una camiseta hay que hilar el algodón, tejer la tela y teñirla. Las máquinas son las mismas en los dos casos.",
+    "si.cam.a": "**Caso A.** Las tres tareas se hacen dentro de una sola fábrica. La directora decide el lunes: «esta semana, hilo para 1.000 camisetas». La sección de tejido recibe ese hilo sin pagarlo y hace tela para 1.000; la de tinte tiñe 1.000.",
+    "si.cam.b": "**Caso B.** Hay tres empresas distintas: una hila, otra teje y otra tiñe. Ninguna manda sobre las otras. La que hila decide por su cuenta cuánto hilo hace y lo vende a quien se lo compre.",
+    "si.cam.q.maq": "¿Qué cambia en las máquinas entre el caso A y el B?", "si.cam.o.nada": "Nada", "si.cam.o.mas": "En el B hay más", "si.cam.o.mod": "En el A son más modernas",
+    "si.cam.q.quien": "En el caso B, ¿quién decide cuánto hilo se hace en total?", "si.cam.o.teje": "La empresa que teje", "si.cam.o.nadie": "Nadie: cada empresa por su cuenta", "si.cam.o.estado": "El Estado",
+    "si.cam.q.cuando": "En el caso B, la de hilo ha hecho hilo para 1.500 camisetas y solo le compran para 1.000. ¿Cuándo se entera?", "si.cam.o.antes": "Antes de hilar", "si.cam.o.vender": "Cuando intenta venderlo", "si.cam.o.nunca": "Nunca",
+    "si.cam.x.maq": "Las máquinas y el trabajo son los mismos. Lo que cambia es cómo se relacionan las personas que trabajan.",
+    "si.cam.x.quien": "En el A lo decide la directora. En el B, nadie: el total sale de lo que decide cada empresa por separado.",
+    "si.cam.x.cuando": "Después, al vender. En el A no podía pasar: la directora ordena hacer lo que hace falta. Pero también se puede equivocar al ordenar.",
+    "si.cam.fin": "**Eso es un sistema económico:** no una técnica, sino una manera de organizar el trabajo de muchas personas. Ahora mira cómo se organiza cada cosa en España.",
+    "si.q.que": "Qué producir", "si.q.como": "Cómo producir", "si.q.quien": "Para quién",
+    "si.d.fam": "Por la familia o la costumbre", "si.d.org": "Alguien lo organiza y lo reparte", "si.d.mer": "Cada uno por su cuenta, comprando y vendiendo",
+    "si.dc.fam": "Familia o costumbre", "si.dc.org": "Alguien lo organiza", "si.dc.mer": "Compra y venta",
+    "si.ok": "Bien.", "si.ko": "No: aquí es «{g}».",
+    "si.t.moviles": "Cuántos móviles de cada modelo se fabrican.", "si.x.moviles": "Nadie decide cuántos móviles se fabrican en total: cada marca apuesta por su cuenta y sabe si acertó cuando vende, o cuando le sobran.",
+    "si.t.insti": "Que haya un instituto público en tu barrio.", "si.x.insti": "Lo organiza la Generalitat con su presupuesto y unas normas, no lo que alguien esté dispuesto a pagar.",
+    "si.t.robots": "Si una fábrica pone robots o contrata a más personas.", "si.x.robots": "Cada fábrica elige por su cuenta la técnica más barata con los precios de los robots y los salarios. Nadie coordina a todas.",
+    "si.t.vertidos": "Que una fábrica no pueda tirar residuos al río.", "si.x.vertidos": "Una ley limita cómo se produce, aunque contaminar saliera más barato.",
+    "si.t.piso": "Quién se queda el último piso de alquiler libre del barrio.", "si.x.piso": "Nadie lo asigna: se lo queda quien pueda pagar el precio que se pide. Por eso, quien tiene menos renta se queda fuera.",
+    "si.t.pension": "Quién cobra una pensión de jubilación.", "si.x.pension": "La Seguridad Social la organiza con unas leyes que fijan quién la cobra y cuánto.",
+    "si.t.paella": "Qué se cocina el domingo en casa.", "si.x.paella": "Lo decide la costumbre de cada familia. Es producción, aunque nadie la venda.",
+    "si.t.tareas": "Quién hace las tareas de casa y cómo se reparten.", "si.x.tareas": "Lo reparten la familia y la costumbre, sin precios ni leyes. ¿Se reparte por igual?",
+    "si.t.medico": "Quién puede ir al médico de cabecera.", "si.x.medico": "La sanidad pública atiende a todas las personas con derecho, paguen lo que paguen de impuestos.",
+    "si.falta": "Te quedan {n} decisiones.", "si.aciertos": "Aciertos a la primera: {b} de {n}.", "si.cam.era": "Era «{x}».", "si.hecho": "Así queda el reparto:",
+    "si.concl": "En España se combinan las tres maneras: a esto se le llama economía mixta. Y fíjate en una diferencia. Cuando alguien lo organiza, hay una institución que responde del conjunto. Cuando se compra y se vende, nadie decide el total: es la suma de muchas decisiones por separado, y los errores se descubren después.",
+    "fr.h": "¿Se puede comprobar o es una opinión?", "fr.p": "Una frase de economía positiva dice cómo son las cosas y se puede comprobar con datos (aunque resulte falsa). Una frase normativa dice cómo deberían ser: es un juicio de valor y no se resuelve con datos. Clasifica cada frase.",
+    "fr.como": "Pistas para distinguirlas", "fr.pos": "Positiva", "fr.nor": "Normativa", "fr.ok": "Bien.", "fr.ko": "No: es «{g}».",
+    "fr.t.salmin": "«Subir el salario mínimo reduce el empleo de los jóvenes.»", "fr.x.salmin": "Se puede comprobar con datos de empleo antes y después. Que los estudios no se pongan de acuerdo no la hace normativa: positiva no quiere decir verdadera.",
+    "fr.t.vivienda": "«El Estado debería garantizar una vivienda digna a cada familia.»", "fr.x.vivienda": "«Debería»: dice cómo tendrían que ser las cosas. Es un juicio de valor (aunque la Constitución, en su artículo 47, recoja ese derecho).",
+    "fr.t.paroj": "«El paro de los jóvenes en España es más alto que la media de la Unión Europea.»", "fr.x.paroj": "Se comprueba con las tasas de paro de Eurostat.",
+    "fr.t.futbol": "«Es injusto que un futbolista cobre más que una enfermera.»", "fr.x.futbol": "«Injusto» es un juicio de valor. Lo que sí se puede comprobar es cuánto cobra cada uno.",
+    "fr.t.tabaco": "«Si sube el precio del tabaco, se fuma menos.»", "fr.x.tabaco": "Es una relación de causa y efecto que se puede comprobar con datos de ventas.",
+    "fr.t.habit": "«En España viven más de 100 millones de personas.»", "fr.x.habit": "Es falsa (son unos 49 millones), pero se comprueba con un dato del INE: es positiva.",
+    "fr.t.bajarimp": "«Hay que bajar los impuestos para crear empleo.»", "fr.x.bajarimp": "«Hay que» es una recomendación. Dentro lleva una afirmación positiva (bajar impuestos crea empleo) que sí se podría comprobar.",
+    "fr.t.ricos": "«Quien gana más debería pagar más impuestos.»", "fr.x.ricos": "«Debería»: es una idea de justicia, no un dato.",
+    "fr.t.ipc": "«En 2022 los precios subieron en España más que en cualquier año desde los años ochenta.»", "fr.x.ipc": "Se comprueba con el IPC del INE.",
+    "fr.t.desig": "«Es mejor una sociedad con menos desigualdad, aunque se produzca un poco menos.»", "fr.x.desig": "«Es mejor» compara valores: igualdad frente a producción. No hay dato que lo decida.",
+    "fr.falta": "Te quedan {n} frases.", "fr.hecho": "Has acertado {b} de {n} a la primera.",
+    "fr.pistas": "<p><strong>Palabras que suelen marcar una frase normativa:</strong> debería, hay que, es justo o injusto, es mejor o peor, es necesario.</p><p><strong>Positiva no quiere decir verdadera:</strong> «en España viven más de 100 millones de personas» es falsa, pero es positiva porque un dato la desmiente.</p><p><strong>Muchas frases mezclan las dos cosas:</strong> «hay que bajar los impuestos para crear empleo» recomienda (normativa) y supone una causa (positiva). Separarlas ayuda a discutir: sobre la causa se buscan datos; sobre la recomendación se discuten valores.</p>"
+  }, va: {
+    "tool.sistemas": "Els sistemes econòmics", "tool.frases": "Positiva o normativa", "tab.preguntas": "Les tres preguntes", "tab.clasificar": "Classificar frases",
+    "sistemas.h1": "Els sistemes econòmics", "sistemas.lede": "Què produir, com i per a qui: qui ho decidix a Espanya i com seria un altre sistema.",
+    "frases.h1": "Economia positiva i normativa", "frases.lede": "Distingir el que es pot comprovar amb dades del que és un judici de valor.",
+    "fi.sistemas.ses": "Fase de ferramentes, quan es comparen els sistemes econòmics.", "fi.sistemas.uso": "Començar per la samarreta en parelles; després, les targetes en veu alta, i per a tancar, el quadre «Explica-ho amb les teues paraules» com a pregunta del debat. Fons (guia docent): Rubin, Assajos sobre la teoria marxista del valor (1928), pp. 62-63 (la samarreta), 116-117 (repartir el treball és comú a tota societat; en el mercat ningú controla el conjunt), 196 i 205 (cada productor sap si l'ha encertada en vendre) [VERIFICAR pàgines en l'edició usada]; s'usa la seua pregunta, no la seua teoria del valor. Lectura rival: Hayek (1945), «The Use of Knowledge in Society»: que ningú controle el conjunt és el que els preus resolen bé, perquè reunixen informació que cap planificador tindria.",
+    "fi.frases.ses": "Quan es presenta el mètode de l'economia; es reprén cada vegada que es llig una notícia.", "fi.frases.uso": "Classificar les deu frases en parelles i discutir les que dividisquen la classe; després, demanar una frase de cada tipus sobre la notícia del dia.",
+    "si.h": "Qui decidix què es produïx, com i per a qui?", "si.p": "Tota societat ha de respondre tres preguntes: què produir, com produir-ho i per a qui. Pot fer-ho la família o el costum, algú que ho organitza i ho repartix, o cada u pel seu compte comprant i venent. Comença per una samarreta.",
+    "si.cartas.h": "I a Espanya, com es decidix cada cosa?",
+    "si.cam.h": "Una samarreta, dues maneres d'organitzar-se", "si.cam.p": "Per a fer una samarreta cal filar el cotó, teixir la tela i tenyir-la. Les màquines són les mateixes en els dos casos.",
+    "si.cam.a": "**Cas A.** Les tres tasques es fan dins d'una sola fàbrica. La directora decidix dilluns: «esta setmana, fil per a 1.000 samarretes». La secció de teixit rep eixe fil sense pagar-lo i fa tela per a 1.000; la de tint en tenyix 1.000.",
+    "si.cam.b": "**Cas B.** Hi ha tres empreses diferents: una fila, una altra teixix i una altra tenyix. Cap mana sobre les altres. La que fila decidix pel seu compte quant fil fa i el ven a qui li'l compre.",
+    "si.cam.q.maq": "Què canvia en les màquines entre el cas A i el B?", "si.cam.o.nada": "Res", "si.cam.o.mas": "En el B n'hi ha més", "si.cam.o.mod": "En l'A són més modernes",
+    "si.cam.q.quien": "En el cas B, qui decidix quant fil es fa en total?", "si.cam.o.teje": "L'empresa que teixix", "si.cam.o.nadie": "Ningú: cada empresa pel seu compte", "si.cam.o.estado": "L'Estat",
+    "si.cam.q.cuando": "En el cas B, la de fil ha fet fil per a 1.500 samarretes i només li'n compren per a 1.000. Quan se n'assabenta?", "si.cam.o.antes": "Abans de filar", "si.cam.o.vender": "Quan intenta vendre'l", "si.cam.o.nunca": "Mai",
+    "si.cam.x.maq": "Les màquines i el treball són els mateixos. El que canvia és com es relacionen les persones que treballen.",
+    "si.cam.x.quien": "En l'A ho decidix la directora. En el B, ningú: el total ix del que decidix cada empresa per separat.",
+    "si.cam.x.cuando": "Després, en vendre. En l'A no podia passar: la directora ordena fer el que fa falta. Però també es pot equivocar en ordenar.",
+    "si.cam.fin": "**Això és un sistema econòmic:** no una tècnica, sinó una manera d'organitzar el treball de moltes persones. Ara mira com s'organitza cada cosa a Espanya.",
+    "si.q.que": "Què produir", "si.q.como": "Com produir", "si.q.quien": "Per a qui",
+    "si.d.fam": "Per la família o el costum", "si.d.org": "Algú ho organitza i ho repartix", "si.d.mer": "Cada u pel seu compte, comprant i venent",
+    "si.dc.fam": "Família o costum", "si.dc.org": "Algú ho organitza", "si.dc.mer": "Compra i venda",
+    "si.ok": "Bé.", "si.ko": "No: ací és «{g}».",
+    "si.t.moviles": "Quants mòbils de cada model es fabriquen.", "si.x.moviles": "Ningú decidix quants mòbils es fabriquen en total: cada marca aposta pel seu compte i sap si l'ha encertada quan ven, o quan li'n sobren.",
+    "si.t.insti": "Que hi haja un institut públic al teu barri.", "si.x.insti": "L'organitza la Generalitat amb el seu pressupost i unes normes, no el que algú estiga disposat a pagar.",
+    "si.t.robots": "Si una fàbrica posa robots o contracta més persones.", "si.x.robots": "Cada fàbrica tria pel seu compte la tècnica més barata amb els preus dels robots i els salaris. Ningú les coordina totes.",
+    "si.t.vertidos": "Que una fàbrica no puga tirar residus al riu.", "si.x.vertidos": "Una llei limita com es produïx, encara que contaminar isquera més barat.",
+    "si.t.piso": "Qui es queda l'últim pis de lloguer lliure del barri.", "si.x.piso": "Ningú l'assigna: se'l queda qui puga pagar el preu que es demana. Per això, qui té menys renda es queda fora.",
+    "si.t.pension": "Qui cobra una pensió de jubilació.", "si.x.pension": "La Seguretat Social l'organitza amb unes lleis que fixen qui la cobra i quant.",
+    "si.t.paella": "Què es cuina el diumenge a casa.", "si.x.paella": "Ho decidix el costum de cada família. És producció, encara que ningú la venga.",
+    "si.t.tareas": "Qui fa les tasques de casa i com es repartixen.", "si.x.tareas": "Les repartixen la família i el costum, sense preus ni lleis. Es repartixen per igual?",
+    "si.t.medico": "Qui pot anar al metge de capçalera.", "si.x.medico": "La sanitat pública atén totes les persones amb dret, paguen el que paguen d'impostos.",
+    "si.falta": "Et queden {n} decisions.", "si.aciertos": "Encerts a la primera: {b} de {n}.", "si.cam.era": "Era «{x}».", "si.hecho": "Així queda el repartiment:",
+    "si.concl": "A Espanya es combinen les tres maneres: a això se li diu economia mixta. I fixa-t'hi en una diferència. Quan algú ho organitza, hi ha una institució que respon del conjunt. Quan es compra i es ven, ningú decidix el total: és la suma de moltes decisions per separat, i els errors es descobrixen després.",
+    "fr.h": "Es pot comprovar o és una opinió?", "fr.p": "Una frase d'economia positiva diu com són les coses i es pot comprovar amb dades (encara que resulte falsa). Una frase normativa diu com haurien de ser: és un judici de valor i no es resol amb dades. Classifica cada frase.",
+    "fr.como": "Pistes per a distingir-les", "fr.pos": "Positiva", "fr.nor": "Normativa", "fr.ok": "Bé.", "fr.ko": "No: és «{g}».",
+    "fr.t.salmin": "«Pujar el salari mínim reduïx l'ocupació dels joves.»", "fr.x.salmin": "Es pot comprovar amb dades d'ocupació abans i després. Que els estudis no es posen d'acord no la fa normativa: positiva no vol dir vertadera.",
+    "fr.t.vivienda": "«L'Estat hauria de garantir un habitatge digne a cada família.»", "fr.x.vivienda": "«Hauria de»: diu com haurien de ser les coses. És un judici de valor (encara que la Constitució, en l'article 47, arreplegue eixe dret).",
+    "fr.t.paroj": "«L'atur dels joves a Espanya és més alt que la mitjana de la Unió Europea.»", "fr.x.paroj": "Es comprova amb les taxes d'atur d'Eurostat.",
+    "fr.t.futbol": "«És injust que un futbolista cobre més que una infermera.»", "fr.x.futbol": "«Injust» és un judici de valor. El que sí que es pot comprovar és quant cobra cada u.",
+    "fr.t.tabaco": "«Si puja el preu del tabac, es fuma menys.»", "fr.x.tabaco": "És una relació de causa i efecte que es pot comprovar amb dades de vendes.",
+    "fr.t.habit": "«A Espanya viuen més de 100 milions de persones.»", "fr.x.habit": "És falsa (són uns 49 milions), però es comprova amb una dada de l'INE: és positiva.",
+    "fr.t.bajarimp": "«Cal abaixar els impostos per a crear ocupació.»", "fr.x.bajarimp": "«Cal» és una recomanació. Dins porta una afirmació positiva (abaixar impostos crea ocupació) que sí que es podria comprovar.",
+    "fr.t.ricos": "«Qui guanya més hauria de pagar més impostos.»", "fr.x.ricos": "«Hauria de»: és una idea de justícia, no una dada.",
+    "fr.t.ipc": "«El 2022 els preus van pujar a Espanya més que en qualsevol any des dels anys huitanta.»", "fr.x.ipc": "Es comprova amb l'IPC de l'INE.",
+    "fr.t.desig": "«És millor una societat amb menys desigualtat, encara que es produïsca un poc menys.»", "fr.x.desig": "«És millor» compara valors: igualtat enfront de producció. No hi ha cap dada que ho decidisca.",
+    "fr.falta": "Et queden {n} frases.", "fr.hecho": "N'has encertat {b} de {n} a la primera.",
+    "fr.pistas": "<p><strong>Paraules que solen marcar una frase normativa:</strong> hauria de, cal, és just o injust, és millor o pitjor, és necessari.</p><p><strong>Positiva no vol dir vertadera:</strong> «a Espanya viuen més de 100 milions de persones» és falsa, però és positiva perquè una dada la desmentix.</p><p><strong>Moltes frases barregen les dues coses:</strong> «cal abaixar els impostos per a crear ocupació» recomana (normativa) i suposa una causa (positiva). Separar-les ajuda a discutir: sobre la causa es busquen dades; sobre la recomanació es discutixen valors.</p>"
+  } });
+  const s1Rich = k => T(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  function s1Carta(id, tag, texto, ops, resp, bien, expl, onPick) {
+    const c = el("div", { class: "cl-carta" + (resp ? (resp === bien ? " bien" : " mal") : "") });
+    if (tag) c.append(el("span", { class: "cl-tag", text: tag }));
+    c.append(el("span", { class: "que", text: texto }));
+    const g = el("div", { class: "cl-ops", role: "group" });
+    for (const [k, txt] of ops) { const b = el("button", { type: "button", "aria-pressed": String(resp === k), text: txt }); b.disabled = !!resp; b.addEventListener("click", () => onPick(k)); g.append(b); }   /* un solo intento (revisión del 06/12) */
+    c.append(g);
+    if (resp) c.append(el("p", { class: "cl-por" }, resp === bien ? el("b", { class: "ok", text: "✓ " + T("si.ok") + " " }) : el("b", { class: "ko", text: "✗ " + expl.ko + " " }), expl.x));
+    return c;
+  }
+  function siCamiseta() {
+    const c = $("si-camiseta"); c.replaceChildren(el("span", { class: "quien", text: T("si.cam.h") }), el("span", { class: "que", text: T("si.cam.p") }),
+      el("span", { class: "que" }, ...s1Rich("si.cam.a")), el("span", { class: "que" }, ...s1Rich("si.cam.b")));
+    for (const [q, bien, ops] of SI_CAM) {
+      const r = s1.cam[q], g = el("div", { class: "cl-ops", role: "group", "aria-label": T("si.cam.q." + q) });
+      for (const o of ops) { const b = el("button", { type: "button", "aria-pressed": String(r === o), text: T("si.cam.o." + o) }); b.disabled = !!r; b.addEventListener("click", () => { s1.cam[q] = o; siCamiseta(); }); g.append(b); }
+      c.append(el("span", { class: "cl-tag", text: T("si.cam.q." + q) }), g);
+      if (r) c.append(el("p", { class: "cl-por" }, r === bien ? el("b", { class: "ok", text: "✓ " + T("si.ok") + " " }) : el("b", { class: "ko", text: "✗ " + T("si.cam.era", { x: T("si.cam.o." + bien) }) + " " }), T("si.cam.x." + q)));
+    }
+    if (SI_CAM.every(([q]) => s1.cam[q])) c.append(el("p", { class: "cl-veredicto", style: "margin:4px 0 0" }, ...s1Rich("si.cam.fin")));
+  }
+  function siPintar() {
+    siCamiseta();
+    const box = $("si-cartas"); box.replaceChildren();
+    for (const [k, q, d] of SI_C) box.append(s1Carta(k, T("si.q." + q), T("si.t." + k), SI_D.map(x => [x, T("si.d." + x)]), s1.si[k], d,
+      { ko: T("si.ko", { g: T("si.d." + d) }), x: T("si.x." + k) }, v => { s1.si[k] = v; siPintar(); }));
+    const hechas = SI_C.filter(([k]) => s1.si[k]).length, ok = SI_C.filter(([k, , d]) => s1.si[k] === d).length, m = $("si-matriz");
+    $("si-cuenta").textContent = hechas < SI_C.length ? T("si.falta", { n: SI_C.length - hechas }) : T("si.aciertos", { b: ok, n: SI_C.length }) + " " + T("si.hecho");
+    m.hidden = hechas < SI_C.length; $("si-concl").hidden = m.hidden; m.replaceChildren();
+    if (!m.hidden) {
+      m.append(el("thead", {}, el("tr", {}, el("th", {}), ...SI_D.map(d => el("th", { class: "n", text: T("si.dc." + d) })))));
+      m.append(el("tbody", {}, ...SI_Q.map(q => el("tr", {}, el("th", { text: T("si.q." + q) }), ...SI_D.map(d => { const n = SI_C.filter(x => x[1] === q && x[2] === d).length; return el("td", { class: "n" }, n ? el("b", { text: String(n) }) : "·"); })))));
+      $("si-concl").textContent = T("si.concl");
+    }
+  }
+  function frPintar() {
+    const box = $("fr-cartas"); box.replaceChildren();
+    for (const [k, g] of FR_C) box.append(s1Carta(k, null, T("fr.t." + k), [["pos", T("fr.pos")], ["nor", T("fr.nor")]], (s1.fr[k] || {}).r, g,
+      { ko: T("fr.ko", { g: T("fr." + g) }), x: T("fr.x." + k) }, v => { const p = s1.fr[k] || { primera: v }; p.r = v; s1.fr[k] = p; frPintar(); }));
+    const ok = FR_C.filter(([k]) => (s1.fr[k] || {}).r).length;
+    $("fr-cuenta").textContent = ok < FR_C.length ? T("fr.falta", { n: FR_C.length - ok }) : T("fr.hecho", { b: FR_C.filter(([k, g]) => s1.fr[k].primera === g).length, n: FR_C.length });
+    $("fr-pistas").innerHTML = T("fr.pistas");
+  }
+  OBS.onLang(() => { siPintar(); frPintar(); });
+  siPintar(); frPintar();
+
+  // =====================================================================
+  // «EXPLÍCALO» Y «COPIAR MI TRABAJO» (06/12/2026, revisión didáctica). Al final de cada herramienta: una pregunta,
+  // un cuadro para explicarlo con sus palabras y un botón que copia (o descarga) el trabajo: la explicación y lo que
+  // muestran las predicciones y los resultados. No se envía nada a ningún sitio; el texto se guarda solo en este navegador.
+  // Uso: trabajoMontar([[idDelContenedor, clave], ...]); las preguntas son las claves «tr.q.<clave>».
+  // =====================================================================
+  OBS.register({ es: {
+    "tr.h": "Explícalo con tus palabras", "tr.ph": "Escribe aquí tu explicación…", "tr.copiar": "Copiar mi trabajo", "tr.bajar": "Descargarlo",
+    "tr.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "tr.mal": "No se ha podido copiar: usa «Descargarlo».",
+    "tr.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "tr.t.resp": "Lo que he hecho", "tr.t.expl": "Mi explicación", "tr.t.vacio": "(sin escribir)",
+    "tr.q.sistemas": "¿Qué cambia entre el caso A y el caso B de la camiseta? ¿Qué tiene de bueno y de malo que nadie decida el total?",
+    "tr.q.frases": "Escribe una frase positiva y una normativa sobre una noticia de esta semana, y explica la diferencia.",
+    "tr.q.decidir": "Piensa en una decisión tuya de esta semana: ¿cuál fue su coste de oportunidad? ¿Contaste algo que ya estaba pagado?",
+    "tr.q.cb": "¿Cerrarías los institutos? Di qué fila te ha hecho decidir y qué se queda fuera de la cuenta.",
+    "tr.q.ef": "¿Por qué la técnica con robots solo es la más barata cuando suben los salarios?",
+    "tr.q.mercado": "Explica por qué ha cambiado el precio: qué curva se ha movido, hacia dónde y por qué.",
+    "tr.q.ela": "¿Por qué a una gasolinera le puede convenir subir el precio y a una heladería con otras tres al lado, no?",
+    "tr.q.interv": "Con la intervención que has probado, ¿quién gana y quién pierde? ¿Cambia la respuesta en los dos apartados?",
+    "tr.q.fallos": "¿Por qué el mercado produce de más cuando hay contaminación? ¿Qué cambia el impuesto?",
+    "tr.q.tasas": "¿Cómo puede subir la tasa de paro aunque se cree empleo? Usa uno de los casos.",
+    "tr.q.tipos": "Elige una persona y explica su tipo de paro y la medida que la ayudaría. Si es un caso discutido, da tu razón.",
+    "tr.q.brecha": "¿De dónde sale la brecha en el ejemplo? ¿Qué parte crees que pesa más en la realidad y cómo lo comprobarías?",
+    "tr.q.deuda": "¿Por qué el mismo recorte se juzga de manera distinta en los dos apartados? ¿Qué mando cambia más el resultado?",
+    "tr.q.fiscal": "¿Por qué el déficit sube en una crisis aunque nadie decida gastar más?",
+    "tr.q.impuestos": "Explica la diferencia entre tipo marginal y tipo medio con el ejemplo de Ana, y di qué impuesto reparte más.",
+    "tr.q.pensiones": "¿Qué manera de cuadrar las cuentas elegirías y a quién le tocaría? Separa lo que es dato de lo que es opinión."
+  }, va: {
+    "tr.h": "Explica-ho amb les teues paraules", "tr.ph": "Escriu ací la teua explicació…", "tr.copiar": "Copiar el meu treball", "tr.bajar": "Descarregar-lo",
+    "tr.ok": "Copiat. Apega'l on et diga el teu professor o professora.", "tr.mal": "No s'ha pogut copiar: fes servir «Descarregar-lo».",
+    "tr.nota": "No s'envia enlloc: es queda en este navegador fins que el copies.",
+    "tr.t.resp": "El que he fet", "tr.t.expl": "La meua explicació", "tr.t.vacio": "(sense escriure)",
+    "tr.q.sistemas": "Què canvia entre el cas A i el cas B de la samarreta? Què té de bo i de roín que ningú decidisca el total?",
+    "tr.q.frases": "Escriu una frase positiva i una normativa sobre una notícia d'esta setmana, i explica la diferència.",
+    "tr.q.decidir": "Pensa en una decisió teua d'esta setmana: quin en va ser el cost d'oportunitat? Vas comptar alguna cosa que ja estava pagada?",
+    "tr.q.cb": "Tancaries els instituts? Digues quina fila t'ha fet decidir i què es queda fora del compte.",
+    "tr.q.ef": "Per què la tècnica amb robots només és la més barata quan pugen els salaris?",
+    "tr.q.mercado": "Explica per què ha canviat el preu: quina corba s'ha mogut, cap a on i per què.",
+    "tr.q.ela": "Per què a una gasolinera li pot convindre pujar el preu i a una gelateria amb tres més al costat, no?",
+    "tr.q.interv": "Amb la intervenció que has provat, qui guanya i qui perd? Canvia la resposta en els dos apartats?",
+    "tr.q.fallos": "Per què el mercat produïx de més quan hi ha contaminació? Què canvia l'impost?",
+    "tr.q.tasas": "Com pot pujar la taxa d'atur encara que es cree ocupació? Fes servir un dels casos.",
+    "tr.q.tipos": "Tria una persona i explica el seu tipus d'atur i la mesura que l'ajudaria. Si és un cas discutit, dona la teua raó.",
+    "tr.q.brecha": "D'on ix la bretxa en l'exemple? Quina part creus que pesa més en la realitat i com ho comprovaries?",
+    "tr.q.deuda": "Per què la mateixa retallada es jutja de manera diferent en els dos apartats? Quin comandament canvia més el resultat?",
+    "tr.q.fiscal": "Per què el dèficit puja en una crisi encara que ningú decidisca gastar més?",
+    "tr.q.impuestos": "Explica la diferència entre tipus marginal i tipus mitjà amb l'exemple d'Ana, i digues quin impost repartix més.",
+    "tr.q.pensiones": "Quina manera de quadrar els comptes triaries i a qui li tocaria? Separa el que és dada del que és opinió."
+  } });
+  function trabajoMontar(lista) {
+    const mk = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag); for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (v != null) n.setAttribute(k, v); } n.append(...kids); return n; };
+    const guardar = (k, v) => { try { localStorage.setItem("obs-trabajo-" + k, v); } catch (e) {} };
+    const leer = k => { try { return localStorage.getItem("obs-trabajo-" + k) || ""; } catch (e) { return ""; } };
+    const cajas = [];
+    for (const [id, clave] of lista) {
+      const cont = document.getElementById(id); if (!cont) continue;
+      const destino = cont.querySelectorAll(":scope > .block").length ? [...cont.querySelectorAll(":scope > .block")].pop() : cont;
+      const h = mk("h3", { class: "tr-h" }), q = mk("p", { class: "tr-q" }), ta = mk("textarea", { class: "tr-ta", rows: "4" }), est = mk("span", { class: "tr-est", "aria-live": "polite" });
+      ta.value = leer(location.pathname + "#" + clave); ta.addEventListener("input", () => guardar(location.pathname + "#" + clave, ta.value));
+      const texto = () => {
+        const titulo = (cont.querySelector("h2") || {}).textContent || "", fecha = new Date().toLocaleDateString(OBS.lang() === "va" ? "ca-ES" : "es-ES");
+        const partes = [...cont.querySelectorAll('[id$="-pred"], [id$="-veredicto"], [id$="-cuenta"], [id$="-idea"], [id$="-saldo"], [id$="-res"]')]
+          .filter(n => n.offsetParent !== null && !n.closest(".tr-caja")).map(n => n.innerText.trim()).filter(Boolean);
+        return [document.title + " · " + titulo.trim() + " · " + fecha, "", OBS.t("tr.h") + ": " + q.textContent, "", "— " + OBS.t("tr.t.resp") + " —", partes.join("\n\n") || "—", "", "— " + OBS.t("tr.t.expl") + " —", ta.value.trim() || OBS.t("tr.t.vacio")].join("\n");
+      };
+      const bc = mk("button", { type: "button", class: "btn small" }), bd = mk("button", { type: "button", class: "btn quiet small" });
+      bc.addEventListener("click", async () => { const s = texto(); try { await navigator.clipboard.writeText(s); est.textContent = OBS.t("tr.ok"); }
+        catch (e) { const x = mk("textarea"); x.value = s; document.body.append(x); x.select(); let ok = false; try { ok = document.execCommand("copy"); } catch (e2) {} x.remove(); est.textContent = OBS.t(ok ? "tr.ok" : "tr.mal"); } });
+      bd.addEventListener("click", () => { const a = mk("a", { href: URL.createObjectURL(new Blob([texto()], { type: "text/plain;charset=utf-8" })), download: "mi-trabajo-" + clave + ".txt" }); document.body.append(a); a.click(); a.remove(); });
+      const caja = mk("div", { class: "tr-caja", "data-obs-trabajo": clave }, h, q, ta, mk("div", { class: "tr-acc" }, bc, bd, est), mk("p", { class: "tr-nota" }));
+      destino.append(caja);
+      const pinta = () => { h.textContent = OBS.t("tr.h"); q.textContent = OBS.t("tr.q." + clave); ta.placeholder = OBS.t("tr.ph"); ta.setAttribute("aria-label", OBS.t("tr.h")); bc.textContent = OBS.t("tr.copiar"); bd.textContent = OBS.t("tr.bajar"); caja.querySelector(".tr-nota").textContent = OBS.t("tr.nota"); est.textContent = ""; };
+      pinta(); cajas.push(pinta);
+    }
+    OBS.onLang(() => cajas.forEach(f => f()));
+  }
+
+  trabajoMontar([["view-sistemas-preguntas", "sistemas"], ["view-frases-clasificar", "frases"]]);
   OBS.mountBar(bar, {});
   // la ficha va dentro del panel «Para el docente» (cabecera compacta, 30/10)
   if ($("obs-docente")) { fichaBox.open = true; $("obs-docente").append(fichaBox, $("ex-block")); } else bar.after(fichaBox);
@@ -2404,7 +2805,242 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   setPlay("dibujar");
 })();
 </script>
+<!-- MAPA-JS-INI -->
+<script>
+window.MAPA_SA = {
+  titulo: ["El mapa de causas del hambre y la escasez", "El mapa de causes de la fam i l'escassetat"],
+  explica: ["Sigue la mala cosecha del año 2 por el mapa y explica con tus palabras cómo llega al precio y a quién deja sin comprar. ¿Qué flecha cambiaría si se reparte comida o se dan ingresos?", "Seguix la mala collita de l'any 2 pel mapa i explica amb les teues paraules com arriba al preu i a qui deixa sense comprar. Quina fletxa canviaria si es reparteix menjar o es donen ingressos?"],   // (08/12) «Explícalo con tus palabras» (como la SA 6)
+  lede: ["En Oikos veréis lo concreto: cuánto sube la comida, cuántos hogares recortan, qué pasa con el resto de gastos. Detrás hay una idea que Amartya Sen estudió en el hambre de Bengala de 1943: <strong>no basta con que haya comida; hay que poder comprarla</strong>. Y el dinero que se va en comida no se gasta en otra cosa: así una mala cosecha recorre todo el flujo circular.",
+    "En Oikos veureu el que és concret: quant puja el menjar, quantes llars retallen, què passa amb la resta de despeses. Darrere hi ha una idea que Amartya Sen va estudiar en la fam de Bengala de 1943: <strong>no n'hi ha prou que hi haja menjar; cal poder comprar-lo</strong>. I els diners que se'n van en menjar no es gasten en una altra cosa: així una mala collita recorre tot el flux circular."],
+  nodos: {
+    cosecha: { p: [820, 80], n: ["Cosecha|(comida que se produce)", "Collita|(menjar que es produïx)"], t: ["Cosecha", "Collita"],
+      d: ["Lo que se produce de alimentos. Depende del tiempo, de la tierra y del trabajo.", "El que es produïx d'aliments. Depén del temps, de la terra i del treball."], o: ["Año 2: una mala cosecha en media Europa.", "Any 2: una mala collita en mitja Europa."] },
+    precio: { p: [480, 80], n: ["Precio de la comida", "Preu del menjar"], d: ["Lo que cuesta llenar la cesta de la compra.", "El que costa omplir la cistella de la compra."],
+      o: ["Año 2: en el campo sube un 30 %; en la tienda, menos (también se paga el transporte y el comercio).", "Any 2: en el camp puja un 30 %; en la botiga, menys (també es paga el transport i el comerç)."] },
+    miedo: { p: [160, 80], n: ["Miedo a que falte", "Por que falte"], d: ["La expectativa de que mañana habrá menos o costará más.", "L'expectativa que demà n'hi haurà menys o costarà més."] },
+    acaparar: { p: [320, 200], n: ["Compras para guardar", "Compres per a guardar"], d: ["Comprar de más (o no vender) para tener reservas o para vender más caro después.", "Comprar de més (o no vendre) per a tindre reserves o per a vendre més car després."] },
+    poder: { p: [480, 310], n: ["Acceso a la comida|(lo que se puede comprar)", "Accés al menjar|(el que es pot comprar)"], t: ["Acceso a la comida", "Accés al menjar"],
+      d: ["La comida que puede conseguir un hogar con lo que gana y lo que recibe. Sen lo llama «titularidad».", "El menjar que pot aconseguir una llar amb el que guanya i el que rep. Sen ho anomena «titularitat»."] },
+    hambre: { p: [160, 330], n: ["Hogares que recortan|comida", "Llars que retallen|menjar"], t: ["Hogares que recortan comida", "Llars que retallen menjar"],
+      d: ["Los que no llegan y comen peor o menos.", "Els que no arriben i mengen pitjor o menys."], o: ["En los datos del pueblo: hogares que recortan comida, año a año.", "En les dades del poble: llars que retallen menjar, any rere any."] },
+    ayudas: { p: [160, 480], n: ["Ayudas|(reparto, ingresos)", "Ajudes|(repartiment, ingressos)"], t: ["Ayudas", "Ajudes"],
+      d: ["Lo que reparte el Estado o el ayuntamiento: comida, ingresos mínimos, comedores.", "El que reparteix l'Estat o l'ajuntament: menjar, ingressos mínims, menjadors."], o: ["El ingreso mínimo vital de los hogares que lo piden.", "L'ingrés mínim vital de les llars que el demanen."] },
+    ingCampo: { p: [800, 260], n: ["Ingresos de quien|vende comida", "Ingressos de qui|ven menjar"], t: ["Ingresos de quien vende comida", "Ingressos de qui ven menjar"],
+      d: ["Lo que ganan quienes producen y venden alimentos: no todos pierden con la subida.", "El que guanyen els qui produïxen i venen aliments: no tots perden amb la pujada."], o: ["La cooperativa de la naranja y el campo del pueblo.", "La cooperativa de la taronja i el camp del poble."] },
+    gasto: { p: [700, 430], n: ["Gasto en lo demás", "Despesa en la resta"], d: ["Lo que los hogares gastan en todo lo que no es comida: ropa, bares, ocio.", "El que les llars gasten en tot el que no és menjar: roba, bars, oci."] },
+    ventas: { p: [860, 560], n: ["Ventas de|las empresas", "Vendes de|les empreses"], t: ["Ventas de las empresas", "Vendes de les empreses"], d: ["Lo que venden bares, tiendas y talleres.", "El que venen bars, botigues i tallers."] },
+    empleo: { p: [600, 570], n: ["Empleo", "Ocupació"], d: ["Las horas de trabajo que contratan las empresas.", "Les hores de treball que contracten les empreses."] },
+    renta: { p: [330, 560], n: ["Renta de|los hogares", "Renda de|les llars"], t: ["Renta de los hogares", "Renda de les llars"], d: ["Lo que ganan los hogares, sobre todo con su trabajo.", "El que guanyen les llars, sobretot amb el seu treball."] },
+  },
+  flechas: [
+    ["cosecha", "precio", -1, ["Si hay menos comida, sube su precio.", "Si hi ha menys menjar, puja el seu preu."]],
+    ["miedo", "acaparar", 1, ["Si se teme que falte, se compra para guardar.", "Si es tem que falte, es compra per a guardar."]],
+    ["acaparar", "precio", 1, ["Las compras para guardar suben el precio aunque nadie coma más.", "Les compres per a guardar pugen el preu encara que ningú menge més."]],
+    ["precio", "miedo", 1, ["Si el precio sube, más gente cree que seguirá subiendo.", "Si el preu puja, més gent creu que continuarà pujant."]],
+    ["precio", "poder", -1, ["Con lo mismo que se gana, se compra menos comida.", "Amb el mateix que es guanya, es compra menys menjar."]],
+    ["renta", "poder", 1, ["Si se gana más, se puede comprar más.", "Si es guanya més, es pot comprar més."]],
+    ["ayudas", "poder", 1, ["Las ayudas dan acceso a la comida a quien no llega.", "Les ajudes donen accés al menjar a qui no arriba."]],
+    ["poder", "hambre", -1, ["Si se puede comprar menos, más hogares recortan.", "Si es pot comprar menys, més llars retallen."]],
+    ["hambre", "ayudas", 1, ["Cuando el hambre se ve, se reparte más (si hay quien decida hacerlo).", "Quan la fam es veu, es reparteix més (si hi ha qui decidisca fer-ho)."]],
+    ["precio", "ingCampo", 1, ["Quien vende comida cobra más por lo que vende.", "Qui ven menjar cobra més pel que ven."]],
+    ["ingCampo", "gasto", 1, ["Lo que ganan de más también lo gastan.", "El que guanyen de més també ho gasten."]],
+    ["precio", "gasto", -1, ["Si la comida cuesta más, queda menos para lo demás.", "Si el menjar costa més, queda menys per a la resta."]],
+    ["gasto", "ventas", 1, ["Lo que gastan unos es lo que venden otros.", "El que gasten uns és el que venen altres."]],
+    ["ventas", "empleo", 1, ["Para vender más hace falta más trabajo.", "Per a vendre més cal més treball."]],
+    ["empleo", "renta", 1, ["El empleo es la renta de la mayoría de los hogares.", "L'ocupació és la renda de la majoria de les llars."]],
+    ["renta", "gasto", 1, ["Con más renta, más gasto: el flujo circular.", "Amb més renda, més despesa: el flux circular."]],
+  ],
+  recorridos: {
+    cosecha: { t: ["Mala cosecha en media Europa (Oikos, año 2)", "Mala collita en mitja Europa (Oikos, any 2)"], pasos: [
+      { m: { cosecha: -1 }, a: [], x: ["Una mala cosecha: hay menos alimentos.", "Una mala collita: hi ha menys aliments."] },
+      { m: { precio: 1 }, a: ["cosecha>precio"], x: ["Sube el precio de la comida.", "Puja el preu del menjar."] },
+      { m: { poder: -1, hambre: 1 }, a: ["precio>poder", "poder>hambre"], x: ["Con lo mismo que ganan, los hogares compran menos: los que van justos recortan comida.", "Amb el mateix que guanyen, les llars compren menys: les que van justes retallen menjar."] },
+      { m: { gasto: -1, ingCampo: 1 }, a: ["precio>gasto", "precio>ingCampo", "ingCampo>gasto"], x: ["Lo que se va en comida no se gasta en otra cosa. Quien vende comida gana más y gasta algo más, pero no tanto.", "El que se'n va en menjar no es gasta en una altra cosa. Qui ven menjar guanya més i gasta un poc més, però no tant."] },
+      { m: { ventas: -1, empleo: -1, renta: -1 }, a: ["gasto>ventas", "ventas>empleo", "empleo>renta"], x: ["Venden menos los bares y las tiendas: algo menos de empleo y de renta.", "Venen menys els bars i les botigues: un poc menys d'ocupació i de renda."] },
+      { m: { poder: -1 }, a: ["renta>poder"], x: ["Y con menos renta, todavía menos acceso a la comida.", "I amb menys renda, encara menys accés al menjar."] },
+      { m: {}, a: [], x: ["¿Hay hambre porque falta comida o porque no se puede comprar? Mirad quién recorta en el pueblo y quién no.", "Hi ha fam perquè falta menjar o perquè no es pot comprar? Mireu qui retalla al poble i qui no."],
+        evid: ["<p><strong>Lo que encontró Sen.</strong> En Bengala, en 1943, murieron de hambre millones de personas, pero la comida disponible no era especialmente baja: era mayor que en 1941. Los precios del arroz subieron mucho más que los jornales, y quien vivía de un jornal perdió el acceso a la comida (Sen, 1981, cap. 6). La Comisión Woodhead (1945), que investigó el hambre, puso el acento en la falta de arroz; Sen revisó esa conclusión.</p>",
+          "<p><strong>El que va trobar Sen.</strong> A Bengala, el 1943, van morir de fam milions de persones, però el menjar disponible no era especialment baix: era més gran que el 1941. Els preus de l'arròs van pujar molt més que els jornals, i qui vivia d'un jornal va perdre l'accés al menjar (Sen, 1981, cap. 6). La Comissió Woodhead (1945), que va investigar la fam, va posar l'accent en la falta d'arròs; Sen va revisar esa conclusió.</p>"] }] },
+    rumor: { t: ["Corre el rumor de que faltará arroz (Bengala, 1942)", "Corre el rumor que faltarà arròs (Bengala, 1942)"], pasos: [
+      { m: { miedo: 1 }, a: [], x: ["Un ciclón y la guerra: se teme que falte arroz.", "Un cicló i la guerra: es tem que falte arròs."] },
+      { m: { acaparar: 1, precio: 1 }, a: ["miedo>acaparar", "acaparar>precio"], x: ["Quien puede, compra para guardar; los comerciantes retienen. Sube el precio.", "Qui pot, compra per a guardar; els comerciants retenen. Puja el preu."] },
+      { m: { miedo: 1 }, a: ["precio>miedo"], x: ["Y como el precio sube, el miedo crece: el bucle se alimenta solo.", "I com que el preu puja, la por creix: el bucle s'alimenta sol."] },
+      { m: { poder: -1, hambre: 1 }, a: ["precio>poder", "poder>hambre"], x: ["Quien vive de un jornal ya no puede comprar arroz.", "Qui viu d'un jornal ja no pot comprar arròs."] },
+      { m: {}, a: [], x: ["Sin que cambie la cosecha, el miedo basta para que suba el precio. ¿Qué podría cortar el bucle?", "Sense que canvie la collita, la por basta perquè puge el preu. Què podria tallar el bucle?"] }] },
+    ayudas: { t: ["Se reparte comida y se dan ingresos", "Es reparteix menjar i es donen ingressos"], pasos: [
+      { m: { hambre: 1 }, a: [], x: ["Muchos hogares recortan comida.", "Moltes llars retallen menjar."] },
+      { m: { ayudas: 1 }, a: ["hambre>ayudas"], x: ["Las administraciones reparten comida o dan ingresos.", "Les administracions reparteixen menjar o donen ingressos."] },
+      { m: { poder: 1, hambre: -1 }, a: ["ayudas>poder", "poder>hambre"], x: ["Vuelve el acceso a la comida y menos hogares recortan.", "Torna l'accés al menjar i menys llars retallen."] },
+      { m: {}, a: [], x: ["Es un bucle que se frena: el hambre empuja la respuesta. Pero solo si alguien decide responder: en Bengala tardó. ¿Qué es positivo y qué normativo en esta frase?", "És un bucle que es frena: la fam empeny la resposta. Però només si algú decidix respondre: a Bengala va tardar. Què és positiu i què normatiu en esta frase?"] }] },
+  },
+  bucles: {
+    miedo: { c: ["precio", "miedo", "acaparar", "precio"], t: ["El miedo y el precio", "La por i el preu"], x: ["Si sube el precio, crece el miedo, se acapara y el precio sube más.", "Si puja el preu, creix la por, s'acapara i el preu puja més."] },
+    flujo: { c: ["gasto", "ventas", "empleo", "renta", "gasto"], t: ["El flujo circular", "El flux circular"], x: ["Lo que se gasta vuelve como renta: si cae el gasto, cae la renta y vuelve a caer el gasto.", "El que es gasta torna com a renda: si cau la despesa, cau la renda i torna a caure la despesa."] },
+    respuesta: { c: ["poder", "hambre", "ayudas", "poder"], t: ["La respuesta al hambre", "La resposta a la fam"], x: ["Si cae el acceso a la comida, crece el hambre, se reparte más y vuelve el acceso.", "Si cau l'accés al menjar, creix la fam, es reparteix més i torna l'accés."] },
+  },
+  notas: ["<p><strong>Fuentes.</strong> Sen, A. (1981): <em>Poverty and Famines: An Essay on Entitlement and Deprivation</em>, Oxford University Press, cap. 6 (Bengala, 1943). Famine Inquiry Commission (1945): <em>Report on Bengal</em> (Comisión Woodhead). El flujo circular: lo que gasta un hogar es la venta de una empresa, y lo que paga una empresa es la renta de un hogar.</p>",
+    "<p><strong>Fonts.</strong> Sen, A. (1981): <em>Poverty and Famines: An Essay on Entitlement and Deprivation</em>, Oxford University Press, cap. 6 (Bengala, 1943). Famine Inquiry Commission (1945): <em>Report on Bengal</em> (Comissió Woodhead). El flux circular: el que gasta una llar és la venda d'una empresa, i el que paga una empresa és la renda d'una llar.</p>"],
+};
 
+</script>
+<script>
+/* ===================== EL MAPA DE CAUSAS (08/12/2026): motor común a las SA (los datos de cada SA van en window.MAPA_SA) =====================
+   Cajas = magnitudes que suben o bajan; flechas con signo. Tres usos: seguir una noticia de Oikos paso a paso, tocar una caja (qué es, qué la
+   mueve, qué mueve, dónde verla en Oikos) y los bucles (regla de los signos). Fuera de las pestañas, plegado: se abre con «Lo que hay detrás». */
+(() => {
+  "use strict";
+  const M = window.MAPA_SA; if (!M || typeof OBS === "undefined") return;
+  const env = document.getElementById("mc-env"); if (!env) return;
+  const t = (k, v) => OBS.t(k, v), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "html") n.innerHTML = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+  const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+  const rich = k => t(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  // ---- textos: los de la SA y los comunes
+  const es = {}, va = {}, put = (k, par) => { if (!par) return; es[k] = par[0]; va[k] = par[1] ?? par[0]; };
+  put("mc.titulo", M.titulo); put("mc.explica", M.explica); put("mc.lede", M.lede); put("mc.notas", M.notas);
+  for (const [id, v] of Object.entries(M.nodos)) { put("mc.n." + id, v.n); put("mc.d." + id, v.d); put("mc.o." + id, v.o); put("mc.t." + id, v.t); put("mc.x." + id, v.x); }
+  const K = (a, b) => a + ">" + b;
+  for (const [a, b, , r] of M.flechas) put("mc.e." + K(a, b), r);
+  for (const [k, R] of Object.entries(M.recorridos)) { put("mc.r." + k, R.t); R.pasos.forEach((p, i) => { put(`mc.r.${k}.${i + 1}`, p.x); if (p.evid) put(`mc.r.${k}.${i + 1}.evid`, p.evid); }); }
+  for (const [k, B] of Object.entries(M.bucles)) { put("mc.b." + k, B.t); put("mc.b." + k + ".x", B.x); }
+  OBS.register({ es, va });
+  OBS.register({ es: {
+    "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
+  }, va: {
+    "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
+  } });
+  // ---- estructura
+  const W = (M.caja && M.caja[0]) || 1000, Hh = (M.caja && M.caja[1]) || 610;
+  const sum = el("summary", { class: "mc-sum" }), lienzo = el("div", { class: "mc-lienzo", id: "mc-lienzo" }), svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group" });
+  lienzo.append(svg);
+  const rec = el("div", { class: "mc-ops", role: "group" }), paso = el("div", { class: "mc-paso", "aria-live": "polite", hidden: true }), ficha = el("div", { class: "mc-ficha", "aria-live": "polite" });
+  const bucles = el("div", { class: "mc-bucles" }), regla = el("p", { class: "mc-notice", hidden: true }), tabla = el("table", { class: "mc-tabla" }), notas = el("div", {});
+  const h2 = el("h2", { class: "mc-h2" }), lede = el("p", { class: "mc-lede" }), p1h = el("h3", { class: "mc-h3" }), p1a = el("p", { class: "mc-small" }), p2h = el("h3", { class: "mc-h3" }), p2a = el("p", { class: "mc-small" });
+  const sLista = el("summary", {}), sComo = el("summary", {});
+  // (08/12) 3 · «Explícalo con tus palabras» (como en la SA 6): se guarda en este navegador; no se envía a ningún sitio
+  const p3h = el("h3", { class: "mc-h3" }), p3q = el("p", { class: "mc-small" }), p3t = el("textarea", { class: "mc-texto", rows: "5" }), p3b = el("button", { type: "button", class: "mc-btn q" }), p3m = el("p", { class: "mc-small", "aria-live": "polite" }), p3n = el("p", { class: "mc-small" });
+  const p3k = "obs-mapa-txt-" + location.pathname;
+  try { p3t.value = localStorage.getItem(p3k) || ""; } catch (e) {}
+  p3t.addEventListener("input", () => { try { localStorage.setItem(p3k, p3t.value); } catch (e) {} });
+  p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
+    try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
+  const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
+  env.append(sum, el("section", { class: "mc", "aria-labelledby": "mc-h2" }, el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas)));
+  h2.id = "mc-h2";
+  try { if (localStorage.getItem("obs-mapa-" + location.pathname) === "1") env.open = true; } catch (e) {}
+  env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
+  // ---- lógica (la misma que el mapa de la SA 6)
+  const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
+  const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+  const nom = id => t("mc.n." + id).split("|");
+  const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
+  const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
+  const caja = id => { const ls = nom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  const borde = (id, hacia) => { const [x, y] = N[id], { w, h } = caja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9)); return [x + dx * s, y + dy * s]; };
+  const tipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (SIG[K(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  function signos() { const puestos = [], res = {}, cajas = Object.keys(N).map(id => { const [x, y] = N[id], { w, h } = caja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of E) { const p0 = borde(a, N[b]), p1 = borde(b, N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
+    return res; }
+  function estado() { const on = new Set(), ult = new Set(), mov = {};
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d); } }
+    else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
+    else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(st.rec || st.foco || st.sel) }; }
+  function dibujar() {
+    svg.replaceChildren(); svg.setAttribute("aria-label", t("mc.aria"));
+    const es = estado(); lienzo.classList.toggle("foco", es.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) { const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs); const SG = signos();
+    for (const [a, b, s] of E) { const k = K(a, b), p0 = borde(a, N[b]), p1 = borde(b, N[a]), [mx, my] = SG[k];
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      svg.append(g); }
+    for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
+      const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (es.nOn.has(id) ? " on" : "") + (st.sel === id ? " sel" : ""), tabindex: "0", role: "button", "aria-label": titulo(id) + (fl ? " " + fl : ""), "aria-pressed": String(st.sel === id), "data-n": id });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => g.append(sv("text", { x, y: y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0), style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)));
+      if (fl) { const bw = 14 + fl.length * 12; g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }), sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, fl)); }
+      const elegir = () => { st.sel = st.sel === id ? null : id; if (!st.rec) st.foco = null; pintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.addEventListener("click", elegir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g); } }
+  function pintarFicha() { ficha.replaceChildren();
+    if (!st.sel) { ficha.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = st.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + titulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + K(a, b))))) : el("p", { class: "mc-small", text: t("mc.f.nada") });
+    ficha.append(el("h3", { text: titulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }), el("h4", { text: t("mc.f.entra") }), lista(E.filter(e => e[1] === id), "entra"), el("h4", { text: t("mc.f.sale") }), lista(E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) ficha.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    const ko = "mc.o." + id; if (t(ko) !== ko) ficha.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t(ko) }))); }
+  function pintarPaso() { paso.replaceChildren(); paso.hidden = !st.rec; if (!st.rec) return;
+    const P = M.recorridos[st.rec].pasos, n = st.paso;
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
+    if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
+      b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
+    x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
+  function pintarBucles() { bucles.replaceChildren();
+    for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
+      let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
+      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "mc-bops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      bucles.append(card); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.bucles).length < Math.min(3, Object.keys(M.bucles).length); }
+  function textos() {
+    sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
+    if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
+    sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + K(a, b)) })))));
+    notas.innerHTML = t("mc.leer") + t("mc.notas"); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarFicha(); pintarBucles(); }
+  OBS.onLang(() => { textos(); pintar(); });
+  textos(); pintar();
+})();
+
+</script>
+<!-- MAPA-JS-FIN -->
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">

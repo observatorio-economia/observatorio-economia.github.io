@@ -23,12 +23,15 @@ HERRAMIENTAS = [
     ("sa04", "SA04-el-mercado/material/observatorio-sa4.html"),
     ("sa05", "SA05-crecimiento-y-desarrollo/material/observatorio-sa5.html"),
     ("sa06", "SA06-el-mercado-laboral/material/observatorio-sa6.html"),
+    ("sa07", "SA07-el-estado-y-sus-cuentas/material/observatorio-sa7.html"),   # 06/12/2026
     ("sa08", "SA08-el-dinero/material/observatorio-sa8.html"),
     ("sa09", "SA09-comercio-internacional/material/observatorio-sa9.html"),
+    ("sa10", "SA10-las-finanzas/material/observatorio-sa10.html"),   # 07/12/2026
     # 01/12/2026 (Jordi): el juego antiguo del pueblo (pueblo/, pueblo-vecino/) y la prueba de la sala (prueba-alumno/,
     # prueba-proyector/) salen de la web. Sus originales siguen en el vault (SA01-que-es-la-economia/material/); la copia
     # que estaba en la web se guardó en «Apartado-fuera-del-vault/web-retirada-2026-12-01». Oikos 2 va en oikos/ (ver oikos()).
     ("datos", "_base-de-datos/observatorio-datos.html"),
+    ("modelos", "_modelos/observatorio-modelos.html"),   # 07/12/2026: dos modelos por SA y tres preguntas para compararlos
 ]
 
 FASES = {
@@ -206,6 +209,8 @@ def oikos():
         aviso(False, f"oikos: no encuentro {origen / 'index.html'}: no se copia el juego"); return
     destino = web / "oikos"; n = 0
     for f in sorted(origen.rglob("*")):
+        if any(x.startswith("_") for x in f.relative_to(origen).parts[:-1]):   # (08/12) las copias de _superadas no van a la web
+            continue
         if not f.is_file() or f.name.startswith(".") or f.suffix not in (".html", ".js", ".mjs", ".json", ".png", ".jpg", ".svg", ".css") and f.name != "LICENSE":
             continue
         d = destino / f.relative_to(origen); d.parent.mkdir(parents=True, exist_ok=True)
@@ -785,7 +790,7 @@ def service_worker():
     import hashlib
     tipos = (".html", ".css", ".js", ".mjs", ".json", ".png", ".webmanifest", ".csv")   # .mjs: el motor de Oikos 2
     archivos = sorted(str(f.relative_to(web)).replace(os.sep, "/") for f in web.rglob("*")
-                      if f.is_file() and f.suffix in tipos and not any(x.startswith(".") or x == "Claude outputs" for x in f.relative_to(web).parts)
+                      if f.is_file() and f.suffix in tipos and not any(x.startswith(".") or x == "Claude outputs" or x == "_superadas" for x in f.relative_to(web).parts)
                       and f.relative_to(web).parts[0] not in ("scripts",) and f.name != "sw.js")
     h = hashlib.sha256()
     for a in archivos:

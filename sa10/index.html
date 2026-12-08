@@ -1,0 +1,1655 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!-- Añadido por actualizar.sh: hoja y menú comunes de la web. El resto es la herramienta tal como está en el vault. -->
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="32x32" href="../assets/icono/favicon-32.png">
+<link rel="apple-touch-icon" href="../assets/icono/apple-touch-icon.png">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Observatorio">
+<link rel="stylesheet" href="../assets/observatorio.css">
+<script src="../assets/estado-web.js"></script>
+<script src="../assets/menu.js"></script>
+<title data-i18n="doc.title">Observatorio · SA 10</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+/* Layout: una columna (máx. 1040px) con seis pestañas: préstamo, interés compuesto, riesgo e incertidumbre, seguros, burbuja y estafas (07/12/2026). */
+:root {
+  --bg: #E6E7E3; --paper: #EFEFEC; --ink: #1F2224; --band: #16181A; --muted: #5E6260; --rule: #B9BCB8; --grid: #D6D8D3;
+  --accent: #C8412F; --accent-soft: #F2DCD7; --ref: #8E9290; --ok: #2D6A4F; --bad: #A4372C;
+  --s1: #2f4f8a; --s2: #b35c1e; --s3: #0f8a6c;
+  --font-display: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-read: "Source Serif 4", Georgia, "Times New Roman", serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181A; --paper: #1F2224; --ink: #E6E7E3; --band: #0E0F10; --muted: #A3A7A4; --rule: #3A3E40; --grid: #2A2D2F;
+    --accent: #E0614D; --accent-soft: #3A2320; --ref: #6E7270; --ok: #7CC4A0; --bad: #E8877B;
+    --s1: #5b84d6; --s2: #cf7034; --s3: #1fa383; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181A; --paper: #1F2224; --ink: #E6E7E3; --band: #0E0F10; --muted: #A3A7A4; --rule: #3A3E40; --grid: #2A2D2F;
+  --accent: #E0614D; --accent-soft: #3A2320; --ref: #6E7270; --ok: #7CC4A0; --bad: #E8877B;
+  --s1: #5b84d6; --s2: #cf7034; --s3: #1fa383; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); padding-block: 0 48px; }
+.wrap { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 26px; }
+header.top { padding-block: 20px 18px; border-bottom: 2px solid var(--ink); display: flex; flex-direction: column; gap: 8px; }
+.eyebrow { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: clamp(30px, 6vw, 46px); line-height: 1; margin: 0; text-wrap: balance; }
+h2 { font-family: var(--font-display); font-weight: 700; font-size: 26px; margin: 0; line-height: 1.1; text-wrap: balance; }
+h3 { font-family: var(--font-display); font-weight: 700; font-size: 20px; margin: 0; line-height: 1.15; text-transform: uppercase; }
+p { margin: 0; }
+.lede { color: var(--muted); max-width: 66ch; }
+.small { font-size: 14px; color: var(--muted); }
+.prose { max-width: 70ch; display: flex; flex-direction: column; gap: 8px; }
+nav.tabs { display: flex; gap: 4px; flex-wrap: wrap; border-bottom: 1px solid var(--rule); }
+nav.tabs button { color: var(--muted); background: none; border: 0; padding: 10px 14px; border-bottom: 3px solid transparent; margin-bottom: -1px; cursor: pointer; }
+nav.tabs button[aria-selected="true"] { color: var(--ink); }
+section.view { display: flex; flex-direction: column; gap: 26px; }
+.btn { padding: 9px 16px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.small { padding: 5px 10px; }
+.btn:disabled { opacity: .45; cursor: not-allowed; }
+button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.actions { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.controls { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 14px 22px; align-items: end; }
+.field { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.field label, .field .lab { font-size: 14px; color: var(--muted); }
+select, input[type="text"], input[type="number"] { font: 16px var(--font-body); color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 0; padding: 8px 10px; width: 100%; min-width: 0; }
+input[type="range"] { width: 100%; accent-color: var(--accent); margin: 2px 0; }
+.stats { display: flex; gap: 14px 34px; flex-wrap: wrap; padding: 14px 0; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.stat { display: flex; flex-direction: column; min-width: 0; }
+.stat b { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 13px; color: var(--muted); }
+.notice { border-left: 3px solid var(--accent); background: var(--paper); padding: 12px 14px; font-size: 15px; display: flex; flex-direction: column; gap: 6px; }
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 22px; }
+figure { margin: 0; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+figcaption { font-family: var(--font-display); font-weight: 700; font-size: 18px; text-transform: uppercase; }
+.legend { display: flex; gap: 6px 16px; flex-wrap: wrap; font-size: 13px; color: var(--muted); }
+.legend span { display: inline-flex; align-items: center; gap: 6px; }
+.legend i { display: inline-block; width: 16px; height: 0; border-top: 2px solid; }
+.legend i.dash { border-top-style: dashed; }
+.legend i.box { height: 10px; border: 0; width: 12px; }
+.plot { position: relative; }
+svg.chart { width: 100%; height: auto; display: block; overflow: visible; touch-action: pan-y; }
+svg .grid line { stroke: var(--grid); stroke-width: 1; }
+svg .axis line { stroke: var(--muted); stroke-width: 1; }
+svg text { fill: var(--muted); font-family: var(--font-mono); font-size: 12px; }
+svg text.axl { font-family: var(--font-body); font-size: 13px; }
+svg text.lbl { font-family: var(--font-body); font-size: 13px; font-weight: 600; fill: var(--ink); }
+.curve { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.c-s1 { stroke: var(--s1); } .c-s2 { stroke: var(--s2); } .c-ink { stroke: var(--ink); } .c-acc { stroke: var(--accent); }
+.pline { fill: none; stroke: var(--ink); stroke-width: 1.5; stroke-dasharray: 5 4; }
+.dot { stroke: var(--paper); stroke-width: 2; }
+.hover-line { stroke: var(--muted); stroke-width: 1; }
+.bar-pos { fill: var(--s1); } .bar-neg { fill: var(--bad); } .bar-hi { fill: var(--accent); }
+.tip { position: absolute; pointer-events: none; background: var(--paper); border: 1px solid var(--rule); padding: 6px 9px; font-size: 13px; min-width: 150px; z-index: 2; display: flex; flex-direction: column; gap: 2px; font-variant-numeric: tabular-nums; box-shadow: 0 2px 8px rgba(0,0,0,.12); }
+.tip .h { font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+.tip .r { display: flex; justify-content: space-between; gap: 12px; }
+.tip .r i { display: inline-block; width: 10px; height: 2px; vertical-align: 4px; margin-right: 6px; }
+.scroll { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-size: 14px; font-variant-numeric: tabular-nums; }
+th, td { text-align: right; padding: 6px 8px; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+th:first-child, td:first-child { text-align: left; white-space: normal; }
+th { font-weight: 600; color: var(--muted); font-size: 13px; }
+td.pos { color: var(--ok); } td.neg { color: var(--bad); }
+details > summary { cursor: pointer; font-size: 14px; color: var(--accent); font-weight: 500; }
+details[open] > summary { margin-bottom: 10px; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 14px; display: flex; flex-direction: column; gap: 4px; }
+footer a, .small a, .notice a { color: var(--accent); }
+.status { font-size: 14px; min-height: 1.4em; color: var(--muted); }
+body.obs-proj svg text { font-size: 15px; }
+body.obs-proj svg text.lbl, body.obs-proj svg text.axl { font-size: 16px; }
+body.obs-proj .stat b { font-size: 42px; }
+body.obs-proj table { font-size: 17px; }
+
+.groups { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 22px; }
+.groups > details.otros-grupos { grid-column: 1 / -1; }
+.groups > details.otros-grupos > .groups { margin-top: 8px; }
+.grow { display: grid; grid-template-columns: minmax(0, 1fr) 4.6em; gap: 2px 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+.grow .nm { font-size: 14px; min-width: 0; }
+.grow output { font-family: var(--font-mono); font-size: 14px; text-align: right; font-variant-numeric: tabular-nums; }
+.grow input { grid-column: 1 / -1; }
+.presets { display: flex; gap: 8px; flex-wrap: wrap; }
+.quick { display: flex; gap: 8px; flex-wrap: wrap; }
+.big-eq { font-family: var(--font-display); font-weight: 700; font-size: clamp(26px, 5vw, 40px); line-height: 1.1; text-transform: uppercase; }
+.big-eq em { font-style: normal; color: var(--accent); }
+/* OBS-COMMON-CSS:BEGIN */
+/* ===== Línea gráfica del Observatorio, con la paleta vigente de Econplebs (tema 4.7, W-28; al día el 30/10): fondo blanco mate #FAFAF8 (petición de Jordi, 30/10), blanco, grafito y un único acento rojo.
+   Archivo Narrow 700 en mayúsculas para titulares, IBM Plex Mono para rótulos, IBM Plex Sans para la interfaz y Source Serif 4 para leer.
+   Sobrescribe los tokens de cada página: va después de ellos y con los mismos selectores. ===== */
+:root {
+  --bg: #FAFAF8; --paper: #FFFFFF; --ink: #1F2224; --band: #16181A; --muted: #6B6F6D; --rule: #DCDCD8; --grid: #EDEDEA;
+  --accent: #C8412F; --accent-soft: #F7E3DF; --ref: #9A9E9B; --ok: #2D6A4F; --bad: #A4372C;
+  --s1: #2f4f8a; --s2: #b35c1e; --s3: #0f8a6c;
+  --font-read: "Source Serif 4", Georgia, "Times New Roman", serif; --on-series: #FFFFFF;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181A; --paper: #1F2224; --ink: #E9E8E3; --band: #0E0F10; --muted: #A3A7A4; --rule: #3A3E40; --grid: #2A2D2F;
+    --accent: #E0614D; --accent-soft: #3A2320; --ref: #6E7270; --ok: #7CC4A0; --bad: #E8877B;
+    --s1: #5b84d6; --s2: #cf7034; --s3: #1fa383; --on-series: #16181A; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181A; --paper: #1F2224; --ink: #E9E8E3; --band: #0E0F10; --muted: #A3A7A4; --rule: #3A3E40; --grid: #2A2D2F;
+  --accent: #E0614D; --accent-soft: #3A2320; --ref: #6E7270; --ok: #7CC4A0; --bad: #E8877B;
+  --s1: #5b84d6; --s2: #cf7034; --s3: #1fa383; --on-series: #16181A; color-scheme: dark;
+}
+body { background: var(--bg); color: var(--ink); }
+h1, h2 { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; letter-spacing: 0; }
+h1 { line-height: 1; }
+header.top h1::after, header h1::after { content: ""; display: block; width: 2.4em; height: 6px; margin-top: 12px; background: var(--accent); transform: skewX(-24deg); transform-origin: left; }
+.eyebrow { color: var(--accent); }
+.lede, .prose p { font-family: var(--font-read); }
+nav.tabs button { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+nav.tabs button[aria-selected="true"] { border-bottom-color: var(--accent); }
+.btn { font-family: var(--font-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; border-radius: 0; background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn.ghost { background: transparent; color: var(--ink); }
+.btn.quiet { border-color: var(--rule); color: var(--muted); }
+.notice { border-left-color: var(--accent); background: var(--paper); }
+input[type="range"], input[type="checkbox"], input[type="radio"] { accent-color: var(--accent); }
+.block + .block { border-top-color: var(--ink); }
+.round, .world, .rule, details.ext, .obs-ficha, figure .plot { border-radius: 0; }
+.world, .round, .rule { background: var(--paper); }
+
+/* Esquinas rectas, como en Econplebs (los círculos siguen siendo círculos) */
+.btn, input[type="text"], input[type="number"], select, textarea, .round, .rule, .world, .plate, .timeline, .share, .person, .seg button,
+.obs-seg, .obs-toggle, details.obs-ficha, .tip, .chip, .tag, .state, .roundbar, .codebox, .empty, figure, .circuit, .vbar, .check { border-radius: 0; }
+.share span { color: var(--on-series); }
+.tip { background: var(--paper); }
+.obs-seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.obs-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+/* Piezas comunes del Observatorio: barra de herramientas, idioma, modo proyector y ficha docente.
+   Usa los tokens de cada página (--bg, --ink, --muted, --rule, --accent, --accent-soft, --paper, fuentes). */
+a.back { font-size: 14px; font-weight: 500; color: var(--accent); text-decoration: none; }
+a.back:hover { text-decoration: underline; }
+.obs-bar { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; justify-content: space-between; }
+.obs-tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.obs-seg { display: inline-flex; border: 1px solid var(--rule); border-radius: 4px; overflow: hidden; }
+.obs-seg button { font: 500 13px var(--font-body); color: var(--muted); background: var(--bg); border: 0; padding: 5px 10px; cursor: pointer; }
+.obs-seg button + button { border-left: 1px solid var(--rule); }
+.obs-seg button[aria-pressed="true"] { background: var(--accent); color: var(--bg); }
+.obs-toggle { font: 500 13px var(--font-body); color: var(--muted); background: var(--bg); border: 1px solid var(--rule); border-radius: 4px; padding: 5px 10px; cursor: pointer; }
+.obs-toggle[aria-pressed="true"] { border-color: var(--accent); color: var(--accent); box-shadow: inset 0 0 0 1px var(--accent); }
+.obs-seg button:focus-visible, .obs-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+details.obs-ficha { border: 1px solid var(--rule); border-radius: 6px; padding: 10px 14px; background: var(--paper); font-size: 14px; }
+details.obs-ficha > summary { cursor: pointer; font-weight: 600; color: var(--ink); }
+details.obs-ficha[open] > summary { margin-bottom: 10px; }
+.obs-ficha dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+.obs-ficha dt { color: var(--muted); }
+.obs-ficha dd { margin: 0; min-width: 0; }
+.obs-ficha ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; }
+.obs-ficha .code { font-family: var(--font-mono); font-size: 12px; color: var(--accent); margin-right: 6px; }
+@media (max-width: 560px) { .obs-ficha dl { grid-template-columns: minmax(0, 1fr); } .obs-ficha dt { margin-top: 6px; } }
+/* Modo proyector: todo más grande y controles más fáciles de acertar desde lejos */
+body.obs-proj { font-size: 22px; }
+body.obs-proj .wrap { max-width: min(1760px, 96vw); }
+body.obs-proj p, body.obs-proj li, body.obs-proj label, body.obs-proj td, body.obs-proj th, body.obs-proj .help, body.obs-proj .obs-mirar { font-size: 22px; line-height: 1.4; }
+body.obs-proj .small, body.obs-proj .legend, body.obs-proj .notice, body.obs-proj figcaption { font-size: 20px; }
+body.obs-proj h1 { font-size: clamp(36px, 6vw, 56px); }
+body.obs-proj h2 { font-size: 32px; }
+body.obs-proj nav.tabs button { font-size: 18px; padding: 12px 18px; }
+body.obs-proj .btn { font-size: 18px; padding: 12px 20px; }
+body.obs-proj input[type="range"] { height: 28px; }
+body.obs-proj .stat b { font-size: 36px; }
+body.obs-proj .obs-ficha, body.obs-proj .obs-tools, body.obs-proj footer { display: none; }
+body.obs-proj .obs-tools.keep { display: flex; }
+/* Cabecera compacta (30/10/2026): la herramienta empieza arriba. La entrada (.lede) y la ficha docente
+   pasan al panel «Para el docente», que abre el botón de la barra. */
+header.top { padding-block: 14px 12px !important; gap: 6px !important; border-bottom: 0 !important; }
+header.top h1 { font-size: clamp(26px, 4vw, 36px) !important; }
+header.top h1::after { height: 4px; margin-top: 8px; }
+.obs-docente { border-top: 3px solid var(--accent); background: var(--paper); padding: 14px 18px; display: flex; flex-direction: column; gap: 10px; font-size: 15px; }
+.obs-docente[hidden] { display: none !important; }
+.obs-docente__h { font-family: var(--font-display); font-size: 17px !important; margin: 6px 0 0; text-transform: none !important; }
+.obs-docente .lede { margin: 0; max-width: 70ch; }
+.obs-docente .obs-ficha dl { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr); gap: 6px 14px; margin: 0; }
+.obs-docente .obs-ficha dt { color: var(--muted); }
+.obs-docente .obs-ficha dd { margin: 0; min-width: 0; white-space: pre-line; }
+.obs-docente .obs-ficha ul { margin: 0; padding-left: 1.1em; display: flex; flex-direction: column; gap: 3px; }
+.obs-docente-btn[aria-expanded="true"] { border-color: var(--accent); color: var(--accent); }
+@media (max-width: 560px) { .obs-docente .obs-ficha dl { grid-template-columns: minmax(0, 1fr); } }
+/* Modo proyector: solo los controles, el gráfico y la frase que explica lo que pasa */
+body.obs-proj header.top .eyebrow, body.obs-proj .obs-docente, body.obs-proj .prose p, body.obs-proj p.small,
+body.obs-proj p.help, body.obs-proj .lede, body.obs-proj .obs-pie { display: none !important; }
+body.obs-proj header.top { padding-block: 8px 4px !important; }
+body.obs-proj header.top h1 { font-size: 28px !important; }
+
+/* ===== Apertura (25/11/2026): «Antes de ver», «Escenarios propios» e «Imprimir ficha» ===== */
+.obs-velo-on .obs-velado [data-obs-result], body.obs-velo-on.obs-velado [data-obs-result] { filter: blur(10px) grayscale(.7); opacity: .45; pointer-events: none; user-select: none; transition: filter .25s, opacity .25s; }
+.obs-velo-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; border: 2px dashed var(--accent); background: var(--accent-soft); padding: 12px 16px; margin: 6px 0; }
+.obs-velo-bar[hidden] { display: none !important; }
+.obs-velo-bar p { margin: 0; flex: 1 1 18em; font-family: var(--font-read); font-size: 17px; color: var(--ink); }
+.obs-velo-bar.destapado { border: 0; background: transparent; padding: 0; margin: 0; justify-content: flex-end; }
+.obs-velo-bar.destapado .btn { font-size: 11px; padding: 4px 10px; }
+body.obs-proj .obs-velo-bar p { font-size: 22px; }
+.obs-apertura { display: flex; flex-direction: column; gap: 8px; }
+.obs-apertura__fila { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; font-size: 14px; }
+.obs-apertura select { font: 14px var(--font-body); padding: 4px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); }
+details.obs-esc { border: 1px solid var(--rule); background: var(--paper); padding: 10px 14px; margin: 10px 0; font-size: 14px; }
+details.obs-esc > summary { cursor: pointer; font-family: var(--font-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+details.obs-esc[open] > summary { margin-bottom: 10px; }
+details.obs-esc > * + * { margin-top: 8px; }
+.obs-esc__fila { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.obs-esc__fila input[type="text"] { font: 14px var(--font-body); padding: 6px 8px; border: 1px solid var(--rule); background: var(--bg); color: var(--ink); min-width: 14em; flex: 1 1 14em; }
+.obs-esc__lista { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.obs-esc__lista li { display: grid; grid-template-columns: minmax(0, 12em) minmax(0, 1fr) auto; gap: 4px 12px; align-items: center; border-top: 1px solid var(--grid); padding-top: 6px; }
+.obs-esc__acc { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; justify-content: flex-end; }
+.obs-esc__tag { font-family: var(--font-mono); font-size: 11px; color: var(--accent); margin-right: 6px; text-transform: uppercase; letter-spacing: .08em; }
+.obs-esc__cod { font-family: var(--font-mono); font-size: 12px; color: var(--muted); user-select: all; word-break: break-all; }
+.obs-esc__cod.grande { font-size: 15px; color: var(--ink); background: var(--bg); padding: 3px 8px; border: 1px solid var(--rule); }
+.obs-esc__estado.malo { color: var(--bad); }
+.obs-esc__tabla { border-collapse: collapse; font-size: 13px; }
+.obs-esc__tabla th, .obs-esc__tabla td { border-bottom: 1px solid var(--grid); padding: 4px 10px; text-align: right; white-space: nowrap; }
+.obs-esc__tabla th:first-child { text-align: left; }
+.obs-esc__cmp { overflow-x: auto; max-width: 100%; }
+.obs-esc__tabla thead th { white-space: normal; min-width: 7em; max-width: 12em; vertical-align: bottom; }
+@media (max-width: 640px) { .obs-esc__lista li { grid-template-columns: minmax(0, 1fr); } .obs-esc__acc { justify-content: flex-start; } }
+.obs-print-head { display: none; }
+@media print {
+  .obs-sub, details.obs-palabras, a.obs-skip, .obs-mirar { display: none !important; }
+  @page { size: A4; margin: 12mm; }
+  html, body { background: #fff !important; color: #000 !important; }
+  body { font-size: 10.5pt; }
+  .wrap { max-width: none !important; padding: 0 !important; }
+  .obs-bar, .obs-docente, details.obs-esc, nav.obs-menu, .obs-menu, footer.obs-pie, .obs-pie, nav.tabs, .obs-velo-bar, .tip,
+  button, .btn, header.top { display: none !important; }
+  .obs-velo-on .obs-velado [data-obs-result], body.obs-velo-on.obs-velado [data-obs-result] { filter: none !important; opacity: 1 !important; }
+  .obs-print-head { display: block !important; border-bottom: 2px solid #000; padding-bottom: 6px; margin-bottom: 8px; }
+  .obs-ph-top { display: flex; justify-content: space-between; font: 9pt var(--font-mono); text-transform: uppercase; letter-spacing: .06em; }
+  .obs-ph-h { font: 700 15pt var(--font-display); text-transform: uppercase; margin: 4px 0; }
+  .obs-ph-campos { display: flex; gap: 24px; margin: 6px 0; }
+  .obs-ph-campos span { flex: 1; border-bottom: 1px solid #000; padding-bottom: 14px; }
+  .obs-ph-esc, .obs-ph-ayuda { margin: 4px 0; font-size: 9.5pt; }
+  figure, .world, .rule, .stats, .notice, table { break-inside: avoid; }
+  svg.chart { max-height: 70mm; }
+  details > *:not(summary) { display: block; }
+  /* Ficha: los resultados quedan en blanco, con sitio para escribir la predicción; en los gráficos se quedan los ejes */
+  body.obs-print-ficha [data-obs-result]:not(figure) { position: relative; min-height: 22mm; border: 1px dashed #555; }
+  body.obs-print-ficha [data-obs-result]:not(figure) > * { visibility: hidden; }
+  body.obs-print-ficha [data-obs-result]:not(figure)::before { content: attr(data-obs-pred); position: absolute; top: 2mm; left: 3mm; font: 8.5pt var(--font-mono); color: #555; text-transform: uppercase; letter-spacing: .06em; }
+  body.obs-print-ficha figure[data-obs-result] svg [clip-path], body.obs-print-ficha figure[data-obs-result] svg .dot,
+  body.obs-print-ficha figure[data-obs-result] svg .lbl, body.obs-print-ficha figure[data-obs-result] svg .hover-line { visibility: hidden; }
+  body.obs-print-ficha figure[data-obs-result] .share, body.obs-print-ficha figure[data-obs-result] .fstats { visibility: hidden; }
+  body.obs-print-ficha details[data-obs-result] { display: none !important; }
+}
+/* Marcas de fechas sobre las series (25/11/2026) */
+.obs-marca line { stroke: var(--accent); stroke-width: 1.2; stroke-dasharray: 3 3; }
+.obs-marca rect { fill: var(--accent); opacity: .1; }
+.obs-marca text { font: 500 11px var(--font-mono); fill: var(--accent); }
+body.obs-proj .obs-marca text { font-size: 14px; }
+
+/* ===== Auditoría de accesibilidad y comprensión (25/11/2026) ===== */
+/* Lo del docente solo se ve con el panel «Para el docente» abierto */
+body:not(.obs-docente-on) [data-obs-docente] { display: none !important; }
+.obs-aula__btns { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; }
+.obs-docente details.obs-esc, .obs-docente details.obs-params { margin-top: 14px; }
+/* Saltar a la herramienta: invisible hasta que llega el foco */
+a.obs-skip { position: absolute; left: 8px; top: -60px; z-index: 100; background: var(--ink); color: var(--paper); padding: 10px 14px; border-radius: 4px; font: 600 15px var(--font-body); text-decoration: none; }
+a.obs-skip:focus { top: 8px; }
+/* Fuentes y notas plegadas al pie */
+details.obs-fuentes > summary { cursor: pointer; font-weight: 600; color: var(--muted); }
+details.obs-fuentes[open] > summary { margin-bottom: 8px; }
+details.obs-fuentes > span, details.obs-fuentes > p { display: block; margin: 0 0 6px; }
+/* «Qué mirar»: una frase encima de cada gráfico */
+.obs-mirar { margin: 0 0 6px; font-size: 15px; line-height: 1.45; color: var(--ink); border-left: 3px solid var(--accent); padding: 2px 0 2px 10px; }
+.obs-mirar b { font-weight: 600; }
+/* Palabras nuevas: cada término se abre al tocarlo */
+details.obs-palabras { border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); padding: 8px 12px; font-size: 15px; }
+details.obs-palabras > summary { cursor: pointer; font-weight: 600; }
+.obs-palabras__lista { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.obs-palabras__lista details { border: 1px solid var(--rule); border-radius: 4px; padding: 4px 10px; background: var(--bg); max-width: 100%; }
+.obs-palabras__lista details[open] { flex-basis: 100%; }
+.obs-palabras__lista summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.obs-palabras__lista p { margin: 4px 0 2px; }
+/* Subpestañas «a / b»: una pregunta por pantalla */
+.obs-sub { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 4px; }
+.obs-sub button { font: 500 14px var(--font-body); background: var(--bg); color: var(--ink); border: 1px solid var(--rule); border-radius: 4px; padding: 8px 12px; cursor: pointer; text-align: left; }
+.obs-sub button[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 -3px 0 var(--accent); font-weight: 600; }
+body.obs-proj .obs-sub button { font-size: 20px; padding: 12px 18px; }
+/* Móvil legible: gráficos con letra suficiente (se desplazan de lado) y controles de 44 px */
+@media (max-width: 640px) {
+  .plot { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .plot > svg.chart { min-width: 600px; }
+  .diagram { overflow-x: auto; }
+  .diagram > svg { min-width: 600px; }
+  input[type="range"] { min-height: 44px; }
+  input[type="checkbox"], input[type="radio"] { width: 22px; height: 22px; }
+  summary { min-height: 44px; padding-block: 11px; box-sizing: border-box; }
+  .btn, .obs-toggle, .obs-seg button, .obs-sub button, nav.tabs button { min-height: 44px; }
+  select, input[type="number"], input[type="text"] { min-height: 44px; }
+}
+@media (max-width: 640px) {
+  nav.tabs { flex-direction: row !important; flex-wrap: nowrap !important; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  nav.tabs button { flex: 0 0 auto; white-space: nowrap; }
+}
+/* Pizarra sin arrastrar */
+details.pz-unir { margin-top: 10px; }
+details.pz-unir > summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.pz-u-fila { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; margin-top: 8px; }
+.pz-u-l { display: flex; flex-direction: column; gap: 3px; font-size: 13px; color: var(--muted); }
+.pz-u-l select { font: inherit; font-size: 15px; color: var(--ink); background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 6px 8px; min-width: 9em; }
+ol.pasos { margin: 6px 0 0; padding-left: 1.3em; }
+body.obs-proj .casa { display: none; }
+[hidden] { display: none !important; }
+.obs-serie { font: 600 12px var(--font-body); paint-order: stroke; stroke: var(--paper); stroke-width: 3px; stroke-linejoin: round; }
+body.obs-proj .obs-serie { font-size: 15px; }
+/* Proyector: en los bloques con un gráfico, controles a la izquierda y gráfico a la derecha (auditoría del 25/11/2026) */
+@media (min-width: 1280px) {
+  body.obs-proj .block:has(> figure) { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); grid-template-rows: repeat(11, min-content) 1fr; column-gap: 40px; row-gap: 16px; align-items: start; }
+  body.obs-proj .block:has(> figure) > * { grid-column: 1; min-width: 0; }
+  body.obs-proj .block:has(> figure) > figure:first-of-type { grid-column: 2; grid-row: 1 / -1; }
+}
+/* Ficha impresa más corta: gráficos más bajos y sin lo que no se rellena (auditoría del 25/11/2026) */
+@media print {
+  svg.chart { max-height: 55mm !important; }
+  .duo svg.chart, .charts svg.chart { max-height: 42mm !important; }
+  .obs-docente, details.obs-tabla-datos, details.t-anyos, details.c-tabla, .obs-sub, .seg2 { display: none !important; }
+  .block > .prose p.small, .help { display: none !important; }
+}
+@media print { #c-sa3 { display: none !important; } }
+
+/* OBS-COMMON-CSS:END */
+/* herramientas del dinero y las finanzas (SA 8 y SA 10; 07/12/2026) */
+.fin-bal { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.fin-bal tr.sub td { color: var(--muted); font-size: 13px; }
+.fin-bal tr.tot td { font-weight: 700; border-top: 2px solid var(--ink); }
+.fin-preg { border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.fin-q { font-weight: 600; }
+.fin-preg .btn.elegida { background: var(--ink); color: var(--bg); }
+.fin-ok { color: var(--ok); } .fin-ko { color: var(--bad); }
+.fin-tabla td.fin-c { text-align: center; }
+.fin-tabla td.fin-c.pos { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.fin-tabla td.fin-c.neg { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.fin-tabla td.fin-c.disc { background: color-mix(in srgb, var(--ref) 18%, transparent); }
+.fin-tabla .fin-r { font-size: 12px; color: var(--muted); }
+.fin-tabla tr.fin-por td { white-space: normal; color: var(--muted); font-size: 13px; text-align: left; }
+.fin-orden { display: flex; flex-direction: column; gap: 6px; padding-left: 22px; margin: 0; }
+.fin-orden li { padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); }
+.fin-orden li > span:first-child { display: inline-block; min-width: 60%; }
+.fin-orden li.pos { border-color: var(--ok); } .fin-orden li.neg { border-color: var(--bad); }
+.fin-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.fin-tres > div { border-left: 3px solid var(--s1); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.field output { font-family: var(--font-mono); font-size: 14px; }
+/* MAPA-CSS-INI */
+/* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
+.mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
+.mc-env > summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-display, inherit); font-size: 18px; font-weight: 600; color: var(--ink); list-style-position: inside; }
+.mc-env[open] > summary { border-bottom: 1px solid var(--rule); }
+.mc { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+.mc-prosa { max-width: 72ch; display: flex; flex-direction: column; gap: 8px; }
+.mc-h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 22px; }
+.mc-lede { margin: 0; font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; }
+.mc-parte { display: flex; flex-direction: column; gap: 10px; }
+.mc-h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 18px; text-transform: none; }
+.mc-small { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.mc-ops, .mc-bops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button, .mc-bops button { text-align: left; font: 14px var(--font-body, inherit); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"], .mc-bops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible, .mc-bops button:hover, .mc-bops button:focus-visible { border-color: var(--ink); }
+.mc-bops button:disabled { cursor: default; }
+.mc-btn { font: 600 14px var(--font-body, inherit); padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; min-height: 40px; }
+.mc-btn.q { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.mc-btn:disabled { opacity: .45; cursor: default; }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--bg); }
+.mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
+.mc-arista.neg path { stroke-dasharray: 7 5; }
+.mc-arista circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono, monospace); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
+.mc-arista.on circle { stroke: var(--accent); }
+.mc-nodo rect.caja { fill: var(--paper, var(--bg)); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo { cursor: pointer; transition: opacity .25s ease; }
+.mc-nodo:focus { outline: none; }
+.mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft, var(--bg)); }
+.mc-nodo rect.insignia { fill: var(--ink); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono, monospace); }
+.mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.mc-ficha p { margin: 0; }
+.mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper, var(--bg)); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mc-evid p { margin: 0; }
+.mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
+.mc-bucle .t { font-weight: 600; font-size: 15.5px; }
+.mc-bucle .cad { font-family: var(--font-mono, monospace); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; margin: 0; }
+.mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-notice { margin: 0; border-left: 3px solid var(--accent); background: var(--bg); padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.mc-scroll { overflow-x: auto; }
+.mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono, monospace); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono, monospace); text-align: center; }
+.mc-como > summary { cursor: pointer; color: var(--accent); }
+.mc-como div { font-family: var(--font-read, inherit); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como p { margin: 0; }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
+@media print { .mc-ops, .mc-bops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+.mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-acc { margin: 4px 0; }
+/* MAPA-CSS-FIN */
+</style>
+
+<div class="wrap">
+  <header class="top">
+    <div id="obs-bar"></div>
+    <span class="eyebrow" data-i18n="hd.eyebrow">Observatorio · SA 10 · Las finanzas</span>
+    <h1 data-i18n="hd.title">Las finanzas</h1>
+    <p class="lede" data-i18n="hd.lede"></p>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="Herramientas" data-i18n-attr="aria-label:tabs.aria">
+    <button role="tab" id="tab-prestamo" aria-selected="true" data-view="prestamo" data-i18n="tab.prestamo"></button>
+    <button role="tab" id="tab-interes" aria-selected="false" data-view="interes" data-i18n="tab.interes"></button>
+    <button role="tab" id="tab-riesgo" aria-selected="false" data-view="riesgo" data-i18n="tab.riesgo"></button>
+    <button role="tab" id="tab-seguros" aria-selected="false" data-view="seguros" data-i18n="tab.seguros"></button>
+    <button role="tab" id="tab-burbuja" aria-selected="false" data-view="burbuja" data-i18n="tab.burbuja"></button>
+    <button role="tab" id="tab-estafa" aria-selected="false" data-view="estafa" data-i18n="tab.estafa"></button>
+  </nav>
+
+  <section class="view" id="view-prestamo" role="tabpanel" aria-labelledby="tab-prestamo">
+    <div class="prose"><h2 data-i18n="pr.h"></h2><p data-i18n="pr.p"></p></div>
+    <div class="controls">
+      <div class="field"><label for="pr-imp" data-i18n="pr.imp"></label><input type="number" id="pr-imp" min="500" max="500000" step="500" value="10000"></div>
+      <div class="field"><label for="pr-tin" data-i18n="pr.tin"></label><input type="number" id="pr-tin" min="0" max="30" step="0.1" value="8"></div>
+      <div class="field"><label for="pr-anios" data-i18n="pr.anios"></label><input type="number" id="pr-anios" min="1" max="40" step="1" value="5"></div>
+      <div class="field"><label for="pr-com" data-i18n="pr.com"></label><input type="number" id="pr-com" min="0" max="5" step="0.5" value="0"></div>
+    </div>
+    <div class="stats" id="pr-stats"></div>
+    <p class="notice" id="pr-nota"></p>
+    <figure><figcaption data-i18n="pr.f"></figcaption><svg class="chart" id="pr-graf" role="img"></svg></figure>
+    <details><summary data-i18n="pr.tabla"></summary><div class="scroll" id="pr-cuadro"></div></details>
+    <div class="prose"><h3 data-i18n="pr.dos"></h3><p data-i18n="pr.dosp"></p></div>
+    <div class="scroll" id="pr-ofertas"></div>
+    <div class="fin-preg" id="pr-q"></div>
+  </section>
+
+  <section class="view" id="view-interes" role="tabpanel" aria-labelledby="tab-interes" hidden>
+    <div class="prose"><h2 data-i18n="in.h"></h2><p data-i18n="in.p"></p></div>
+    <div class="controls">
+      <div class="field"><label for="in-cap" data-i18n="in.cap"></label><input type="number" id="in-cap" min="100" step="100" value="1000"></div>
+      <div class="field"><label for="in-tipo" data-i18n="in.tipo"></label><input type="range" id="in-tipo" min="0" max="25" step="0.5" value="5"><output id="in-tipo-o"></output></div>
+      <div class="field"><label for="in-anios" data-i18n="in.anios"></label><input type="range" id="in-anios" min="1" max="50" step="1" value="30"><output id="in-anios-o"></output></div>
+      <div class="field"><label for="in-ipc" data-i18n="in.ipc"></label><input type="range" id="in-ipc" min="0" max="10" step="0.5" value="2"><output id="in-ipc-o"></output></div>
+    </div>
+    <div class="stats" id="in-stats"></div>
+    <figure><figcaption data-i18n="in.f"></figcaption><svg class="chart" id="in-graf" role="img"></svg></figure>
+    <p class="notice" data-i18n="in.deuda"></p>
+    <div class="fin-preg" id="in-q"></div>
+  </section>
+
+  <section class="view" id="view-riesgo" role="tabpanel" aria-labelledby="tab-riesgo" hidden>
+    <div class="prose"><h2 data-i18n="ri.h"></h2><p data-i18n="ri.p"></p></div>
+    <div id="ri-tabla"></div>
+    <div class="prose"><h3 data-i18n="ri.h2"></h3><p data-i18n="ri.p2"></p></div>
+    <div class="scroll" id="ri-prod"></div>
+    <div class="fin-preg" id="ri-q"></div>
+  </section>
+
+  <section class="view" id="view-seguros" role="tabpanel" aria-labelledby="tab-seguros" hidden>
+    <div class="prose"><h2 data-i18n="se.h"></h2><p data-i18n="se.p"></p></div>
+    <div class="controls">
+      <div class="field"><label for="se-n" data-i18n="se.n"></label><select id="se-n"><option value="5">5</option><option value="28" selected>28</option><option value="280">280</option></select></div>
+      <div class="field"><label for="se-cuota" data-i18n="se.cuota"></label><input type="range" id="se-cuota" min="200" max="2500" step="50" value="1100"><output id="se-cuota-o"></output></div>
+      <label class="check"><input type="checkbox" id="se-viejas"><span data-i18n="se.viejas"></span></label>
+    </div>
+    <div class="actions"><button class="btn" type="button" id="se-otra" data-i18n="se.otra"></button></div>
+    <div class="stats" id="se-stats"></div>
+    <figure><figcaption data-i18n="se.f"></figcaption><svg class="chart" id="se-graf" role="img"></svg></figure>
+    <p class="notice" id="se-nota"></p>
+  </section>
+
+  <section class="view" id="view-burbuja" role="tabpanel" aria-labelledby="tab-burbuja" hidden>
+    <div class="prose"><h2 data-i18n="bu.h"></h2><p data-i18n="bu.p"></p></div>
+    <div class="controls">
+      <div class="field"><label for="bu-sube" data-i18n="bu.sube"></label><input type="range" id="bu-sube" min="0" max="15" step="1" value="8"><output id="bu-sube-o"></output></div>
+      <div class="field"><label for="bu-anios" data-i18n="bu.anios"></label><input type="range" id="bu-anios" min="2" max="10" step="1" value="7"><output id="bu-anios-o"></output></div>
+      <div class="field"><label for="bu-cae" data-i18n="bu.cae"></label><input type="range" id="bu-cae" min="0" max="40" step="5" value="25"><output id="bu-cae-o"></output></div>
+      <div class="field"><label for="bu-ent" data-i18n="bu.ent"></label><select id="bu-ent"><option value="0">0 %</option><option value="0.1">10 %</option><option value="0.2" selected>20 %</option><option value="0.3">30 %</option></select></div>
+    </div>
+    <div class="stats" id="bu-stats"></div>
+    <figure><figcaption data-i18n="bu.f"></figcaption><svg class="chart" id="bu-graf" role="img"></svg></figure>
+    <div class="fin-tres"><div><h3 data-i18n="bu.l1"></h3><p class="small" data-i18n="bu.l1d"></p></div><div><h3 data-i18n="bu.l2"></h3><p class="small" data-i18n="bu.l2d"></p></div></div>
+  </section>
+
+  <section class="view" id="view-estafa" role="tabpanel" aria-labelledby="tab-estafa" hidden>
+    <div class="prose"><h2 data-i18n="es.h"></h2><p data-i18n="es.p"></p></div>
+    <div id="es-tabla"></div>
+  </section>
+
+    <!-- MAPA-INI -->
+  <details class="mc-env" id="mc-env"></details>
+<!-- MAPA-FIN -->
+  <footer>
+    <span data-i18n="ft.src"></span>
+  </footer>
+</div>
+
+<script>
+// OBS-COMMON-JS:BEGIN
+/* Piezas comunes del Observatorio (se copian dentro de cada página entre las marcas OBS-COMMON).
+   OBS.t(clave, vars)  · traducción castellano/valenciano con {variables}
+   OBS.register({es:{...}, va:{...}})  · añade textos de la página
+   OBS.apply()  · aplica data-i18n, data-i18n-html y data-i18n-attr="atributo:clave;..."
+   OBS.onLang(fn)  · vuelve a dibujar lo que se genera con JavaScript al cambiar de idioma
+   OBS.mountBar(el, {ficha})  · pinta «← Panel», idioma, modo proyector y la ficha docente
+   OBS.download(nombre, texto, tipo, {downloads})  · descarga un archivo; si no se puede, lo copia
+   OBS.csv(filas)  · convierte una tabla en texto CSV con punto y coma (Excel en español)
+   Apertura (25/11/2026), con OBS.mountBar(el, { apertura: true }):
+   OBS.velo.cubrir(el)  · «Antes de ver»: vuelve a tapar los resultados del bloque de «el»
+   OBS.escenarios(cfg)  · «Escenarios propios»: guardar, cargar, comparar y pasar por código
+   OBS.imprimir(conResultados)  · «Imprimir ficha» (resultados en blanco) o con resultados
+   OBS.marcas(svg, opciones)  · líneas o franjas con fechas históricas sobre una serie temporal */
+window.OBS = (() => {
+  "use strict";
+  const PANEL_URL = "../index.html";
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} }
+  };
+  // Fuente de lectura de la línea Econplebs (Source Serif 4), cargada una vez
+  try {
+    if (!document.querySelector('link[data-obs-font]')) {
+      const l = document.createElement("link"); l.rel = "stylesheet"; l.dataset.obsFont = "1";
+      l.href = "https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap";
+      document.head.append(l);
+    }
+  } catch {}
+  const dict = { es: {}, va: {} };
+  const listeners = [];
+  let lang = store.get("obs-lang") === "va" ? "va" : "es";
+  const fill = (s, vars) => vars ? String(s).replace(/\{(\w+)\}/g, (m, k) => vars[k] != null ? vars[k] : m) : s;
+  function t(key, vars) {
+    const s = dict[lang][key] != null ? dict[lang][key] : dict.es[key] != null ? dict.es[key] : key;
+    return fill(s, vars);
+  }
+  function register(d) { for (const l of ["es", "va"]) if (d[l]) Object.assign(dict[l], d[l]); }
+  function apply(root) {
+    root = root || document;
+    root.querySelectorAll("[data-i18n]").forEach(n => { n.textContent = t(n.dataset.i18n); });
+    root.querySelectorAll("[data-i18n-html]").forEach(n => { n.innerHTML = t(n.dataset.i18nHtml); });
+    root.querySelectorAll("[data-i18n-attr]").forEach(n => n.dataset.i18nAttr.split(";").forEach(pair => {
+      const [attr, key] = pair.split(":").map(x => x.trim()); if (attr && key) n.setAttribute(attr, t(key));
+    }));
+    document.documentElement.lang = lang === "va" ? "ca-ES-valencia" : "es";
+    const tt = document.querySelector("title[data-i18n]"); if (tt) document.title = t(tt.dataset.i18n);
+  }
+  function setLang(l) {
+    lang = l === "va" ? "va" : "es"; store.set("obs-lang", lang); apply();
+    document.querySelectorAll(".obs-seg button[data-lang]").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+    listeners.forEach(fn => { try { fn(lang); } catch (e) { console.error(e); } });
+  }
+  function onLang(fn) { listeners.push(fn); }
+  let proj = store.get("obs-proj") === "1";
+  function setProj(on) {
+    proj = !!on; store.set("obs-proj", proj ? "1" : "0");
+    document.body.classList.toggle("obs-proj", proj);
+    document.querySelectorAll(".obs-toggle[data-proj]").forEach(b => b.setAttribute("aria-pressed", String(proj)));
+    if (aperturaOn) pintarVelo();
+  }
+  register({
+    es: { "obs.back": "← Panel del Observatorio", "obs.lang": "Idioma", "obs.proj": "Modo proyector", "obs.ficha": "Ficha docente", "obs.docente": "Para el docente", "obs.sobre": "Sobre esta herramienta",
+      "obs.sessions": "Sesiones", "obs.saberes": "Saberes básicos", "obs.criterios": "Criterios de evaluación", "obs.uso": "Cómo se usa",
+      "obs.copied": "No se puede descargar aquí: los datos se han copiado. Pégalos en una hoja de cálculo.",
+      "obs.copyfail": "No se ha podido descargar ni copiar. Abre la herramienta desde el archivo para descargar.",
+      "obs.saved": "Archivo descargado.", "obs.aula": "Para el aula", "obs.fuentes": "Fuentes y notas", "obs.saltar": "Saltar a la herramienta" },
+    va: { "obs.back": "← Tauler de l'Observatori", "obs.lang": "Idioma", "obs.proj": "Mode projector", "obs.ficha": "Fitxa docent", "obs.docente": "Per al docent", "obs.sobre": "Sobre esta ferramenta",
+      "obs.sessions": "Sessions", "obs.saberes": "Sabers bàsics", "obs.criterios": "Criteris d'avaluació", "obs.uso": "Com s'utilitza",
+      "obs.copied": "Ací no es pot descarregar: les dades s'han copiat. Apega-les en un full de càlcul.",
+      "obs.copyfail": "No s'ha pogut descarregar ni copiar. Obri la ferramenta des de l'arxiu per a descarregar.",
+      "obs.saved": "Arxiu descarregat.", "obs.aula": "Per a l'aula", "obs.fuentes": "Fonts i notes", "obs.saltar": "Saltar a la ferramenta" }
+  });
+  const h = (tag, attrs = {}, ...kids) => {
+    const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k));
+    return n;
+  };
+  /* ficha = { sesiones: {es, va}, uso: {es, va}, saberes: [{code, es, va}], criterios: [{code, es, va}] } */
+  function renderFicha(box, ficha) {
+    const L = o => o == null ? "" : typeof o === "string" ? o : (o[lang] || o.es || "");
+    const list = arr => h("ul", {}, (arr || []).map(x => h("li", {}, x.code ? h("span", { class: "code", text: x.code }) : null, L(x))));
+    box.replaceChildren(
+      h("h2", { class: "obs-docente__h", text: t("obs.ficha") }),
+      h("dl", {},
+        ficha.sesiones ? [h("dt", { text: t("obs.sessions") }), h("dd", { text: L(ficha.sesiones) })] : null,
+        ficha.saberes ? [h("dt", { text: t("obs.saberes") }), h("dd", {}, list(ficha.saberes))] : null,
+        ficha.criterios ? [h("dt", { text: t("obs.criterios") }), h("dd", {}, list(ficha.criterios))] : null,
+        ficha.uso ? [h("dt", { text: t("obs.uso") }), h("dd", { text: L(ficha.uso) })] : null));
+  }
+  /* Fuentes y notas del pie, plegadas: son necesarias, pero no para leerlas en clase (auditoría del 25/11/2026) */
+  function plegarFuentes() {
+    document.querySelectorAll("footer").forEach(f => {
+      if (f.querySelector(":scope > details.obs-fuentes") || !f.children.length) return;
+      const sum = h("summary", { text: t("obs.fuentes") });
+      const det = h("details", { class: "obs-fuentes" }, sum);
+      while (f.firstChild) det.append(f.firstChild);
+      det.prepend(sum); f.append(det);
+      onLang(() => { sum.textContent = t("obs.fuentes"); });
+    });
+  }
+  /* «Saltar a la herramienta»: primer elemento al que llega el tabulador (si la página no tiene ya uno) */
+  function saltoAlContenido(cabecera) {
+    const destino = document.querySelector('[role="tablist"]') || (cabecera && cabecera.nextElementSibling && cabecera.nextElementSibling.id !== "obs-docente" ? cabecera.nextElementSibling : null) || document.querySelector("main, section");
+    if (!destino) return;
+    if (!destino.id) destino.id = "obs-main";
+    if (!destino.hasAttribute("tabindex")) destino.setAttribute("tabindex", "-1");
+    let a = document.querySelector("a.obs-skip");
+    if (!a) { a = h("a", { class: "obs-skip", href: "#" + destino.id, text: t("obs.saltar") }); document.body.prepend(a); onLang(() => { a.textContent = t("obs.saltar"); }); }
+    else a.setAttribute("href", "#" + destino.id);
+  }
+  // Pestañas con las flechas (lo que espera quien usa lector de pantalla) y unidad en los deslizadores
+  document.addEventListener("keydown", e => {
+    const tab = e.target.closest && e.target.closest('[role="tab"]');
+    if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(e.key)) return;
+    const todas = [...tab.closest('[role="tablist"]').querySelectorAll('[role="tab"]')].filter(b => b.offsetParent !== null);
+    let i = todas.indexOf(tab);
+    i = e.key === "Home" ? 0 : e.key === "End" ? todas.length - 1 : (i + (e.key === "ArrowRight" ? 1 : -1) + todas.length) % todas.length;
+    todas[i].focus(); todas[i].click(); e.preventDefault();
+  });
+  function valorTexto(inp) {
+    if (!inp || inp.type !== "range") return;
+    const lab = inp.id && document.querySelector('label[for="' + inp.id + '"]');
+    const out = (inp.id && (document.getElementById(inp.id + "-out") || document.getElementById(inp.id + "-v") || document.getElementById(inp.id + "-val")))
+      || (lab && lab.parentElement && lab.parentElement.querySelector("output, .val, .v"));
+    const txt = out && out.textContent.trim();
+    if (txt) inp.setAttribute("aria-valuetext", txt);
+  }
+  document.addEventListener("input", e => setTimeout(() => valorTexto(e.target), 0));
+  // Zonas que se desplazan de lado (gráficos en el móvil, tablas anchas): alcanzables con el teclado
+  function focoScroll() {
+    document.querySelectorAll(".plot, .scroll, .parsed, .lab-tabla-caja").forEach(n => {
+      const desborda = n.scrollWidth > n.clientWidth + 2 || n.scrollHeight > n.clientHeight + 2;
+      if (desborda && !n.hasAttribute("tabindex")) { n.setAttribute("tabindex", "0"); n.dataset.obsFoco = "1"; }
+      else if (!desborda && n.dataset.obsFoco) { n.removeAttribute("tabindex"); delete n.dataset.obsFoco; }
+    });
+  }
+  let focoT = null; const focoLuego = () => { clearTimeout(focoT); focoT = setTimeout(focoScroll, 250); };
+  ["resize", "click", "input", "toggle"].forEach(ev => document.addEventListener(ev, focoLuego, true));
+  window.addEventListener("load", focoLuego); document.addEventListener("DOMContentLoaded", focoLuego);
+  document.addEventListener("DOMContentLoaded", () => setTimeout(() => document.querySelectorAll('input[type="range"]').forEach(valorTexto), 50));
+  /* Barra de una línea: «← Panel», idioma, modo proyector y «Para el docente».
+     El panel «Para el docente» (cerrado al empezar) recoge la entrada de la cabecera (.lede) y la ficha docente,
+     para que la herramienta empiece arriba. */
+  function mountBar(container, opts = {}) {
+    const back = h("a", { class: "back", href: opts.panelUrl || PANEL_URL, "data-i18n": "obs.back", text: t("obs.back") });
+    const seg = h("div", { class: "obs-seg", role: "group", "aria-label": t("obs.lang") },
+      h("button", { type: "button", "data-lang": "es", "aria-pressed": String(lang === "es"), text: "Castellano" }),
+      h("button", { type: "button", "data-lang": "va", "aria-pressed": String(lang === "va"), text: "Valencià" }));
+    seg.addEventListener("click", e => { const b = e.target.closest("button[data-lang]"); if (b) setLang(b.dataset.lang); });
+    const pj = h("button", { type: "button", class: "obs-toggle", "data-proj": "1", "aria-pressed": String(proj), "data-i18n": "obs.proj", text: t("obs.proj") });
+    pj.addEventListener("click", () => setProj(!proj));
+    const pjKeep = h("button", { type: "button", class: "obs-toggle", "data-proj": "1", "aria-pressed": String(proj), "data-i18n": "obs.proj", text: t("obs.proj") });
+    pjKeep.addEventListener("click", () => setProj(!proj));
+    // Panel «Para el docente»
+    const cabecera = container.closest("header") || document.querySelector("header.top") || document.querySelector("header");
+    const lede = cabecera ? cabecera.querySelector(".lede") : null;
+    const panel = h("div", { class: "obs-docente", id: "obs-docente", hidden: true });
+    if (lede) panel.append(h("h2", { class: "obs-docente__h", "data-i18n": "obs.sobre", text: t("obs.sobre") }), lede);
+    let fichaBox = null;
+    if (opts.ficha) { fichaBox = h("div", { class: "obs-ficha" }); panel.append(fichaBox); renderFicha(fichaBox, opts.ficha); onLang(() => renderFicha(fichaBox, opts.ficha)); }
+    // «Para el aula»: modo proyector, imprimir y velo. Es lo primero del panel (25/11/2026: la barra del alumnado queda en idioma + docente)
+    const aula = h("div", { class: "obs-apertura obs-aula" }, h("h2", { class: "obs-docente__h", text: t("obs.aula") }), h("div", { class: "obs-aula__btns" }, pj));
+    panel.prepend(aula);
+    onLang(() => { aula.querySelector("h2").textContent = t("obs.aula"); });
+    let impr = null;
+    if (opts.apertura) {
+      aperturaOn = true;
+      const sel = h("select", { "aria-label": t("obs.velo.modo") },
+        ["proj", "on", "off"].map(m => h("option", { value: m, selected: m === veloModo ? true : null, text: t("obs.velo." + m) })));
+      sel.addEventListener("change", () => setVeloModo(sel.value));
+      const conRes = h("button", { type: "button", class: "obs-toggle", text: t("obs.pr.con") });
+      conRes.addEventListener("click", () => imprimir(true));
+      impr = h("button", { type: "button", class: "obs-toggle obs-imprimir", text: t("obs.pr.ficha") });
+      impr.addEventListener("click", () => imprimir(false));
+      aula.querySelector(".obs-aula__btns").append(impr, conRes);
+      // 26/11/2026: el selector de «Antes de ver» ya no se muestra (decisión de Jordi: el velo de pantalla se retira de todas las herramientas)
+      onLang(() => { conRes.textContent = t("obs.pr.con"); impr.textContent = t("obs.pr.ficha"); });
+    }
+    const hayPanel = true;
+    const doc = h("button", { type: "button", class: "obs-toggle obs-docente-btn", "aria-expanded": "false", "aria-controls": "obs-docente", "data-i18n": "obs.docente", text: t("obs.docente") });
+    doc.addEventListener("click", () => { panel.hidden = !panel.hidden; doc.setAttribute("aria-expanded", String(!panel.hidden)); document.body.classList.toggle("obs-docente-on", !panel.hidden); });
+    container.replaceChildren(h("div", { class: "obs-bar" }, opts.noBack ? h("span") : back,
+      h("div", { class: "obs-tools" }, seg, hayPanel ? doc : null), h("div", { class: "obs-tools keep obs-proj-only" }, pjKeep)));
+    if (hayPanel) (cabecera || container).after(panel);
+    plegarFuentes(); saltoAlContenido(cabecera);
+    // en modo normal solo se ve el primer grupo; en modo proyector, solo el botón para salir
+    const style = document.createElement("style");
+    style.textContent = "body:not(.obs-proj) .obs-proj-only{display:none!important}";
+    document.head.append(style);
+    setProj(proj);
+    if (opts.apertura) cubrir();
+  }
+  const csvCell = v => { const s = String(v == null ? "" : v); return /[;"\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  function csv(rows) { return rows.map(r => r.map(csvCell).join(";")).join("\n"); }
+  async function download(name, text, type, opts = {}) {
+    const data = (type || "").includes("csv") ? "﻿" + text : text;
+    if (opts.downloads) { try { await opts.downloads.save({ filename: name, data }); return t("obs.saved"); } catch (e) { if (e && e.code === "declined") return ""; } }
+    const inArtifact = /claude\.ai|claudeusercontent/.test(location.hostname);
+    if (!inArtifact) {
+      try {
+        const url = URL.createObjectURL(new Blob([data], { type: type || "text/plain" }));
+        const a = h("a", { href: url, download: name }); document.body.append(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 2000); return t("obs.saved");
+      } catch {}
+    }
+    try { await navigator.clipboard.writeText(text); return t("obs.copied"); } catch { return t("obs.copyfail"); }
+  }
+  // ================= Apertura (25/11/2026): «Antes de ver», «Escenarios» e «Imprimir ficha» =================
+  // La apertura está en la tarea: la clase predice antes de ver, los equipos proponen sus escenarios y todo se lleva al papel.
+  // Una herramienta la activa con OBS.mountBar(el, { apertura: true }) y marca:
+  //   data-obs-scope  · el bloque (una pestaña o una parte de ella) que se tapa y se destapa junto;
+  //   data-obs-result · lo que es resultado (cifras, gráficos, tablas de solución, botones que dan la respuesta);
+  //   data-obs-prompt · (opcional) dónde va el aviso del bloque; si no lo hay, va delante del primer resultado.
+  register({
+    es: { "obs.velo.txt": "¿Qué creéis que pasará? Pensadlo, o escribidlo, antes de verlo.", "obs.velo.ver": "Ver el resultado",
+      "obs.velo.tapar": "Tapar otra vez", "obs.velo.modo": "Antes de ver: tapar los resultados hasta que la clase haya hecho su predicción",
+      "obs.velo.proj": "Solo en modo proyector", "obs.velo.on": "Siempre", "obs.velo.off": "Nunca",
+      "obs.pr.ficha": "Imprimir ficha", "obs.pr.con": "Imprimir con resultados", "obs.pr.nombre": "Nombre", "obs.pr.equipo": "Equipo",
+      "obs.pr.esc": "Escenario", "obs.pr.pred": "Vuestra predicción",
+      "obs.pr.help": "Antes de ver el resultado, escribid vuestra predicción en los recuadros. Después, comprobadla con la herramienta.",
+      "obs.apertura": "Abrir la herramienta",
+      "obs.esc.h": "Escenarios propios", "obs.esc.help": "Guardad el escenario de cada equipo, cargadlo con un clic y comparad los resultados. Un equipo puede preparar el suyo en casa y pasaros el código.",
+      "obs.esc.nombre": "Nombre del escenario", "obs.esc.ph": "Por ejemplo, Equipo 3", "obs.esc.guardar": "Guardar el que está en pantalla",
+      "obs.esc.cargar": "Cargar", "obs.esc.borrar": "Borrar", "obs.esc.seguro": "¿Seguro? Pulsa otra vez", "obs.esc.ejemplo": "Ejemplo",
+      "obs.esc.actual": "Ahora en pantalla", "obs.esc.codActual": "Código del escenario que está en pantalla", "obs.esc.copiar": "Copiar",
+      "obs.esc.copiado": "Código copiado.", "obs.esc.nocopia": "No se ha podido copiar: seleccionad el código y copiadlo a mano.",
+      "obs.esc.pegar": "Pegar un código", "obs.esc.cargarCod": "Cargar el código",
+      "obs.esc.malo": "Ese código no es válido: revisad que esté copiado entero.", "obs.esc.otro": "Ese código es de otra herramienta ({id}).",
+      "obs.esc.lleno": "Ya hay siete escenarios guardados: borrad uno antes.", "obs.esc.sinNombre": "Escribid un nombre para el escenario.",
+      "obs.esc.guardado": "Escenario «{n}» guardado.", "obs.esc.cargado": "Escenario cargado: «{n}».", "obs.esc.borrado": "Escenario borrado.",
+      "obs.esc.comparar": "Comparar los escenarios", "obs.esc.col": "Escenario", "obs.esc.vacio": "Todavía no hay escenarios guardados.",
+      "obs.esc.guardados": "Guardados en este navegador" },
+    va: { "obs.velo.txt": "Què creieu que passarà? Penseu-ho, o escriviu-ho, abans de veure-ho.", "obs.velo.ver": "Veure el resultat",
+      "obs.velo.tapar": "Tapar una altra vegada", "obs.velo.modo": "Abans de veure: tapar els resultats fins que la classe haja fet la seua predicció",
+      "obs.velo.proj": "Només en mode projector", "obs.velo.on": "Sempre", "obs.velo.off": "Mai",
+      "obs.pr.ficha": "Imprimir fitxa", "obs.pr.con": "Imprimir amb resultats", "obs.pr.nombre": "Nom", "obs.pr.equipo": "Equip",
+      "obs.pr.esc": "Escenari", "obs.pr.pred": "La vostra predicció",
+      "obs.pr.help": "Abans de veure el resultat, escriviu la vostra predicció en els requadres. Després, comproveu-la amb la ferramenta.",
+      "obs.apertura": "Obrir la ferramenta",
+      "obs.esc.h": "Escenaris propis", "obs.esc.help": "Guardeu l'escenari de cada equip, carregueu-lo amb un clic i compareu els resultats. Un equip pot preparar el seu a casa i passar-vos el codi.",
+      "obs.esc.nombre": "Nom de l'escenari", "obs.esc.ph": "Per exemple, Equip 3", "obs.esc.guardar": "Guardar el que hi ha en pantalla",
+      "obs.esc.cargar": "Carregar", "obs.esc.borrar": "Esborrar", "obs.esc.seguro": "Segur? Prem una altra vegada", "obs.esc.ejemplo": "Exemple",
+      "obs.esc.actual": "Ara en pantalla", "obs.esc.codActual": "Codi de l'escenari que hi ha en pantalla", "obs.esc.copiar": "Copiar",
+      "obs.esc.copiado": "Codi copiat.", "obs.esc.nocopia": "No s'ha pogut copiar: seleccioneu el codi i copieu-lo a mà.",
+      "obs.esc.pegar": "Apegar un codi", "obs.esc.cargarCod": "Carregar el codi",
+      "obs.esc.malo": "Eixe codi no és vàlid: reviseu que estiga copiat sencer.", "obs.esc.otro": "Eixe codi és d'una altra ferramenta ({id}).",
+      "obs.esc.lleno": "Ja hi ha set escenaris guardats: esborreu-ne un abans.", "obs.esc.sinNombre": "Escriviu un nom per a l'escenari.",
+      "obs.esc.guardado": "Escenari «{n}» guardat.", "obs.esc.cargado": "Escenari carregat: «{n}».", "obs.esc.borrado": "Escenari esborrat.",
+      "obs.esc.comparar": "Comparar els escenaris", "obs.esc.col": "Escenari", "obs.esc.vacio": "Encara no hi ha escenaris guardats.",
+      "obs.esc.guardados": "Guardats en este navegador" }
+  });
+
+  // ---------- «Antes de ver» ----------
+  let veloModo = ["proj", "on", "off"].includes(store.get("obs-velo")) ? store.get("obs-velo") : "proj";
+  let aperturaOn = false;
+  // 26/11/2026: «Antes de ver» retirado de la pantalla en todas las herramientas (la ficha imprimible conserva sus huecos de predicción)
+  const veloActivo = () => false;
+  const scopeDe = n => n.closest("[data-obs-scope]") || document.body;
+  function scopes() { const s = new Set(); document.querySelectorAll("[data-obs-result]").forEach(n => s.add(scopeDe(n))); return [...s]; }
+  function barDe(s) {
+    if (s._obsBar) return s._obsBar;
+    const bar = h("div", { class: "obs-velo-bar", "aria-live": "polite" });
+    const sitio = [...s.querySelectorAll("[data-obs-prompt]")].find(n => scopeDe(n) === s);
+    const primero = [...s.querySelectorAll("[data-obs-result]")].find(n => scopeDe(n) === s);
+    if (sitio) sitio.replaceChildren(bar); else if (primero) primero.before(bar); else s.prepend(bar);
+    s._obsBar = bar; return bar;
+  }
+  function pintarVelo() {
+    const activo = veloActivo();
+    document.body.classList.toggle("obs-velo-on", activo);
+    for (const s of scopes()) {
+      const bar = barDe(s), tapado = activo && s.classList.contains("obs-velado");
+      bar.hidden = !activo;
+      bar.classList.toggle("destapado", !tapado);
+      if (tapado) {
+        const ver = h("button", { type: "button", class: "btn", text: t("obs.velo.ver") });
+        ver.addEventListener("click", () => { s.classList.remove("obs-velado"); pintarVelo(); });
+        bar.replaceChildren(h("p", { text: t("obs.velo.txt") }), ver);
+      } else {
+        const tap = h("button", { type: "button", class: "btn quiet small", text: t("obs.velo.tapar") });
+        tap.addEventListener("click", () => { s.classList.add("obs-velado"); pintarVelo(); });
+        bar.replaceChildren(tap);
+      }
+      s.querySelectorAll("[data-obs-result]").forEach(r => {
+        if (scopeDe(r) !== s) return;
+        if (tapado) { r.setAttribute("aria-hidden", "true"); r.inert = true; } else { r.removeAttribute("aria-hidden"); r.inert = false; }
+      });
+    }
+  }
+  /* OBS.velo.cubrir(elemento) vuelve a tapar el bloque de ese elemento (sin elemento, todos); por ejemplo, al cargar un escenario */
+  function cubrir(n) { (n ? [scopeDe(n)] : scopes()).forEach(s => s.classList.add("obs-velado")); pintarVelo(); }
+  function setVeloModo(m) { veloModo = m; store.set("obs-velo", m); pintarVelo(); }
+  onLang(() => { if (aperturaOn) pintarVelo(); });
+
+  // ---------- «Escenarios propios» ----------
+  /* OBS.escenarios({ id: "SA4", mount, toArray(), fromArray(arr), describe(arr) → texto, resumen() → [[etiqueta, valor]],
+       ejemplos: [{ nombre: {es, va}, arr }] })
+     El estado es una lista de grupos de números: [[1, 2], [3, 4.5]]. Así el código es corto: «SA4-1_2~3_4.5-K». */
+  const MAX_ESC = 7;
+  const num = n => String(Math.round(+n * 1000) / 1000);
+  const control = s => { let a = 0; for (let i = 0; i < s.length; i++) a = (a + (i + 1) * s.charCodeAt(i)) % 26; return String.fromCharCode(65 + a); };
+  function codificar(id, arr) { const cuerpo = id + "-" + arr.map(g => g.map(num).join("_")).join("~"); return cuerpo + "-" + control(cuerpo); }
+  function descodificar(id, code) {
+    const m = String(code || "").trim().replace(/\s+/g, "").match(/^([A-Za-z0-9]+)-([0-9._~]+)-([A-Za-z])$/);
+    if (!m) return { error: t("obs.esc.malo") };
+    const cuerpo = m[1].toUpperCase() + "-" + m[2];
+    if (control(cuerpo) !== m[3].toUpperCase()) return { error: t("obs.esc.malo") };
+    if (m[1].toUpperCase() !== id.toUpperCase()) return { error: t("obs.esc.otro", { id: m[1].toUpperCase() }) };
+    const arr = m[2].split("~").map(g => g.split("_").map(Number));
+    if (arr.some(g => g.some(x => !isFinite(x)))) return { error: t("obs.esc.malo") };
+    return { arr };
+  }
+  function escenarios(cfg) {
+    const KEY = "obs-esc:" + cfg.id;
+    const leer = () => { try { const a = JSON.parse(store.get(KEY) || "[]"); return Array.isArray(a) ? a.filter(x => x && x.n && Array.isArray(x.a)) : []; } catch { return []; } };
+    const escribir = lista => store.set(KEY, JSON.stringify(lista));
+    const L = o => typeof o === "string" ? o : (o[lang] || o.es || "");
+    const box = h("details", { class: "obs-esc" });
+    const estado = h("p", { class: "obs-esc__estado small", "aria-live": "polite" });
+    const avisar = (txt, malo) => { estado.textContent = txt; estado.classList.toggle("malo", !!malo); };
+    function cargar(arr, nombre) {
+      try { cfg.fromArray(arr); } catch (e) { console.error(e); avisar(t("obs.esc.malo"), true); return; }
+      cubrir(cfg.mount); avisar(t("obs.esc.cargado", { n: nombre })); pintar();
+    }
+    function pintar() {
+      const guardados = leer();
+      const nombre = h("input", { type: "text", maxlength: "40", placeholder: t("obs.esc.ph"), "aria-label": t("obs.esc.nombre") });
+      const guardar = h("button", { type: "button", class: "btn small", text: t("obs.esc.guardar") });
+      guardar.addEventListener("click", () => {
+        const n = nombre.value.trim(); if (!n) { avisar(t("obs.esc.sinNombre"), true); nombre.focus(); return; }
+        const lista = leer(); const i = lista.findIndex(x => x.n === n);
+        if (i < 0 && lista.length >= MAX_ESC) { avisar(t("obs.esc.lleno"), true); return; }
+        const item = { n, a: cfg.toArray() }; if (i >= 0) lista[i] = item; else lista.push(item);
+        escribir(lista); pintar(); avisar(t("obs.esc.guardado", { n }));
+      });
+      const fila = (nom, arr, ejemplo, idx) => {
+        const b = h("button", { type: "button", class: "btn ghost small", text: t("obs.esc.cargar") });
+        b.addEventListener("click", () => cargar(arr, nom));
+        const cod = h("code", { class: "obs-esc__cod", text: codificar(cfg.id, arr) });
+        let del = null;
+        if (!ejemplo) {
+          del = h("button", { type: "button", class: "btn quiet small", text: t("obs.esc.borrar") });
+          let armado = false;
+          del.addEventListener("click", () => {
+            if (!armado) { armado = true; del.textContent = t("obs.esc.seguro"); setTimeout(() => { armado = false; if (del.isConnected) del.textContent = t("obs.esc.borrar"); }, 4000); return; }
+            const lista = leer(); lista.splice(idx, 1); escribir(lista); pintar(); avisar(t("obs.esc.borrado"));
+          });
+        }
+        return h("li", {}, h("div", { class: "obs-esc__nom" }, ejemplo ? h("span", { class: "obs-esc__tag", text: t("obs.esc.ejemplo") }) : null, h("b", { text: nom })),
+          h("div", { class: "obs-esc__desc small", text: cfg.describe ? cfg.describe(arr) : "" }), h("div", { class: "obs-esc__acc" }, b, cod, del));
+      };
+      const lista = h("ul", { class: "obs-esc__lista" },
+        (cfg.ejemplos || []).map(e => fila(L(e.nombre), e.arr, true)),
+        guardados.map((g, i) => fila(g.n, g.a, false, i)));
+      const actual = codificar(cfg.id, cfg.toArray());
+      const codBox = h("code", { class: "obs-esc__cod grande", text: actual });
+      const copiar = h("button", { type: "button", class: "btn quiet small", text: t("obs.esc.copiar") });
+      copiar.addEventListener("click", async () => { try { await navigator.clipboard.writeText(actual); avisar(t("obs.esc.copiado")); } catch { avisar(t("obs.esc.nocopia"), true); } });
+      const pega = h("input", { type: "text", placeholder: "SA0-…", "aria-label": t("obs.esc.pegar"), spellcheck: "false", autocapitalize: "characters" });
+      const pegaBtn = h("button", { type: "button", class: "btn ghost small", text: t("obs.esc.cargarCod") });
+      pegaBtn.addEventListener("click", () => { const r = descodificar(cfg.id, pega.value); if (r.error) { avisar(r.error, true); return; } cargar(r.arr, pega.value.trim()); });
+      const cmpBtn = h("button", { type: "button", class: "btn ghost small", text: t("obs.esc.comparar") });
+      const cmpBox = h("div", { class: "scroll obs-esc__cmp" });
+      cmpBtn.addEventListener("click", () => {
+        if (!cfg.resumen) return;
+        const ahora = cfg.toArray();
+        const filas = [[t("obs.esc.actual"), ahora]].concat((cfg.ejemplos || []).map(e => [L(e.nombre), e.arr]), leer().map(g => [g.n, g.a]));
+        const datos = filas.map(([n, a]) => { try { cfg.fromArray(a, { silencioso: true }); return [n, cfg.resumen()]; } catch { return [n, null]; } });
+        cfg.fromArray(ahora, { silencioso: true });
+        const cab = (datos.find(d => d[1]) || [null, []])[1].map(c => c[0]);
+        cmpBox.replaceChildren(h("table", { class: "obs-esc__tabla" },
+          h("thead", {}, h("tr", {}, h("th", { text: t("obs.esc.col") }), cab.map(c => h("th", { text: c })))),
+          h("tbody", {}, datos.map(([n, r]) => h("tr", {}, h("th", { text: n }), (r || cab.map(() => ["", "—"])).map(c => h("td", { text: c[1] })))))));
+      });
+      box.replaceChildren(...[h("summary", { text: t("obs.esc.h") }),
+        h("p", { class: "small", text: t("obs.esc.help") }),
+        h("div", { class: "obs-esc__fila" }, nombre, guardar),
+        lista, guardados.length ? null : h("p", { class: "small obs-esc__vacio", text: t("obs.esc.vacio") }),
+        h("div", { class: "obs-esc__fila" }, h("span", { class: "small", text: t("obs.esc.codActual") + ": " }), codBox, copiar),
+        h("div", { class: "obs-esc__fila" }, pega, pegaBtn),
+        cfg.resumen ? h("div", { class: "obs-esc__fila" }, cmpBtn) : null, cmpBox, estado].filter(Boolean));
+    }
+    const yo = { pintar, describeActual: () => cfg.describe ? cfg.describe(cfg.toArray()) : "", mount: cfg.mount };
+    box._obsEsc = yo;
+    // Desde el 25/11/2026 los escenarios viven en el panel «Para el docente» (si lo hay), no en mitad de la página
+    const panelDoc = document.getElementById("obs-docente");
+    if (panelDoc) panelDoc.append(box); else (cfg.antes ? cfg.mount.before(box) : cfg.mount.append(box));
+    pintar();
+    onLang(pintar);
+    return yo;
+  }
+
+  // ---------- «Imprimir ficha» ----------
+  function imprimir(conResultados) {
+    const wrap = document.querySelector(".wrap") || document.body;
+    let head = document.getElementById("obs-print-head");
+    if (!head) { head = h("div", { id: "obs-print-head", class: "obs-print-head" }); wrap.prepend(head); }
+    const tab = document.querySelector('[role="tab"][aria-selected="true"]');
+    const titulo = ((document.querySelector("header h1") || {}).textContent || document.title).trim();
+    const eyebrow = ((document.querySelector("header .eyebrow") || {}).textContent || "").trim();
+    // el escenario descrito es el del bloque visible (si lo hay)
+    const vis = [...document.querySelectorAll(".obs-esc")].find(d => d._obsEsc && d._obsEsc.mount && d._obsEsc.mount.offsetParent !== null);
+    const esc = vis && vis._obsEsc ? vis._obsEsc.describeActual() : "";
+    head.replaceChildren(...[
+      h("div", { class: "obs-ph-top" }, h("span", { text: eyebrow }), h("span", { text: new Date().toLocaleDateString(lang === "va" ? "ca-ES" : "es-ES") })),
+      h("div", { class: "obs-ph-h", text: titulo + (tab ? " · " + [...tab.childNodes].map(n => n.textContent.trim()).filter(Boolean).join(" ").replace(/\s+/g, " ") : "") }),
+      conResultados ? null : h("div", { class: "obs-ph-campos" }, h("span", { text: t("obs.pr.nombre") + ":" }), h("span", { text: t("obs.pr.equipo") + ":" })),
+      esc ? h("p", { class: "obs-ph-esc", text: t("obs.pr.esc") + ": " + esc }) : null,
+      conResultados ? null : h("p", { class: "obs-ph-ayuda", text: t("obs.pr.help") })].filter(Boolean));
+    document.querySelectorAll("[data-obs-result]").forEach(r => r.setAttribute("data-obs-pred", t("obs.pr.pred")));
+    document.body.classList.toggle("obs-print-ficha", !conResultados);
+    document.body.classList.add("obs-printing");
+    const fin = () => { document.body.classList.remove("obs-print-ficha", "obs-printing"); window.removeEventListener("afterprint", fin); };
+    window.addEventListener("afterprint", fin);
+    window.print();
+  }
+
+  // ---------- «Marcas de fechas» (25/11/2026) ----------
+  /* OBS.marcas(svg, { sx, yTop, yBot, x0, x1, lista: [{ desde, hasta, txt: {es, va} }] })
+     Dibuja una línea vertical (o una franja, si hay «hasta») con un rótulo corto en cada fecha que cae en el tramo. */
+  function marcas(svg, o) {
+    const NS = "http://www.w3.org/2000/svg";
+    const mk = (tag, at, txt) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) n.setAttribute(k, v); if (txt != null) n.textContent = txt; return n; };
+    const g = mk("g", { class: "obs-marca" });
+    for (const m of o.lista || []) {
+      const a = Math.max(m.desde, o.x0), b = Math.min(m.hasta != null ? m.hasta : m.desde, o.x1);
+      if (a > b) continue;
+      const xa = o.sx(a), xb = o.sx(b);
+      if (m.hasta != null && xb > xa) g.append(mk("rect", { x: xa, y: o.yTop, width: xb - xa, height: o.yBot - o.yTop }));
+      else g.append(mk("line", { x1: xa, x2: xa, y1: o.yTop, y2: o.yBot }));
+      const txt = typeof m.txt === "string" ? m.txt : (m.txt[lang] || m.txt.es);
+      g.append(mk("text", { x: xa + 4, y: o.yTop + 12, "data-xb": xb }, txt));
+    }
+    svg.append(g);
+    // Si un texto se sale por la derecha del gráfico, se alinea a la izquierda de la marca;
+    // cada texto baja a la primera fila libre para no pisar a los anteriores
+    const derecha = o.sx(o.x1), filas = [];
+    g.querySelectorAll("text").forEach(tx => {
+      try {
+        const w = tx.getComputedTextLength(); let x = +tx.getAttribute("x"), izq = x;
+        if (x + w > derecha) { x = +tx.getAttribute("data-xb") - 4; izq = x - w; tx.setAttribute("text-anchor", "end"); tx.setAttribute("x", x); }
+        const der = izq + w; let f = 0;
+        while ((filas[f] || []).some(([a, b]) => izq < b + 6 && der > a - 6)) f++;
+        (filas[f] = filas[f] || []).push([izq, der]);
+        tx.setAttribute("y", o.yTop + 12 + f * 13);
+      } catch {}
+    });
+  }
+
+  // ================= Comprensión (auditoría del 25/11/2026) =================
+  const Lx = o => o == null ? "" : typeof o === "string" ? o : (o[lang] || o.es || "");
+  /* OBS.mirar(elemento, {es, va}): una frase encima del gráfico que dice qué mirar (admite <b>) */
+  function mirar(el, txt) {
+    if (!el) return;
+    const fig = el.closest("figure") || el.closest(".plot") || el;
+    const p = h("p", { class: "obs-mirar" });
+    const pinta = () => { p.innerHTML = Lx(txt); };
+    pinta(); onLang(pinta);
+    const cap = fig.tagName === "FIGURE" ? fig.querySelector(":scope > figcaption") : null;
+    if (cap) cap.after(p); else if (fig.tagName === "FIGURE") fig.prepend(p); else fig.before(p);
+    return p;
+  }
+  /* OBS.palabras(contenedor, [{t: {es, va}, d: {es, va}}], {antes: elemento}): «Palabras nuevas», cada una se abre al tocarla */
+  register({ es: { "obs.pal.h": "Palabras nuevas ({n})" }, va: { "obs.pal.h": "Paraules noves ({n})" } });
+  function palabras(cont, lista, opts = {}) {
+    if (!cont || !lista || !lista.length) return;
+    const box = h("details", { class: "obs-palabras" });
+    const pinta = () => {
+      box.replaceChildren(h("summary", { text: t("obs.pal.h", { n: lista.length }) }),
+        h("div", { class: "obs-palabras__lista" }, lista.map(w => h("details", {}, h("summary", { text: Lx(w.t) }), h("p", { text: Lx(w.d) })))));
+    };
+    pinta(); onLang(() => { const ab = box.open; pinta(); box.open = ab; });
+    if (opts.antes) opts.antes.before(box); else cont.prepend(box);
+    return box;
+  }
+  /* OBS.subpestanas(contenedor, [{el, t: {es, va}}]): una pregunta por pantalla; botones «a · …», «b · …» */
+  function subpestanas(cont, partes, opts = {}) {
+    if (!cont || !partes || partes.length < 2) return;
+    const nav = h("div", { class: "obs-sub", role: "group" });
+    let actual = 0;
+    const btns = partes.map((pt, i) => {
+      const b = h("button", { type: "button", "aria-pressed": String(i === 0) });
+      b.addEventListener("click", () => mostrar(i));
+      return b;
+    });
+    const textos = () => { nav.setAttribute("aria-label", t("obs.sub")); btns.forEach((b, i) => { b.textContent = Lx(partes[i].t); }); };
+    function mostrar(i) {
+      actual = i;
+      partes.forEach((pt, j) => { pt.el.hidden = j !== i; btns[j].setAttribute("aria-pressed", String(j === i)); });
+      if (opts.onChange) opts.onChange(i);
+    }
+    nav.append(...btns); textos(); onLang(textos);
+    (opts.antes || partes[0].el).before(nav);
+    mostrar(0);
+    return { mostrar, actual: () => actual };
+  }
+  register({ es: { "obs.sub": "Partes de esta pestaña" }, va: { "obs.sub": "Parts d'esta pestanya" } });
+  /* OBS.series(svg, …): escribe el nombre de cada serie al final de su línea, con el texto de la leyenda de su figura,
+     para que el gráfico no dependa solo del color (auditoría del 25/11/2026). Se rehace cada vez que el gráfico se redibuja. */
+  const conSeries = new Set();
+  function etiquetar(svg) {
+    const fig = svg.closest("figure"); if (!fig || !svg.getScreenCTM()) return;
+    const obs = svg._obsSeries; if (obs) obs.disconnect();
+    svg.querySelectorAll(".obs-serie").forEach(n => n.remove());
+    const items = [...fig.querySelectorAll(".legend i")].filter(i => !i.classList.contains("box") && !i.classList.contains("dash"))
+      .map(i => ({ color: getComputedStyle(i).borderTopColor, txt: (i.parentElement.textContent || "").trim() })).filter(x => x.txt);
+    if (items.length >= 2) {
+      const NS = "http://www.w3.org/2000/svg", inv = svg.getScreenCTM().inverse(), puestos = [];
+      const vb = svg.viewBox && svg.viewBox.baseVal && svg.viewBox.baseVal.width ? svg.viewBox.baseVal : { width: svg.clientWidth };
+      for (const it of items) {
+        let mejor = null, largo = 0;
+        svg.querySelectorAll("path, polyline, line").forEach(n => {
+          const cs = getComputedStyle(n); if (cs.stroke !== it.color || (cs.fill && cs.fill !== "none" && cs.fill !== "rgba(0, 0, 0, 0)")) return;
+          let L = 0; try { L = n.getTotalLength ? n.getTotalLength() : 0; } catch {}
+          if (L > largo) { largo = L; mejor = n; }
+        });
+        if (!mejor || largo < 20) continue;
+        const m = inv.multiply(mejor.getScreenCTM());
+        const a = mejor.getPointAtLength(0).matrixTransform(m), b = mejor.getPointAtLength(largo).matrixTransform(m);
+        const fin = b.x >= a.x ? b : a;
+        const tx = document.createElementNS(NS, "text");
+        tx.setAttribute("class", "obs-serie"); tx.setAttribute("text-anchor", "end"); tx.setAttribute("fill", it.color);
+        tx.textContent = it.txt.length > 34 ? it.txt.slice(0, 32) + "…" : it.txt;
+        svg.append(tx);
+        let x = Math.min(fin.x - 4, vb.width - 2), y = fin.y - 8;
+        tx.setAttribute("x", x); tx.setAttribute("y", y);
+        let w = 0; try { w = tx.getComputedTextLength(); } catch {}
+        let n = 0; while (n++ < 8 && puestos.some(q => Math.abs(q.y - y) < 14 && x - w < q.x && x > q.x - q.w)) y += 15;
+        tx.setAttribute("y", y); puestos.push({ x, y, w });
+      }
+    }
+    if (obs) obs.observe(svg, { childList: true });
+  }
+  function series(...svgs) {
+    svgs.filter(Boolean).forEach(svg => {
+      if (conSeries.has(svg)) return; conSeries.add(svg);
+      svg._obsSeries = new MutationObserver(() => etiquetar(svg));
+      svg._obsSeries.observe(svg, { childList: true });
+      etiquetar(svg);
+    });
+  }
+  let serieT = null;
+  const seriesLuego = () => { clearTimeout(serieT); serieT = setTimeout(() => conSeries.forEach(etiquetar), 200); };
+  ["click", "resize", "toggle"].forEach(ev => document.addEventListener(ev, seriesLuego, true));
+  onLang(seriesLuego);
+
+  document.addEventListener("DOMContentLoaded", () => apply());
+  return { t, register, apply, setLang, onLang, lang: () => lang, mountBar, download, csv, store, h,
+    velo: { cubrir, modo: setVeloModo }, escenarios, imprimir, marcas, mirar, palabras, subpestanas, series };
+})();
+
+// OBS-COMMON-JS:END
+</script>
+<script>
+// ---------- Piezas de las herramientas del dinero y las finanzas (SA 8 y SA 10; 07/12/2026) ----------
+// FIN.$ · FIN.t · FIN.h · FIN.eur · FIN.num · FIN.pct
+// FIN.pregunta(box, {q, op:[{t, ok, por}]})                  · una pregunta con un solo intento y la razón
+// FIN.clasificar(box, {cols, filas:[{t, ref:[bool|null], por}]}) · casillas por fila; «Comprobar» enseña la referencia y la razón
+// FIN.ordenar(box, {pasos:[t], mezcla:[i]})                   · ordenar una cadena con ↑ ↓; «Comprobar»
+// FIN.lineas(svg, {series:[{nombre, pts:[[x,y]], cls}], xFmt, yFmt, yMin}) · gráfico de líneas sencillo
+window.FIN = (() => {
+  "use strict";
+  const $ = id => document.getElementById(id), t = (k, v) => OBS.t(k, v), h = OBS.h;
+  const num = (v, d = 0) => isFinite(v) ? v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+  const eur = (v, d = 0) => num(v, d) + " €";
+  const pct = (v, d = 1) => num(100 * v, d) + " %";
+  OBS.register({
+    es: { "fin.comprobar": "Comprobar", "fin.otra": "Volver a empezar", "fin.bien": "Bien.", "fin.mal": "No.", "fin.tuyo": "Has marcado", "fin.ref": "Referencia",
+      "fin.si": "Sí", "fin.no": "No", "fin.disc": "Discutido", "fin.aciertos": "Coinciden {n} de {m} casillas. Lee la razón de cada fila.", "fin.subir": "Subir", "fin.bajar": "Bajar",
+      "fin.orden.ok": "El orden es el de la cadena.", "fin.orden.mal": "Hay pasos fuera de su sitio: mira la cadena y por qué va así." },
+    va: { "fin.comprobar": "Comprovar", "fin.otra": "Tornar a començar", "fin.bien": "Bé.", "fin.mal": "No.", "fin.tuyo": "Has marcat", "fin.ref": "Referència",
+      "fin.si": "Sí", "fin.no": "No", "fin.disc": "Discutit", "fin.aciertos": "Coincideixen {n} de {m} caselles. Llig la raó de cada fila.", "fin.subir": "Pujar", "fin.baixar": "Baixar", "fin.bajar": "Baixar",
+      "fin.orden.ok": "L'ordre és el de la cadena.", "fin.orden.mal": "Hi ha passos fora del seu lloc: mira la cadena i per què va així." }
+  });
+  const L = o => o == null ? "" : typeof o === "string" ? o : (o[OBS.lang()] || o.es || "");
+  const boton = (texto, cls, fn, extra = {}) => { const b = h("button", { type: "button", class: cls, ...extra }, texto); b.addEventListener("click", fn); return b; };
+  const poner = (box, ...kids) => box.replaceChildren(...kids.flat().filter(k => k != null));
+  // una pregunta, un intento
+  function pregunta(box, o) {
+    let hecho = null;
+    const pinta = () => {
+      const res = h("div", { class: "fin-res", "aria-live": "polite" });
+      const ops = o.op.map((x, i) => boton(L(x.t), "btn ghost small" + (hecho === i ? " elegida" : ""), () => { hecho = i; pinta(); }, { disabled: hecho != null ? true : null }));
+      if (hecho != null) { const x = o.op[hecho], buena = o.op.find(y => y.ok); res.append(h("p", { class: x.ok ? "fin-ok" : "fin-ko" }, h("b", { text: t(x.ok ? "fin.bien" : "fin.mal") + " " }), L(x.ok ? x.por : buena.por))); }
+      poner(box, h("p", { class: "fin-q", text: L(o.q) }), h("div", { class: "actions" }, ops), res,
+        hecho != null ? boton(t("fin.otra"), "btn ghost small", () => { hecho = null; pinta(); }) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // casillas por fila
+  function clasificar(box, o) {
+    let marcas = o.filas.map(f => f.ref.map(() => false)), visto = false;
+    const pinta = () => {
+      const cab = h("tr", {}, h("th", {}), ...o.cols.map(c => h("th", { text: L(c) })), visto ? h("th", { text: t("fin.ref") }) : null);
+      let n = 0, m = 0;
+      const filas = o.filas.map((f, i) => {
+        const celdas = f.ref.map((r, j) => {
+          const c = h("input", { type: "checkbox", checked: marcas[i][j] ? true : null, disabled: visto ? true : null, "aria-label": L(f.t) + " · " + L(o.cols[j]) });
+          c.addEventListener("change", () => { marcas[i][j] = c.checked; });
+          let cls = "";
+          if (visto) { m++; const okk = r == null || r === marcas[i][j]; if (okk) n++; cls = r == null ? "disc" : okk ? "pos" : "neg"; }
+          return h("td", { class: "fin-c " + cls }, c, visto ? h("span", { class: "fin-r", text: " " + (r == null ? t("fin.disc") : t(r ? "fin.si" : "fin.no")) }) : null);
+        });
+        return [h("tr", {}, h("td", { text: L(f.t) }), ...celdas, visto ? h("td", {}) : null), visto ? h("tr", { class: "fin-por" }, h("td", { colspan: String(o.cols.length + 2), text: L(f.por) })) : null];
+      });
+      poner(box, h("div", { class: "scroll" }, h("table", { class: "fin-tabla" }, h("thead", {}, cab), h("tbody", {}, filas.flat()))),
+        h("div", { class: "actions" }, visto ? boton(t("fin.otra"), "btn ghost small", () => { visto = false; marcas = o.filas.map(f => f.ref.map(() => false)); pinta(); })
+          : boton(t("fin.comprobar"), "btn", () => { visto = true; pinta(); })),
+        visto ? h("p", { class: "notice", text: t("fin.aciertos", { n, m }) }) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // ordenar una cadena
+  function ordenar(box, o) {
+    let orden = o.mezcla.slice(), visto = false;
+    const pinta = () => {
+      const lista = h("ol", { class: "fin-orden" }, orden.map((i, k) => h("li", { class: visto ? (i === k ? "pos" : "neg") : "" }, h("span", { text: L(o.pasos[i]) }),
+        visto ? null : h("span", { class: "actions" },
+          boton("↑", "btn ghost small", () => { [orden[k - 1], orden[k]] = [orden[k], orden[k - 1]]; pinta(); }, { disabled: k === 0 ? true : null, "aria-label": t("fin.subir") }),
+          boton("↓", "btn ghost small", () => { [orden[k + 1], orden[k]] = [orden[k], orden[k + 1]]; pinta(); }, { disabled: k === orden.length - 1 ? true : null, "aria-label": t("fin.bajar") })))));
+      const bien = orden.every((i, k) => i === k);
+      poner(box, lista, h("div", { class: "actions" }, visto ? boton(t("fin.otra"), "btn ghost small", () => { visto = false; orden = o.mezcla.slice(); pinta(); })
+        : boton(t("fin.comprobar"), "btn", () => { visto = true; pinta(); })),
+        visto ? h("div", { class: "notice" }, h("p", { text: t(bien ? "fin.orden.ok" : "fin.orden.mal") }), h("ol", {}, o.pasos.map(p => h("li", { text: L(p) }))), o.por ? h("p", { text: L(o.por) }) : null) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // gráfico de líneas sencillo (una escala)
+  function lineas(svg, o) {
+    const NS = "http://www.w3.org/2000/svg", sv = (tag, a = {}, tx) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) if (v != null) n.setAttribute(k, v); if (tx != null) n.textContent = tx; return n; };
+    const W = 640, H = 300, M = { l: 64, r: 14, t: 14, b: 34 };
+    const xs = o.series.flatMap(s => s.pts.map(p => p[0])), ys = o.series.flatMap(s => s.pts.map(p => p[1]));
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), ya = o.yMin != null ? o.yMin : Math.min(0, ...ys), yb = Math.max(...ys) * 1.05 || 1;
+    const bruto = (yb - ya) / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto || 1))), paso = [1, 2, 2.5, 5, 10].map(m => m * mag).find(q => q >= bruto) || bruto;
+    const y0 = Math.floor(ya / paso) * paso, y1 = Math.ceil(yb / paso) * paso, nT = Math.round((y1 - y0) / paso);
+    const sx = x => M.l + (x - x0) / ((x1 - x0) || 1) * (W - M.l - M.r), sy = y => H - M.b - (y - y0) / ((y1 - y0) || 1) * (H - M.t - M.b);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.replaceChildren();
+    for (let k = 0; k <= nT; k++) { const v = y0 + paso * k; svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), style: "stroke:var(--grid)" }), sv("text", { x: M.l - 6, y: sy(v) + 4, "text-anchor": "end" }, (o.yFmt || num)(v))); }
+    const pasoX = Math.max(1, Math.ceil((x1 - x0) / 8));
+    for (let x = x0; x <= x1; x += pasoX) svg.append(sv("text", { x: sx(x), y: H - 12, "text-anchor": "middle" }, (o.xFmt || String)(x)));
+    o.series.forEach(s => { svg.append(sv("path", { d: s.pts.map((p, i) => (i ? "L" : "M") + sx(p[0]).toFixed(1) + "," + sy(p[1]).toFixed(1)).join(""), class: "curve " + (s.cls || "c-s1"), style: s.dash ? "stroke-dasharray:6 4" : null }));
+      const u = s.pts[s.pts.length - 1]; svg.append(sv("text", { x: Math.min(W - M.r, sx(u[0])), y: sy(u[1]) - 6, "text-anchor": "end", class: "lbl" }, L(s.nombre))); });
+  }
+  return { $, t, h, L, num, eur, pct, boton, poner, pregunta, clasificar, ordenar, lineas };
+})();
+
+// ---------- Observatorio · SA 10 · Las finanzas (revisión de Fable, 07/12/2026, § 6, web 10.1 a 10.6) ----------
+// Sin predecir antes de ver (decisión de Jordi, 07/12): se mueve, se observa y se explica; al final, una pregunta para comprobar.
+(() => {
+  "use strict";
+  const { $, t, h, L, num, eur, pct } = FIN;
+  const X = k => ({ get es() { return OBS.t(k); } });
+  const S = (es, va) => ({ es, va });
+  OBS.register({
+    es: {
+      "doc.title": "Observatorio · SA 10", "hd.eyebrow": "Observatorio · SA 10 · Las finanzas", "hd.title": "Las finanzas", "tabs.aria": "Herramientas",
+      "hd.lede": "Lo que cuesta de verdad un préstamo, el interés sobre el interés, el riesgo y la incertidumbre, los seguros, las burbujas y las estafas.",
+      "tab.prestamo": "Lo que cuesta un préstamo", "tab.interes": "Interés sobre interés", "tab.riesgo": "Riesgo e incertidumbre", "tab.seguros": "¿Por qué asegurarse?", "tab.burbuja": "Cuando prestar parece seguro", "tab.estafa": "¿Inversión o estafa?",
+      "pr.h": "Lo que cuesta de verdad un préstamo", "pr.p": "Pides un préstamo y lo devuelves en cuotas iguales cada mes. Cada cuota paga una parte de intereses y una parte de lo que te prestaron. Cambia el importe, el tipo, el plazo y la comisión, y mira cuánto pagas en total.",
+      "pr.imp": "Importe (€)", "pr.tin": "Tipo de interés nominal (TIN, % al año)", "pr.anios": "Plazo (años)", "pr.com": "Comisión de apertura (%)",
+      "pr.cuota": "cuota al mes", "pr.total": "pagas en total", "pr.int": "de intereses", "pr.tae": "TAE (coste total, con comisiones)",
+      "pr.nota": "Los intereses no son el tipo por el importe ({mal}): se pagan sobre lo que aún debes cada mes, que va bajando. Con un plazo más largo, la cuota baja, pero pagas más intereses en total.",
+      "pr.f": "Cada año: qué parte de lo que pagas son intereses y qué parte devuelve lo prestado", "pr.ints": "Intereses", "pr.cap": "Devuelves", "pr.tabla": "Ver el cuadro de amortización, año a año",
+      "pr.th.a": "Año", "pr.th.c": "Pagas", "pr.th.i": "Intereses", "pr.th.k": "Devuelves", "pr.th.d": "Debes al final",
+      "pr.dos": "Dos ofertas para el mismo préstamo", "pr.dosp": "Las dos son de 10.000 € a cinco años. Para compararlas no basta con el tipo de interés: hay que mirar la TAE, que suma las comisiones.",
+      "pr.of": "Oferta", "pr.q": "¿Qué oferta es más barata?", "pr.qa": "La A, sin comisión", "pr.qb": "La B, con el tipo más bajo",
+      "pr.qpor": "La A tiene un tipo más alto, pero la B cobra una comisión de 300 € al principio: su TAE es más alta y en total cuesta más. El tipo de interés solo no basta para comparar.",
+      "in.h": "Interés sobre interés", "in.p": "Guardas un dinero a un tipo de interés y no lo tocas. Cada año, los intereses se suman y el año siguiente también dan intereses: es el interés compuesto. Compáralo con cobrar siempre los intereses solo sobre lo que pusiste al principio.",
+      "in.cap": "Lo que guardas (€)", "in.tipo": "Interés (% al año)", "in.anios": "Años", "in.ipc": "Inflación (% al año)",
+      "in.comp": "con interés compuesto", "in.simple": "con interés simple", "in.real": "lo que compra de verdad, descontando la inflación",
+      "in.f": "Lo que tienes cada año", "in.sc": "Compuesto", "in.ss": "Simple", "in.sr": "Compuesto, descontando la inflación",
+      "in.deuda": "Funciona igual al revés: una deuda de tarjeta de 1.000 € al 20 % que no se paga se convierte en 2.488 € en cinco años y en 6.192 € en diez.",
+      "in.q": "Si guardas 1.000 € al 5 % durante 30 años, ¿cuánto tienes al final?", "in.q1": "Unos 2.500 €", "in.q2": "Unos 4.300 €", "in.q3": "Unos 6.000 €",
+      "in.qpor": "1.000 × 1,05 elevado a 30 = 4.322 €. Con interés simple serían 2.500 €: la diferencia son los intereses de los intereses.",
+      "ri.h": "Riesgo no es incertidumbre", "ri.p": "Hay riesgo cuando no sabes qué va a pasar, pero sí con qué probabilidad (un dado). Hay incertidumbre cuando ni siquiera se puede calcular la probabilidad (Frank Knight, 1921; John Maynard Keynes, 1937). Marca en cada caso si se puede calcular la probabilidad.",
+      "ri.c1": "Se puede calcular la probabilidad",
+      "ri.h2": "Ningún producto gana en todo", "ri.p2": "Cada forma de guardar el dinero tiene su rentabilidad (lo que puede dar), su riesgo (lo que puede perder) y su liquidez (lo fácil que es recuperarlo). Más rentabilidad suele venir con más riesgo.",
+      "ri.prod": "Producto", "ri.rent": "Rentabilidad", "ri.ries": "Riesgo", "ri.liq": "Liquidez",
+      "ri.q": "Un banco te ofrece un producto con mucha rentabilidad, sin riesgo y que puedes recuperar cuando quieras. ¿Qué piensas?",
+      "ri.q1": "Es una buena oportunidad", "ri.q2": "Desconfío: si da mucho, algo arriesga o algo no me cuentan", "ri.q3": "Depende del banco",
+      "ri.qpor": "Ningún producto gana a la vez en rentabilidad, riesgo y liquidez. Si alguien te promete las tres cosas, falta información o es una estafa.",
+      "se.h": "¿Por qué pagar por algo que quizá no pase?", "se.p": "Un grupo de vecinos forma una mutua: cada año, a uno de cada seis se le quema la cocina, y repararla cuesta 6.000 €. Cada uno pone una cuota al año en un fondo común, y el fondo paga las cocinas. Mira cómo va el fondo en 20 años con 5 vecinos y con muchos.",
+      "se.n": "Vecinos en la mutua", "se.cuota": "Cuota de cada uno al año (€)", "se.viejas": "Solo se aseguran los que tienen la cocina vieja (se les quema a uno de cada tres)", "se.otra": "Otros 20 años",
+      "se.f": "El fondo de la mutua al final de cada año (€)", "se.fondo": "Fondo",
+      "se.esp": "lo que cuesta de media cada vecino al año", "se.malos": "años en los que el fondo no alcanza", "se.final": "fondo al cabo de 20 años",
+      "se.nota": "La cuota que cubre de media el daño es 1.000 € (6.000 € ÷ 6); la mutua pide algo más para los años malos. Con pocos vecinos, hay años en que el fondo no alcanza: el seguro funciona porque junta a muchos (la ley de los grandes números). Si solo se aseguran los de más riesgo, la cuota tiene que subir: es la selección adversa.",
+      "bu.h": "Cuando prestar parece seguro", "bu.p": "En un pueblo, los pisos suben cada año y el banco presta según el precio del piso. Cada año compran 10 familias. Un año, los precios dejan de subir y bajan. Mira cuántas familias deben más de lo que vale su casa.",
+      "bu.sube": "Lo que suben los pisos cada año", "bu.anios": "Años de subida", "bu.cae": "Lo que bajan después", "bu.ent": "Entrada que pide el banco",
+      "bu.f": "El precio de un piso, año a año (€)", "bu.precio": "Precio del piso",
+      "bu.atr": "de las {n} familias que compraron deben más de lo que vale su casa", "bu.max": "precio más alto",
+      "bu.l1": "«El precio lo sabe todo»", "bu.l1d": "Los mercados eficientes (Eugene Fama): el precio recoge todo lo que se sabe; nadie puede saber cuándo bajará, y si alguien lo supiera, el precio ya habría bajado. Acierta en que es muy difícil anticipar el momento.",
+      "bu.l2": "«La calma trae el riesgo»", "bu.l2d": "La inestabilidad financiera (Hyman Minsky): los años buenos hacen que se preste con menos cuidado, sin entrada y a más plazo, hasta que la deuda solo se puede pagar si los precios siguen subiendo. Acierta en por qué las burbujas se repiten.",
+      "es.h": "¿Inversión o estafa?", "es.p": "Seis anuncios. Para cada uno, marca las señales de alarma que tiene: promete una rentabilidad garantizada y alta, gana más quien trae a otros, o no se sabe de dónde sale el dinero. Pulsa «Comprobar».",
+      "es.c1": "Rentabilidad alta garantizada", "es.c2": "Gana más quien trae a otros", "es.c3": "No se sabe de dónde sale el dinero",
+      "ft.src": "Fuentes: cuadro de amortización por el sistema francés (cuota constante). TAE calculada como el tipo anual que iguala lo que recibes con lo que pagas. Las cifras de los casos son inventadas. La CNMV y el Banco de España publican avisos sobre entidades no autorizadas."
+    },
+    va: {
+      "doc.title": "Observatori · SA 10", "hd.eyebrow": "Observatori · SA 10 · Les finances", "hd.title": "Les finances", "tabs.aria": "Eines",
+      "hd.lede": "El que costa de veritat un préstec, l'interés sobre l'interés, el risc i la incertesa, les assegurances, les bombolles i les estafes.",
+      "tab.prestamo": "El que costa un préstec", "tab.interes": "Interés sobre interés", "tab.riesgo": "Risc i incertesa", "tab.seguros": "Per què assegurar-se?", "tab.burbuja": "Quan prestar pareix segur", "tab.estafa": "Inversió o estafa?",
+      "pr.h": "El que costa de veritat un préstec", "pr.p": "Demanes un préstec i el tornes en quotes iguals cada mes. Cada quota paga una part d'interessos i una part del que et van prestar. Canvia l'import, el tipus, el termini i la comissió, i mira quant pagues en total.",
+      "pr.imp": "Import (€)", "pr.tin": "Tipus d'interés nominal (TIN, % a l'any)", "pr.anios": "Termini (anys)", "pr.com": "Comissió d'obertura (%)",
+      "pr.cuota": "quota al mes", "pr.total": "pagues en total", "pr.int": "d'interessos", "pr.tae": "TAE (cost total, amb comissions)",
+      "pr.nota": "Els interessos no són el tipus per l'import ({mal}): es paguen sobre el que encara deus cada mes, que va baixant. Amb un termini més llarg, la quota baixa, però pagues més interessos en total.",
+      "pr.f": "Cada any: quina part del que pagues són interessos i quina part torna el que t'han prestat", "pr.ints": "Interessos", "pr.cap": "Tornes", "pr.tabla": "Veure el quadre d'amortització, any a any",
+      "pr.th.a": "Any", "pr.th.c": "Pagues", "pr.th.i": "Interessos", "pr.th.k": "Tornes", "pr.th.d": "Deus al final",
+      "pr.dos": "Dues ofertes per al mateix préstec", "pr.dosp": "Les dues són de 10.000 € a cinc anys. Per a comparar-les no n'hi ha prou amb el tipus d'interés: cal mirar la TAE, que suma les comissions.",
+      "pr.of": "Oferta", "pr.q": "Quina oferta és més barata?", "pr.qa": "L'A, sense comissió", "pr.qb": "La B, amb el tipus més baix",
+      "pr.qpor": "L'A té un tipus més alt, però la B cobra una comissió de 300 € al principi: la seua TAE és més alta i en total costa més. El tipus d'interés sol no basta per a comparar.",
+      "in.h": "Interés sobre interés", "in.p": "Guardes uns diners a un tipus d'interés i no els toques. Cada any, els interessos se sumen i l'any següent també donen interessos: és l'interés compost. Compara-ho amb cobrar sempre els interessos només sobre el que vas posar al principi.",
+      "in.cap": "El que guardes (€)", "in.tipo": "Interés (% a l'any)", "in.anios": "Anys", "in.ipc": "Inflació (% a l'any)",
+      "in.comp": "amb interés compost", "in.simple": "amb interés simple", "in.real": "el que compra de veritat, descomptant la inflació",
+      "in.f": "El que tens cada any", "in.sc": "Compost", "in.ss": "Simple", "in.sr": "Compost, descomptant la inflació",
+      "in.deuda": "Funciona igual al revés: un deute de targeta de 1.000 € al 20 % que no es paga es converteix en 2.488 € en cinc anys i en 6.192 € en deu.",
+      "in.q": "Si guardes 1.000 € al 5 % durant 30 anys, quant tens al final?", "in.q1": "Uns 2.500 €", "in.q2": "Uns 4.300 €", "in.q3": "Uns 6.000 €",
+      "in.qpor": "1.000 × 1,05 elevat a 30 = 4.322 €. Amb interés simple serien 2.500 €: la diferència són els interessos dels interessos.",
+      "ri.h": "Risc no és incertesa", "ri.p": "Hi ha risc quan no saps què passarà, però sí amb quina probabilitat (un dau). Hi ha incertesa quan ni tan sols es pot calcular la probabilitat (Frank Knight, 1921; John Maynard Keynes, 1937). Marca en cada cas si es pot calcular la probabilitat.",
+      "ri.c1": "Es pot calcular la probabilitat",
+      "ri.h2": "Cap producte guanya en tot", "ri.p2": "Cada manera de guardar els diners té la seua rendibilitat (el que pot donar), el seu risc (el que pot perdre) i la seua liquiditat (com de fàcil és recuperar-los). Més rendibilitat sol vindre amb més risc.",
+      "ri.prod": "Producte", "ri.rent": "Rendibilitat", "ri.ries": "Risc", "ri.liq": "Liquiditat",
+      "ri.q": "Un banc t'ofereix un producte amb molta rendibilitat, sense risc i que pots recuperar quan vulgues. Què en penses?",
+      "ri.q1": "És una bona oportunitat", "ri.q2": "Desconfie: si dona molt, alguna cosa arrisca o alguna cosa no em conten", "ri.q3": "Depén del banc",
+      "ri.qpor": "Cap producte guanya alhora en rendibilitat, risc i liquiditat. Si algú et promet les tres coses, falta informació o és una estafa.",
+      "se.h": "Per què pagar per una cosa que potser no passe?", "se.p": "Un grup de veïns forma una mútua: cada any, a un de cada sis se li crema la cuina, i reparar-la costa 6.000 €. Cadascú posa una quota a l'any en un fons comú, i el fons paga les cuines. Mira com va el fons en 20 anys amb 5 veïns i amb molts.",
+      "se.n": "Veïns en la mútua", "se.cuota": "Quota de cadascú a l'any (€)", "se.viejas": "Només s'asseguren els que tenen la cuina vella (se'ls crema a un de cada tres)", "se.otra": "Altres 20 anys",
+      "se.f": "El fons de la mútua al final de cada any (€)", "se.fondo": "Fons",
+      "se.esp": "el que costa de mitjana cada veí a l'any", "se.malos": "anys en què el fons no arriba", "se.final": "fons al cap de 20 anys",
+      "se.nota": "La quota que cobreix de mitjana el dany és 1.000 € (6.000 € ÷ 6); la mútua demana una mica més per als anys dolents. Amb pocs veïns, hi ha anys en què el fons no arriba: l'assegurança funciona perquè ajunta molts (la llei dels grans nombres). Si només s'asseguren els de més risc, la quota ha de pujar: és la selecció adversa.",
+      "bu.h": "Quan prestar pareix segur", "bu.p": "En un poble, els pisos pugen cada any i el banc presta segons el preu del pis. Cada any compren 10 famílies. Un any, els preus deixen de pujar i baixen. Mira quantes famílies deuen més del que val la seua casa.",
+      "bu.sube": "El que pugen els pisos cada any", "bu.anios": "Anys de pujada", "bu.cae": "El que baixen després", "bu.ent": "Entrada que demana el banc",
+      "bu.f": "El preu d'un pis, any a any (€)", "bu.precio": "Preu del pis",
+      "bu.atr": "de les {n} famílies que van comprar deuen més del que val la seua casa", "bu.max": "preu més alt",
+      "bu.l1": "«El preu ho sap tot»", "bu.l1d": "Els mercats eficients (Eugene Fama): el preu recull tot el que se sap; ningú pot saber quan baixarà, i si algú ho sabera, el preu ja hauria baixat. Encerta en què és molt difícil anticipar el moment.",
+      "bu.l2": "«La calma porta el risc»", "bu.l2d": "La inestabilitat financera (Hyman Minsky): els anys bons fan que es preste amb menys cura, sense entrada i a més termini, fins que el deute només es pot pagar si els preus continuen pujant. Encerta en per què les bombolles es repeteixen.",
+      "es.h": "Inversió o estafa?", "es.p": "Sis anuncis. Per a cadascun, marca els senyals d'alarma que té: promet una rendibilitat garantida i alta, guanya més qui porta altres, o no se sap d'on ixen els diners. Prem «Comprovar».",
+      "es.c1": "Rendibilitat alta garantida", "es.c2": "Guanya més qui porta altres", "es.c3": "No se sap d'on ixen els diners",
+      "ft.src": "Fonts: quadre d'amortització pel sistema francés (quota constant). TAE calculada com el tipus anual que iguala el que reps amb el que pagues. Les xifres dels casos són inventades. La CNMV i el Banc d'Espanya publiquen avisos sobre entitats no autoritzades."
+    }
+  });
+  // ---------- pestañas ----------
+  const VIEWS = ["prestamo", "interes", "riesgo", "seguros", "burbuja", "estafa"];
+  function show(v) { if (!VIEWS.includes(v)) v = "prestamo"; VIEWS.forEach(x => { $("view-" + x).hidden = x !== v; $("tab-" + x).setAttribute("aria-selected", String(x === v)); }); }
+  document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.view; }));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  const stat = (v, k) => h("div", { class: "stat" }, h("b", { text: v }), h("span", { text: t(k) }));
+  // ---------- 10.1 · préstamo ----------
+  const cuotaMes = (P, i, n) => i === 0 ? P / n : P * (i / 12) / (1 - Math.pow(1 + i / 12, -n));
+  function tae(recibes, cuota, n) {   // tipo anual efectivo que iguala lo que recibes con las cuotas (bisección)
+    let lo = 0, hi = 2;
+    for (let k = 0; k < 80; k++) { const m = (lo + hi) / 2, r = Math.pow(1 + m, 1 / 12) - 1, vp = r === 0 ? cuota * n : cuota * (1 - Math.pow(1 + r, -n)) / r; if (vp > recibes) lo = m; else hi = m; }
+    return (lo + hi) / 2;
+  }
+  function prestamo() {
+    const P = Math.max(0, +$("pr-imp").value || 0), i = Math.max(0, +$("pr-tin").value || 0) / 100, A = Math.max(1, Math.round(+$("pr-anios").value || 1)), com = Math.max(0, +$("pr-com").value || 0) / 100, n = 12 * A;
+    const c = cuotaMes(P, i, n), total = c * n, intereses = total - P, ta = tae(P * (1 - com), c, n);
+    FIN.poner($("pr-stats"), stat(eur(c, 2), "pr.cuota"), stat(eur(total + P * com), "pr.total"), stat(eur(intereses), "pr.int"), stat(pct(ta, 2), "pr.tae"));
+    $("pr-nota").textContent = t("pr.nota", { mal: eur(P * i * A) });
+    let deuda = P; const anios = [];
+    for (let a = 1; a <= A; a++) { let ia = 0, ka = 0; for (let m = 0; m < 12; m++) { const im = deuda * i / 12, km = c - im; ia += im; ka += km; deuda -= km; } anios.push({ a, ia, ka, deuda: Math.max(0, deuda) }); }
+    FIN.lineas($("pr-graf"), { series: [{ nombre: X("pr.ints"), pts: anios.map(x => [x.a, x.ia]), cls: "c-acc" }, { nombre: X("pr.cap"), pts: anios.map(x => [x.a, x.ka]), cls: "c-s1" }], yFmt: v => num(v), yMin: 0 });
+    FIN.poner($("pr-cuadro"), h("table", {}, h("thead", {}, h("tr", {}, ["pr.th.a", "pr.th.c", "pr.th.i", "pr.th.k", "pr.th.d"].map(k => h("th", { text: t(k) })))),
+      h("tbody", {}, anios.map(x => h("tr", {}, h("td", { text: String(x.a) }), h("td", { text: eur(12 * c) }), h("td", { text: eur(x.ia) }), h("td", { text: eur(x.ka) }), h("td", { text: eur(x.deuda) }))))));
+    const of = [["A", 0.07, 0], ["B", 0.065, 0.03]].map(([nm, ti, co]) => { const cu = cuotaMes(10000, ti, 60); return { nm, ti, co, cu, total: cu * 60 + 10000 * co, tae: tae(10000 * (1 - co), cu, 60) }; });
+    FIN.poner($("pr-ofertas"), h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: t("pr.of") }), h("th", { text: "TIN" }), h("th", { text: t("pr.com") }), h("th", { text: t("pr.cuota") }), h("th", { text: t("pr.total") }), h("th", { text: "TAE" }))),
+      h("tbody", {}, of.map(o => h("tr", {}, h("td", { text: o.nm }), h("td", { text: pct(o.ti) }), h("td", { text: pct(o.co, 0) + " (" + eur(10000 * o.co) + ")" }), h("td", { text: eur(o.cu, 2) }), h("td", { text: eur(o.total) }), h("td", { text: pct(o.tae, 2) }))))));
+  }
+  ["pr-imp", "pr-tin", "pr-anios", "pr-com"].forEach(id => $(id).addEventListener("input", prestamo));
+  FIN.pregunta($("pr-q"), { q: X("pr.q"), op: [{ t: X("pr.qa"), ok: true, por: X("pr.qpor") }, { t: X("pr.qb") }] });
+  // ---------- 10.2 · interés compuesto ----------
+  function interes() {
+    const C = Math.max(0, +$("in-cap").value || 0), r = +$("in-tipo").value / 100, n = +$("in-anios").value, p = +$("in-ipc").value / 100;
+    $("in-tipo-o").value = num(100 * r, 1) + " %"; $("in-anios-o").value = n; $("in-ipc-o").value = num(100 * p, 1) + " %";
+    const comp = a => C * Math.pow(1 + r, a), simple = a => C * (1 + r * a), real = a => comp(a) / Math.pow(1 + p, a), xs = [...Array(n + 1).keys()];
+    FIN.poner($("in-stats"), stat(eur(comp(n)), "in.comp"), stat(eur(simple(n)), "in.simple"), stat(eur(real(n)), "in.real"));
+    FIN.lineas($("in-graf"), { series: [{ nombre: X("in.sc"), pts: xs.map(a => [a, comp(a)]), cls: "c-s1" }, { nombre: X("in.ss"), pts: xs.map(a => [a, simple(a)]), cls: "c-s2" }, { nombre: X("in.sr"), pts: xs.map(a => [a, real(a)]), cls: "c-ink", dash: true }], yFmt: v => num(v), yMin: 0 });
+  }
+  ["in-cap", "in-tipo", "in-anios", "in-ipc"].forEach(id => $(id).addEventListener("input", interes));
+  FIN.pregunta($("in-q"), { q: X("in.q"), op: [{ t: X("in.q1") }, { t: X("in.q2"), ok: true, por: X("in.qpor") }, { t: X("in.q3") }] });
+  // ---------- 10.3 · riesgo e incertidumbre ----------
+  FIN.clasificar($("ri-tabla"), { cols: [X("ri.c1")], filas: [
+    { t: S("Sacar un 6 con un dado", "Traure un 6 amb un dau"), ref: [true], por: S("Riesgo: una de cada seis veces.", "Risc: una de cada sis vegades.") },
+    { t: S("Que un conductor de 18 años tenga un accidente este año", "Que un conductor de 18 anys tinga un accident aquest any"), ref: [true], por: S("Riesgo: las aseguradoras lo calculan con los datos de millones de conductores.", "Risc: les asseguradores ho calculen amb les dades de milions de conductors.") },
+    { t: S("Ganar el primer premio de la lotería de Navidad", "Guanyar el primer premi de la loteria de Nadal"), ref: [true], por: S("Riesgo: hay 100.000 números y se sabe cuántos premios hay.", "Risc: hi ha 100.000 números i se sap quants premis hi ha.") },
+    { t: S("Que la bolsa suba el año que viene", "Que la borsa pugue l'any que ve"), ref: [null], por: S("Discutido: hay datos de muchos años, pero el futuro puede no parecerse al pasado.", "Discutit: hi ha dades de molts anys, però el futur pot no assemblar-se al passat.") },
+    { t: S("Que una empresa nueva, con un producto que no existía, tenga éxito", "Que una empresa nova, amb un producte que no existia, tinga èxit"), ref: [false], por: S("Incertidumbre: no hay casos iguales con los que calcular.", "Incertesa: no hi ha casos iguals amb què calcular.") },
+    { t: S("Que llegue una pandemia nueva y cierren las tiendas", "Que arribe una pandèmia nova i tanquen les botigues"), ref: [false], por: S("Incertidumbre: nadie podía poner una probabilidad a la de 2020.", "Incertesa: ningú podia posar una probabilitat a la de 2020.") }] });
+  const PROD = [[S("Dinero en la cuenta corriente", "Diners al compte corrent"), S("Casi nada", "Quasi res"), S("Muy bajo (garantizado hasta 100.000 €)", "Molt baix (garantit fins a 100.000 €)"), S("Total", "Total")],
+    [S("Depósito a plazo fijo", "Depòsit a termini fix"), S("Baja", "Baixa"), S("Muy bajo (garantizado hasta 100.000 €)", "Molt baix (garantit fins a 100.000 €)"), S("Baja hasta que vence", "Baixa fins que venç")],
+    [S("Letras del Tesoro", "Lletres del Tresor"), S("Baja", "Baixa"), S("Bajo", "Baix"), S("Media", "Mitjana")],
+    [S("Fondo de acciones", "Fons d'accions"), S("Alta a largo plazo", "Alta a llarg termini"), S("Alto: un año puede perder mucho", "Alt: un any pot perdre molt"), S("Alta", "Alta")],
+    [S("Criptomonedas", "Criptomonedes"), S("Muy variable", "Molt variable"), S("Muy alto", "Molt alt"), S("Alta, si alguien compra", "Alta, si algú compra")]];
+  function productos() { FIN.poner($("ri-prod"), h("table", {}, h("thead", {}, h("tr", {}, ["ri.prod", "ri.rent", "ri.ries", "ri.liq"].map(k => h("th", { text: t(k) })))), h("tbody", {}, PROD.map(f => h("tr", {}, f.map(c => h("td", { text: L(c), style: "white-space:normal;text-align:left" }))))))); }
+  FIN.pregunta($("ri-q"), { q: X("ri.q"), op: [{ t: X("ri.q1") }, { t: X("ri.q2"), ok: true, por: X("ri.qpor") }, { t: X("ri.q3") }] });
+  // ---------- 10.4 · la mutua ----------
+  let semilla = 7;
+  const azar = s => () => { s = (s + 0x6D2B79F5) >>> 0; let x = s; x = Math.imul(x ^ (x >>> 15), x | 1); x ^= x + Math.imul(x ^ (x >>> 7), x | 61); return ((x ^ (x >>> 14)) >>> 0) / 4294967296; };
+  function seguros() {
+    const n = +$("se-n").value, cuota = +$("se-cuota").value, prob = $("se-viejas").checked ? 1 / 3 : 1 / 6, u = azar(semilla);
+    $("se-cuota-o").value = eur(cuota);
+    let fondo = 0, malos = 0; const pts = [[0, 0]];
+    for (let a = 1; a <= 20; a++) { let cocinas = 0; for (let k = 0; k < n; k++) if (u() < prob) cocinas++; fondo += n * cuota - 6000 * cocinas; if (fondo < 0) malos++; pts.push([a, fondo]); }
+    FIN.poner($("se-stats"), stat(eur(6000 * prob), "se.esp"), stat(String(malos), "se.malos"), stat(eur(fondo), "se.final"));
+    FIN.lineas($("se-graf"), { series: [{ nombre: X("se.fondo"), pts, cls: fondo < 0 ? "c-acc" : "c-s1" }], yFmt: v => num(v) });
+    $("se-nota").textContent = t("se.nota");
+  }
+  ["se-n", "se-cuota", "se-viejas"].forEach(id => $(id).addEventListener("input", seguros));
+  $("se-otra").addEventListener("click", () => { semilla += 101; seguros(); });
+  // ---------- 10.5 · la burbuja ----------
+  function burbuja() {
+    const g = +$("bu-sube").value / 100, A = +$("bu-anios").value, c = +$("bu-cae").value / 100, e = +$("bu-ent").value;
+    $("bu-sube-o").value = num(100 * g, 0) + " %"; $("bu-anios-o").value = A; $("bu-cae-o").value = num(100 * c, 0) + " %";
+    const precio = [150000]; for (let a = 1; a <= A; a++) precio.push(precio[a - 1] * (1 + g));
+    const max = precio[A]; for (let a = 1; a <= 3; a++) precio.push(max * (1 - c * a / 3));
+    const fin = precio[precio.length - 1], tipo = 0.03 / 12, n = 300;
+    let atr = 0, comp = 0;
+    for (let a = 0; a <= A; a++) for (let f = 0; f < 10; f++) { comp++; const deuda0 = precio[a] * (1 - e), cu = deuda0 * tipo / (1 - Math.pow(1 + tipo, -n)), m = 12 * (precio.length - 1 - a);
+      const deuda = deuda0 * Math.pow(1 + tipo, m) - cu * (Math.pow(1 + tipo, m) - 1) / tipo; if (deuda > fin) atr++; }
+    FIN.poner($("bu-stats"), h("div", { class: "stat" }, h("b", { text: String(atr) }), h("span", { text: t("bu.atr", { n: comp }) })), h("div", { class: "stat" }, h("b", { text: eur(max) }), h("span", { text: t("bu.max") })));
+    FIN.lineas($("bu-graf"), { series: [{ nombre: X("bu.precio"), pts: precio.map((p, a) => [a + 1, p]), cls: "c-s1" }], yFmt: v => num(v), xFmt: a => String(a) });
+  }
+  ["bu-sube", "bu-anios", "bu-cae", "bu-ent"].forEach(id => $(id).addEventListener("input", burbuja));
+  // ---------- 10.6 · ¿inversión o estafa? ----------
+  FIN.clasificar($("es-tabla"), { cols: [X("es.c1"), X("es.c2"), X("es.c3")], filas: [
+    { t: S("«Gana un 3 % al mes garantizado con nuestro robot de criptomonedas. Plazas limitadas.»", "«Guanya un 3 % al mes garantit amb el nostre robot de criptomonedes. Places limitades.»"), ref: [true, false, true], por: S("Estafa: un 3 % al mes es más del 40 % al año, garantizado; nadie explica de dónde sale.", "Estafa: un 3 % al mes és més del 40 % a l'any, garantit; ningú explica d'on ix.") },
+    { t: S("«Entra con 500 € y cobra 100 € por cada amigo que traigas.»", "«Entra amb 500 € i cobra 100 € per cada amic que portes.»"), ref: [false, true, true], por: S("Estafa piramidal: se paga con el dinero de los que entran después. Cuando dejan de entrar, se hunde.", "Estafa piramidal: es paga amb els diners dels que entren després. Quan deixen d'entrar, s'enfonsa.") },
+    { t: S("«Depósito a un año al 2 %. Garantizado por el Fondo de Garantía de Depósitos hasta 100.000 €.»", "«Depòsit a un any al 2 %. Garantit pel Fons de Garantia de Depòsits fins a 100.000 €.»"), ref: [false, false, false], por: S("Normal: rentabilidad baja, garantía legal y se sabe de dónde sale (el banco presta ese dinero).", "Normal: rendibilitat baixa, garantia legal i se sap d'on ix (el banc presta eixos diners).") },
+    { t: S("«Fondo de acciones de empresas europeas. Rentabilidades pasadas no garantizan rentabilidades futuras.»", "«Fons d'accions d'empreses europees. Rendibilitats passades no garanteixen rendibilitats futures.»"), ref: [false, false, false], por: S("Normal: avisa del riesgo y dice en qué invierte. Puede perder dinero, pero no es una estafa.", "Normal: avisa del risc i diu en què inverteix. Pot perdre diners, però no és una estafa.") },
+    { t: S("«Invierte en nuestra mina de oro en África: duplica tu dinero en seis meses. Sin riesgo.»", "«Inverteix en la nostra mina d'or a l'Àfrica: duplica els teus diners en sis mesos. Sense risc.»"), ref: [true, false, true], por: S("Estafa: duplicar en seis meses sin riesgo no existe, y no se puede comprobar nada.", "Estafa: duplicar en sis mesos sense risc no existeix, i no es pot comprovar res.") },
+    { t: S("«Sé socio de nuestra red: tu nivel sube con cada persona que entra por ti. Rentabilidad asegurada.»", "«Fes-te soci de la nostra xarxa: el teu nivell puja amb cada persona que entra per tu. Rendibilitat assegurada.»"), ref: [true, true, true], por: S("Estafa: las tres señales a la vez. Antes de invertir, mira si la entidad está registrada en la CNMV o en el Banco de España.", "Estafa: els tres senyals alhora. Abans d'invertir, mira si l'entitat està registrada en la CNMV o en el Banc d'Espanya.") }] });
+  // ---------- ficha docente y arranque ----------
+  const FICHA = {
+    sesiones: { es: "Por definir", va: "Per definir" },
+    saberes: [
+      { code: "A15", es: "Riesgo e incertidumbre.", va: "Risc i incertesa." },
+      { code: "A17", es: "Planificación y gestión de las decisiones financieras: la inversión, el ahorro y el consumo.", va: "Planificació i gestió de les decisions financeres: la inversió, l'estalvi i el consum." },
+      { code: "A19", es: "Riesgo y beneficio.", va: "Risc i benefici." },
+      { code: "A21", es: "Funcionamiento de los productos financieros como préstamos, hipotecas, y sus sustitutos.", va: "Funcionament dels productes financers com ara préstecs, hipoteques i els seus substituts." },
+      { code: "A22", es: "Los seguros.", va: "Les assegurances." },
+      { code: "C14", es: "El sistema financiero, su funcionamiento y sus efectos.", va: "El sistema financer, el seu funcionament i els seus efectes." },
+      { code: "C15", es: "Evolución del panorama financiero.", va: "Evolució del panorama financer." },
+      { code: "C17", es: "Evolución del panorama financiero: la cadena de bloques o blockchain, las criptomonedas y la ciberseguridad.", va: "Evolució del panorama financer: la cadena de blocs o blockchain, les criptomonedes i la ciberseguretat." }],
+    criterios: [
+      { code: "4.1", es: "Conocer y comprender el funcionamiento del sistema financiero valorando sus efectos sobre la economía real y analizando los elementos que intervienen en las decisiones financieras relacionadas con la inversión, el ahorro, los productos financieros y la búsqueda de fuentes de financiación.", va: "Conéixer i comprendre el funcionament del sistema financer valorant els seus efectes sobre l'economia real i analitzant els elements que intervenen en les decisions financeres relacionades amb la inversió, l'estalvi, els productes financers i la busca de fonts de finançament." },
+      { code: "4.2", es: "Planificar y gestionar con responsabilidad y progresiva autonomía las finanzas personales y adoptar decisiones fundamentadas a partir del conocimiento y comprensión del sistema financiero y de los elementos que intervienen en las decisiones financieras, valorando los efectos que estas pueden provocar en la economía real.", va: "Planificar i gestionar amb responsabilitat i progressiva autonomia les finances personals i adoptar decisions fonamentades a partir del coneixement i la comprensió del sistema financer i dels elements que intervenen en les decisions financeres, valorant els efectes que aquestes poden provocar en l'economia real." },
+      { code: "4.3", es: "Adquirir conocimientos financieros a partir del análisis del sistema financiero, su funcionamiento y los efectos que se derivan de las decisiones adoptadas en él y estableciendo conexiones entre estos aprendizajes y las decisiones financieras personales que afectan a la vida cotidiana.", va: "Adquirir coneixements financers a partir de l'anàlisi del sistema financer, el seu funcionament i els efectes que es deriven de les decisions adoptades en ell i establint connexions entre aquests aprenentatges i les decisions financeres personals que afecten la vida quotidiana." }],
+    uso: { es: "Seis herramientas para comprender: el coste real de un préstamo (TIN, TAE, cuadro de amortización), el interés compuesto y la inflación, riesgo frente a incertidumbre, por qué funcionan los seguros (y la selección adversa), cómo se forma una burbuja (Fama y Minsky) y cómo reconocer una estafa. En Oikos se aplican con los retos «¿Puede tu hogar con la hipoteca?», «La burbuja, año a año» y «Seguros y ahorro».",
+      va: "Sis eines per a comprendre: el cost real d'un préstec (TIN, TAE, quadre d'amortització), l'interés compost i la inflació, risc enfront d'incertesa, per què funcionen les assegurances (i la selecció adversa), com es forma una bombolla (Fama i Minsky) i com reconéixer una estafa. A Oikos s'apliquen amb els reptes «Pot la teua llar amb la hipoteca?», «La bombolla, any a any» i «Assegurances i estalvi»." }
+  };
+  // MAPA_USO (08/12): el mapa de causas y cuándo usarlo
+  { const m = {"es":"El mapa de causas (al final de la página, plegado): seguir por las flechas «Crédito fácil y euforia (de fondo, año 17)» y «El BCE vuelve a subir los tipos (Oikos, año 19)», decidir si cada bucle se refuerza o se frena y cerrar con «Explícalo con tus palabras». Cuándo: después de jugar ese año en Oikos, antes de la puesta en común.","va":"El mapa de causes (al final de la pàgina, plegat): seguir per les fletxes «Crèdit fàcil i eufòria (de fons, any 17)» i «El BCE torna a pujar els tipus (Oikos, any 19)», decidir si cada bucle es reforça o es frena i tancar amb «Explica-ho amb les teues paraules». Quan: després de jugar eixe any en Oikos, abans de la posada en comú."}; FICHA.uso = FICHA.uso ? { es: FICHA.uso.es + " " + m.es, va: (FICHA.uso.va || FICHA.uso.es) + " " + m.va } : m; }
+  OBS.mountBar($("obs-bar"), { ficha: FICHA, fichaContainer: document.querySelector("header.top") });
+  function todo() { OBS.apply(); document.title = t("doc.title"); prestamo(); interes(); productos(); seguros(); burbuja(); }
+  OBS.onLang(todo); todo();
+  show(location.hash.slice(1));
+})();
+
+</script>
+<!-- MAPA-JS-INI -->
+<script>
+window.MAPA_SA = {
+  titulo: ["El mapa de causas de una burbuja y su crisis", "El mapa de causes d'una bombolla i la seua crisi"],
+  explica: ["Explica con tus palabras por qué los mismos bucles que suben el precio de la vivienda en la euforia lo hunden en la crisis. ¿Dónde está el límite de la deuda?", "Explica amb les teues paraules per què els mateixos bucles que pugen el preu de l'habitatge en l'eufòria l'enfonsen en la crisi. On és el límit del deute?"],   // (08/12) «Explícalo con tus palabras» (como la SA 6)
+  lede: ["En Oikos veréis lo concreto: cuánto sube la vivienda, cuánto se endeudan los hogares, cuántos parados deja el estallido. Detrás hay unas pocas relaciones que explican la crisis de 2008: <strong>con crédito fácil se compra más y los precios suben; los precios que suben animan a comprar y a prestar más; y lo que se refuerza al subir también se refuerza al bajar</strong>.",
+    "En Oikos veureu el que és concret: quant puja l'habitatge, quant s'endeuten les llars, quants aturats deixa l'esclat. Darrere hi ha unes poques relacions que expliquen la crisi de 2008: <strong>amb crèdit fàcil es compra més i els preus pugen; els preus que pugen animen a comprar i a prestar més; i el que es reforça en pujar també es reforça en baixar</strong>."],
+  nodos: {
+    tipos: { p: [130, 80], n: ["Tipos de interés|(euríbor)", "Tipus d'interés|(euríbor)"], t: ["Tipos de interés", "Tipus d'interés"], d: ["Lo que cuesta pedir prestado. Lo marca el BCE.", "El que costa demanar prestat. Ho marca el BCE."], o: ["Año 17: el BCE baja los tipos; año 19, los vuelve a subir; año 21, los baja.", "Any 17: el BCE baixa els tipus; any 19, els torna a pujar; any 21, els baixa."] },
+    credito: { p: [450, 80], n: ["Crédito|(lo que prestan los bancos)", "Crèdit|(el que presten els bancs)"], t: ["Crédito", "Crèdit"], d: ["Las hipotecas y préstamos nuevos.", "Les hipoteques i préstecs nous."], o: ["Año 17: los bancos dan hipotecas sin pedir entrada.", "Any 17: els bancs donen hipoteques sense demanar entrada."] },
+    demandaViv: { p: [780, 80], n: ["Compras de vivienda", "Compres d'habitatge"], d: ["Los pisos que se compran, para vivir o para invertir.", "Els pisos que es compren, per a viure o per a invertir."] },
+    precioViv: { p: [650, 260], n: ["Precio de|la vivienda", "Preu de|l'habitatge"], t: ["Precio de la vivienda", "Preu de l'habitatge"], d: ["Lo que cuesta un piso.", "El que costa un pis."], o: ["El precio de la vivienda del pueblo, año a año: sube deprisa desde el año 17 y cae el año 20.", "El preu de l'habitatge del poble, any rere any: puja de pressa des de l'any 17 i cau l'any 20."] },
+    expectativas: { p: [880, 260], n: ["Esperar que|siga subiendo", "Esperar que|continue pujant"], t: ["Expectativas de que suba", "Expectatives que puge"], d: ["Lo que la gente cree que pasará con el precio. Si cree que subirá, compra antes.", "El que la gent creu que passarà amb el preu. Si creu que pujarà, compra abans."] },
+    garantias: { p: [400, 260], n: ["Valor de|las garantías", "Valor de|les garanties"], t: ["Valor de las garantías", "Valor de les garanties"], d: ["Lo que vale la casa que respalda la hipoteca. Si vale más, el banco presta más.", "El que val la casa que recolza la hipoteca. Si val més, el banc presta més."] },
+    deudaHog: { p: [130, 300], n: ["Deuda de|los hogares", "Deute de|les llars"], t: ["Deuda de los hogares", "Deute de les llars"], d: ["Lo que deben los hogares, sobre todo por las hipotecas.", "El que deuen les llars, sobretot per les hipoteques."] },
+    cuotas: { p: [300, 430], n: ["Cuotas", "Quotes"], d: ["Lo que se paga cada mes por la hipoteca. Sube con la deuda y con el euríbor.", "El que es paga cada mes per la hipoteca. Puja amb el deute i amb l'euríbor."], o: ["Lo que pesa la cuota sobre los ingresos de los hogares con hipoteca.", "El que pesa la quota sobre els ingressos de les llars amb hipoteca."] },
+    impagos: { p: [450, 560], n: ["Impagos|(morosidad)", "Impagaments|(morositat)"], t: ["Impagos", "Impagaments"], d: ["Hipotecas y préstamos que no se pagan.", "Hipoteques i préstecs que no es paguen."], o: ["La morosidad del banco del pueblo.", "La morositat del banc del poble."] },
+    bancos: { p: [620, 430], n: ["Pérdidas de|los bancos", "Pèrdues dels|bancs"], t: ["Pérdidas de los bancos", "Pèrdues dels bancs"], d: ["Lo que pierden los bancos con los impagos. Con pérdidas, prestan menos.", "El que perden els bancs amb els impagaments. Amb pèrdues, presten menys."] },
+    obra: { p: [820, 430], n: ["Construcción", "Construcció"], d: ["Los pisos que se construyen.", "Els pisos que es construïxen."] },
+    empleo: { p: [820, 570], n: ["Empleo", "Ocupació"], d: ["Las horas de trabajo: en la obra y en todo lo que depende de ella.", "Les hores de treball: en l'obra i en tot el que en depén."], o: ["Año 20: la crisis financiera dispara el paro del pueblo.", "Any 20: la crisi financera dispara l'atur del poble."] },
+  },
+  flechas: [
+    ["tipos", "credito", -1, ["Con los tipos bajos, pedir prestado sale barato y se presta más.", "Amb els tipus baixos, demanar prestat ix barat i es presta més."]],
+    ["tipos", "cuotas", 1, ["Las hipotecas variables siguen al euríbor.", "Les hipoteques variables seguixen l'euríbor."]],
+    ["credito", "demandaViv", 1, ["Con más crédito, más gente puede comprar.", "Amb més crèdit, més gent pot comprar."]],
+    ["demandaViv", "precioViv", 1, ["Más compradores para los mismos pisos: sube el precio.", "Més compradors per als mateixos pisos: puja el preu."]],
+    ["precioViv", "expectativas", 1, ["Si el precio sube, más gente cree que seguirá subiendo.", "Si el preu puja, més gent creu que continuarà pujant."]],
+    ["expectativas", "demandaViv", 1, ["Si se espera que suba, se compra antes (y se compra para vender).", "Si s'espera que puge, es compra abans (i es compra per a vendre)."]],
+    ["precioViv", "garantias", 1, ["Si la casa vale más, la garantía vale más.", "Si la casa val més, la garantia val més."]],
+    ["garantias", "credito", 1, ["Con garantías que valen más, el banco presta más (el acelerador financiero).", "Amb garanties que valen més, el banc presta més (l'accelerador financer)."]],
+    ["credito", "deudaHog", 1, ["Lo que se presta es lo que se debe.", "El que es presta és el que es deu."]],
+    ["deudaHog", "cuotas", 1, ["Más deuda, más cuota.", "Més deute, més quota."]],
+    ["cuotas", "impagos", 1, ["Si la cuota pesa demasiado, algunos dejan de pagar.", "Si la quota pesa massa, alguns deixen de pagar."]],
+    ["impagos", "bancos", 1, ["Lo que no se paga es una pérdida para el banco.", "El que no es paga és una pèrdua per al banc."]],
+    ["bancos", "credito", -1, ["Con pérdidas, los bancos prestan menos.", "Amb pèrdues, els bancs presten menys."]],
+    ["precioViv", "obra", 1, ["Si los pisos valen más, se construye más.", "Si els pisos valen més, es construïx més."]],
+    ["obra", "empleo", 1, ["La construcción da mucho empleo.", "La construcció dona molta ocupació."]],
+    ["empleo", "impagos", -1, ["Quien pierde el empleo puede dejar de pagar.", "Qui perd l'ocupació pot deixar de pagar."]],
+  ],
+  recorridos: {
+    euforia: { t: ["Crédito fácil y euforia (de fondo, año 17)", "Crèdit fàcil i eufòria (de fons, any 17)"], pasos: [
+      { m: { tipos: -1, credito: 1 }, a: ["tipos>credito"], x: ["El BCE baja los tipos y los bancos dan hipotecas sin pedir entrada.", "El BCE baixa els tipus i els bancs donen hipoteques sense demanar entrada."] },
+      { m: { demandaViv: 1, precioViv: 1 }, a: ["credito>demandaViv", "demandaViv>precioViv"], x: ["Más gente compra y sube el precio.", "Més gent compra i puja el preu."] },
+      { m: { expectativas: 1 }, a: ["precioViv>expectativas", "expectativas>demandaViv"], x: ["Como sube, se espera que siga subiendo: se compra antes, y algunos para vender.", "Com que puja, s'espera que continue pujant: es compra abans, i alguns per a vendre."] },
+      { m: { garantias: 1 }, a: ["precioViv>garantias", "garantias>credito"], x: ["Las casas valen más como garantía: el banco presta más.", "Les cases valen més com a garantia: el banc presta més."] },
+      { m: { obra: 1, empleo: 1, deudaHog: 1 }, a: ["precioViv>obra", "obra>empleo", "credito>deudaHog"], x: ["Se construye más y hay más empleo. Y la deuda de los hogares crece.", "Es construïx més i hi ha més ocupació. I el deute de les llars creix."] },
+      { m: {}, a: [], x: ["Todo va bien… mientras el precio sube. ¿Qué pasa si deja de subir?", "Tot va bé… mentre el preu puja. Què passa si deixa de pujar?"] }] },
+    tipos: { t: ["El BCE vuelve a subir los tipos (Oikos, año 19)", "El BCE torna a pujar els tipus (Oikos, any 19)"], pasos: [
+      { m: { tipos: 1 }, a: [], x: ["El BCE sube los tipos para frenar los precios.", "El BCE puja els tipus per a frenar els preus."] },
+      { m: { cuotas: 1, impagos: 1 }, a: ["tipos>cuotas", "cuotas>impagos"], x: ["Suben las cuotas de quien ya debe mucho: empiezan los impagos.", "Pugen les quotes de qui ja deu molt: comencen els impagaments."] },
+      { m: { credito: -1, demandaViv: -1 }, a: ["tipos>credito", "credito>demandaViv"], x: ["Pedir prestado sale más caro: se compra menos.", "Demanar prestat ix més car: es compra menys."] },
+      { m: { expectativas: -1 }, a: ["demandaViv>precioViv", "precioViv>expectativas"], x: ["El precio deja de subir y la gente deja de esperar que suba.", "El preu deixa de pujar i la gent deixa d'esperar que puge."] },
+      { m: {}, a: [], x: ["El bucle que empujaba hacia arriba ahora puede empujar hacia abajo.", "El bucle que empenyia cap amunt ara pot empényer cap avall."] }] },
+    estalla: { t: ["Estalla la burbuja (Oikos, año 20)", "Esclata la bombolla (Oikos, any 20)"], pasos: [
+      { m: { precioViv: -1 }, a: [], x: ["El precio de la vivienda empieza a bajar.", "El preu de l'habitatge comença a baixar."] },
+      { m: { expectativas: -1, demandaViv: -1 }, a: ["precioViv>expectativas", "expectativas>demandaViv"], x: ["Se espera que siga bajando: nadie compra.", "S'espera que continue baixant: ningú compra."] },
+      { m: { garantias: -1, credito: -1 }, a: ["precioViv>garantias", "garantias>credito"], x: ["Las casas valen menos como garantía: el banco presta menos.", "Les cases valen menys com a garantia: el banc presta menys."] },
+      { m: { obra: -1, empleo: -1, impagos: 1 }, a: ["precioViv>obra", "obra>empleo", "empleo>impagos"], x: ["Se para la obra, se pierde empleo y crecen los impagos.", "Es para l'obra, es perd ocupació i creixen els impagaments."] },
+      { m: { bancos: 1 }, a: ["impagos>bancos", "bancos>credito"], x: ["Los bancos pierden y cierran el crédito todavía más.", "Els bancs perden i tanquen el crèdit encara més."] },
+      { m: {}, a: [], x: ["Los mismos bucles que hicieron subir los precios los hacen bajar. ¿Por qué nadie lo vio venir? (La pregunta de la reina de Inglaterra en la London School of Economics, en noviembre de 2008.)", "Els mateixos bucles que van fer pujar els preus els fan baixar. Per què ningú ho va veure vindre? (La pregunta de la reina d'Anglaterra a la London School of Economics, el novembre de 2008.)"],
+        evid: ["<p><strong>Dos lecturas.</strong> Los mercados financieros eficientes: los precios recogen toda la información y una burbuja no se puede ver de antemano. La inestabilidad financiera de Minsky (1986): en los años buenos se presta con cada vez menos cuidado, hasta que las deudas solo se pueden pagar si los precios siguen subiendo; la estabilidad crea la inestabilidad. El mapa muestra por qué: dos bucles que se refuerzan (las expectativas y las garantías) y uno que se frena tarde (la deuda y los impagos).</p>",
+          "<p><strong>Dues lectures.</strong> Els mercats financers eficients: els preus recullen tota la informació i una bombolla no es pot veure per endavant. La inestabilitat financera de Minsky (1986): en els anys bons es presta amb cada vegada menys cura, fins que els deutes només es poden pagar si els preus continuen pujant; l'estabilitat crea la inestabilitat. El mapa mostra per què: dos bucles que es reforcen (les expectatives i les garanties) i un que es frena tard (el deute i els impagaments).</p>"] }] },
+  },
+  bucles: {
+    burbuja: { c: ["precioViv", "expectativas", "demandaViv", "precioViv"], t: ["La burbuja", "La bombolla"], x: ["Si sube el precio, se espera que siga subiendo, se compra más y sube más.", "Si puja el preu, s'espera que continue pujant, es compra més i puja més."] },
+    acelerador: { c: ["precioViv", "garantias", "credito", "demandaViv", "precioViv"], t: ["El acelerador financiero", "L'accelerador financer"], x: ["Si sube el precio, las garantías valen más, se presta más, se compra más y sube más.", "Si puja el preu, les garanties valen més, es presta més, es compra més i puja més."] },
+    crisis: { c: ["impagos", "bancos", "credito", "demandaViv", "precioViv", "obra", "empleo", "impagos"], t: ["La crisis se alimenta", "La crisi s'alimenta"], x: ["Más impagos, menos crédito, menos compras, menos obra, menos empleo y más impagos.", "Més impagaments, menys crèdit, menys compres, menys obra, menys ocupació i més impagaments."] },
+    limite: { c: ["credito", "deudaHog", "cuotas", "impagos", "bancos", "credito"], t: ["El límite de la deuda", "El límit del deute"], x: ["Prestar mucho sube la deuda y las cuotas; llegan los impagos y el banco frena. Se frena, pero tarde.", "Prestar molt puja el deute i les quotes; arriben els impagaments i el banc frena. Es frena, però tard."] },
+  },
+  notas: ["<p><strong>Fuentes.</strong> Minsky, H. (1986): <em>Stabilizing an Unstable Economy</em>, Yale University Press. Bernanke, B., Gertler, M. y Gilchrist, S. (1999): «The financial accelerator in a quantitative business cycle framework», en <em>Handbook of Macroeconomics</em>, vol. 1C. Kindleberger, C. (1978): <em>Manias, Panics, and Crashes</em>, Basic Books.</p>",
+    "<p><strong>Fonts.</strong> Minsky, H. (1986): <em>Stabilizing an Unstable Economy</em>, Yale University Press. Bernanke, B., Gertler, M. i Gilchrist, S. (1999): «The financial accelerator in a quantitative business cycle framework», en <em>Handbook of Macroeconomics</em>, vol. 1C. Kindleberger, C. (1978): <em>Manias, Panics, and Crashes</em>, Basic Books.</p>"],
+};
+
+</script>
+<script>
+/* ===================== EL MAPA DE CAUSAS (08/12/2026): motor común a las SA (los datos de cada SA van en window.MAPA_SA) =====================
+   Cajas = magnitudes que suben o bajan; flechas con signo. Tres usos: seguir una noticia de Oikos paso a paso, tocar una caja (qué es, qué la
+   mueve, qué mueve, dónde verla en Oikos) y los bucles (regla de los signos). Fuera de las pestañas, plegado: se abre con «Lo que hay detrás». */
+(() => {
+  "use strict";
+  const M = window.MAPA_SA; if (!M || typeof OBS === "undefined") return;
+  const env = document.getElementById("mc-env"); if (!env) return;
+  const t = (k, v) => OBS.t(k, v), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "html") n.innerHTML = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+  const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+  const rich = k => t(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  // ---- textos: los de la SA y los comunes
+  const es = {}, va = {}, put = (k, par) => { if (!par) return; es[k] = par[0]; va[k] = par[1] ?? par[0]; };
+  put("mc.titulo", M.titulo); put("mc.explica", M.explica); put("mc.lede", M.lede); put("mc.notas", M.notas);
+  for (const [id, v] of Object.entries(M.nodos)) { put("mc.n." + id, v.n); put("mc.d." + id, v.d); put("mc.o." + id, v.o); put("mc.t." + id, v.t); put("mc.x." + id, v.x); }
+  const K = (a, b) => a + ">" + b;
+  for (const [a, b, , r] of M.flechas) put("mc.e." + K(a, b), r);
+  for (const [k, R] of Object.entries(M.recorridos)) { put("mc.r." + k, R.t); R.pasos.forEach((p, i) => { put(`mc.r.${k}.${i + 1}`, p.x); if (p.evid) put(`mc.r.${k}.${i + 1}.evid`, p.evid); }); }
+  for (const [k, B] of Object.entries(M.bucles)) { put("mc.b." + k, B.t); put("mc.b." + k + ".x", B.x); }
+  OBS.register({ es, va });
+  OBS.register({ es: {
+    "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
+  }, va: {
+    "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
+  } });
+  // ---- estructura
+  const W = (M.caja && M.caja[0]) || 1000, Hh = (M.caja && M.caja[1]) || 610;
+  const sum = el("summary", { class: "mc-sum" }), lienzo = el("div", { class: "mc-lienzo", id: "mc-lienzo" }), svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group" });
+  lienzo.append(svg);
+  const rec = el("div", { class: "mc-ops", role: "group" }), paso = el("div", { class: "mc-paso", "aria-live": "polite", hidden: true }), ficha = el("div", { class: "mc-ficha", "aria-live": "polite" });
+  const bucles = el("div", { class: "mc-bucles" }), regla = el("p", { class: "mc-notice", hidden: true }), tabla = el("table", { class: "mc-tabla" }), notas = el("div", {});
+  const h2 = el("h2", { class: "mc-h2" }), lede = el("p", { class: "mc-lede" }), p1h = el("h3", { class: "mc-h3" }), p1a = el("p", { class: "mc-small" }), p2h = el("h3", { class: "mc-h3" }), p2a = el("p", { class: "mc-small" });
+  const sLista = el("summary", {}), sComo = el("summary", {});
+  // (08/12) 3 · «Explícalo con tus palabras» (como en la SA 6): se guarda en este navegador; no se envía a ningún sitio
+  const p3h = el("h3", { class: "mc-h3" }), p3q = el("p", { class: "mc-small" }), p3t = el("textarea", { class: "mc-texto", rows: "5" }), p3b = el("button", { type: "button", class: "mc-btn q" }), p3m = el("p", { class: "mc-small", "aria-live": "polite" }), p3n = el("p", { class: "mc-small" });
+  const p3k = "obs-mapa-txt-" + location.pathname;
+  try { p3t.value = localStorage.getItem(p3k) || ""; } catch (e) {}
+  p3t.addEventListener("input", () => { try { localStorage.setItem(p3k, p3t.value); } catch (e) {} });
+  p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
+    try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
+  const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
+  env.append(sum, el("section", { class: "mc", "aria-labelledby": "mc-h2" }, el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas)));
+  h2.id = "mc-h2";
+  try { if (localStorage.getItem("obs-mapa-" + location.pathname) === "1") env.open = true; } catch (e) {}
+  env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
+  // ---- lógica (la misma que el mapa de la SA 6)
+  const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
+  const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+  const nom = id => t("mc.n." + id).split("|");
+  const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
+  const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
+  const caja = id => { const ls = nom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  const borde = (id, hacia) => { const [x, y] = N[id], { w, h } = caja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9)); return [x + dx * s, y + dy * s]; };
+  const tipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (SIG[K(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  function signos() { const puestos = [], res = {}, cajas = Object.keys(N).map(id => { const [x, y] = N[id], { w, h } = caja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of E) { const p0 = borde(a, N[b]), p1 = borde(b, N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
+    return res; }
+  function estado() { const on = new Set(), ult = new Set(), mov = {};
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d); } }
+    else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
+    else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(st.rec || st.foco || st.sel) }; }
+  function dibujar() {
+    svg.replaceChildren(); svg.setAttribute("aria-label", t("mc.aria"));
+    const es = estado(); lienzo.classList.toggle("foco", es.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) { const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs); const SG = signos();
+    for (const [a, b, s] of E) { const k = K(a, b), p0 = borde(a, N[b]), p1 = borde(b, N[a]), [mx, my] = SG[k];
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      svg.append(g); }
+    for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
+      const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (es.nOn.has(id) ? " on" : "") + (st.sel === id ? " sel" : ""), tabindex: "0", role: "button", "aria-label": titulo(id) + (fl ? " " + fl : ""), "aria-pressed": String(st.sel === id), "data-n": id });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => g.append(sv("text", { x, y: y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0), style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)));
+      if (fl) { const bw = 14 + fl.length * 12; g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }), sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, fl)); }
+      const elegir = () => { st.sel = st.sel === id ? null : id; if (!st.rec) st.foco = null; pintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.addEventListener("click", elegir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g); } }
+  function pintarFicha() { ficha.replaceChildren();
+    if (!st.sel) { ficha.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = st.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + titulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + K(a, b))))) : el("p", { class: "mc-small", text: t("mc.f.nada") });
+    ficha.append(el("h3", { text: titulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }), el("h4", { text: t("mc.f.entra") }), lista(E.filter(e => e[1] === id), "entra"), el("h4", { text: t("mc.f.sale") }), lista(E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) ficha.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    const ko = "mc.o." + id; if (t(ko) !== ko) ficha.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t(ko) }))); }
+  function pintarPaso() { paso.replaceChildren(); paso.hidden = !st.rec; if (!st.rec) return;
+    const P = M.recorridos[st.rec].pasos, n = st.paso;
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
+    if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
+      b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
+    x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
+  function pintarBucles() { bucles.replaceChildren();
+    for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
+      let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
+      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "mc-bops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      bucles.append(card); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.bucles).length < Math.min(3, Object.keys(M.bucles).length); }
+  function textos() {
+    sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
+    if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
+    sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + K(a, b)) })))));
+    notas.innerHTML = t("mc.leer") + t("mc.notas"); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarFicha(); pintarBucles(); }
+  OBS.onLang(() => { textos(); pintar(); });
+  textos(); pintar();
+})();
+
+</script>
+<!-- MAPA-JS-FIN -->
+
+<!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="stylesheet" href="../assets/estilo.css">

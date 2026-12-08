@@ -443,6 +443,80 @@ body.obs-proj .obs-serie { font-size: 15px; }
 @media print { #c-sa3 { display: none !important; } }
 
 /* OBS-COMMON-CSS:END */
+/* MAPA-CSS-INI */
+/* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
+.mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
+.mc-env > summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-display, inherit); font-size: 18px; font-weight: 600; color: var(--ink); list-style-position: inside; }
+.mc-env[open] > summary { border-bottom: 1px solid var(--rule); }
+.mc { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+.mc-prosa { max-width: 72ch; display: flex; flex-direction: column; gap: 8px; }
+.mc-h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 22px; }
+.mc-lede { margin: 0; font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; }
+.mc-parte { display: flex; flex-direction: column; gap: 10px; }
+.mc-h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 18px; text-transform: none; }
+.mc-small { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.mc-ops, .mc-bops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button, .mc-bops button { text-align: left; font: 14px var(--font-body, inherit); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"], .mc-bops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible, .mc-bops button:hover, .mc-bops button:focus-visible { border-color: var(--ink); }
+.mc-bops button:disabled { cursor: default; }
+.mc-btn { font: 600 14px var(--font-body, inherit); padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; min-height: 40px; }
+.mc-btn.q { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.mc-btn:disabled { opacity: .45; cursor: default; }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--bg); }
+.mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
+.mc-arista.neg path { stroke-dasharray: 7 5; }
+.mc-arista circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono, monospace); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
+.mc-arista.on circle { stroke: var(--accent); }
+.mc-nodo rect.caja { fill: var(--paper, var(--bg)); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo { cursor: pointer; transition: opacity .25s ease; }
+.mc-nodo:focus { outline: none; }
+.mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft, var(--bg)); }
+.mc-nodo rect.insignia { fill: var(--ink); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono, monospace); }
+.mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.mc-ficha p { margin: 0; }
+.mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper, var(--bg)); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mc-evid p { margin: 0; }
+.mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
+.mc-bucle .t { font-weight: 600; font-size: 15.5px; }
+.mc-bucle .cad { font-family: var(--font-mono, monospace); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; margin: 0; }
+.mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-notice { margin: 0; border-left: 3px solid var(--accent); background: var(--bg); padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.mc-scroll { overflow-x: auto; }
+.mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono, monospace); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono, monospace); text-align: center; }
+.mc-como > summary { cursor: pointer; color: var(--accent); }
+.mc-como div { font-family: var(--font-read, inherit); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como p { margin: 0; }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
+@media print { .mc-ops, .mc-bops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+.mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-acc { margin: 4px 0; }
+/* MAPA-CSS-FIN */
 </style>
 <div class="wrap">
   <header class="top">
@@ -588,6 +662,9 @@ body.obs-proj .obs-serie { font-size: 15px; }
     </section>
   </section>
 
+    <!-- MAPA-INI -->
+  <details class="mc-env" id="mc-env"></details>
+<!-- MAPA-FIN -->
   <footer>
     <span data-i18n="f.1"></span>
     <span data-i18n-html="f.2">Inspirado en Donella Meadows, <em>Pensar en sistemas</em> (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio.</span>
@@ -1861,6 +1938,8 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
     uso: { es: "Pizarra: el alumnado dibuja las relaciones entre producción, emisiones, clima y daños (u otro sistema), identifica los bucles reforzadores y compensadores y los pone en marcha. Simulador de emisiones: compara 2025-2100 sin transición, con transición pronto y con transición tardía.",
       va: "Pissarra: l'alumnat dibuixa les relacions entre producció, emissions, clima i danys (o un altre sistema), identifica els bucles reforçadors i compensadors i els posa en marxa. Simulador d'emissions: compara 2025-2100 sense transició, amb transició prompte i amb transició tardana." }
   };
+  // MAPA_USO (08/12): el mapa de causas y cuándo usarlo
+  { const m = {"es":"El mapa de causas (al final de la página, plegado): seguir por las flechas «Se hunde la bolsa (Oikos, año 9)» y «Se compra menos y los bancos cierran el grifo (Oikos, año 10)», decidir si cada bucle se refuerza o se frena y cerrar con «Explícalo con tus palabras». Cuándo: después de jugar ese año en Oikos, antes de la puesta en común.","va":"El mapa de causes (al final de la pàgina, plegat): seguir per les fletxes «S'enfonsa la borsa (Oikos, any 9)» i «Es compra menys i els bancs tanquen l'aixeta (Oikos, any 10)», decidir si cada bucle es reforça o es frena i tancar amb «Explica-ho amb les teues paraules». Quan: després de jugar eixe any en Oikos, abans de la posada en comú."}; ficha.uso = ficha.uso ? { es: ficha.uso.es + " " + m.es, va: (ficha.uso.va || ficha.uso.es) + " " + m.va } : m; }
   OBS.mountBar($("obs-bar"), { ficha, fichaContainer: document.querySelector("header.top") });
 
   // ---------- Pestañas ----------
@@ -2200,6 +2279,237 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   show(location.hash.slice(1));
 })();
 </script>
+<!-- MAPA-JS-INI -->
+<script>
+window.MAPA_SA = {
+  titulo: ["El mapa de causas de una crisis de demanda", "El mapa de causes d'una crisi de demanda"],
+  explica: ["Explica con tus palabras por qué bajar los precios no siempre saca a una economía de la crisis. Usa los bucles de Fisher y de Pigou.", "Explica amb les teues paraules per què abaixar els preus no sempre trau una economia de la crisi. Usa els bucles de Fisher i de Pigou."],   // (08/12) «Explícalo con tus palabras» (como la SA 6)
+  lede: ["En Oikos veréis lo concreto: cuánto pierden los fondos, cuántos parados más hay, cuánto bajan los precios. Detrás hay unas pocas relaciones que explican la Gran Depresión de 1929: <strong>si se compra menos, se produce menos y se gana menos; y si los precios bajan, las deudas pesan más</strong>. Y una idea de largo plazo: producir más también enseña a producir mejor.",
+    "En Oikos veureu el que és concret: quant perden els fons, quants aturats més hi ha, quant baixen els preus. Darrere hi ha unes poques relacions que expliquen la Gran Depressió de 1929: <strong>si es compra menys, es produïx menys i es guanya menys; i si els preus baixen, els deutes pesen més</strong>. I una idea de llarg termini: produir més també ensenya a produir millor."],
+  nodos: {
+    bolsa: { p: [130, 80], n: ["Bolsa|(lo que valen los ahorros)", "Borsa|(el que valen els estalvis)"], t: ["Bolsa", "Borsa"], d: ["Lo que valen las acciones y los fondos.", "El que valen les accions i els fons."], o: ["Año 9: la bolsa se hunde y los fondos de los hogares pierden un tercio.", "Any 9: la borsa s'enfonsa i els fons de les llars perden un terç."] },
+    inversion: { p: [450, 80], n: ["Inversión", "Inversió"], d: ["Lo que las empresas gastan en máquinas y naves.", "El que les empreses gasten en màquines i naus."] },
+    credito: { p: [860, 200], n: ["Crédito|(lo que prestan los bancos)", "Crèdit|(el que presten els bancs)"], t: ["Crédito", "Crèdit"], d: ["Los préstamos a familias y empresas.", "Els préstecs a famílies i empreses."], o: ["Año 10: los bancos dejan de prestar y piden un 30 % de entrada.", "Any 10: els bancs deixen de prestar i demanen un 30 % d'entrada."] },
+    consumo: { p: [130, 300], n: ["Gasto de|los hogares", "Despesa de|les llars"], t: ["Gasto de los hogares", "Despesa de les llars"], d: ["Lo que compran los hogares.", "El que compren les llars."] },
+    demanda: { p: [450, 300], n: ["Demanda", "Demanda"], d: ["Todo lo que se compra: hogares, empresas, Estado y de fuera.", "Tot el que es compra: llars, empreses, Estat i de fora."], o: ["Año 10: en toda España se compra menos.", "Any 10: en tota Espanya es compra menys."] },
+    produccion: { p: [700, 300], n: ["Producción", "Producció"], d: ["Lo que producen las empresas: lo que esperan vender.", "El que produïxen les empreses: el que esperen vendre."] },
+    paro: { p: [700, 440], n: ["Paro", "Atur"], d: ["Las personas que buscan empleo y no lo encuentran.", "Les persones que busquen ocupació i no en troben."], o: ["El paro del pueblo y de la comarca, año a año.", "L'atur del poble i de la comarca, any rere any."] },
+    precios: { p: [300, 560], n: ["Precios", "Preus"], d: ["Lo que cuestan las cosas. Si bajan durante años, es deflación.", "El que costen les coses. Si baixen durant anys, és deflació."], o: ["Años 10 y 11: los precios bajan.", "Anys 10 i 11: els preus baixen."] },
+    deudaReal: { p: [560, 560], n: ["Peso de las deudas", "Pes dels deutes"], d: ["Lo que cuesta pagar una deuda en poder de compra. Las deudas son en euros: si los precios y los sueldos bajan, la misma deuda pesa más.", "El que costa pagar un deute en poder de compra. Els deutes són en euros: si els preus i els sous baixen, el mateix deute pesa més."], o: ["Lo que pesa la cuota de la hipoteca sobre los ingresos.", "El que pesa la quota de la hipoteca sobre els ingressos."] },
+    impagos: { p: [860, 560], n: ["Impagos|(morosidad)", "Impagaments|(morositat)"], t: ["Impagos", "Impagaments"], d: ["Préstamos que no se devuelven.", "Préstecs que no es tornen."], o: ["La morosidad del banco del pueblo, año a año.", "La morositat del banc del poble, any rere any."] },
+    productividad: { p: [700, 80], n: ["Productividad|(crecer a largo plazo)", "Productivitat|(créixer a llarg termini)"], t: ["Productividad", "Productivitat"], d: ["Lo que da cada hora de trabajo. Es lo que hace crecer la renta a largo plazo.", "El que dona cada hora de treball. És el que fa créixer la renda a llarg termini."],
+      x: ["Kaldor (1966): donde se produce más, se aprende a producir mejor (la ley de Verdoorn). El crecimiento a largo plazo también depende de la demanda.", "Kaldor (1966): on es produïx més, s'aprén a produir millor (la llei de Verdoorn). El creixement a llarg termini també depén de la demanda."] },
+  },
+  flechas: [
+    ["bolsa", "consumo", 1, ["Quien ve caer sus ahorros gasta menos.", "Qui veu caure els seus estalvis gasta menys."]],
+    ["bolsa", "inversion", 1, ["Con la bolsa hundida, las empresas invierten menos.", "Amb la borsa enfonsada, les empreses inverteixen menys."]],
+    ["consumo", "demanda", 1, ["Lo que gastan los hogares es la mayor parte de la demanda.", "El que gasten les llars és la major part de la demanda."]],
+    ["inversion", "demanda", 1, ["Lo que invierte una empresa lo vende otra.", "El que inverteix una empresa ho ven una altra."]],
+    ["demanda", "produccion", 1, ["Las empresas producen lo que esperan vender.", "Les empreses produïxen el que esperen vendre."]],
+    ["produccion", "paro", -1, ["Si se produce menos, se contrata menos.", "Si es produïx menys, es contracta menys."]],
+    ["paro", "consumo", -1, ["Quien pierde el empleo gasta menos.", "Qui perd l'ocupació gasta menys."]],
+    ["demanda", "precios", 1, ["Con la demanda floja, las empresas bajan los precios.", "Amb la demanda fluixa, les empreses baixen els preus."]],
+    ["precios", "consumo", -1, ["Si los precios bajan, cada euro compra más.", "Si els preus baixen, cada euro compra més."]],
+    ["precios", "deudaReal", -1, ["Si los precios (y los sueldos) bajan, la misma deuda en euros pesa más.", "Si els preus (i els sous) baixen, el mateix deute en euros pesa més."]],
+    ["deudaReal", "impagos", 1, ["Con las deudas más pesadas, más gente no puede pagar.", "Amb els deutes més pesats, més gent no pot pagar."]],
+    ["paro", "impagos", 1, ["Quien pierde el empleo puede dejar de pagar.", "Qui perd l'ocupació pot deixar de pagar."]],
+    ["impagos", "credito", -1, ["Con más impagos, los bancos prestan menos.", "Amb més impagaments, els bancs presten menys."]],
+    ["credito", "inversion", 1, ["Muchas inversiones se pagan con préstamos.", "Moltes inversions es paguen amb préstecs."]],
+    ["credito", "consumo", 1, ["Las compras grandes de los hogares se pagan con préstamos.", "Les compres grans de les llars es paguen amb préstecs."]],
+    ["inversion", "productividad", 1, ["Las máquinas nuevas hacen que cada hora dé más.", "Les màquines noves fan que cada hora done més."]],
+    ["produccion", "productividad", 1, ["Producir más enseña a producir mejor (Verdoorn).", "Produir més ensenya a produir millor (Verdoorn)."]],
+  ],
+  recorridos: {
+    crac: { t: ["Se hunde la bolsa (Oikos, año 9)", "S'enfonsa la borsa (Oikos, any 9)"], pasos: [
+      { m: { bolsa: -1 }, a: [], x: ["La bolsa se hunde tras años de subidas.", "La borsa s'enfonsa després d'anys de pujades."] },
+      { m: { consumo: -1, inversion: -1 }, a: ["bolsa>consumo", "bolsa>inversion"], x: ["Quien tenía fondos gasta menos; las empresas invierten menos.", "Qui tenia fons gasta menys; les empreses inverteixen menys."] },
+      { m: { demanda: -1 }, a: ["consumo>demanda", "inversion>demanda"], x: ["Cae algo la demanda.", "Cau un poc la demanda."] },
+      { m: {}, a: [], x: ["En Vilanova, el crac casi no mueve el empleo: los fondos son de pocos hogares. Lo grave viene después, cuando se deja de comprar y de prestar.", "A Vilanova, el crac quasi no mou l'ocupació: els fons són de poques llars. El greu ve després, quan es deixa de comprar i de prestar."] }] },
+    demanda: { t: ["Se compra menos y los bancos cierran el grifo (Oikos, año 10)", "Es compra menys i els bancs tanquen l'aixeta (Oikos, any 10)"], pasos: [
+      { m: { demanda: -1 }, a: [], x: ["En toda España se compra menos.", "En tota Espanya es compra menys."] },
+      { m: { produccion: -1, paro: 1 }, a: ["demanda>produccion", "produccion>paro"], x: ["Se produce menos y sube el paro.", "Es produïx menys i puja l'atur."] },
+      { m: { consumo: -1 }, a: ["paro>consumo", "consumo>demanda"], x: ["Quien pierde el empleo gasta menos: la demanda vuelve a caer.", "Qui perd l'ocupació gasta menys: la demanda torna a caure."] },
+      { m: { precios: -1 }, a: ["demanda>precios"], x: ["Con la demanda floja, bajan los precios.", "Amb la demanda fluixa, baixen els preus."] },
+      { m: { deudaReal: 1, impagos: 1, credito: -1, inversion: -1 }, a: ["precios>deudaReal", "deudaReal>impagos", "paro>impagos", "impagos>credito", "credito>inversion"], x: ["Camino de Fisher: las deudas pesan más, hay más impagos, los bancos prestan menos y se invierte menos.", "Camí de Fisher: els deutes pesen més, hi ha més impagaments, els bancs presten menys i s'inverteix menys."] },
+      { m: { consumo: 1 }, a: ["precios>consumo"], x: ["Camino de Pigou: quien conserva el empleo y no debe, con los precios más bajos, compra algo más.", "Camí de Pigou: qui conserva l'ocupació i no deu, amb els preus més baixos, compra un poc més."] },
+      { m: {}, a: [], x: ["Dos caminos de signo contrario. ¿Cuál pesa más? Depende de cuánto deben los hogares y las empresas.", "Dos camins de signe contrari. Quin pesa més? Depén de quant deuen les llars i les empreses."],
+        evid: ["<p><strong>Fisher frente a Pigou.</strong> Fisher (1933) explicó la Gran Depresión así: con deudas altas, bajar precios hace que pesen más, crecen los impagos y la caída se alimenta sola. Pigou (1943) defendía lo contrario: con precios más bajos, el dinero compra más y el gasto se recupera. En EE. UU., el 1 de enero de 1934 casi la mitad de las viviendas urbanas con hipoteca estaban en impago (Wheelock, 2008). En Vilanova la ola de impagos no llega: las hipotecas son largas y los hogares tienen ahorros. Es una diferencia para comentar.</p>",
+          "<p><strong>Fisher davant de Pigou.</strong> Fisher (1933) va explicar la Gran Depressió així: amb deutes alts, baixar preus fa que pesen més, creixen els impagaments i la caiguda s'alimenta sola. Pigou (1943) defenia el contrari: amb preus més baixos, els diners compren més i la despesa es recupera. Als EUA, l'1 de gener de 1934 quasi la meitat dels habitatges urbans amb hipoteca estaven en impagament (Wheelock, 2008). A Vilanova l'onada d'impagaments no arriba: les hipoteques són llargues i les llars tenen estalvis. És una diferència per a comentar.</p>"] }] },
+    kaldor: { t: ["Crecer a largo plazo (Kaldor)", "Créixer a llarg termini (Kaldor)"], pasos: [
+      { m: { demanda: 1 }, a: [], x: ["Durante años se compra cada vez más.", "Durant anys es compra cada vegada més."] },
+      { m: { produccion: 1, inversion: 1 }, a: ["demanda>produccion", "inversion>demanda"], x: ["Se produce más y se invierte en máquinas nuevas.", "Es produïx més i s'inverteix en màquines noves."] },
+      { m: { productividad: 1 }, a: ["produccion>productividad", "inversion>productividad"], x: ["Producir más y con máquinas nuevas hace que cada hora dé más.", "Produir més i amb màquines noves fa que cada hora done més."] },
+      { m: {}, a: [], x: ["Una crisis de demanda larga no solo deja paro: también frena la productividad. ¿Por qué esto importa para el crecimiento a largo plazo?", "Una crisi de demanda llarga no sols deixa atur: també frena la productivitat. Per què això importa per al creixement a llarg termini?"] }] },
+  },
+  bucles: {
+    multiplicador: { c: ["demanda", "produccion", "paro", "consumo", "demanda"], t: ["El gasto y el paro", "La despesa i l'atur"], x: ["Si cae la demanda, sube el paro, se gasta menos y la demanda cae otra vez.", "Si cau la demanda, puja l'atur, es gasta menys i la demanda cau una altra vegada."] },
+    fisher: { c: ["demanda", "precios", "deudaReal", "impagos", "credito", "inversion", "demanda"], t: ["Deudas y deflación (Fisher)", "Deutes i deflació (Fisher)"], x: ["Precios bajando, deudas más pesadas, impagos, menos crédito y menos demanda.", "Preus baixant, deutes més pesats, impagaments, menys crèdit i menys demanda."] },
+    bancos: { c: ["paro", "impagos", "credito", "consumo", "demanda", "produccion", "paro"], t: ["El paro y los bancos", "L'atur i els bancs"], x: ["Con más paro, más impagos, menos préstamos, menos gasto y más paro.", "Amb més atur, més impagaments, menys préstecs, menys despesa i més atur."] },
+    pigou: { c: ["demanda", "precios", "consumo", "demanda"], t: ["Precios más bajos (Pigou)", "Preus més baixos (Pigou)"], x: ["Si cae la demanda, bajan los precios, cada euro compra más y la demanda se recupera algo.", "Si cau la demanda, baixen els preus, cada euro compra més i la demanda es recupera un poc."] },
+  },
+  notas: ["<p><strong>Fuentes.</strong> Fisher, I. (1933): «The debt-deflation theory of great depressions», <em>Econometrica</em>, 1(4). Pigou, A. C. (1943): «The classical stationary state», <em>The Economic Journal</em>, 53. Wheelock, D. (2008): «The federal response to home mortgage distress: lessons from the Great Depression», Federal Reserve Bank of St. Louis <em>Review</em>, 90(3). Kaldor, N. (1966): <em>Causes of the Slow Rate of Economic Growth of the United Kingdom</em>, Cambridge University Press.</p>",
+    "<p><strong>Fonts.</strong> Fisher, I. (1933): «The debt-deflation theory of great depressions», <em>Econometrica</em>, 1(4). Pigou, A. C. (1943): «The classical stationary state», <em>The Economic Journal</em>, 53. Wheelock, D. (2008): «The federal response to home mortgage distress: lessons from the Great Depression», Federal Reserve Bank of St. Louis <em>Review</em>, 90(3). Kaldor, N. (1966): <em>Causes of the Slow Rate of Economic Growth of the United Kingdom</em>, Cambridge University Press.</p>"],
+};
+
+</script>
+<script>
+/* ===================== EL MAPA DE CAUSAS (08/12/2026): motor común a las SA (los datos de cada SA van en window.MAPA_SA) =====================
+   Cajas = magnitudes que suben o bajan; flechas con signo. Tres usos: seguir una noticia de Oikos paso a paso, tocar una caja (qué es, qué la
+   mueve, qué mueve, dónde verla en Oikos) y los bucles (regla de los signos). Fuera de las pestañas, plegado: se abre con «Lo que hay detrás». */
+(() => {
+  "use strict";
+  const M = window.MAPA_SA; if (!M || typeof OBS === "undefined") return;
+  const env = document.getElementById("mc-env"); if (!env) return;
+  const t = (k, v) => OBS.t(k, v), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "html") n.innerHTML = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+  const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+  const rich = k => t(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  // ---- textos: los de la SA y los comunes
+  const es = {}, va = {}, put = (k, par) => { if (!par) return; es[k] = par[0]; va[k] = par[1] ?? par[0]; };
+  put("mc.titulo", M.titulo); put("mc.explica", M.explica); put("mc.lede", M.lede); put("mc.notas", M.notas);
+  for (const [id, v] of Object.entries(M.nodos)) { put("mc.n." + id, v.n); put("mc.d." + id, v.d); put("mc.o." + id, v.o); put("mc.t." + id, v.t); put("mc.x." + id, v.x); }
+  const K = (a, b) => a + ">" + b;
+  for (const [a, b, , r] of M.flechas) put("mc.e." + K(a, b), r);
+  for (const [k, R] of Object.entries(M.recorridos)) { put("mc.r." + k, R.t); R.pasos.forEach((p, i) => { put(`mc.r.${k}.${i + 1}`, p.x); if (p.evid) put(`mc.r.${k}.${i + 1}.evid`, p.evid); }); }
+  for (const [k, B] of Object.entries(M.bucles)) { put("mc.b." + k, B.t); put("mc.b." + k + ".x", B.x); }
+  OBS.register({ es, va });
+  OBS.register({ es: {
+    "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
+  }, va: {
+    "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
+  } });
+  // ---- estructura
+  const W = (M.caja && M.caja[0]) || 1000, Hh = (M.caja && M.caja[1]) || 610;
+  const sum = el("summary", { class: "mc-sum" }), lienzo = el("div", { class: "mc-lienzo", id: "mc-lienzo" }), svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group" });
+  lienzo.append(svg);
+  const rec = el("div", { class: "mc-ops", role: "group" }), paso = el("div", { class: "mc-paso", "aria-live": "polite", hidden: true }), ficha = el("div", { class: "mc-ficha", "aria-live": "polite" });
+  const bucles = el("div", { class: "mc-bucles" }), regla = el("p", { class: "mc-notice", hidden: true }), tabla = el("table", { class: "mc-tabla" }), notas = el("div", {});
+  const h2 = el("h2", { class: "mc-h2" }), lede = el("p", { class: "mc-lede" }), p1h = el("h3", { class: "mc-h3" }), p1a = el("p", { class: "mc-small" }), p2h = el("h3", { class: "mc-h3" }), p2a = el("p", { class: "mc-small" });
+  const sLista = el("summary", {}), sComo = el("summary", {});
+  // (08/12) 3 · «Explícalo con tus palabras» (como en la SA 6): se guarda en este navegador; no se envía a ningún sitio
+  const p3h = el("h3", { class: "mc-h3" }), p3q = el("p", { class: "mc-small" }), p3t = el("textarea", { class: "mc-texto", rows: "5" }), p3b = el("button", { type: "button", class: "mc-btn q" }), p3m = el("p", { class: "mc-small", "aria-live": "polite" }), p3n = el("p", { class: "mc-small" });
+  const p3k = "obs-mapa-txt-" + location.pathname;
+  try { p3t.value = localStorage.getItem(p3k) || ""; } catch (e) {}
+  p3t.addEventListener("input", () => { try { localStorage.setItem(p3k, p3t.value); } catch (e) {} });
+  p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
+    try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
+  const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
+  env.append(sum, el("section", { class: "mc", "aria-labelledby": "mc-h2" }, el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas)));
+  h2.id = "mc-h2";
+  try { if (localStorage.getItem("obs-mapa-" + location.pathname) === "1") env.open = true; } catch (e) {}
+  env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
+  // ---- lógica (la misma que el mapa de la SA 6)
+  const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
+  const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+  const nom = id => t("mc.n." + id).split("|");
+  const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
+  const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
+  const caja = id => { const ls = nom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  const borde = (id, hacia) => { const [x, y] = N[id], { w, h } = caja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9)); return [x + dx * s, y + dy * s]; };
+  const tipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (SIG[K(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  function signos() { const puestos = [], res = {}, cajas = Object.keys(N).map(id => { const [x, y] = N[id], { w, h } = caja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of E) { const p0 = borde(a, N[b]), p1 = borde(b, N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
+    return res; }
+  function estado() { const on = new Set(), ult = new Set(), mov = {};
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d); } }
+    else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
+    else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(st.rec || st.foco || st.sel) }; }
+  function dibujar() {
+    svg.replaceChildren(); svg.setAttribute("aria-label", t("mc.aria"));
+    const es = estado(); lienzo.classList.toggle("foco", es.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) { const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs); const SG = signos();
+    for (const [a, b, s] of E) { const k = K(a, b), p0 = borde(a, N[b]), p1 = borde(b, N[a]), [mx, my] = SG[k];
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      svg.append(g); }
+    for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
+      const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (es.nOn.has(id) ? " on" : "") + (st.sel === id ? " sel" : ""), tabindex: "0", role: "button", "aria-label": titulo(id) + (fl ? " " + fl : ""), "aria-pressed": String(st.sel === id), "data-n": id });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => g.append(sv("text", { x, y: y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0), style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)));
+      if (fl) { const bw = 14 + fl.length * 12; g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }), sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, fl)); }
+      const elegir = () => { st.sel = st.sel === id ? null : id; if (!st.rec) st.foco = null; pintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.addEventListener("click", elegir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g); } }
+  function pintarFicha() { ficha.replaceChildren();
+    if (!st.sel) { ficha.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = st.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + titulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + K(a, b))))) : el("p", { class: "mc-small", text: t("mc.f.nada") });
+    ficha.append(el("h3", { text: titulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }), el("h4", { text: t("mc.f.entra") }), lista(E.filter(e => e[1] === id), "entra"), el("h4", { text: t("mc.f.sale") }), lista(E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) ficha.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    const ko = "mc.o." + id; if (t(ko) !== ko) ficha.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t(ko) }))); }
+  function pintarPaso() { paso.replaceChildren(); paso.hidden = !st.rec; if (!st.rec) return;
+    const P = M.recorridos[st.rec].pasos, n = st.paso;
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
+    if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
+      b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
+    x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
+  function pintarBucles() { bucles.replaceChildren();
+    for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
+      let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
+      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "mc-bops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      bucles.append(card); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.bucles).length < Math.min(3, Object.keys(M.bucles).length); }
+  function textos() {
+    sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
+    if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
+    sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + K(a, b)) })))));
+    notas.innerHTML = t("mc.leer") + t("mc.notas"); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarFicha(); pintarBucles(); }
+  OBS.onLang(() => { textos(); pintar(); });
+  textos(); pintar();
+})();
+
+</script>
+<!-- MAPA-JS-FIN -->
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">

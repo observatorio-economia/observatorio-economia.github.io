@@ -32,6 +32,7 @@ export const P = {
   // puestas en el año 1 (2025). La pide quien pide el IMV; y quien pasa el límite del descubierto llega a los servicios
   // sociales y desde entonces las pide (04/12) [EST]
   rvi: { activo: true, mensual: [793.80, 929.88, 1020.60, 1088.64, 1156.68, 1247.40], vivienda: 0.30, infancia: 60, infanciaMax: 180, pagas: 12 },
+  pieConSueldos: true,         // (08/12) la PIE del ayuntamiento sigue a los sueldos (renta en euros); false: a los precios (motor.mjs, paso 11)
   deflactarIrpf: true,         // los tramos suben con los precios; si no, hay «progresividad en frío» (SA 8)
   tipoCapital: 0.19, alquilerTributa: 0.4 * 0.30,
   iva: { alim: 0.07, energia: 0.21, transporte: 0.18, hosteleria: 0.10, resto: 0.18 },
@@ -254,7 +255,7 @@ export const P = {
   // ahorro por precaución según el paro de la comarca y relevo del ahorro (el que se amontona sale a la cuenta de capital).
   // Sustituye a la norma de riqueza de abajo. Todo [EST]; ver dosier-tres-piezas-fable-oikos-2026-12-03.md, parte 1
   consumo5: { activa: true, propensionMas: 0.04,   // propensionMas 0,04 (Fable): con el pueblo real, la tasa de ahorro como la mide realismo.mjs (renta disponible menos consumo, como Eurostat) queda cerca del 11,9 % de España; con 0 sube al 15-16 %. La prueba 9 de pruebas.mjs (pueblo de diseño, ahorro después de la vivienda) baja al 6,6 % y falla: es otra definición
-              alfa: 0.04, objetivoMin: 0.25, relevo: 0.5, lambda: 2.0, pesoTemporal: 1.5, topePrecaucion: 0.30, pesoAnioEnCurso: 0.5,
+              alfa: 0.04, objetivoMin: 0.25, relevo: 0.5, lambda: 2.0 /* solo con precaucionForma «nivel» */, pesoTemporal: 1.5, topePrecaucion: 0.30, pesoAnioEnCurso: 0.5,
               // lambda 2 y tope 0,30 (antes 0,6 y 0,15) [CÁLC]: calibrados en el modo historia (decisión de Jordi, 03/12, 22:55:
               // «sí, calibrado»). De 2007 a 2013 el consumo real del pueblo baja un 11,4 % (España: 11,7 %, Eurostat nama_10_gdp,
               // P31_S14_S15) y la tasa de ahorro sube cuando sube el paro (correlación 0,34; margen real 0,2-1). Antes bajaba un 2,5 %
@@ -262,7 +263,16 @@ export const P = {
               // fondos y planes, que rinden el euríbor más un punto; el 25 % son reformas, que la constructora del pueblo hace en un
               // 60 %; el resto (entradas de vivienda de hijos, herencias, ayudas a hijos fuera) se va. Todo [EST; VERIFICAR con la
               // Encuesta Financiera de las Familias del Banco de España y con la rentabilidad de los fondos de la CNMV]
-              destinoRelevo: { fondos: 0.35, reformas: 0.25, reformasLocal: 0.6, primaFondos: 0.01 } },
+              destinoRelevo: { fondos: 0.35, reformas: 0.25, reformasLocal: 0.6, primaFondos: 0.01 },
+              // forma de la precaución (barrido de evidencia del 07/12, P12): «nivel» (la de antes: sigue al nivel del paro) o «subida»
+              // (sigue a la subida del paro, que se apaga si deja de subir, y un poco al nivel). En España la tasa de ahorro va más con la
+              // variación del paro que con su nivel (2007-2019: correlación 0,65 frente a 0,22, cuenta del revisor con Eurostat), sube al
+              // empezar la crisis (del 5,9 % al 11,7 % en 2007-2009) y baja si dura (7 % en 2012). Las cifras de lambda no tienen
+              // equivalente directo en los estudios: [CÁLC] en el modo historia (calibrar-ahorro.mjs, 07/12). Con «subida», 3, 0 y 0,5:
+              //   ahorro 2007 → 2009: +5,7 puntos (España: +5,7; prueba del barrido: entre 2 y 6); 2009 → 2012: −1,3 (España: −4,7; prueba:
+              //   que baje); correlación con el cambio del paro 0,77 y con su nivel 0,73 (prueba: mayor con el cambio); consumo real de 2007
+              //   a 2013: −9,4 % (España: −11,7 %). Con «nivel» (lambda 2): +1,4, +5,4, 0,59 y 0,62, y −14,4 %: no pasaba dos de las tres pruebas
+              precaucionForma: "subida", lambdaSubida: 3, lambdaNivel: 0, miedoPersiste: 0.5 },
   // Impuesto de sociedades (decisión de Jordi, 03/12; dosier de Fable de las tres piezas, 2.1). Tipo general del 25 % (Ley
   // 27/2014, art. 29.1); 23 % para las empresas con cifra de negocios de menos de 1 millón (desde 2023, Ley 28/2022) [VERIFICAR
   // la escala para microempresas de la Ley 7/2024]; cooperativa fiscalmente protegida, 20 % (Ley 20/1990, art. 33) [VERIFICAR].

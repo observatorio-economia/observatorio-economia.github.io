@@ -364,6 +364,103 @@ body.obs-proj .obs-serie { font-size: 15px; }
 @media print { #c-sa3 { display: none !important; } }
 
 /* OBS-COMMON-CSS:END */
+/* herramientas del dinero y las finanzas (SA 8 y SA 10; 07/12/2026) */
+.fin-bal { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+.fin-bal tr.sub td { color: var(--muted); font-size: 13px; }
+.fin-bal tr.tot td { font-weight: 700; border-top: 2px solid var(--ink); }
+.fin-preg { border-top: 1px solid var(--rule); padding-top: 12px; display: flex; flex-direction: column; gap: 10px; }
+.fin-q { font-weight: 600; }
+.fin-preg .btn.elegida { background: var(--ink); color: var(--bg); }
+.fin-ok { color: var(--ok); } .fin-ko { color: var(--bad); }
+.fin-tabla td.fin-c { text-align: center; }
+.fin-tabla td.fin-c.pos { background: color-mix(in srgb, var(--ok) 14%, transparent); }
+.fin-tabla td.fin-c.neg { background: color-mix(in srgb, var(--bad) 14%, transparent); }
+.fin-tabla td.fin-c.disc { background: color-mix(in srgb, var(--ref) 18%, transparent); }
+.fin-tabla .fin-r { font-size: 12px; color: var(--muted); }
+.fin-tabla tr.fin-por td { white-space: normal; color: var(--muted); font-size: 13px; text-align: left; }
+.fin-orden { display: flex; flex-direction: column; gap: 6px; padding-left: 22px; margin: 0; }
+.fin-orden li { padding: 6px 8px; border: 1px solid var(--rule); background: var(--paper); }
+.fin-orden li > span:first-child { display: inline-block; min-width: 60%; }
+.fin-orden li.pos { border-color: var(--ok); } .fin-orden li.neg { border-color: var(--bad); }
+.fin-tres { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.fin-tres > div { border-left: 3px solid var(--s1); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
+.check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
+.field output { font-family: var(--font-mono); font-size: 14px; }
+
+/* MAPA-CSS-INI */
+/* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
+.mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
+.mc-env > summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-display, inherit); font-size: 18px; font-weight: 600; color: var(--ink); list-style-position: inside; }
+.mc-env[open] > summary { border-bottom: 1px solid var(--rule); }
+.mc { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+.mc-prosa { max-width: 72ch; display: flex; flex-direction: column; gap: 8px; }
+.mc-h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 22px; }
+.mc-lede { margin: 0; font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; }
+.mc-parte { display: flex; flex-direction: column; gap: 10px; }
+.mc-h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 18px; text-transform: none; }
+.mc-small { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.mc-ops, .mc-bops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button, .mc-bops button { text-align: left; font: 14px var(--font-body, inherit); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"], .mc-bops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible, .mc-bops button:hover, .mc-bops button:focus-visible { border-color: var(--ink); }
+.mc-bops button:disabled { cursor: default; }
+.mc-btn { font: 600 14px var(--font-body, inherit); padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; min-height: 40px; }
+.mc-btn.q { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.mc-btn:disabled { opacity: .45; cursor: default; }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--bg); }
+.mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
+.mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
+.mc-arista.neg path { stroke-dasharray: 7 5; }
+.mc-arista circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono, monospace); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
+.mc-arista.on circle { stroke: var(--accent); }
+.mc-nodo rect.caja { fill: var(--paper, var(--bg)); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo { cursor: pointer; transition: opacity .25s ease; }
+.mc-nodo:focus { outline: none; }
+.mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft, var(--bg)); }
+.mc-nodo rect.insignia { fill: var(--ink); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono, monospace); }
+.mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
+.mc-ficha p { margin: 0; }
+.mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper, var(--bg)); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
+.mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
+.mc-evid p { margin: 0; }
+.mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
+.mc-bucle .t { font-weight: 600; font-size: 15.5px; }
+.mc-bucle .cad { font-family: var(--font-mono, monospace); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; margin: 0; }
+.mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-notice { margin: 0; border-left: 3px solid var(--accent); background: var(--bg); padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.mc-scroll { overflow-x: auto; }
+.mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
+.mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono, monospace); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono, monospace); text-align: center; }
+.mc-como > summary { cursor: pointer; color: var(--accent); }
+.mc-como div { font-family: var(--font-read, inherit); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como p { margin: 0; }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { font-size: 18px; }
+@media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
+@media print { .mc-ops, .mc-bops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+.mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-acc { margin: 4px 0; }
+/* MAPA-CSS-FIN */
 </style>
 
 <div class="wrap">
@@ -377,6 +474,11 @@ body.obs-proj .obs-serie { font-size: 15px; }
   <nav class="tabs" role="tablist" aria-label="Herramientas" data-i18n-attr="aria-label:tabs.aria">
     <button role="tab" id="tab-calc" aria-selected="true" data-view="calc" data-i18n="tab.calc">Calculadora de inflación</button>
     <button role="tab" id="tab-cesta" aria-selected="false" data-view="cesta" data-i18n="tab.cesta">Mi cesta de la compra</button>
+    <button role="tab" id="tab-prestamo" aria-selected="false" data-view="prestamo" data-i18n="tab.prestamo"></button>
+    <button role="tab" id="tab-esdinero" aria-selected="false" data-view="esdinero" data-i18n="tab.esdinero"></button>
+    <button role="tab" id="tab-teorias" aria-selected="false" data-view="teorias" data-i18n="tab.teorias"></button>
+    <button role="tab" id="tab-bce" aria-selected="false" data-view="bce" data-i18n="tab.bce"></button>
+
   </nav>
 
   <section class="view" id="view-calc" role="tabpanel" aria-labelledby="tab-calc">
@@ -430,6 +532,53 @@ body.obs-proj .obs-serie { font-size: 15px; }
     <details><summary data-i18n="b.table">Ver la tabla</summary><div class="scroll"><table id="b-table"></table></div></details>
   </section>
 
+  <section class="view" id="view-prestamo" role="tabpanel" aria-labelledby="tab-prestamo" hidden>
+    <div class="prose"><h2 data-i18n="p.h">¿De dónde sale el dinero de un préstamo?</h2><p data-i18n="p.p1"></p></div>
+    <div class="actions">
+      <button class="btn" type="button" id="p-b1" data-i18n="p.b1"></button>
+      <button class="btn" type="button" id="p-b2" data-i18n="p.b2"></button>
+      <button class="btn" type="button" id="p-b3" data-i18n="p.b3"></button>
+      <button class="btn ghost small" type="button" id="p-b0" data-i18n="p.b0"></button>
+      <label class="check"><input type="checkbox" id="p-otro"><span data-i18n="p.otro"></span></label>
+    </div>
+    <div id="p-bal"></div>
+    <p class="notice" id="p-exp" aria-live="polite"></p>
+    <details><summary data-i18n="p.dos"></summary><div class="prose"><p data-i18n="p.mult"></p><p data-i18n="p.endo"></p><p data-i18n="p.limite"></p></div></details>
+    <div class="fin-preg" id="p-q"></div>
+  </section>
+
+  <section class="view" id="view-esdinero" role="tabpanel" aria-labelledby="tab-esdinero" hidden>
+    <div class="prose"><h2 data-i18n="d.h">¿Es dinero?</h2><p data-i18n="d.p"></p></div>
+    <div id="d-tabla"></div>
+  </section>
+
+  <section class="view" id="view-teorias" role="tabpanel" aria-labelledby="tab-teorias" hidden>
+    <div class="prose"><h2 data-i18n="e.h">Tres explicaciones de una subida de precios</h2><p data-i18n="e.p"></p></div>
+    <div class="fin-tres">
+      <div><h3 data-i18n="e.x1"></h3><p class="small" data-i18n="e.x1d"></p></div>
+      <div><h3 data-i18n="e.x2"></h3><p class="small" data-i18n="e.x2d"></p></div>
+      <div><h3 data-i18n="e.x3"></h3><p class="small" data-i18n="e.x3d"></p></div>
+    </div>
+    <div id="e-tabla"></div>
+    <p class="notice" data-i18n="e.ok"></p>
+    <div class="prose"><h3 data-i18n="e.g"></h3><p data-i18n="e.gp"></p></div>
+    <div class="controls">
+      <div class="field"><label for="e-inf" data-i18n="e.inf"></label><input type="range" id="e-inf" min="0" max="15" step="1" value="8"><output id="e-inf-o"></output></div>
+      <div class="field"><label for="e-sal" data-i18n="e.sal"></label><input type="range" id="e-sal" min="0" max="15" step="1" value="3"><output id="e-sal-o"></output></div>
+      <div class="field"><label for="e-tipo" data-i18n="e.tipo"></label><input type="range" id="e-tipo" min="0" max="6" step="0.5" value="0.5"><output id="e-tipo-o"></output></div>
+    </div>
+    <div class="scroll" id="e-quien"></div>
+  </section>
+
+  <section class="view" id="view-bce" role="tabpanel" aria-labelledby="tab-bce" hidden>
+    <div class="prose"><h2 data-i18n="b.h">El banco central sube los tipos</h2><p data-i18n="b.p"></p></div>
+    <div id="b-cadena"></div>
+    <div class="fin-preg" id="b-q"></div>
+  </section>
+
+    <!-- MAPA-INI -->
+  <details class="mc-env" id="mc-env"></details>
+<!-- MAPA-FIN -->
   <footer>
     <span data-i18n-html="ft.src">Datos: INE, Índice de Precios de Consumo, base 2021: medias anuales por grupos (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50934" target="_blank" rel="noopener">tabla 50934</a>), ponderaciones (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50946" target="_blank" rel="noopener">tabla 50946</a>) y tasas desde 1961 (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50911" target="_blank" rel="noopener">tabla 50911</a>). Consulta: 29 de octubre de 2026.</span>
     <span data-i18n="ft.note">Antes de 2002 la serie se reconstruye con las tasas publicadas (redondeadas a un decimal): puede haber diferencias de una o dos décimas. Para años anteriores al euro, las pesetas se pasan a euros al cambio fijo de 166,386 pesetas.</span>
@@ -1098,8 +1247,8 @@ window.OBS = (() => {
 
   OBS.register({
     es: {
-      "doc.title": "Observatorio · SA 8", "hd.eyebrow": "Observatorio · SA 8 · El dinero", "hd.title": "La inflación en tu bolsillo",
-      "hd.lede": "Cuánto ha subido la vida desde un año cualquiera, con los datos del IPC del INE.", "tabs.aria": "Herramientas",
+      "doc.title": "Observatorio · SA 8", "hd.eyebrow": "Observatorio · SA 8 · El dinero", "hd.title": "El dinero en tu bolsillo",
+      "hd.lede": "Cuánto ha subido la vida desde un año cualquiera (con los datos del IPC del INE), de dónde sale el dinero y qué hace el banco central.", "tabs.aria": "Herramientas",
       "tab.calc": "Calculadora de inflación", "tab.cesta": "Mi cesta de la compra",
       "c.h": "¿Cuánto valen hoy 100 € de 1973?",
       "c.p": "Elige una cantidad y dos años. La calculadora usa el IPC (índice de precios de consumo) medio de cada año: si el índice se ha multiplicado por dos, hace falta el doble de dinero para comprar lo mismo.",
@@ -1139,8 +1288,8 @@ window.OBS = (() => {
       "f.ses": "Por definir", "f.uso": "Calculadora: el poder de compra del dinero entre dos años y la inflación de cada año (la crisis del petróleo de 1973 y la estanflación). Mi cesta: índices, ponderaciones y por qué cada familia tiene su propia inflación."
     },
     va: {
-      "doc.title": "Observatori · SA 8", "hd.eyebrow": "Observatori · SA 8 · Els diners", "hd.title": "La inflació a la butxaca",
-      "hd.lede": "Quant ha pujat la vida des d'un any qualsevol, amb les dades de l'IPC de l'INE.", "tabs.aria": "Ferramentes",
+      "doc.title": "Observatori · SA 8", "hd.eyebrow": "Observatori · SA 8 · Els diners", "hd.title": "Els diners a la butxaca",
+      "hd.lede": "Quant ha pujat la vida des d'un any qualsevol (amb les dades de l'IPC de l'INE), d'on ixen els diners i què fa el banc central.", "tabs.aria": "Ferramentes",
       "tab.calc": "Calculadora d'inflació", "tab.cesta": "La meua cistella de la compra",
       "c.h": "Quant valen hui 100 € de 1973?",
       "c.p": "Tria una quantitat i dos anys. La calculadora usa l'IPC (índex de preus de consum) mitjà de cada any: si l'índex s'ha multiplicat per dos, cal el doble de diners per a comprar el mateix.",
@@ -1185,7 +1334,10 @@ window.OBS = (() => {
     sesiones: { es: "Por definir", va: "Per definir" },
     saberes: [
       { code: "A18", es: "Dinero y transacciones. Funciones del dinero y formas de dinero.", va: "Diners i transaccions. Funcions dels diners i formes de diners." },
+      { code: "A20", es: "El papel de los bancos en la economía.", va: "El paper dels bancs en l'economia." },
+      { code: "C16", es: "El dinero. Tipología del dinero y su proceso de creación.", va: "Els diners. Tipologia dels diners i el seu procés de creació." },
       { code: "D9", es: "La política monetaria y la estabilidad de precios.", va: "La política monetària i l'estabilitat de preus." },
+      { code: "D10", es: "Funcionamiento del mercado monetario.", va: "Funcionament del mercat monetari." },
       { code: "D11", es: "La inflación: teorías explicativas.", va: "La inflació: teories explicatives." },
       { code: "D12", es: "Efecto de las políticas monetarias sobre la inflación, el crecimiento y el bienestar.", va: "Efecte de les polítiques monetàries sobre la inflació, el creixement i el benestar." }
     ],
@@ -1195,11 +1347,13 @@ window.OBS = (() => {
       { code: "4.2 ◐", es: "Planificar y gestionar con responsabilidad y progresiva autonomía las finanzas personales y adoptar decisiones fundamentadas a partir del conocimiento y comprensión del sistema financiero y de los elementos que intervienen en las decisiones financieras, valorando los efectos que estas pueden provocar en la economía real.", va: "Planificar i gestionar amb responsabilitat i progressiva autonomia les finances personals i adoptar decisions fonamentades a partir del coneixement i comprensió del sistema financer i dels elements que intervenen en les decisions financeres, valorant els efectes que estes poden provocar en l'economia real." },
       { code: "4.3", es: "Adquirir conocimientos financieros a partir del análisis del sistema financiero, su funcionamiento y los efectos que se derivan de las decisiones adoptadas en él y estableciendo conexiones entre estos aprendizajes y las decisiones financieras personales que afectan a la vida cotidiana.", va: "Adquirir coneixements financers a partir de l'anàlisi del sistema financer, el seu funcionament i els efectes que es deriven de les decisions adoptades en este i establint connexions entre estos aprenentatges i les decisions financeres personals que afecten la vida quotidiana." }
     ],
-    uso: { es: "Calculadora: el poder de compra del dinero entre dos años y la inflación de cada año (la crisis del petróleo de 1973 y la estanflación). Mi cesta: índices, ponderaciones y por qué cada familia tiene su propia inflación.", va: "Calculadora: el poder de compra dels diners entre dos anys i la inflació de cada any (la crisi del petroli de 1973 i l'estagflació). La meua cistella: índexs, ponderacions i per què cada família té la seua pròpia inflació." }
+    uso: { es: "Calculadora: el poder de compra del dinero entre dos años y la inflación de cada año (la crisis del petróleo de 1973 y la estanflación). Mi cesta: índices, ponderaciones y por qué cada familia tiene su propia inflación. ¿De dónde sale el dinero de un préstamo?: el balance de un banco, el préstamo que crea el depósito y dos explicaciones (multiplicador y dinero endógeno). ¿Es dinero?: las tres funciones del dinero. Tres explicaciones de una subida de precios: demanda, costes y conflicto por el reparto, y quién gana y quién pierde. El banco central sube los tipos: la cadena hasta los precios.", va: "Calculadora: el poder de compra dels diners entre dos anys i la inflació de cada any (la crisi del petroli de 1973 i l'estagflació). La meua cistella: índexs, ponderacions i per què cada família té la seua pròpia inflació. D'on ixen els diners d'un préstec?: el balanç d'un banc, el préstec que crea el depòsit i dues explicacions (multiplicador i diners endògens). Són diners?: les tres funcions dels diners. Tres explicacions d'una pujada de preus: demanda, costos i conflicte pel repartiment, i qui guanya i qui perd. El banc central puja els tipus: la cadena fins als preus." }
   };
+  // MAPA_USO (08/12): el mapa de causas y cuándo usarlo
+  { const m = {"es":"El mapa de causas (al final de la página, plegado): seguir por las flechas «Faltan contenedores (Oikos, año 14)» y «La luz y el gas se disparan (Oikos, año 15)», decidir si cada bucle se refuerza o se frena y cerrar con «Explícalo con tus palabras». Cuándo: después de jugar ese año en Oikos, antes de la puesta en común.","va":"El mapa de causes (al final de la pàgina, plegat): seguir per les fletxes «Falten contenidors (Oikos, any 14)» i «La llum i el gas es disparen (Oikos, any 15)», decidir si cada bucle es reforça o es frena i tancar amb «Explica-ho amb les teues paraules». Quan: després de jugar eixe any en Oikos, abans de la posada en comú."}; FICHA.uso = FICHA.uso ? { es: FICHA.uso.es + " " + m.es, va: (FICHA.uso.va || FICHA.uso.es) + " " + m.va } : m; }
 
   // ---------- Pestañas ----------
-  const VIEWS = ["calc", "cesta"];
+  const VIEWS = ["calc", "cesta", "prestamo", "esdinero", "teorias", "bce"];
   function show(v) { if (!VIEWS.includes(v)) v = "calc"; VIEWS.forEach(x => { $("view-" + x).hidden = x !== v; $("tab-" + x).setAttribute("aria-selected", String(x === v)); }); }
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.view; }));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -1379,6 +1533,493 @@ window.OBS = (() => {
   show(location.hash.slice(1));
 })();
 </script>
+<script>
+// ---------- Piezas de las herramientas del dinero y las finanzas (SA 8 y SA 10; 07/12/2026) ----------
+// FIN.$ · FIN.t · FIN.h · FIN.eur · FIN.num · FIN.pct
+// FIN.pregunta(box, {q, op:[{t, ok, por}]})                  · una pregunta con un solo intento y la razón
+// FIN.clasificar(box, {cols, filas:[{t, ref:[bool|null], por}]}) · casillas por fila; «Comprobar» enseña la referencia y la razón
+// FIN.ordenar(box, {pasos:[t], mezcla:[i]})                   · ordenar una cadena con ↑ ↓; «Comprobar»
+// FIN.lineas(svg, {series:[{nombre, pts:[[x,y]], cls}], xFmt, yFmt, yMin}) · gráfico de líneas sencillo
+window.FIN = (() => {
+  "use strict";
+  const $ = id => document.getElementById(id), t = (k, v) => OBS.t(k, v), h = OBS.h;
+  const num = (v, d = 0) => isFinite(v) ? v.toLocaleString("es-ES", { minimumFractionDigits: d, maximumFractionDigits: d }) : "—";
+  const eur = (v, d = 0) => num(v, d) + " €";
+  const pct = (v, d = 1) => num(100 * v, d) + " %";
+  OBS.register({
+    es: { "fin.comprobar": "Comprobar", "fin.otra": "Volver a empezar", "fin.bien": "Bien.", "fin.mal": "No.", "fin.tuyo": "Has marcado", "fin.ref": "Referencia",
+      "fin.si": "Sí", "fin.no": "No", "fin.disc": "Discutido", "fin.aciertos": "Coinciden {n} de {m} casillas. Lee la razón de cada fila.", "fin.subir": "Subir", "fin.bajar": "Bajar",
+      "fin.orden.ok": "El orden es el de la cadena.", "fin.orden.mal": "Hay pasos fuera de su sitio: mira la cadena y por qué va así." },
+    va: { "fin.comprobar": "Comprovar", "fin.otra": "Tornar a començar", "fin.bien": "Bé.", "fin.mal": "No.", "fin.tuyo": "Has marcat", "fin.ref": "Referència",
+      "fin.si": "Sí", "fin.no": "No", "fin.disc": "Discutit", "fin.aciertos": "Coincideixen {n} de {m} caselles. Llig la raó de cada fila.", "fin.subir": "Pujar", "fin.baixar": "Baixar", "fin.bajar": "Baixar",
+      "fin.orden.ok": "L'ordre és el de la cadena.", "fin.orden.mal": "Hi ha passos fora del seu lloc: mira la cadena i per què va així." }
+  });
+  const L = o => o == null ? "" : typeof o === "string" ? o : (o[OBS.lang()] || o.es || "");
+  const boton = (texto, cls, fn, extra = {}) => { const b = h("button", { type: "button", class: cls, ...extra }, texto); b.addEventListener("click", fn); return b; };
+  const poner = (box, ...kids) => box.replaceChildren(...kids.flat().filter(k => k != null));
+  // una pregunta, un intento
+  function pregunta(box, o) {
+    let hecho = null;
+    const pinta = () => {
+      const res = h("div", { class: "fin-res", "aria-live": "polite" });
+      const ops = o.op.map((x, i) => boton(L(x.t), "btn ghost small" + (hecho === i ? " elegida" : ""), () => { hecho = i; pinta(); }, { disabled: hecho != null ? true : null }));
+      if (hecho != null) { const x = o.op[hecho], buena = o.op.find(y => y.ok); res.append(h("p", { class: x.ok ? "fin-ok" : "fin-ko" }, h("b", { text: t(x.ok ? "fin.bien" : "fin.mal") + " " }), L(x.ok ? x.por : buena.por))); }
+      poner(box, h("p", { class: "fin-q", text: L(o.q) }), h("div", { class: "actions" }, ops), res,
+        hecho != null ? boton(t("fin.otra"), "btn ghost small", () => { hecho = null; pinta(); }) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // casillas por fila
+  function clasificar(box, o) {
+    let marcas = o.filas.map(f => f.ref.map(() => false)), visto = false;
+    const pinta = () => {
+      const cab = h("tr", {}, h("th", {}), ...o.cols.map(c => h("th", { text: L(c) })), visto ? h("th", { text: t("fin.ref") }) : null);
+      let n = 0, m = 0;
+      const filas = o.filas.map((f, i) => {
+        const celdas = f.ref.map((r, j) => {
+          const c = h("input", { type: "checkbox", checked: marcas[i][j] ? true : null, disabled: visto ? true : null, "aria-label": L(f.t) + " · " + L(o.cols[j]) });
+          c.addEventListener("change", () => { marcas[i][j] = c.checked; });
+          let cls = "";
+          if (visto) { m++; const okk = r == null || r === marcas[i][j]; if (okk) n++; cls = r == null ? "disc" : okk ? "pos" : "neg"; }
+          return h("td", { class: "fin-c " + cls }, c, visto ? h("span", { class: "fin-r", text: " " + (r == null ? t("fin.disc") : t(r ? "fin.si" : "fin.no")) }) : null);
+        });
+        return [h("tr", {}, h("td", { text: L(f.t) }), ...celdas, visto ? h("td", {}) : null), visto ? h("tr", { class: "fin-por" }, h("td", { colspan: String(o.cols.length + 2), text: L(f.por) })) : null];
+      });
+      poner(box, h("div", { class: "scroll" }, h("table", { class: "fin-tabla" }, h("thead", {}, cab), h("tbody", {}, filas.flat()))),
+        h("div", { class: "actions" }, visto ? boton(t("fin.otra"), "btn ghost small", () => { visto = false; marcas = o.filas.map(f => f.ref.map(() => false)); pinta(); })
+          : boton(t("fin.comprobar"), "btn", () => { visto = true; pinta(); })),
+        visto ? h("p", { class: "notice", text: t("fin.aciertos", { n, m }) }) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // ordenar una cadena
+  function ordenar(box, o) {
+    let orden = o.mezcla.slice(), visto = false;
+    const pinta = () => {
+      const lista = h("ol", { class: "fin-orden" }, orden.map((i, k) => h("li", { class: visto ? (i === k ? "pos" : "neg") : "" }, h("span", { text: L(o.pasos[i]) }),
+        visto ? null : h("span", { class: "actions" },
+          boton("↑", "btn ghost small", () => { [orden[k - 1], orden[k]] = [orden[k], orden[k - 1]]; pinta(); }, { disabled: k === 0 ? true : null, "aria-label": t("fin.subir") }),
+          boton("↓", "btn ghost small", () => { [orden[k + 1], orden[k]] = [orden[k], orden[k + 1]]; pinta(); }, { disabled: k === orden.length - 1 ? true : null, "aria-label": t("fin.bajar") })))));
+      const bien = orden.every((i, k) => i === k);
+      poner(box, lista, h("div", { class: "actions" }, visto ? boton(t("fin.otra"), "btn ghost small", () => { visto = false; orden = o.mezcla.slice(); pinta(); })
+        : boton(t("fin.comprobar"), "btn", () => { visto = true; pinta(); })),
+        visto ? h("div", { class: "notice" }, h("p", { text: t(bien ? "fin.orden.ok" : "fin.orden.mal") }), h("ol", {}, o.pasos.map(p => h("li", { text: L(p) }))), o.por ? h("p", { text: L(o.por) }) : null) : null);
+    };
+    pinta(); OBS.onLang(pinta);
+  }
+  // gráfico de líneas sencillo (una escala)
+  function lineas(svg, o) {
+    const NS = "http://www.w3.org/2000/svg", sv = (tag, a = {}, tx) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(a)) if (v != null) n.setAttribute(k, v); if (tx != null) n.textContent = tx; return n; };
+    const W = 640, H = 300, M = { l: 64, r: 14, t: 14, b: 34 };
+    const xs = o.series.flatMap(s => s.pts.map(p => p[0])), ys = o.series.flatMap(s => s.pts.map(p => p[1]));
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), ya = o.yMin != null ? o.yMin : Math.min(0, ...ys), yb = Math.max(...ys) * 1.05 || 1;
+    const bruto = (yb - ya) / 4, mag = Math.pow(10, Math.floor(Math.log10(bruto || 1))), paso = [1, 2, 2.5, 5, 10].map(m => m * mag).find(q => q >= bruto) || bruto;
+    const y0 = Math.floor(ya / paso) * paso, y1 = Math.ceil(yb / paso) * paso, nT = Math.round((y1 - y0) / paso);
+    const sx = x => M.l + (x - x0) / ((x1 - x0) || 1) * (W - M.l - M.r), sy = y => H - M.b - (y - y0) / ((y1 - y0) || 1) * (H - M.t - M.b);
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.replaceChildren();
+    for (let k = 0; k <= nT; k++) { const v = y0 + paso * k; svg.append(sv("line", { x1: M.l, x2: W - M.r, y1: sy(v), y2: sy(v), style: "stroke:var(--grid)" }), sv("text", { x: M.l - 6, y: sy(v) + 4, "text-anchor": "end" }, (o.yFmt || num)(v))); }
+    const pasoX = Math.max(1, Math.ceil((x1 - x0) / 8));
+    for (let x = x0; x <= x1; x += pasoX) svg.append(sv("text", { x: sx(x), y: H - 12, "text-anchor": "middle" }, (o.xFmt || String)(x)));
+    o.series.forEach(s => { svg.append(sv("path", { d: s.pts.map((p, i) => (i ? "L" : "M") + sx(p[0]).toFixed(1) + "," + sy(p[1]).toFixed(1)).join(""), class: "curve " + (s.cls || "c-s1"), style: s.dash ? "stroke-dasharray:6 4" : null }));
+      const u = s.pts[s.pts.length - 1]; svg.append(sv("text", { x: Math.min(W - M.r, sx(u[0])), y: sy(u[1]) - 6, "text-anchor": "end", class: "lbl" }, L(s.nombre))); });
+  }
+  return { $, t, h, L, num, eur, pct, boton, poner, pregunta, clasificar, ordenar, lineas };
+})();
+
+// ---------- SA 8: cuatro herramientas nuevas (revisión de Fable, 07/12/2026, § 6, web 8.1 a 8.4) ----------
+// Sin predecir antes de ver (decisión de Jordi, 07/12): se observa, se explica y se comprueba al final con una pregunta.
+(() => {
+  "use strict";
+  const { $, t, h, L, eur } = FIN;
+  OBS.register({
+    es: {
+      "tab.prestamo": "¿De dónde sale el dinero de un préstamo?", "tab.esdinero": "¿Es dinero?", "tab.teorias": "Tres explicaciones de una subida de precios", "tab.bce": "El banco central sube los tipos",
+      "p.h": "¿De dónde sale el dinero de un préstamo?",
+      "p.p1": "Laura quiere comprar un piso de 100.000 € y pide una hipoteca al banco del pueblo. Mira el balance del banco: a la izquierda, lo que tiene (sus activos); a la derecha, lo que debe (sus pasivos). Los depósitos de los clientes son una deuda del banco: es dinero de los clientes. Pulsa los pasos en orden.",
+      "p.b1": "1 · El banco da a Laura una hipoteca de 100.000 €", "p.b2": "2 · Laura paga el piso a Joan", "p.b3": "3 · Laura devuelve 10.000 € de su sueldo", "p.b0": "Empezar de nuevo",
+      "p.otro": "Joan tiene la cuenta en otro banco",
+      "p.act": "Lo que tiene el banco (activo)", "p.pas": "Lo que debe el banco (pasivo)", "p.res": "Reservas en el banco central", "p.prest": "Préstamos a los clientes", "p.prestL": "· de ellos, la hipoteca de Laura",
+      "p.depO": "Depósitos de los demás clientes", "p.depL": "Depósito de Laura", "p.depJ": "Depósito de Joan", "p.bc": "Préstamo del banco central", "p.tot": "Total",
+      "p.dinero": "Dinero de los clientes en este banco (depósitos)",
+      "p.e0": "El banco tiene 200.000 € de depósitos de sus clientes y ha prestado 180.000 €. Guarda 20.000 € de reservas en el banco central.",
+      "p.e1": "El préstamo y el depósito de Laura aparecen a la vez, con una anotación. Los depósitos de los demás clientes no han bajado: nadie ha dejado de tener su dinero. Hay 100.000 € más de dinero en el pueblo.",
+      "p.e2a": "El dinero pasa de la cuenta de Laura a la de Joan, en el mismo banco. El total de depósitos no cambia.",
+      "p.e2b": "Joan cobra en otro banco: este banco tiene que pagar con reservas y no le llegan. Pide prestado al banco central (o a otros bancos) lo que le falta. El préstamo se dio primero y las reservas se buscaron después.",
+      "p.e3": "Laura devuelve 10.000 €: bajan a la vez el préstamo y los depósitos. Al devolver un préstamo, desaparece dinero.",
+      "p.dos": "Dos maneras de explicarlo",
+      "p.mult": "El multiplicador (en muchos manuales): el banco recibe depósitos, guarda una parte y presta el resto, que vuelve como depósitos a otro banco, que vuelve a prestar una parte… El total de dinero tiene un tope, que depende de la parte que se guarda. Acierta en que un banco no puede prestar sin límite.",
+      "p.endo": "El dinero endógeno: el banco presta cuando ve un buen negocio y un cliente que puede pagar, y el préstamo crea el depósito; las reservas las busca después. Así lo describe el Banco de Inglaterra (McLeay, Radia y Thomas, 2014). Acierta en el orden de los pasos: primero el préstamo.",
+      "p.limite": "En las dos, lo que frena al banco es lo mismo en la práctica: que el cliente pueda pagar, el tipo de interés que pone el banco central y el capital que la ley obliga a tener.",
+      "p.q": "Si todos los vecinos devolvieran a la vez sus préstamos, ¿qué pasaría con el dinero de los depósitos?",
+      "p.q1": "Subiría, porque el banco recupera su dinero", "p.q2": "Bajaría, porque al devolver un préstamo desaparece dinero", "p.q3": "No cambiaría: solo pasa de una cuenta a otra",
+      "p.qpor": "Al devolver, se borran a la vez el préstamo y el depósito: igual que el préstamo creó dinero, devolverlo lo hace desaparecer. Por eso, cuando todos pagan deudas a la vez, puede faltar dinero para gastar.",
+      "d.h": "¿Es dinero?",
+      "d.p": "Para que algo sea dinero tiene que servir para tres cosas: para pagar (medio de pago), para guardar valor (que mañana siga valiendo) y para poner precios (unidad de cuenta). Marca las que cumple cada cosa y pulsa «Comprobar».",
+      "d.c1": "Sirve para pagar", "d.c2": "Guarda valor", "d.c3": "Pone precios",
+      "e.h": "Tres explicaciones de una subida de precios",
+      "e.p": "En un país los precios suben un 8 % este año. Hay tres pistas. Lee cada explicación en su mejor versión y di a qué explicación apunta cada pista.",
+      "e.x1": "Demasiado gasto (demanda)", "e.x1d": "Si la gente y el Estado quieren gastar más de lo que las empresas pueden producir, las empresas suben los precios. Si el dinero y el crédito crecen más deprisa que la producción, los precios acaban subiendo (es la explicación monetarista y la de la demanda).",
+      "e.x2": "Suben los costes (oferta)", "e.x2d": "Si sube lo que cuesta producir (la energía, las materias primas que vienen de fuera), las empresas lo trasladan al precio. Aunque nadie gaste más, la vida sube.",
+      "e.x3": "Conflicto por el reparto", "e.x3d": "Si las empresas suben sus márgenes y los trabajadores piden sueldos más altos para no perder lo que compran, cada subida empuja a la otra. La inflación sale de la lucha por repartir la renta (es la explicación poskeynesiana: Rowthorn, 1977).",
+      "e.p1": "Los bancos han prestado mucho y la gente gasta más de lo que las tiendas pueden servir: hay listas de espera.",
+      "e.p2": "El petróleo y el gas que el país compra fuera cuestan el doble que el año pasado.",
+      "e.p3": "Las grandes empresas han subido sus márgenes y los sindicatos piden subir los sueldos un 8 % para no perder.",
+      "e.ok": "Las tres explicaciones pueden ser ciertas a la vez: en cada subida de precios hay que mirar qué pesa más. En 2022, en Europa, la energía fue la primera pista; después llegaron los márgenes y los sueldos.",
+      "e.g": "¿Quién gana y quién pierde?",
+      "e.gp": "Mueve la inflación y lo que suben los sueldos. Las cifras son lo que gana o pierde cada persona en un año, en lo que puede comprar.",
+      "e.inf": "Inflación", "e.sal": "Lo que suben los sueldos", "e.tipo": "Interés de una cuenta de ahorro",
+      "e.w": "Quien trabaja (sueldo de 1.500 € al mes)", "e.ah": "Quien ahorra (10.000 € en la cuenta)", "e.deu": "Quien debe (hipoteca de 100.000 € a tipo fijo)", "e.pen": "Quien cobra una pensión (sube con el IPC)",
+      "e.wd": "Su sueldo compra {v} al año.", "e.ahd": "Sus ahorros compran {v}.", "e.deud": "Su deuda pesa {v} menos, en lo que se puede comprar con ella.", "e.pend": "Compra lo mismo: en España, las pensiones suben cada año con el IPC del año anterior.",
+      "e.mas": "{v} más", "e.menos": "{v} menos", "e.igual": "lo mismo",
+      "b.h": "El banco central sube los tipos: sigue la cadena",
+      "b.p": "El Banco Central Europeo sube su tipo de interés para frenar los precios. Ordena la cadena con las flechas, del primer paso al último, y pulsa «Comprobar».",
+      "b.s1": "El BCE sube el tipo al que presta a los bancos", "b.s2": "Sube el euríbor (el tipo al que se prestan los bancos entre sí)", "b.s3": "Al revisarse, sube la cuota de las hipotecas variables y los préstamos nuevos son más caros",
+      "b.s4": "Las familias y las empresas gastan e invierten menos", "b.s5": "Las empresas venden menos y contratan menos", "b.s6": "Los precios suben más despacio",
+      "b.por": "La cadena tarda: la cuota de una hipoteca variable se revisa una o dos veces al año, y el efecto sobre los precios llega al cabo de uno o dos años. Por el camino, hay quien pierde el empleo.",
+      "b.q": "Si los precios suben porque el petróleo de fuera es más caro, ¿qué consigue subir los tipos?",
+      "b.q1": "Baja el precio del petróleo", "b.q2": "Frena el gasto y los sueldos, para que la subida no se contagie a todo, pero no abarata el petróleo", "b.q3": "Nada: los tipos no tienen que ver con los precios",
+      "b.qpor": "El banco central no puede abaratar el petróleo. Subiendo los tipos frena el gasto y evita que la subida pase a los sueldos y a los márgenes; el precio es más paro y menos inversión. Por eso se discute si conviene subirlos cuando la inflación viene de fuera."
+    },
+    va: {
+      "tab.prestamo": "D'on ixen els diners d'un préstec?", "tab.esdinero": "Són diners?", "tab.teorias": "Tres explicacions d'una pujada de preus", "tab.bce": "El banc central puja els tipus",
+      "p.h": "D'on ixen els diners d'un préstec?",
+      "p.p1": "Laura vol comprar un pis de 100.000 € i demana una hipoteca al banc del poble. Mira el balanç del banc: a l'esquerra, el que té (els seus actius); a la dreta, el que deu (els seus passius). Els depòsits dels clients són un deute del banc: són diners dels clients. Prem els passos en ordre.",
+      "p.b1": "1 · El banc dona a Laura una hipoteca de 100.000 €", "p.b2": "2 · Laura paga el pis a Joan", "p.b3": "3 · Laura torna 10.000 € del seu sou", "p.b0": "Començar de nou",
+      "p.otro": "Joan té el compte en un altre banc",
+      "p.act": "El que té el banc (actiu)", "p.pas": "El que deu el banc (passiu)", "p.res": "Reserves al banc central", "p.prest": "Préstecs als clients", "p.prestL": "· d'ells, la hipoteca de Laura",
+      "p.depO": "Depòsits dels altres clients", "p.depL": "Depòsit de Laura", "p.depJ": "Depòsit de Joan", "p.bc": "Préstec del banc central", "p.tot": "Total",
+      "p.dinero": "Diners dels clients en aquest banc (depòsits)",
+      "p.e0": "El banc té 200.000 € de depòsits dels clients i n'ha prestat 180.000 €. Guarda 20.000 € de reserves al banc central.",
+      "p.e1": "El préstec i el depòsit de Laura apareixen alhora, amb una anotació. Els depòsits dels altres clients no han baixat: ningú ha deixat de tindre els seus diners. Hi ha 100.000 € més de diners al poble.",
+      "p.e2a": "Els diners passen del compte de Laura al de Joan, en el mateix banc. El total de depòsits no canvia.",
+      "p.e2b": "Joan cobra en un altre banc: aquest banc ha de pagar amb reserves i no li arriben. Demana prestat al banc central (o a altres bancs) el que li falta. El préstec es va donar primer i les reserves es van buscar després.",
+      "p.e3": "Laura torna 10.000 €: baixen alhora el préstec i els depòsits. En tornar un préstec, desapareixen diners.",
+      "p.dos": "Dues maneres d'explicar-ho",
+      "p.mult": "El multiplicador (en molts manuals): el banc rep depòsits, en guarda una part i presta la resta, que torna com a depòsits a un altre banc, que torna a prestar-ne una part… El total de diners té un sostre, que depén de la part que es guarda. Encerta en què un banc no pot prestar sense límit.",
+      "p.endo": "Els diners endògens: el banc presta quan veu un bon negoci i un client que pot pagar, i el préstec crea el depòsit; les reserves les busca després. Així ho descriu el Banc d'Anglaterra (McLeay, Radia i Thomas, 2014). Encerta en l'ordre dels passos: primer el préstec.",
+      "p.limite": "En totes dues, el que frena el banc és el mateix a la pràctica: que el client puga pagar, el tipus d'interés que posa el banc central i el capital que la llei obliga a tindre.",
+      "p.q": "Si tots els veïns tornaren alhora els seus préstecs, què passaria amb els diners dels depòsits?",
+      "p.q1": "Pujarien, perquè el banc recupera els seus diners", "p.q2": "Baixarien, perquè en tornar un préstec desapareixen diners", "p.q3": "No canviarien: només passen d'un compte a un altre",
+      "p.qpor": "En tornar, s'esborren alhora el préstec i el depòsit: igual que el préstec va crear diners, tornar-lo els fa desaparéixer. Per això, quan tothom paga deutes alhora, poden faltar diners per a gastar.",
+      "d.h": "Són diners?",
+      "d.p": "Perquè una cosa siga diners ha de servir per a tres coses: per a pagar (mitjà de pagament), per a guardar valor (que demà continue valent) i per a posar preus (unitat de compte). Marca les que compleix cada cosa i prem «Comprovar».",
+      "d.c1": "Serveix per a pagar", "d.c2": "Guarda valor", "d.c3": "Posa preus",
+      "e.h": "Tres explicacions d'una pujada de preus",
+      "e.p": "En un país els preus pugen un 8 % aquest any. Hi ha tres pistes. Llig cada explicació en la seua millor versió i digues a quina explicació apunta cada pista.",
+      "e.x1": "Massa despesa (demanda)", "e.x1d": "Si la gent i l'Estat volen gastar més del que les empreses poden produir, les empreses apugen els preus. Si els diners i el crèdit creixen més de pressa que la producció, els preus acaben pujant (és l'explicació monetarista i la de la demanda).",
+      "e.x2": "Pugen els costos (oferta)", "e.x2d": "Si puja el que costa produir (l'energia, les matèries primeres que vénen de fora), les empreses ho traslladen al preu. Encara que ningú gaste més, la vida puja.",
+      "e.x3": "Conflicte pel repartiment", "e.x3d": "Si les empreses apugen els seus marges i els treballadors demanen sous més alts per no perdre el que compren, cada pujada empeny l'altra. La inflació ix de la lluita per repartir la renda (és l'explicació postkeynesiana: Rowthorn, 1977).",
+      "e.p1": "Els bancs han prestat molt i la gent gasta més del que les botigues poden servir: hi ha llistes d'espera.",
+      "e.p2": "El petroli i el gas que el país compra fora costen el doble que l'any passat.",
+      "e.p3": "Les grans empreses han apujat els marges i els sindicats demanen apujar els sous un 8 % per no perdre.",
+      "e.ok": "Les tres explicacions poden ser certes alhora: en cada pujada de preus cal mirar què pesa més. El 2022, a Europa, l'energia va ser la primera pista; després van arribar els marges i els sous.",
+      "e.g": "Qui guanya i qui perd?",
+      "e.gp": "Mou la inflació i el que pugen els sous. Les xifres són el que guanya o perd cada persona en un any, en el que pot comprar.",
+      "e.inf": "Inflació", "e.sal": "El que pugen els sous", "e.tipo": "Interés d'un compte d'estalvi",
+      "e.w": "Qui treballa (sou de 1.500 € al mes)", "e.ah": "Qui estalvia (10.000 € al compte)", "e.deu": "Qui deu (hipoteca de 100.000 € a tipus fix)", "e.pen": "Qui cobra una pensió (puja amb l'IPC)",
+      "e.wd": "El seu sou compra {v} a l'any.", "e.ahd": "Els seus estalvis compren {v}.", "e.deud": "El seu deute pesa {v} menys, en el que es pot comprar amb ell.", "e.pend": "Compra el mateix: a Espanya, les pensions pugen cada any amb l'IPC de l'any anterior.",
+      "e.mas": "{v} més", "e.menos": "{v} menys", "e.igual": "el mateix",
+      "b.h": "El banc central puja els tipus: segueix la cadena",
+      "b.p": "El Banc Central Europeu puja el seu tipus d'interés per a frenar els preus. Ordena la cadena amb les fletxes, del primer pas a l'últim, i prem «Comprovar».",
+      "b.s1": "El BCE puja el tipus al qual presta als bancs", "b.s2": "Puja l'euríbor (el tipus al qual es presten els bancs entre ells)", "b.s3": "En revisar-se, puja la quota de les hipoteques variables i els préstecs nous són més cars",
+      "b.s4": "Les famílies i les empreses gasten i inverteixen menys", "b.s5": "Les empreses venen menys i contracten menys", "b.s6": "Els preus pugen més a poc a poc",
+      "b.por": "La cadena tarda: la quota d'una hipoteca variable es revisa una o dues vegades a l'any, i l'efecte sobre els preus arriba al cap d'un o dos anys. Pel camí, hi ha qui perd la faena.",
+      "b.q": "Si els preus pugen perquè el petroli de fora és més car, què aconsegueix apujar els tipus?",
+      "b.q1": "Baixa el preu del petroli", "b.q2": "Frena la despesa i els sous, perquè la pujada no s'encomane a tot, però no abarateix el petroli", "b.q3": "Res: els tipus no tenen a veure amb els preus",
+      "b.qpor": "El banc central no pot abaratir el petroli. Apujant els tipus frena la despesa i evita que la pujada passe als sous i als marges; el preu és més atur i menys inversió. Per això es discuteix si convé apujar-los quan la inflació ve de fora."
+    }
+  });
+  // ---------- 8.1 · El balance del banco ----------
+  const B0 = { res: 20000, prest: 180000, prestL: 0, depO: 200000, depL: 0, depJ: 0, bc: 0 };
+  let B = { ...B0 }, paso = 0, otro = false;
+  function balance() {
+    const act = B.res + B.prest, pas = B.depO + B.depL + B.depJ + B.bc, fila = (k, v, cls) => h("tr", { class: cls || "" }, h("td", { text: t(k) }), h("td", { text: eur(v) }));
+    $("p-bal").replaceChildren(
+      h("div", { class: "fin-bal" },
+        h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: t("p.act") }), h("th", {}))), h("tbody", {}, fila("p.res", B.res), fila("p.prest", B.prest), B.prestL ? fila("p.prestL", B.prestL, "sub") : null, fila("p.tot", act, "tot"))),
+        h("table", {}, h("thead", {}, h("tr", {}, h("th", { text: t("p.pas") }), h("th", {}))), h("tbody", {}, fila("p.depO", B.depO), fila("p.depL", B.depL), fila("p.depJ", B.depJ), B.bc ? fila("p.bc", B.bc) : null, fila("p.tot", pas, "tot")))),
+      h("div", { class: "stats" }, h("div", { class: "stat" }, h("b", { text: eur(B.depO + B.depL + B.depJ) }), h("span", { text: t("p.dinero") }))));
+    $("p-exp").textContent = t(["p.e0", "p.e1", otro ? "p.e2b" : "p.e2a", "p.e3"][paso]);
+    ["p-b1", "p-b2", "p-b3"].forEach((id, i) => { $(id).disabled = paso !== i; });
+    $("p-otro").disabled = paso > 1;
+  }
+  $("p-b1").addEventListener("click", () => { B.prest += 100000; B.prestL = 100000; B.depL += 100000; paso = 1; balance(); });
+  $("p-b2").addEventListener("click", () => {
+    B.depL -= 100000;
+    if (!otro) B.depJ += 100000;
+    else { const falta = Math.max(0, 100000 - B.res); B.res = B.res - 100000 + falta; B.bc += falta; }
+    paso = 2; balance();
+  });
+  $("p-b3").addEventListener("click", () => { B.depO -= 10000; B.prest -= 10000; B.prestL -= 10000; paso = 3; balance(); });
+  $("p-b0").addEventListener("click", () => { B = { ...B0 }; paso = 0; balance(); });
+  $("p-otro").addEventListener("change", e => { otro = e.target.checked; });
+  FIN.pregunta($("p-q"), { q: { get es() { return OBS.t("p.q"); } }, op: [{ t: { get es() { return OBS.t("p.q1"); } } }, { t: { get es() { return OBS.t("p.q2"); } }, ok: true, por: { get es() { return OBS.t("p.qpor"); } } }, { t: { get es() { return OBS.t("p.q3"); } } }] });
+  // ---------- 8.2 · ¿Es dinero? ----------
+  const S = (es, va) => ({ es, va });
+  FIN.clasificar($("d-tabla"), { cols: [{ get es() { return OBS.t("d.c1"); } }, { get es() { return OBS.t("d.c2"); } }, { get es() { return OBS.t("d.c3"); } }], filas: [
+    { t: S("Un billete de 20 €", "Un bitllet de 20 €"), ref: [true, true, true], por: S("Es dinero: lo acepta todo el mundo, guarda valor (aunque lo pierde poco a poco con la inflación) y los precios se ponen en euros.", "Són diners: l'accepta tothom, guarda valor (encara que el perd a poc a poc amb la inflació) i els preus es posen en euros.") },
+    { t: S("El saldo de tu cuenta del banco", "El saldo del teu compte del banc"), ref: [true, true, true], por: S("Es dinero bancario, el que más se usa: es una deuda del banco contigo, que puedes usar para pagar.", "Són diners bancaris, els que més s'usen: és un deute del banc amb tu, que pots usar per a pagar.") },
+    { t: S("Un pago con el móvil (Bizum)", "Un pagament amb el mòbil (Bizum)"), ref: [true, false, false], por: S("Sirve para pagar, pero no es dinero: es la manera de mover el saldo de tu cuenta. El dinero es el saldo.", "Serveix per a pagar, però no són diners: és la manera de moure el saldo del teu compte. Els diners són el saldo.") },
+    { t: S("Una tarjeta de crédito", "Una targeta de crèdit"), ref: [true, false, false], por: S("Sirve para pagar, pero no es dinero: es un préstamo del banco que tendrás que devolver.", "Serveix per a pagar, però no són diners: és un préstec del banc que hauràs de tornar.") },
+    { t: S("Un vale de 20 € de una tienda", "Un val de 20 € d'una botiga"), ref: [false, false, false], por: S("Solo sirve en esa tienda y caduca: no es dinero, aunque se parezca.", "Només serveix en eixa botiga i caduca: no són diners, encara que s'hi assemble.") },
+    { t: S("Una moneda de oro", "Una moneda d'or"), ref: [false, true, false], por: S("Fue dinero durante siglos. Hoy guarda valor, pero no se paga con oro ni se ponen precios en oro.", "Van ser diners durant segles. Hui guarda valor, però no es paga amb or ni es posen preus en or.") },
+    { t: S("Una criptomoneda (bitcoin)", "Una criptomoneda (bitcoin)"), ref: [null, null, false], por: S("Discutido: casi nadie la acepta para pagar y su valor sube y baja mucho de un día a otro; nadie pone precios en bitcoin. Para unos es un activo para especular; para otros, un dinero en construcción.", "Discutit: quasi ningú l'accepta per a pagar i el seu valor puja i baixa molt d'un dia a l'altre; ningú posa preus en bitcoin. Per a uns és un actiu per a especular; per a altres, uns diners en construcció.") },
+    { t: S("Un pagaré de una empresa", "Un pagaré d'una empresa"), ref: [false, true, false], por: S("Es una promesa de pago en una fecha: guarda valor si la empresa paga, pero no sirve para comprar en una tienda.", "És una promesa de pagament en una data: guarda valor si l'empresa paga, però no serveix per a comprar en una botiga.") }] });
+  // ---------- 8.3 · Tres explicaciones de una subida de precios ----------
+  const X = k => ({ get es() { return OBS.t(k); } });
+  FIN.clasificar($("e-tabla"), { cols: [X("e.x1"), X("e.x2"), X("e.x3")], filas: [
+    { t: X("e.p1"), ref: [true, false, false], por: X("e.x1d") }, { t: X("e.p2"), ref: [false, true, false], por: X("e.x2d") }, { t: X("e.p3"), ref: [false, false, true], por: X("e.x3d") }] });
+  function quien() {
+    const inf = +$("e-inf").value / 100, sal = +$("e-sal").value / 100, tipo = +$("e-tipo").value / 100;
+    $("e-inf-o").value = FIN.num(100 * inf, 0) + " %"; $("e-sal-o").value = FIN.num(100 * sal, 0) + " %"; $("e-tipo-o").value = FIN.num(100 * tipo, 1) + " %";
+    const real = (a, b) => (1 + a) / (1 + b) - 1, w = 1500 * 14 * real(sal, inf), ah = 10000 * real(tipo, inf), deu = 100000 * (1 - 1 / (1 + inf));
+    const txt = v => Math.abs(v) < 1 ? t("e.igual") : t(v > 0 ? "e.mas" : "e.menos", { v: eur(Math.abs(v)) });
+    $("e-quien").replaceChildren(h("table", {}, h("tbody", {},
+      h("tr", {}, h("td", { text: t("e.w") }), h("td", { class: w < 0 ? "neg" : "pos", text: t("e.wd", { v: txt(w) }) })),
+      h("tr", {}, h("td", { text: t("e.ah") }), h("td", { class: ah < 0 ? "neg" : "pos", text: t("e.ahd", { v: txt(ah) }) })),
+      h("tr", {}, h("td", { text: t("e.deu") }), h("td", { class: "pos", text: t("e.deud", { v: eur(deu) }) })),
+      h("tr", {}, h("td", { text: t("e.pen") }), h("td", { text: t("e.pend") })))));
+  }
+  ["e-inf", "e-sal", "e-tipo"].forEach(id => $(id).addEventListener("input", quien));
+  // ---------- 8.4 · La cadena del banco central ----------
+  FIN.ordenar($("b-cadena"), { pasos: ["b.s1", "b.s2", "b.s3", "b.s4", "b.s5", "b.s6"].map(X), mezcla: [3, 0, 5, 2, 4, 1], por: X("b.por") });
+  FIN.pregunta($("b-q"), { q: X("b.q"), op: [{ t: X("b.q1") }, { t: X("b.q2"), ok: true, por: X("b.qpor") }, { t: X("b.q3") }] });
+  const todo = () => { balance(); quien(); };
+  OBS.onLang(todo); todo();
+})();
+
+</script>
+<!-- MAPA-JS-INI -->
+<script>
+window.MAPA_SA = {
+  titulo: ["El mapa de causas de la inflación y el dinero", "El mapa de causes de la inflació i els diners"],
+  explica: ["Explica con tus palabras cómo pasa la subida de la luz a los demás precios y a los salarios. ¿Qué flecha usa el BCE para frenarla y qué cuesta?", "Explica amb les teues paraules com passa la pujada de la llum als altres preus i als salaris. Quina fletxa usa el BCE per a frenar-la i què costa?"],   // (08/12) «Explícalo con tus palabras» (como la SA 6)
+  lede: ["En Oikos veréis lo concreto: cuánto sube el IPC, cuánto poder de compra pierde cada hogar, cuánto suben las cuotas. Detrás hay unas pocas relaciones que explican la inflación de 2021-2023: <strong>los precios suben cuando sube lo que cuesta producir; los salarios intentan alcanzarlos; y el BCE frena la demanda subiendo los tipos</strong>. Y una idea sobre el dinero: los bancos lo crean al prestar.",
+    "En Oikos veureu el que és concret: quant puja l'IPC, quant poder de compra perd cada llar, quant pugen les quotes. Darrere hi ha unes poques relacions que expliquen la inflació de 2021-2023: <strong>els preus pugen quan puja el que costa produir; els salaris intenten atrapar-los; i el BCE frena la demanda pujant els tipus</strong>. I una idea sobre els diners: els bancs els creen en prestar."],
+  nodos: {
+    energia: { p: [130, 80], n: ["Precio de la energía|(de fuera)", "Preu de l'energia|(de fora)"], t: ["Precio de la energía", "Preu de l'energia"], d: ["Lo que cuestan la luz, el gas y el petróleo que llegan de fuera.", "El que costen la llum, el gas i el petroli que arriben de fora."], o: ["Año 15: la luz y el gas se disparan.", "Any 15: la llum i el gas es disparen."] },
+    costes: { p: [450, 80], n: ["Costes de|las empresas", "Costos de|les empreses"], t: ["Costes de las empresas", "Costos de les empreses"], d: ["Lo que pagan las empresas por producir: energía, materiales, transporte y salarios.", "El que paguen les empreses per produir: energia, materials, transport i salaris."], o: ["Año 14: faltan contenedores y se encarece el transporte.", "Any 14: falten contenidors i s'encareix el transport."] },
+    precios: { p: [780, 80], n: ["Precios (IPC)", "Preus (IPC)"], t: ["Precios", "Preus"], d: ["Lo que cuestan las cosas. El IPC mide cuánto suben de un año a otro.", "El que costen les coses. L'IPC mesura quant pugen d'un any a un altre."], o: ["El IPC del pueblo, año a año.", "L'IPC del poble, any rere any."] },
+    margenes: { p: [150, 260], n: ["Márgenes de|las empresas", "Marges de|les empreses"], t: ["Márgenes de las empresas", "Marges de les empreses"], d: ["Lo que cobran las empresas por encima de sus costes.", "El que cobren les empreses per damunt dels seus costos."] },
+    salarios: { p: [450, 260], n: ["Salarios|(convenio)", "Salaris|(conveni)"], t: ["Salarios", "Salaris"], d: ["Lo que se cobra por el trabajo, en euros. El convenio sigue a los precios del año anterior.", "El que es cobra pel treball, en euros. El conveni seguix els preus de l'any anterior."], o: ["La subida del convenio, año a año.", "La pujada del conveni, any rere any."] },
+    salarioReal: { p: [450, 430], n: ["Poder de compra|del salario", "Poder de compra|del salari"], t: ["Poder de compra del salario", "Poder de compra del salari"], d: ["Lo que se puede comprar con el salario: el salario dividido por los precios.", "El que es pot comprar amb el salari: el salari dividit pels preus."], o: ["Años 14 y 15: baja la renta real por persona.", "Anys 14 i 15: baixa la renda real per persona."] },
+    demanda: { p: [700, 300], n: ["Demanda|(gasto)", "Demanda|(despesa)"], t: ["Demanda", "Demanda"], d: ["Todo lo que se compra.", "Tot el que es compra."] },
+    bce: { p: [900, 300], n: ["Tipo del BCE|(euríbor)", "Tipus del BCE|(euríbor)"], t: ["Tipo del BCE", "Tipus del BCE"], d: ["El interés que fija el Banco Central Europeo y que siguen el euríbor y los préstamos.", "L'interés que fixa el Banc Central Europeu i que seguixen l'euríbor i els préstecs."], o: ["Año 16: el BCE sube los tipos dos puntos.", "Any 16: el BCE puja els tipus dos punts."] },
+    cuotas: { p: [900, 470], n: ["Cuotas de|las hipotecas", "Quotes de|les hipoteques"], t: ["Cuotas de las hipotecas", "Quotes de les hipoteques"], d: ["Lo que pagan cada mes quienes tienen una hipoteca a tipo variable.", "El que paguen cada mes els qui tenen una hipoteca a tipus variable."], o: ["Año 17: suben las cuotas de las hipotecas variables.", "Any 17: pugen les quotes de les hipoteques variables."] },
+    prestamos: { p: [700, 560], n: ["Préstamos nuevos|(crean dinero)", "Préstecs nous|(creen diners)"], t: ["Préstamos nuevos", "Préstecs nous"], d: ["Lo que prestan los bancos. Al prestar, el banco apunta el dinero en la cuenta de quien pide: crea dinero nuevo.", "El que presten els bancs. En prestar, el banc apunta els diners en el compte de qui demana: crea diners nous."] },
+    depositos: { p: [380, 550], n: ["Dinero en las cuentas|(depósitos)", "Diners en els comptes|(depòsits)"], t: ["Dinero en las cuentas", "Diners en els comptes"], d: ["El dinero que la gente tiene en el banco: la mayor parte del dinero que hay.", "Els diners que la gent té al banc: la major part dels diners que hi ha."] },
+  },
+  flechas: [
+    ["energia", "costes", 1, ["La energía entra en casi todo lo que se produce.", "L'energia entra en quasi tot el que es produïx."]],
+    ["salarios", "costes", 1, ["Los salarios también son un coste.", "Els salaris també són un cost."]],
+    ["costes", "precios", 1, ["Las empresas pasan a los precios buena parte de lo que les sube el coste.", "Les empreses passen als preus bona part del que els puja el cost."]],
+    ["margenes", "precios", 1, ["Si las empresas suben su margen, suben los precios.", "Si les empreses pugen el seu marge, pugen els preus."]],
+    ["precios", "salarios", 1, ["Los convenios intentan recuperar lo que subieron los precios (con un año de retraso).", "Els convenis intenten recuperar el que van pujar els preus (amb un any de retard)."]],
+    ["precios", "salarioReal", -1, ["Si los precios suben más que el salario, se compra menos.", "Si els preus pugen més que el salari, es compra menys."]],
+    ["salarios", "salarioReal", 1, ["Si el salario sube, se compra más.", "Si el salari puja, es compra més."]],
+    ["salarioReal", "demanda", 1, ["Con menos poder de compra, se gasta menos.", "Amb menys poder de compra, es gasta menys."]],
+    ["demanda", "precios", 1, ["Con la demanda fuerte, es más fácil subir los precios.", "Amb la demanda forta, és més fàcil pujar els preus."]],
+    ["precios", "bce", 1, ["Si la inflación pasa del 2 %, el BCE sube los tipos.", "Si la inflació passa del 2 %, el BCE puja els tipus."]],
+    ["bce", "cuotas", 1, ["Las hipotecas variables siguen al euríbor.", "Les hipoteques variables seguixen l'euríbor."]],
+    ["cuotas", "demanda", -1, ["Lo que se va en la cuota no se gasta en otra cosa.", "El que se'n va en la quota no es gasta en una altra cosa."]],
+    ["bce", "prestamos", -1, ["Con los tipos altos, se piden menos préstamos.", "Amb els tipus alts, es demanen menys préstecs."]],
+    ["prestamos", "demanda", 1, ["Lo que se pide prestado se gasta (una casa, una máquina).", "El que es demana prestat es gasta (una casa, una màquina)."]],
+    ["prestamos", "depositos", 1, ["Al prestar, el banco crea un depósito nuevo.", "En prestar, el banc crea un depòsit nou."]],
+  ],
+  recorridos: {
+    cuellos: { t: ["Faltan contenedores (Oikos, año 14)", "Falten contenidors (Oikos, any 14)"], pasos: [
+      { m: { costes: 1 }, a: [], x: ["Tras la pandemia faltan contenedores y piezas: el transporte se encarece.", "Després de la pandèmia falten contenidors i peces: el transport s'encareix."] },
+      { m: { precios: 1 }, a: ["costes>precios"], x: ["Las empresas pasan el coste a los precios.", "Les empreses passen el cost als preus."] },
+      { m: { salarioReal: -1, demanda: -1 }, a: ["precios>salarioReal", "salarioReal>demanda"], x: ["Con el mismo salario se compra menos: los hogares pierden poder de compra.", "Amb el mateix salari es compra menys: les llars perden poder de compra."] },
+      { m: { salarios: 1, costes: 1 }, a: ["precios>salarios", "salarios>costes"], x: ["Al año siguiente, el convenio intenta recuperar lo perdido, y eso también es coste.", "L'any següent, el conveni intenta recuperar el que s'ha perdut, i això també és cost."] },
+      { m: {}, a: [], x: ["Inflación de costes: nadie gasta más y los precios suben. ¿Cuándo se para la rueda entre precios y salarios?", "Inflació de costos: ningú gasta més i els preus pugen. Quan es para la roda entre preus i salaris?"] }] },
+    energia: { t: ["La luz y el gas se disparan (Oikos, año 15)", "La llum i el gas es disparen (Oikos, any 15)"], pasos: [
+      { m: { energia: 1 }, a: [], x: ["Europa se queda sin el gas ruso: la luz y el gas se disparan.", "Europa es queda sense el gas rus: la llum i el gas es disparen."] },
+      { m: { costes: 1, precios: 1 }, a: ["energia>costes", "costes>precios"], x: ["Suben los costes y los precios.", "Pugen els costos i els preus."] },
+      { m: { salarioReal: -1 }, a: ["precios>salarioReal"], x: ["Los hogares pierden poder de compra.", "Les llars perden poder de compra."] },
+      { m: { margenes: 1 }, a: ["margenes>precios"], x: ["Si a la vez algunas empresas suben su margen, la inflación es mayor.", "Si alhora algunes empreses pugen el seu marge, la inflació és més gran."] },
+      { m: {}, a: [], x: ["¿Quién paga la subida de la energía: los salarios, los márgenes o los dos? Es la «inflación de conflicto».", "Qui paga la pujada de l'energia: els salaris, els marges o tots dos? És la «inflació de conflicte»."],
+        evid: ["<p><strong>¿Qué dicen los estudios?</strong> Rowthorn (1977) explicó la inflación como un conflicto por el reparto: si los trabajadores y las empresas quieren a la vez más de lo que hay, los precios suben. En la zona del euro, en 2022, los beneficios explicaron una parte importante de la subida de los precios hechos en casa (Hansen, Toscani y Zhou, 2023, FMI). La otra lectura, la monetaria, pone la causa en el dinero creado en la pandemia.</p>",
+          "<p><strong>Què diuen els estudis?</strong> Rowthorn (1977) va explicar la inflació com un conflicte pel repartiment: si els treballadors i les empreses volen alhora més del que hi ha, els preus pugen. En la zona de l'euro, el 2022, els beneficis van explicar una part important de la pujada dels preus fets a casa (Hansen, Toscani i Zhou, 2023, FMI). L'altra lectura, la monetària, posa la causa en els diners creats en la pandèmia.</p>"] }] },
+    bce: { t: ["El BCE sube los tipos (Oikos, año 16)", "El BCE puja els tipus (Oikos, any 16)"], pasos: [
+      { m: { precios: 1 }, a: [], x: ["La inflación pasa de largo el 2 %.", "La inflació passa de llarg el 2 %."] },
+      { m: { bce: 1 }, a: ["precios>bce"], x: ["El BCE sube los tipos de interés.", "El BCE puja els tipus d'interés."] },
+      { m: { cuotas: 1, demanda: -1 }, a: ["bce>cuotas", "cuotas>demanda"], x: ["Suben las cuotas de las hipotecas variables: queda menos para gastar.", "Pugen les quotes de les hipoteques variables: queda menys per a gastar."] },
+      { m: { prestamos: -1, depositos: -1 }, a: ["bce>prestamos", "prestamos>depositos", "prestamos>demanda"], x: ["Se piden menos préstamos: se crea menos dinero nuevo y se gasta menos.", "Es demanen menys préstecs: es creen menys diners nous i es gasta menys."] },
+      { m: { precios: -1 }, a: ["demanda>precios"], x: ["Con menos demanda, los precios suben menos.", "Amb menys demanda, els preus pugen menys."] },
+      { m: {}, a: [], x: ["El BCE no puede abaratar el gas: frena la demanda. ¿A quién le toca pagar ese freno?", "El BCE no pot abaratir el gas: frena la demanda. A qui li toca pagar eixe fre?"],
+        evid: ["<p><strong>El dinero, desde el banco.</strong> El Banco de Inglaterra lo explicó en 2014: la mayor parte del dinero son depósitos, y los bancos los crean al prestar; el banco central no reparte dinero, influye en cuánto se presta con el tipo de interés (McLeay, Radia y Thomas, 2014). Es el «dinero endógeno», frente al multiplicador del manual.</p>",
+          "<p><strong>Els diners, des del banc.</strong> El Banc d'Anglaterra ho va explicar el 2014: la major part dels diners són depòsits, i els bancs els creen en prestar; el banc central no repartix diners, influïx en quant es presta amb el tipus d'interés (McLeay, Radia i Thomas, 2014). Són els «diners endògens», davant del multiplicador del manual.</p>"] }] },
+  },
+  bucles: {
+    espiral: { c: ["precios", "salarios", "costes", "precios"], t: ["Precios y salarios", "Preus i salaris"], x: ["Suben los precios, los convenios los persiguen, suben los costes y otra vez los precios.", "Pugen els preus, els convenis els perseguixen, pugen els costos i una altra vegada els preus."] },
+    cuotas: { c: ["precios", "bce", "cuotas", "demanda", "precios"], t: ["El BCE y las cuotas", "El BCE i les quotes"], x: ["Si suben los precios, el BCE sube los tipos, suben las cuotas, se gasta menos y los precios se frenan.", "Si pugen els preus, el BCE puja els tipus, pugen les quotes, es gasta menys i els preus es frenen."] },
+    credito: { c: ["precios", "bce", "prestamos", "demanda", "precios"], t: ["El BCE y los préstamos", "El BCE i els préstecs"], x: ["Con los tipos altos se presta menos, se gasta menos y los precios se frenan.", "Amb els tipus alts es presta menys, es gasta menys i els preus es frenen."] },
+    poder: { c: ["precios", "salarioReal", "demanda", "precios"], t: ["La inflación se come la demanda", "La inflació es menja la demanda"], x: ["Si suben los precios, se compra menos y los precios se frenan: lo paga quien pierde poder de compra.", "Si pugen els preus, es compra menys i els preus es frenen: ho paga qui perd poder de compra."] },
+  },
+  notas: ["<p><strong>Fuentes.</strong> McLeay, M., Radia, A. y Thomas, R. (2014): «Money creation in the modern economy», Bank of England <em>Quarterly Bulletin</em>, 2014 Q1. Rowthorn, R. (1977): «Conflict, inflation and money», <em>Cambridge Journal of Economics</em>, 1(3). Hansen, N.-J., Toscani, F. y Zhou, J. (2023): «Euro area inflation after the pandemic and energy shock: import prices, profits and wages», FMI, Working Paper 23/131.</p>",
+    "<p><strong>Fonts.</strong> McLeay, M., Radia, A. i Thomas, R. (2014): «Money creation in the modern economy», Bank of England <em>Quarterly Bulletin</em>, 2014 Q1. Rowthorn, R. (1977): «Conflict, inflation and money», <em>Cambridge Journal of Economics</em>, 1(3). Hansen, N.-J., Toscani, F. i Zhou, J. (2023): «Euro area inflation after the pandemic and energy shock: import prices, profits and wages», FMI, Working Paper 23/131.</p>"],
+};
+
+</script>
+<script>
+/* ===================== EL MAPA DE CAUSAS (08/12/2026): motor común a las SA (los datos de cada SA van en window.MAPA_SA) =====================
+   Cajas = magnitudes que suben o bajan; flechas con signo. Tres usos: seguir una noticia de Oikos paso a paso, tocar una caja (qué es, qué la
+   mueve, qué mueve, dónde verla en Oikos) y los bucles (regla de los signos). Fuera de las pestañas, plegado: se abre con «Lo que hay detrás». */
+(() => {
+  "use strict";
+  const M = window.MAPA_SA; if (!M || typeof OBS === "undefined") return;
+  const env = document.getElementById("mc-env"); if (!env) return;
+  const t = (k, v) => OBS.t(k, v), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "html") n.innerHTML = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+  const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+  const rich = k => t(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  // ---- textos: los de la SA y los comunes
+  const es = {}, va = {}, put = (k, par) => { if (!par) return; es[k] = par[0]; va[k] = par[1] ?? par[0]; };
+  put("mc.titulo", M.titulo); put("mc.explica", M.explica); put("mc.lede", M.lede); put("mc.notas", M.notas);
+  for (const [id, v] of Object.entries(M.nodos)) { put("mc.n." + id, v.n); put("mc.d." + id, v.d); put("mc.o." + id, v.o); put("mc.t." + id, v.t); put("mc.x." + id, v.x); }
+  const K = (a, b) => a + ">" + b;
+  for (const [a, b, , r] of M.flechas) put("mc.e." + K(a, b), r);
+  for (const [k, R] of Object.entries(M.recorridos)) { put("mc.r." + k, R.t); R.pasos.forEach((p, i) => { put(`mc.r.${k}.${i + 1}`, p.x); if (p.evid) put(`mc.r.${k}.${i + 1}.evid`, p.evid); }); }
+  for (const [k, B] of Object.entries(M.bucles)) { put("mc.b." + k, B.t); put("mc.b." + k + ".x", B.x); }
+  OBS.register({ es, va });
+  OBS.register({ es: {
+    "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
+  }, va: {
+    "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
+  } });
+  // ---- estructura
+  const W = (M.caja && M.caja[0]) || 1000, Hh = (M.caja && M.caja[1]) || 610;
+  const sum = el("summary", { class: "mc-sum" }), lienzo = el("div", { class: "mc-lienzo", id: "mc-lienzo" }), svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group" });
+  lienzo.append(svg);
+  const rec = el("div", { class: "mc-ops", role: "group" }), paso = el("div", { class: "mc-paso", "aria-live": "polite", hidden: true }), ficha = el("div", { class: "mc-ficha", "aria-live": "polite" });
+  const bucles = el("div", { class: "mc-bucles" }), regla = el("p", { class: "mc-notice", hidden: true }), tabla = el("table", { class: "mc-tabla" }), notas = el("div", {});
+  const h2 = el("h2", { class: "mc-h2" }), lede = el("p", { class: "mc-lede" }), p1h = el("h3", { class: "mc-h3" }), p1a = el("p", { class: "mc-small" }), p2h = el("h3", { class: "mc-h3" }), p2a = el("p", { class: "mc-small" });
+  const sLista = el("summary", {}), sComo = el("summary", {});
+  // (08/12) 3 · «Explícalo con tus palabras» (como en la SA 6): se guarda en este navegador; no se envía a ningún sitio
+  const p3h = el("h3", { class: "mc-h3" }), p3q = el("p", { class: "mc-small" }), p3t = el("textarea", { class: "mc-texto", rows: "5" }), p3b = el("button", { type: "button", class: "mc-btn q" }), p3m = el("p", { class: "mc-small", "aria-live": "polite" }), p3n = el("p", { class: "mc-small" });
+  const p3k = "obs-mapa-txt-" + location.pathname;
+  try { p3t.value = localStorage.getItem(p3k) || ""; } catch (e) {}
+  p3t.addEventListener("input", () => { try { localStorage.setItem(p3k, p3t.value); } catch (e) {} });
+  p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
+    try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
+  const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
+  env.append(sum, el("section", { class: "mc", "aria-labelledby": "mc-h2" }, el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas)));
+  h2.id = "mc-h2";
+  try { if (localStorage.getItem("obs-mapa-" + location.pathname) === "1") env.open = true; } catch (e) {}
+  env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
+  // ---- lógica (la misma que el mapa de la SA 6)
+  const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
+  const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+  const nom = id => t("mc.n." + id).split("|");
+  const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
+  const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
+  const caja = id => { const ls = nom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  const borde = (id, hacia) => { const [x, y] = N[id], { w, h } = caja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9)); return [x + dx * s, y + dy * s]; };
+  const tipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (SIG[K(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  function signos() { const puestos = [], res = {}, cajas = Object.keys(N).map(id => { const [x, y] = N[id], { w, h } = caja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of E) { const p0 = borde(a, N[b]), p1 = borde(b, N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
+    return res; }
+  function estado() { const on = new Set(), ult = new Set(), mov = {};
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d); } }
+    else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
+    else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(st.rec || st.foco || st.sel) }; }
+  function dibujar() {
+    svg.replaceChildren(); svg.setAttribute("aria-label", t("mc.aria"));
+    const es = estado(); lienzo.classList.toggle("foco", es.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) { const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs); const SG = signos();
+    for (const [a, b, s] of E) { const k = K(a, b), p0 = borde(a, N[b]), p1 = borde(b, N[a]), [mx, my] = SG[k];
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      svg.append(g); }
+    for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
+      const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (es.nOn.has(id) ? " on" : "") + (st.sel === id ? " sel" : ""), tabindex: "0", role: "button", "aria-label": titulo(id) + (fl ? " " + fl : ""), "aria-pressed": String(st.sel === id), "data-n": id });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => g.append(sv("text", { x, y: y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0), style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)));
+      if (fl) { const bw = 14 + fl.length * 12; g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }), sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, fl)); }
+      const elegir = () => { st.sel = st.sel === id ? null : id; if (!st.rec) st.foco = null; pintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.addEventListener("click", elegir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g); } }
+  function pintarFicha() { ficha.replaceChildren();
+    if (!st.sel) { ficha.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = st.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + titulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + K(a, b))))) : el("p", { class: "mc-small", text: t("mc.f.nada") });
+    ficha.append(el("h3", { text: titulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }), el("h4", { text: t("mc.f.entra") }), lista(E.filter(e => e[1] === id), "entra"), el("h4", { text: t("mc.f.sale") }), lista(E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) ficha.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    const ko = "mc.o." + id; if (t(ko) !== ko) ficha.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t(ko) }))); }
+  function pintarPaso() { paso.replaceChildren(); paso.hidden = !st.rec; if (!st.rec) return;
+    const P = M.recorridos[st.rec].pasos, n = st.paso;
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
+    if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
+      b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
+    x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
+  function pintarBucles() { bucles.replaceChildren();
+    for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
+      let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
+      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "mc-bops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      bucles.append(card); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.bucles).length < Math.min(3, Object.keys(M.bucles).length); }
+  function textos() {
+    sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
+    if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
+    sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + K(a, b)) })))));
+    notas.innerHTML = t("mc.leer") + t("mc.notas"); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarFicha(); pintarBucles(); }
+  OBS.onLang(() => { textos(); pintar(); });
+  textos(); pintar();
+})();
+
+</script>
+<!-- MAPA-JS-FIN -->
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">

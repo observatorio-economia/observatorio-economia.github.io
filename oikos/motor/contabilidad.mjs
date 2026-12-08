@@ -214,7 +214,7 @@ export function cerrarCajas(est, emp) {
   for (const h of est.hogares) for (const x of ingresosPersonas(h, est, ids)) if (x.fuente.startsWith("dueno:")) retiradas[x.p.local] = (retiradas[x.p.local] || 0) + x.ing * h.factor;
   const constructora = est.empresas.find(e => e.id === "constr"), hayConstructora = constructora && !constructora.cerrada;
   const reg = { reparto: 0, retiradas: 0, invFuera: 0, obraPagada: 0, dDeuda: 0, liquidacion: 0, sociedades: 0, intPolizas: 0, sinCredito: [] };
-  const PO = est.P.banco?.poliza?.activa ? est.P.banco.poliza : null, tipoPol = PO ? Math.max(0, (est.euriborAnterior ?? est.euribor) + PO.diferencial) : 0;
+  const PO = est.P.banco?.poliza?.activa ? est.P.banco.poliza : null, tipoPol = PO ? Math.max(0, (est.euriborAnterior ?? est.euribor) + PO.diferencial + ((est.primaPrestamos && est.primaPrestamos.empresas) || 0)) : 0;   // (08/12) más la prima
   const IS = est.P.sociedades;
   for (const e of est.empresas) {
     const x = emp.find(y => y.id === e.id);
