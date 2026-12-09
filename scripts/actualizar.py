@@ -31,7 +31,7 @@ HERRAMIENTAS = [
     # prueba-proyector/) salen de la web. Sus originales siguen en el vault (SA01-que-es-la-economia/material/); la copia
     # que estaba en la web se guardó en «Apartado-fuera-del-vault/web-retirada-2026-12-01». Oikos 2 va en oikos/ (ver oikos()).
     ("datos", "_base-de-datos/observatorio-datos.html"),
-    ("modelos", "_modelos/observatorio-modelos.html"),   # 07/12/2026: dos modelos por SA y tres preguntas para compararlos
+    # ("modelos", "_modelos/observatorio-modelos.html"),   # 07/12/2026; retirada el 09/12/2026 (Jordi): repetía las diez SA
 ]
 
 FASES = {
@@ -717,6 +717,8 @@ def inventario():
             except ValueError: return sin_etiquetas(es[k])   # textos con escapes que no son JSON (p. ej., de un archivo minificado)
         tiene_va = bool(re.search(r"\bva:\s*\{", s))
         cuerpo_html = s.split("<script", 1)[0]
+        # 09/12/2026: lo marcado con data-poda no se ve en la web (poda de Jordi); tampoco cuenta en el inventario
+        cuerpo_html = re.sub(r'<section[^>]*\bdata-poda\b[^>]*>.*?</section>', "", cuerpo_html, flags=re.S)
 
         def h2_de(fragmento):
             out = []
@@ -729,6 +731,7 @@ def inventario():
 
         pestanas = []
         for attrs, dentro_btn in re.findall(r'<button[^>]*?role="tab"([^>]*)>(.*?)</button>', cuerpo_html, re.S):
+            if "data-poda" in attrs: continue
             vista = re.search(r'data-view="([^"]+)"', attrs)
             k = re.search(r'data-i18n="([^"]+)"', attrs) or re.search(r'data-i18n="([^"]+)"', dentro_btn)
             nombre = (tx(k.group(1)) if k else None) or sin_etiquetas(re.sub(r'<span class="n">.*?</span>', "", dentro_btn))

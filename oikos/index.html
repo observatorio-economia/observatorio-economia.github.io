@@ -4360,7 +4360,7 @@ function cambioHogar(id, r, a) {
 const aplicadosVista = () => (CLIENTE.estado && Array.isArray(CLIENTE.estado.aplicados)) ? CLIENTE.estado.aplicados : SALA.aplicados;
 // (08/12, tarea 30) de lo concreto a lo abstracto: el mapa de causas de la SA en la web del Observatorio (desde el 09/12, todas en «#mc-env»; la SA 1, que tiene páginas de sesión, en su página de herramientas). Con todo abierto (99), los diez.
 // (09/12, revisión de Fable de las causas, propuesta 4) con un año, el enlace abre el recorrido de ese hecho en el mapa (?rec=)
-const MAPAS_WEB = { 1: "herramientas/#mc-env", 2: "#mc-env", 3: "#mc-env", 4: "#mc-env", 5: "#mc-env", 6: "#mc-env", 7: "#mc-env", 8: "#mc-env", 9: "#mc-env", 10: "#mc-env" };
+const MAPAS_WEB = {};   // 09/12/2026: los mapas de causas salen de la web (criterio de Jordi: solo lo que explica un saber con las dos lecturas)
 const RECORRIDO_ANIO = { 2: "cosecha", 3: "confinamiento", 4: "reapertura", 5: "cliente", 6: "automatiza", 7: "llegadas", 8: "tensionada", 9: "crac", 10: "demanda", 11: "clienta", 12: "sueldos",
   13: "recorte", 14: "cuellos", 15: "energia", 16: "bce", 17: "tanger", 18: "arancel", 19: "tipos", 20: "estalla", 21: "baja" };
 function urlMapa(n, anio) { const [ruta, ancla] = MAPAS_WEB[n].split("#"), rec = anio && RECORRIDO_ANIO[anio] && saDeAnio(anio) === n ? `?rec=${RECORRIDO_ANIO[anio]}` : "";
@@ -5260,8 +5260,9 @@ function sinContrato(k = null) {
 // La web del Observatorio enseña el concepto y la causa con un caso inventado; aquí se aplica al pueblo con sus datos.
 // Cada reto lo trae un personaje. El juego da los datos y no la respuesta (carta, regla 1): no calcula las tasas de la clase,
 // ni la elasticidad, ni dice qué técnica conviene. Lo que escribe el alumno va a su cuaderno.
-const WEB_OBS = { epa: ["../sa06/", "Contar el trabajo (SA 6)"], ela: ["../sa04/#elasticidad", "Elasticidad (SA 4)"], cb: ["../sa02/#cb", "Coste-beneficio de la alerta roja (SA 2)"], ef: ["../sa03/#ef", "Eficiencia (SA 3)"], tp: ["../sa06/", "Tipos de paro (SA 6)"], bs: ["../sa06/", "La brecha salarial (SA 6)"], ir: ["../sa07/#impuestos", "Impuestos y solidaridad (SA 7)"], su: ["../sa07/#deuda", "Las cuentas de un año (SA 7)"], cr: ["../sa04/#compreal", "La competencia real (SA 4)"], im: ["../sa04/#imperfecta", "Pocas empresas o una (SA 4)"], pe: ["../sa07/#pensiones", "Pensiones (SA 7)"] };
+const WEB_OBS = { ela: ["../sa04/#elasticidad", "Elasticidad (SA 4)"], cb: ["../sa02/#cb", "Coste-beneficio de la alerta roja (SA 2)"], ef: ["../sa03/#ef", "Eficiencia (SA 3)"], su: ["../sa07/#deuda", "Las cuentas de un año (SA 7)"], cr: ["../sa04/#mercado", "El mercado, con el botón «Competencia real» (SA 4)"], im: ["../sa04/#imperfecta", "Pocas empresas o una (SA 4)"] };   // 09/12/2026: fuera las herramientas retiradas de la web (EPA, tipos de paro, brecha, impuestos, pensiones)
 function deLaWeb(k) {
+  if (!WEB_OBS[k]) return null;   // 09/12/2026: herramienta retirada de la web
   const [u, t] = WEB_OBS[k];
   return el("p", { class: "nota" }, "Lo habéis visto en la web del Observatorio, con un caso inventado: ", window.OIKOS_WEB ? el("a", { href: u, target: "_blank", rel: "noopener" }, "«" + t + "»") : "«" + t + "»", ". Aquí, con los datos del pueblo.");
 }

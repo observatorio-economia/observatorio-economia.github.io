@@ -7,5 +7,5 @@
 
 set -e
 WEB="$(cd "$(dirname "$0")" && pwd)"
-VAULT="${VAULT:-$HOME/Documents/Claude (Obsidian)/Claude/Docencia-Economia/05-SA}"
+VAULT="${VAULT:-$HOME/Documents/Claude (Obsidian)/Claude/Docencia-Economia/50-HERRAMIENTAS/05-SA}"   # 09/12/2026: el vault se reorganizó (05-SA → 50-HERRAMIENTAS/05-SA)
 /usr/bin/env python3 -I "$WEB/scripts/actualizar.py" "$WEB" "$VAULT"

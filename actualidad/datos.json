@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T20:06:24.303499+00:00",
+ "generado": "2026-12-09T20:42:31.724571+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -33,14 +33,14 @@
      "fecha": "2026-12-09T14:38:09+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:21.237696+00:00"
+   "leido": "2026-12-09T20:42:27.419322+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
     {
-     "titulo": "La Reserva Federal sube los tipos un cuarto de punto pese a las presiones de Trump para rebajarlos",
+     "titulo": "La Reserva Federal sube los tipos pese a las presiones de Trump y augura más alzas en 2027",
      "enlace": "https://elpais.com/economia/2026-12-09/la-reserva-federal-sube-los-tipos-un-cuarto-de-punto-pese-a-las-presiones-de-trump-para-rebajarlos.html",
      "fecha": "2026-12-09T19:00:19+00:00"
     },
@@ -65,7 +65,7 @@
      "fecha": "2026-12-09T08:24:06+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:21.934784+00:00"
+   "leido": "2026-12-09T20:42:27.943482+00:00"
   },
   {
    "nombre": "Invertia · El Español",
@@ -97,7 +97,7 @@
      "fecha": "2026-12-09T16:33:55+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:22.377025+00:00"
+   "leido": "2026-12-09T20:42:29.125110+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,7 +114,7 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:22.783833+00:00"
+   "leido": "2026-12-09T20:42:29.679845+00:00"
   },
   {
    "nombre": "El País · Economía",
@@ -146,7 +146,7 @@
      "fecha": "2026-12-09T04:40:00+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:22.841939+00:00"
+   "leido": "2026-12-09T20:42:30.047347+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -178,7 +178,7 @@
      "fecha": "2026-12-09T10:37:00+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:23.531532+00:00"
+   "leido": "2026-12-09T20:42:30.467956+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
@@ -210,16 +210,21 @@
      "fecha": "2026-12-09T13:37:48+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:23.898497+00:00"
+   "leido": "2026-12-09T20:42:30.884255+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
+     "titulo": "El Gobierno maniobra para borrar una deuda de casi mil millones de RTVE con Hacienda",
+     "enlace": "https://www.abc.es/economia/gobierno-maniobra-borrar-agujero-cerca-1000-millones-20261210204431-nt.html",
+     "fecha": "2026-12-09T20:24:50+00:00"
+    },
+    {
      "titulo": "La Fed resiste a las presiones directas de Trump y vuelve a subir los tipos",
      "enlace": "https://www.abc.es/economia/fed-resiste-presiones-directas-trump-vuelve-subir-20261209200612-nt.html",
-     "fecha": "2026-12-09T19:39:48+00:00"
+     "fecha": "2026-12-09T20:12:16+00:00"
     },
     {
      "titulo": "La Comisión Europea propone prohibir la cría de aves en jaulas en un plazo de doce años",
@@ -235,14 +240,9 @@
      "titulo": "Los Premios Dr. Fleming reconocen la excelencia, la vocación y el compromiso de ocho referentes de la sanidad",
      "enlace": "https://www.abc.es/economia/premios-fleming-reconocen-excelencia-vocacion-compromiso-ocho-20261206104758-nt.html",
      "fecha": "2026-12-09T18:32:34+00:00"
-    },
-    {
-     "titulo": "La UE prepara represalias comerciales para proteger los suministros críticos y reducir su dependencia de China",
-     "enlace": "https://www.abc.es/economia/ue-prepara-represalias-comerciales-proteger-suministros-criticos-20261209093024-nt.html",
-     "fecha": "2026-12-09T17:23:28+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:24.010560+00:00"
+   "leido": "2026-12-09T20:42:31.369078+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
@@ -274,7 +274,7 @@
      "fecha": "2026-12-09T16:40:38+00:00"
     }
    ],
-   "leido": "2026-12-09T20:06:24.303479+00:00"
+   "leido": "2026-12-09T20:42:31.724522+00:00"
   }
  ]
 }
