@@ -646,7 +646,19 @@ export function trabajoFuera(est, flujos) {
   // viene del mismo sector y después el más joven.
   const usado = new Set();
   const grupoDe = p => Math.min(2, anio - 1 - p.paro.desde);
+  // (08/12) la decisión del alumno para su casa (SA 6): quien está en paro acepta un empleo a jornada parcial. Pasa delante en la
+  // cola (hay más empleos a tiempo parcial que a jornada completa) y cobra por sus horas. Sin decisión, sigue buscando como siempre
+  const aceptaParcial = new Set(); if (est.decisiones) for (const h of est.hogares) if (est.decisiones[h.id] && est.decisiones[h.id].empleo === "parcial") for (const p of h.personas) if (p.situacion === "parado") aceptaParcial.add(p);
+  const contratar = (p, s, parcial) => {
+    usado.add(p);
+    const salario = p.paro.salario * (p.paro.inicial ? 1 : est.P.salarioRecolocacion);
+    Object.assign(p, { situacion: "asalariado", lugar: "fuera", sector: s, contrato: "temporal", alta: anio, ingresoBase: salario / est.idx.salario, ingreso: salario });
+    if (parcial) { p.jornada = "parcial"; p.jornadaFactor = (D.jornadaParcial && D.jornadaParcial.factor) || 1000 / 1760; p.ingreso *= p.jornadaFactor; f.parcialDecidida = (f.parcialDecidida || 0) + 1; }
+    delete p.paro; f.contratadosFuera++; contratoNuevo(est, p, p.id || p.nombre || s + f.contratadosFuera);
+  };
   const tomar = (s, n) => {
+    if (aceptaParcial.size) for (const p of cola) { if (n <= 0) break; if (aceptaParcial.has(p) && !usado.has(p)) { contratar(p, s, true); n--; } }
+    if (n <= 0) return;
     const libres = cola.filter(p => !usado.has(p));
     const W = T.pesoDuracion, cuenta = [0, 1, 2].map(g => libres.filter(p => grupoDe(p) === g).length);
     const tot = cuenta.reduce((a, c, g) => a + c * W[g], 0); if (!tot) return;
@@ -655,12 +667,7 @@ export function trabajoFuera(est, flujos) {
     for (const g of [0, 1, 2].sort((a, b) => (exacto[b] - cupo[b]) - (exacto[a] - cupo[a]))) { if (resto <= 0) break; if (cupo[g] < cuenta[g]) { cupo[g]++; resto--; } }
     const elegidos = [];
     for (const g of [0, 1, 2]) elegidos.push(...libres.filter(p => grupoDe(p) === g).sort((a, b) => ((b.paro.sector === s) - (a.paro.sector === s)) || (a.edad - b.edad)).slice(0, cupo[g]));
-    for (const p of elegidos) {
-      usado.add(p);
-      const salario = p.paro.salario * (p.paro.inicial ? 1 : est.P.salarioRecolocacion);
-      Object.assign(p, { situacion: "asalariado", lugar: "fuera", sector: s, contrato: "temporal", alta: anio, ingresoBase: salario / est.idx.salario, ingreso: salario });
-      delete p.paro; f.contratadosFuera++; contratoNuevo(est, p, p.id || p.nombre || s + f.contratadosFuera);
-    }
+    for (const p of elegidos) contratar(p, s, false);
   };
   for (const [s, n] of Object.entries(vacantes)) if (n > 0) tomar(s, n);
   flujos.recolocados = (flujos.recolocados || 0) + f.contratadosFuera;

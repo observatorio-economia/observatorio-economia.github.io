@@ -290,6 +290,17 @@ function ejecuciones(est, fl) {
 function salidas(est, h, i, nueva, mercado, neta, limite, c) {
   const Pv = est.P.viv, V = est.viv, fl = V.flujos, anio = est.anio;
   const barato = Pv.alquilerBarato * mercado;
+  // (08/12) la decisión del alumno para su casa (SA 4): apretarse, buscar un piso más barato en el pueblo o irse. Sin decisión, decide el motor
+  const D = est.decisiones && est.decisiones[h.id], q = D && D.alquiler;
+  if (q === "irse") { fl.decididas = (fl.decididas || 0) + 1; irse(est, h, nueva, c, "decidió irse: el alquiler subía más de lo que podía pagar"); return; }
+  if (q === "barato" && V.vacantes > 0 && barato < nueva) {
+    fl.decididas = (fl.decididas || 0) + 1; h.vivienda.alquilerActual = barato; c.valor0 = barato / V.refIdx; fl.mudanzas++;
+    V.salidas.push({ anio, id: h.id, nombre: h.nombre, que: "mudanza", motivo: "decision", alquiler: barato }); return;
+  }
+  if (q === "aprieta" || q === "barato") {   // «barato» sin pisos libres: se queda y paga
+    fl.decididas = (fl.decididas || 0) + 1; h.vivienda.alquilerActual = nueva; h.aprieta = anio; fl.aprietan++;
+    V.salidas.push({ anio, id: h.id, nombre: h.nombre, que: "aprieta", motivo: q === "barato" ? "no había piso más barato libre" : "decision", alquiler: nueva }); return;
+  }
   if (V.vacantes > 0 && barato / neta <= limite) {
     h.vivienda.alquilerActual = barato; c.valor0 = barato / V.refIdx; fl.mudanzas++;
     V.salidas.push({ anio, id: h.id, nombre: h.nombre, que: "mudanza", alquiler: barato }); return;

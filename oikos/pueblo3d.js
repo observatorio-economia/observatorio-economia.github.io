@@ -424,7 +424,8 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   function texto(t, { fondo = "#1f2a24", tinta = "#f3ead2", ancho = 512, alto = 72, fuente = "bold 40px Georgia, serif" } = {}) {
     const c = document.createElement("canvas"); c.width = ancho; c.height = alto; const g = c.getContext("2d");
     g.fillStyle = fondo; g.fillRect(0, 0, ancho, alto); g.fillStyle = tinta; g.font = fuente; g.textAlign = "center"; g.textBaseline = "middle";
-    const lineas = String(t).split("\n"), larga = lineas.reduce((a, b) => b.length > a.length ? b : a, "");
+    const tr = x => (typeof window !== "undefined" && window.__T ? window.__T(x) : x);   // (08/12) en valenciano, si es el idioma elegido
+    const lineas = String(t).split("\n").map(tr), larga = lineas.reduce((a, b) => b.length > a.length ? b : a, "");
     let size = parseInt(fuente.match(/(\d+)px/)[1]); while ((g.measureText(larga).width > ancho * 0.9 || size * 1.1 * lineas.length > alto * 0.92) && size > 12) { size -= 2; g.font = fuente.replace(/\d+px/, size + "px"); }
     lineas.forEach((l, i) => g.fillText(l, ancho / 2, alto / 2 + 2 + (i - (lineas.length - 1) / 2) * size * 1.08));
     const tx = new THREE.CanvasTexture(c); tx.colorSpace = THREE.SRGBColorSpace; tx.anisotropy = 4; return tx;
@@ -1119,7 +1120,7 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   const ROPA = ["#3c5a8a", "#c9562f", "#e8e2d4", "#2a2a2a", "#7a9a5a", "#d9a13a", "#8a3b5b", "#5a6a7a", "#6b4a33"];
   function pancarta(texto, x, z, ry, ancho = 5) {
     const g = new THREE.Group(); g.position.set(x, 0, z); g.rotation.y = ry; extrasSociales.add(g);
-    const tela = new THREE.Mesh(new THREE.PlaneGeometry(ancho, 0.9), new THREE.MeshStandardMaterial({ map: texto ? (() => { const c = document.createElement("canvas"); c.width = 640; c.height = 116; const k = c.getContext("2d"); k.fillStyle = "#f4f1e8"; k.fillRect(0, 0, 640, 116); k.strokeStyle = "#b1261f"; k.lineWidth = 8; k.strokeRect(4, 4, 632, 108); k.fillStyle = "#b1261f"; k.font = "900 54px Arial"; k.textAlign = "center"; k.textBaseline = "middle"; let s = 54; while (k.measureText(texto).width > 600 && s > 20) { s -= 2; k.font = `900 ${s}px Arial`; } k.fillText(texto, 320, 60); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() : null, side: THREE.DoubleSide, roughness: 0.9 }));
+    const tela = new THREE.Mesh(new THREE.PlaneGeometry(ancho, 0.9), new THREE.MeshStandardMaterial({ map: texto ? (() => { const c = document.createElement("canvas"); c.width = 640; c.height = 116; const k = c.getContext("2d"); k.fillStyle = "#f4f1e8"; k.fillRect(0, 0, 640, 116); k.strokeStyle = "#b1261f"; k.lineWidth = 8; k.strokeRect(4, 4, 632, 108); k.fillStyle = "#b1261f"; k.font = "900 54px Arial"; k.textAlign = "center"; k.textBaseline = "middle"; let s = 54; while (k.measureText(texto).width > 600 && s > 20) { s -= 2; k.font = `900 ${s}px Arial`; } k.fillText(typeof window !== "undefined" && window.__T ? window.__T(texto) : texto, 320, 60); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; return t; })() : null, side: THREE.DoubleSide, roughness: 0.9 }));
     tela.position.set(0, 2.25, 1.2); tela.castShadow = true; g.add(tela); rotulosMat.push(tela.material);
     for (const s of [-1, 1]) { const p = new THREE.Mesh(new THREE.CylinderGeometry(0.04, 0.04, 2.8, 5), M("madera|#6e4b30")); p.position.set(s * ancho / 2, 1.4, 1.2); g.add(p); }
   }
@@ -1405,6 +1406,11 @@ export function crearMaqueta({ host, empresas, onFicha, pinsHost }) {
   P("Supermercado", superm.centro, { tipo: "emp", id: "super" }, 2); P("Cooperativa", coop.centro, { tipo: "emp", id: "coop" }, 2); P("Residencia", resid.centro, { tipo: "emp", id: "resid" }, 2);
   P("Colegio", colegio.centro, { tipo: "escuela" }, 2); P("Estación", new THREE.Vector3(31, 12, 64), { tipo: "emp", id: "bar_estacion" }, 2);
   P("Consultorio", salud.centro, { tipo: "salud" }); P("Bar La Plaça", LOCALES.get("bar2")?.pos || new THREE.Vector3(), { tipo: "emp", id: "bar2" });
+  // (08/12, noche) cuatro rótulos más: los lugares donde se estudia algo (dosier de Fable de las herramientas, § 3.4). Ningún edificio nuevo
+  if (LOCALES.get("banco")) P("Banco", LOCALES.get("banco").pos, { tipo: "emp", id: "banco" }, 2);
+  if (LOCALES.get("bar_musical")) P("Societat Musical", LOCALES.get("bar_musical").pos, { tipo: "emp", id: "bar_musical" }, 2);
+  P("Espai LABORA", new THREE.Vector3(116, 8, -39), { tipo: "social", id: "labora" }, 2);
+  P("Proveedor de la Ford", new THREE.Vector3(1102, 16, 388), { tipo: "emp", id: "piezas" }, 1);
   const pinHover = pin("", new THREE.Vector3(), null, "pin pin-hover", 9); pinHover.oculto = true;
   const v = new THREE.Vector3();
   function moverPins() {

@@ -796,7 +796,10 @@ def service_worker():
     for a in archivos:
         h.update(a.encode()); h.update((web / a).read_bytes())
     version = h.hexdigest()[:12]
-    lista = json.dumps(["./"] + archivos, ensure_ascii=False, indent=0)
+    # (08/12) Oikos (7 MB) no se descarga entero al entrar en la web: se guarda en el dispositivo la primera vez que se abre
+    # (la red primero, y lo que llega se guarda). Antes, cada publicación hacía bajar 7,5 MB a cada dispositivo de la clase.
+    previa = [a for a in archivos if not a.startswith("oikos/")]
+    lista = json.dumps(["./"] + previa, ensure_ascii=False, indent=0)
     (web / "sw.js").write_text(f"""/* Generado por actualizar.sh: no editar a mano. Web instalable del Observatorio. */
 const VERSION = "obs-{version}";
 const ARCHIVOS = {lista};
@@ -828,8 +831,8 @@ self.addEventListener("fetch", e => {{
   }}
 }});
 """, encoding="utf-8")
-    peso = sum((web / a).stat().st_size for a in archivos) // 1024
-    aviso(True, f"sw.js  (web instalable: {len(archivos)} archivos, {peso} KB, versión {version})")
+    peso = sum((web / a).stat().st_size for a in previa) // 1024
+    aviso(True, f"sw.js  (web instalable: {len(previa)} archivos al entrar, {peso} KB; Oikos se guarda al abrirlo; versión {version})")
 
 
 service_worker()

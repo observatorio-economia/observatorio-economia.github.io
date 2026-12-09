@@ -474,60 +474,94 @@ body.obs-proj .obs-serie { font-size: 15px; }
 .tr-nota { margin: 0; font-size: 13px; color: var(--muted); }
 body.obs-proj .tr-caja { display: none; }
 @media print { .tr-acc, .tr-nota { display: none; } }
-/* ===== El mapa de causas (08/12/2026): las relaciones abstractas que hay detrás de lo que pasa en Vilanova ===== */
-.mc { display: flex; flex-direction: column; gap: 18px; }
-.mc-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px 22px; align-items: start; }
-.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
-@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
-.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--paper); }
+/* MAPA-CSS-INI */
+/* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
+.mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
+.mc-env > summary { cursor: pointer; padding: 12px 16px; font-family: var(--font-display, inherit); font-size: 18px; font-weight: 600; color: var(--ink); list-style-position: inside; }
+.mc-env[open] > summary { border-bottom: 1px solid var(--rule); }
+.mc { display: flex; flex-direction: column; gap: 18px; padding: 16px; }
+.mc-prosa { max-width: 72ch; display: flex; flex-direction: column; gap: 8px; }
+.mc-h2 { margin: 0; font-family: var(--font-display, inherit); font-size: 22px; }
+.mc-lede { margin: 0; font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; }
+.mc-parte { display: flex; flex-direction: column; gap: 10px; }
+.mc-h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 18px; text-transform: none; }
+.mc-small { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.45; }
+.mc-ops, .mc-bops { display: flex; flex-wrap: wrap; gap: 6px; }
+.mc-ops button, .mc-bops button { text-align: left; font: 14px var(--font-body, inherit); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
+.mc-ops button[aria-pressed="true"], .mc-bops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
+.mc-ops button:hover, .mc-ops button:focus-visible, .mc-bops button:hover, .mc-bops button:focus-visible { border-color: var(--ink); }
+.mc-bops button:disabled { cursor: default; }
+.mc-btn { font: 600 14px var(--font-body, inherit); padding: 8px 14px; border: 1px solid var(--ink); background: var(--ink); color: var(--bg); cursor: pointer; min-height: 40px; }
+.mc-btn.q { background: transparent; color: var(--ink); border-color: var(--rule); font-weight: 500; }
+.mc-btn:disabled { opacity: .45; cursor: default; }
+.mc-lienzo { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--rule); background: var(--bg); }
 .mc-lienzo svg { display: block; width: 100%; min-width: 700px; height: auto; }
 .mc-arista path { fill: none; stroke: var(--muted); stroke-width: 2; transition: opacity .25s ease, stroke .25s ease; }
 .mc-arista.neg path { stroke-dasharray: 7 5; }
-.mc-arista circle { fill: var(--paper); stroke: var(--muted); stroke-width: 1.5; }
-.mc-arista text { font: 600 18px var(--font-mono); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
+.mc-arista circle { fill: var(--bg); stroke: var(--muted); stroke-width: 1.5; }
+.mc-arista text { font: 600 18px var(--font-mono, monospace); fill: var(--ink); text-anchor: middle; dominant-baseline: central; }
 .mc-arista.on path { stroke: var(--accent); stroke-width: 3.5; }
 .mc-arista.on circle { stroke: var(--accent); }
-.mc-nodo rect.caja { fill: var(--bg); stroke: var(--ink); stroke-width: 1.5; }
-.mc-nodo text { font: 600 19px var(--font-body); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mc-nodo rect.caja { fill: var(--paper, var(--bg)); stroke: var(--ink); stroke-width: 1.5; }
+.mc-nodo text { font: 600 19px var(--font-body, sans-serif); fill: var(--ink); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
 .mc-nodo { cursor: pointer; transition: opacity .25s ease; }
 .mc-nodo:focus { outline: none; }
 .mc-nodo:focus-visible rect.caja, .mc-nodo.sel rect.caja { stroke: var(--accent); stroke-width: 3; }
-.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft); }
+.mc-nodo.on rect.caja { stroke: var(--accent); stroke-width: 2.5; fill: var(--accent-soft, var(--bg)); }
 .mc-nodo rect.insignia { fill: var(--ink); }
-.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono); }
+.mc-nodo text.insignia { fill: var(--bg); font: 700 15px var(--font-mono, monospace); }
 .mc-lienzo.foco .mc-arista:not(.on), .mc-lienzo.foco .mc-nodo:not(.on):not(.sel) { opacity: .22; }
-.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
-.mc-ficha h3 { margin: 0; font-family: var(--font-display); font-size: 19px; text-transform: none; }
-.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
+.mc-lado { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px 18px; align-items: start; }
+@media (min-width: 760px) { .mc-lado { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } .mc-lado .mc-paso[hidden] + .mc-ficha { grid-column: 1 / -1; max-width: 70ch; } }
+.mc-ficha { border: 1px solid var(--ink); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.45; }
+.mc-ficha h3 { margin: 0; font-family: var(--font-display, inherit); font-size: 19px; text-transform: none; }
+.mc-ficha h4 { margin: 4px 0 0; font-family: var(--font-mono, monospace); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
 .mc-ficha ul { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 3px; }
 .mc-ficha p { margin: 0; }
 .mc-ficha .oikos { border-top: 1px solid var(--rule); padding-top: 8px; }
-.mc-ops { display: flex; flex-wrap: wrap; gap: 6px; }
-.mc-ops button { text-align: left; font: 14px var(--font-body); padding: 7px 10px; border: 1px solid var(--rule); background: transparent; color: var(--ink); cursor: pointer; min-height: 40px; }
-.mc-ops button[aria-pressed="true"] { border-color: var(--ink); background: var(--ink); color: var(--bg); }
-.mc-ops button:hover, .mc-ops button:focus-visible { border-color: var(--ink); }
-.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper); display: flex; flex-direction: column; gap: 10px; }
-.mc-paso .cuenta { font-family: var(--font-mono); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
-.mc-paso .txt { font-family: var(--font-read); font-size: 16.5px; line-height: 1.55; margin: 0; }
+.mc-paso { border: 1px solid var(--ink); padding: 12px 14px; background: var(--paper, var(--bg)); display: flex; flex-direction: column; gap: 10px; }
+.mc-paso .cuenta { font-family: var(--font-mono, monospace); font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mc-paso .txt { font-family: var(--font-read, inherit); font-size: 16.5px; line-height: 1.55; margin: 0; }
 .mc-paso .acc { display: flex; flex-wrap: wrap; gap: 8px; }
 .mc-evid { border-left: 3px solid var(--accent); padding: 8px 12px; background: var(--bg); font-size: 15px; line-height: 1.5; display: flex; flex-direction: column; gap: 6px; }
 .mc-evid p { margin: 0; }
 .mc-bucles { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
-.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
+.mc-bucle { border: 1px solid var(--rule); border-left: 5px solid var(--rule); background: var(--paper, var(--bg)); padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; font-size: 14.5px; }
 .mc-bucle.bien { border-left-color: var(--ok); } .mc-bucle.mal { border-left-color: var(--bad); }
 .mc-bucle .t { font-weight: 600; font-size: 15.5px; }
-.mc-bucle .cad { font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
-.mc-bucle .res { font-size: 14px; line-height: 1.45; }
+.mc-bucle .cad { font-family: var(--font-mono, monospace); font-size: 12.5px; line-height: 1.6; color: var(--muted); }
+.mc-bucle .res { font-size: 14px; line-height: 1.45; margin: 0; }
 .mc-bucle .res b.ok { color: var(--ok); } .mc-bucle .res b.ko { color: var(--bad); }
+.mc-notice { margin: 0; border-left: 3px solid var(--accent); background: var(--bg); padding: 10px 12px; font-size: 15px; line-height: 1.5; }
+.mc-scroll { overflow-x: auto; }
 .mc-tabla { border-collapse: collapse; font-size: 14px; min-width: 100%; }
 .mc-tabla th, .mc-tabla td { padding: 5px 9px; border-bottom: 1px solid var(--rule); text-align: left; vertical-align: top; }
-.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono); font-size: 12.5px; }
-.mc-tabla td.s { font: 600 15px var(--font-mono); text-align: center; }
-.mc-como div { font-family: var(--font-read); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
-.mc-como summary { cursor: pointer; color: var(--accent); }
-body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt { font-size: 18px; }
+.mc-tabla thead th { color: var(--muted); font-weight: 500; font-family: var(--font-mono, monospace); font-size: 12.5px; }
+.mc-tabla td.s { font: 600 15px var(--font-mono, monospace); text-align: center; }
+.mc-como > summary { cursor: pointer; color: var(--accent); }
+.mc-como div { font-family: var(--font-read, inherit); font-size: 16px; line-height: 1.6; display: flex; flex-direction: column; gap: 8px; padding-top: 8px; }
+.mc-como p { margin: 0; }
+body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { font-size: 18px; }
 @media (prefers-reduced-motion: reduce) { .mc-arista path, .mc-nodo { transition: none; } }
-@media print { .mc-ops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+@media print { .mc-ops, .mc-bops, .mc-paso .acc { display: none; } .mc-lienzo svg { min-width: 0; } }
+.mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
+.mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mc-acc { margin: 4px 0; }
+/* (09/12, revisión de Fable de las causas) la leyenda a la vista, las flechas dichas con palabras, el retraso y el móvil */
+.mc-leyenda { margin: 0; font-size: 14.5px; line-height: 1.5; border-left: 3px solid var(--accent); padding: 6px 10px; background: var(--bg); }
+.mc-ir { margin: 6px 0 0; font-size: 15px; } .mc-ir a { color: var(--accent); }
+.mc-lee { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 14.5px; line-height: 1.45; }
+.mc-lee ul { margin: 4px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 2px; }
+.mc-arista line.retraso { stroke: var(--ink); stroke-width: 2.5; }
+.mc-camino { display: none; }
+.mc-camino ol { margin: 6px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.mc-camino li span { font-weight: 600; } .mc-camino li small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .mc.con-rec .mc-lienzo { display: none; }
+  .mc.con-rec .mc-camino { display: block; border: 1px solid var(--rule); padding: 10px 12px; background: var(--paper, var(--bg)); }
+  .mc-lienzo svg { min-width: 560px; }
+}
+/* MAPA-CSS-FIN */
 </style>
 
 <div class="wrap">
@@ -755,40 +789,6 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt { font-size: 18px; }
     <p class="small" data-i18n="tb.q">Pregunta para cerrar: ¿qué mundo se parece más a lo que pasó en España en los años ochenta?</p>
   </section>
 
-  <!-- ===================== EL MAPA DE CAUSAS (08/12/2026) ===================== -->
-  <section class="tz mc" id="mc" aria-labelledby="mc-h">
-    <div class="prose">
-      <span class="eyebrow" data-i18n="mc.eyebrow">Lo que hay detrás</span>
-      <h2 id="mc-h" data-i18n="mc.h">El mapa de causas del mercado de trabajo</h2>
-      <p data-i18n-html="mc.lede"></p>
-    </div>
-
-    <div class="tz-parte">
-      <h3 class="tz-h3" data-i18n="mc.p1.h">1 · Seguir una noticia por el mapa</h3>
-      <p class="small" data-i18n="mc.p1.ayuda"></p>
-      <div class="mc-ops" id="mc-rec" role="group" data-i18n-attr="aria-label:mc.p1.h"></div>
-    </div>
-
-    <div class="mc-grid">
-      <div class="mc-lienzo" id="mc-lienzo"><svg id="mc-svg" viewBox="0 0 1000 610" role="group" data-i18n-attr="aria-label:mc.aria"></svg></div>
-      <div class="mc-lado">
-        <div class="mc-paso" id="mc-paso" aria-live="polite" hidden></div>
-        <div class="mc-ficha" id="mc-ficha" aria-live="polite"></div>
-      </div>
-    </div>
-
-    <div class="tz-parte">
-      <h3 class="tz-h3" data-i18n="mc.p2.h">2 · Los bucles: ¿se refuerzan o se frenan?</h3>
-      <p class="small" data-i18n="mc.p2.ayuda"></p>
-      <div class="mc-bucles" id="mc-bucles"></div>
-      <p class="notice" id="mc-regla" hidden></p>
-    </div>
-
-    <details class="mc-como"><summary data-i18n="mc.lista">Todas las flechas, en una lista</summary>
-      <div class="scroll"><table class="mc-tabla" id="mc-tabla"></table></div>
-    </details>
-    <details class="mc-como"><summary data-i18n="mc.como">Cómo leer el mapa (y de dónde sale)</summary><div id="mc-notas"></div></details>
-  </section>
 
   <!-- ===================== LA BRECHA SALARIAL: ¿DE DÓNDE SALE? (06/12/2026) ===================== -->
   <section class="tz" id="bs" aria-labelledby="bs-h">
@@ -811,6 +811,9 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt { font-size: 18px; }
     <details class="tz-como"><summary data-i18n="bs.como">Cómo se calcula</summary><div id="bs-formulas"></div></details>
   </section>
 
+      <!-- MAPA-INI -->
+  <details class="mc-env" id="mc-env"></details>
+<!-- MAPA-FIN -->
   <footer>
     <span data-i18n="ft.src1">Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.</span>
     <span data-i18n="ft.src2">Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) y apéndice 14.1 (p. 1228), donde retoma el modelo de Goodwin.</span>
@@ -2426,400 +2429,6 @@ window.OBS = (() => {
   OBS.onLang(() => bsPintar());
   bsPintar();
 
-  // =====================================================================
-  // EL MAPA DE CAUSAS (08/12/2026). Trece magnitudes del mercado de trabajo y las flechas con signo que las unen.
-  // Lo concreto (qué empresa, cuántos parados) está en Oikos; aquí, la estructura que se repite. Tres usos:
-  // seguir una noticia paso a paso, tocar una caja (qué es, qué la mueve, dónde verla en Oikos) y los bucles
-  // (contar los signos menos: par, se refuerza; impar, se frena). Las flechas dicen hacia dónde, no cuánto.
-  // =====================================================================
-  const MC_N = { inversion: [125, 70], demanda: [425, 70], produccion: [735, 70], empleo: [885, 230], paro: [885, 425],
-    fuerza: [690, 550], salario: [425, 550], reparto: [160, 465], ganancia: [100, 272], consumo: [335, 300],
-    precios: [520, 400], productividad: [650, 228], credito: [240, 172] };
-  const MC_E = [ // [desde, hacia, signo, curvatura]
-    ["demanda", "produccion", 1, 0], ["produccion", "empleo", 1, 0], ["empleo", "paro", -1, 0], ["paro", "fuerza", -1, 0],
-    ["fuerza", "salario", 1, 0], ["salario", "reparto", 1, 0], ["productividad", "reparto", -1, 0], ["reparto", "ganancia", -1, 0],
-    ["ganancia", "inversion", 1, 0], ["inversion", "demanda", 1, 0], ["reparto", "consumo", 1, 0], ["consumo", "demanda", 1, 0],
-    ["salario", "empleo", -1, 0], ["productividad", "empleo", -1, 0], ["paro", "consumo", -1, 0], ["demanda", "precios", 1, 0],
-    ["salario", "precios", 1, 0], ["precios", "consumo", -1, 0], ["credito", "inversion", 1, 0], ["credito", "consumo", 1, 0],
-    ["paro", "credito", -1, 0]];
-  const mcK = (a, b) => a + ">" + b;
-  const MC_SIG = Object.fromEntries(MC_E.map(([a, b, s]) => [mcK(a, b), s]));
-  const MC_REC = {
-    clienta: [
-      { m: { demanda: -1 }, a: [] }, { m: { produccion: -1 }, a: ["demanda>produccion"] }, { m: { empleo: -1 }, a: ["produccion>empleo"] },
-      { m: { paro: 1 }, a: ["empleo>paro"] }, { m: { consumo: -1, demanda: -1 }, a: ["paro>consumo", "consumo>demanda"] },
-      { m: { fuerza: -1, salario: -1 }, a: ["paro>fuerza", "fuerza>salario"] }, { m: { precios: -1 }, a: ["demanda>precios", "salario>precios"] },
-      { m: { credito: -1, inversion: -1 }, a: ["paro>credito", "credito>inversion"] }, { m: {}, a: [] }],
-    sueldos: [
-      { m: { salario: -1 }, a: [] }, { m: { empleo: 1 }, a: ["salario>empleo"] },
-      { m: { reparto: -1, consumo: -1, demanda: -1 }, a: ["salario>reparto", "reparto>consumo", "consumo>demanda"] },
-      { m: { produccion: -1, empleo: -1 }, a: ["demanda>produccion", "produccion>empleo"] },
-      { m: { ganancia: 1, inversion: 1, demanda: 1 }, a: ["reparto>ganancia", "ganancia>inversion", "inversion>demanda"] },
-      { m: { precios: -1, consumo: 1 }, a: ["salario>precios", "precios>consumo"] }, { m: {}, a: [], evid: true }],
-    automatiza: [
-      { m: { productividad: 1 }, a: [] }, { m: { empleo: -1 }, a: ["productividad>empleo"] }, { m: { paro: 1 }, a: ["empleo>paro"] },
-      { m: { reparto: -1, ganancia: 1, inversion: 1 }, a: ["productividad>reparto", "reparto>ganancia", "ganancia>inversion"] },
-      { m: { consumo: -1 }, a: ["reparto>consumo"] }, { m: {}, a: [] }],
-    goodwin: [
-      { m: { paro: -1 }, a: [] }, { m: { fuerza: 1, salario: 1 }, a: ["paro>fuerza", "fuerza>salario"] },
-      { m: { reparto: 1, ganancia: -1 }, a: ["salario>reparto", "reparto>ganancia"] }, { m: { inversion: -1, demanda: -1 }, a: ["ganancia>inversion", "inversion>demanda"] },
-      { m: { produccion: -1, empleo: -1, paro: 1 }, a: ["demanda>produccion", "produccion>empleo", "empleo>paro"] }, { m: {}, a: [] }]
-  };
-  const MC_B = { paroGasto: ["empleo", "paro", "consumo", "demanda", "produccion", "empleo"],
-    goodwin: ["empleo", "paro", "fuerza", "salario", "reparto", "ganancia", "inversion", "demanda", "produccion", "empleo"],
-    kalecki: ["empleo", "paro", "fuerza", "salario", "reparto", "consumo", "demanda", "produccion", "empleo"],
-    coste: ["salario", "empleo", "paro", "fuerza", "salario"],
-    bancos: ["empleo", "paro", "credito", "inversion", "demanda", "produccion", "empleo"],
-    precios: ["demanda", "precios", "consumo", "demanda"] };
-  const mcBucleTipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (MC_SIG[mcK(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
-  const mc = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
-
-  OBS.register({ es: {
-    "mc.eyebrow": "Lo que hay detrás", "mc.h": "El mapa de causas del mercado de trabajo",
-    "mc.lede": "En Oikos veréis lo concreto: qué empresa cierra, cuántas personas se quedan en paro, cuánto baja el sueldo. Detrás hay unas pocas relaciones que se repiten en cualquier economía. Este mapa las dibuja: <strong>cada caja es algo que sube o baja, y cada flecha, qué empuja a qué</strong>. Usadlo para explicar lo que pasa en Vilanova y lo que pasó en España en los años ochenta, cuando el paro superó el 20 %.",
-    "mc.aria": "Mapa de causas: trece magnitudes del mercado de trabajo unidas por flechas con signo más o menos",
-    "mc.p1.h": "1 · Seguir una noticia por el mapa",
-    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
-    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?",
-    "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
-    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)",
-    "mc.n.demanda": "Demanda|(lo que se compra)", "mc.n.produccion": "Producción", "mc.n.empleo": "Empleo|(horas de trabajo)", "mc.n.paro": "Paro",
-    "mc.n.fuerza": "Fuerza para|negociar", "mc.n.salario": "Salario|(en euros)", "mc.n.reparto": "Parte de los salarios|en la renta",
-    "mc.n.ganancia": "Beneficios", "mc.n.inversion": "Inversión|(máquinas, naves)", "mc.n.consumo": "Consumo|de los hogares", "mc.n.precios": "Precios",
-    "mc.n.productividad": "Productividad|(lo que da cada hora)", "mc.n.credito": "Crédito|(préstamos)",
-    "mc.t.fuerza": "Fuerza para negociar de los trabajadores", "mc.t.ganancia": "Beneficios de las empresas",
-    "mc.d.demanda": "Todo lo que se compra a las empresas de la comarca: lo que gastan los hogares, lo que invierten las empresas, lo que compra el Estado y lo que se vende fuera.",
-    "mc.d.produccion": "Lo que hacen las empresas. Producen lo que esperan vender: si las ventas caen, recortan.",
-    "mc.d.empleo": "Las horas de trabajo que contratan las empresas. Antes de despedir, muchas recortan horas.",
-    "mc.d.paro": "Las personas que buscan empleo y no lo encuentran. Es la tasa de paro que habéis calculado con la EPA.",
-    "mc.d.fuerza": "Lo que pueden conseguir los trabajadores al negociar el convenio. Depende de los sindicatos, de las leyes y, sobre todo, de lo fácil que sea sustituirlos.",
-    "mc.d.salario": "Lo que se cobra por el trabajo, en euros. Se pacta en el convenio.",
-    "mc.d.reparto": "De cada 100 € que se producen, cuántos van a salarios y cuántos a beneficios. Sube si los salarios crecen más que la productividad y que los precios.",
-    "mc.d.ganancia": "Lo que les queda a las empresas después de pagar los salarios y las compras.",
-    "mc.d.inversion": "Lo que gastan las empresas en máquinas, naves y programas para producir más o de otra manera.",
-    "mc.d.consumo": "Lo que gastan los hogares en comida, ropa, ocio… Depende de lo que ganan, de los precios y de la confianza en el futuro.",
-    "mc.d.precios": "Lo que cuestan las cosas. Si suben, con el mismo salario se compra menos.",
-    "mc.d.productividad": "Lo que se produce en una hora de trabajo. Sube con mejores máquinas y mejor organización (SA 3).",
-    "mc.d.credito": "El dinero que prestan los bancos a los hogares y a las empresas.",
-    "mc.x.productividad": "En este mapa viene de fuera: de la técnica, las máquinas y la organización.",
-    "mc.x.fuerza": "Kalecki (1943): el pleno empleo es también un problema político. Con poco paro durante mucho tiempo, el despido asusta menos y los trabajadores negocian con más fuerza; por eso, decía, muchos empresarios no lo quieren, aunque venderían más.",
-    "mc.x.reparto": "De esta caja salen dos caminos con signos distintos: el del consumo (más parte para los salarios, más gasto) y el de los beneficios (menos beneficios, menos inversión). Cuál pesa más es la pregunta de Bhaduri y Marglin (1990).",
-    "mc.o.demanda": "Año 11: cierra la gran clienta de la bollería y la bollería se queda sin ventas.",
-    "mc.o.produccion": "Mirad lo que produce cada empresa del pueblo y cuánto usa de lo que podría producir.",
-    "mc.o.empleo": "Años 10 y 11: las empresas recortan horas antes de despedir.",
-    "mc.o.paro": "El paro del pueblo, de la comarca y de España, año a año.",
-    "mc.o.fuerza": "No se ve directamente: se nota en lo que sube o baja el convenio cuando hay mucho paro.",
-    "mc.o.salario": "Año 12: las empresas bajan los sueldos un 5 % «para salvar empleos»; el convenio también baja.",
-    "mc.o.reparto": "Comparad lo que cobran los hogares por su trabajo con los beneficios de las empresas.",
-    "mc.o.ganancia": "Los beneficios de cada empresa del pueblo, año a año.",
-    "mc.o.inversion": "Cuando una empresa amplía, en el mapa del pueblo se ve la nave nueva.",
-    "mc.o.consumo": "Quien pierde el empleo gasta menos y los demás ahorran por si acaso: mirad cuánto ahorran los hogares.",
-    "mc.o.precios": "Años 10 y 11: los precios bajan (deflación).",
-    "mc.o.productividad": "Año 6: una empresa del pueblo automatiza (SA 3).",
-    "mc.o.credito": "Desde el año 10, los bancos dejan de prestar (SA 5).",
-    "mc.e.demanda>produccion": "Las empresas producen lo que esperan vender.",
-    "mc.e.produccion>empleo": "Para producir más hacen falta más horas de trabajo.",
-    "mc.e.empleo>paro": "Si se crea empleo, baja el paro (si no llega más gente a buscar trabajo).",
-    "mc.e.paro>fuerza": "Con mucho paro, es más fácil sustituir a quien trabaja: se negocia con menos fuerza.",
-    "mc.e.fuerza>salario": "Con más fuerza, los convenios suben más.",
-    "mc.e.salario>reparto": "Si el salario sube más que lo que da cada hora y que los precios, sube la parte de los salarios.",
-    "mc.e.productividad>reparto": "Si cada hora da más y el salario no sube igual, baja la parte de los salarios.",
-    "mc.e.reparto>ganancia": "Lo que no va a salarios va a beneficios: si sube una parte, baja la otra.",
-    "mc.e.ganancia>inversion": "Los beneficios pagan la inversión y animan a invertir.",
-    "mc.e.inversion>demanda": "Las máquinas y las naves que se compran también son demanda.",
-    "mc.e.reparto>consumo": "Quien vive de un sueldo gasta casi todo lo que gana; de los beneficios se ahorra más.",
-    "mc.e.consumo>demanda": "Lo que gastan los hogares es la mayor parte de la demanda.",
-    "mc.e.salario>empleo": "Si contratar cuesta más, las empresas contratan menos o cambian personas por máquinas.",
-    "mc.e.productividad>empleo": "Para producir lo mismo, si cada hora da más, hacen falta menos horas.",
-    "mc.e.paro>consumo": "Quien pierde el empleo gasta menos, y quien teme perderlo ahorra por si acaso.",
-    "mc.e.demanda>precios": "Con la demanda floja, las empresas suben menos los precios o los bajan.",
-    "mc.e.salario>precios": "Las empresas trasladan a los precios parte de lo que les cuesta el trabajo.",
-    "mc.e.precios>consumo": "Con los mismos euros, si los precios suben se compra menos.",
-    "mc.e.credito>inversion": "Muchas máquinas y naves se pagan con préstamos.",
-    "mc.e.credito>consumo": "Las compras grandes de los hogares (un coche, un piso) se pagan con préstamos.",
-    "mc.e.paro>credito": "Con más paro hay más impagos y los bancos prestan menos.",
-    "mc.r.clienta": "Cierra la gran clienta de la bollería (Oikos, año 11)", "mc.r.sueldos": "Las empresas bajan los sueldos un 5 % (Oikos, año 12)",
-    "mc.r.automatiza": "Una empresa automatiza (Oikos, año 6)", "mc.r.goodwin": "Años de poco paro (el ciclo de Goodwin)",
-    "mc.r.clienta.1": "Una gran empresa de la comarca cierra y la bollería pierde a su mayor clienta: cae la demanda.",
-    "mc.r.clienta.2": "Sin ventas, la bollería produce menos.",
-    "mc.r.clienta.3": "Recorta horas y, al final, cierra: cae el empleo.",
-    "mc.r.clienta.4": "Sube el paro.",
-    "mc.r.clienta.5": "Quien pierde el empleo gasta menos, y quien lo conserva ahorra por si acaso: cae el consumo y, con él, otra vez la demanda. El golpe da la vuelta y se agranda.",
-    "mc.r.clienta.6": "Con más paro, los trabajadores negocian con menos fuerza: los salarios suben menos o bajan.",
-    "mc.r.clienta.7": "Con la demanda floja y los costes a la baja, los precios bajan.",
-    "mc.r.clienta.8": "Con más paro hay más impagos y los bancos prestan menos: cae la inversión.",
-    "mc.r.clienta.9": "Todo empuja hacia abajo. ¿Hay alguna flecha que frene la caída? Buscadla en el mapa (pista: ¿qué le pasa al consumo cuando bajan los precios?).",
-    "mc.r.sueldos.1": "Las empresas de la comarca bajan los sueldos un 5 % «para salvar empleos». Del salario salen varios caminos: seguidlos uno a uno.",
-    "mc.r.sueldos.2": "Camino 1, el salario como coste: contratar cuesta menos y las empresas pueden contratar más. Es el camino del mundo 1.",
-    "mc.r.sueldos.3": "Camino 2, el salario como demanda: baja la parte de los salarios y los hogares gastan menos. Cae la demanda.",
-    "mc.r.sueldos.4": "Con menos ventas, las empresas producen menos y contratan menos. Este camino empuja el empleo hacia abajo: al revés que el camino 1.",
-    "mc.r.sueldos.5": "Camino 3, el salario como reparto: suben los beneficios, las empresas pueden invertir más, y la inversión también es demanda.",
-    "mc.r.sueldos.6": "Camino 4, los precios: con costes más bajos, las empresas bajan los precios y cada euro compra más. Esto suaviza el camino 2.",
-    "mc.r.sueldos.7": "El empleo recibe tirones en los dos sentidos (↑↓). Las flechas dicen hacia dónde empuja cada camino, no cuánto. ¿Cuál pesa más? Eso se mide con datos.",
-    "mc.r.automatiza.1": "Una empresa compra máquinas que hacen en una hora lo que antes se hacía en dos: sube la productividad.",
-    "mc.r.automatiza.2": "Para producir lo mismo hacen falta menos horas: baja el empleo.",
-    "mc.r.automatiza.3": "Si nadie vende más, sube el paro.",
-    "mc.r.automatiza.4": "Si los salarios no suben igual que la productividad, baja la parte de los salarios y suben los beneficios, que pueden ir a inversión.",
-    "mc.r.automatiza.5": "Con menos parte para los salarios, los hogares gastan menos.",
-    "mc.r.automatiza.6": "La cuenta clave: horas de trabajo = producción ÷ productividad. Si la producción crece tanto como la productividad, el empleo no baja. Si crece menos, hacen falta menos horas: menos personas o jornadas más cortas. ¿De qué depende que se venda más?",
-    "mc.r.goodwin.1": "Años de crecimiento: el paro baja mucho.",
-    "mc.r.goodwin.2": "Con poco paro, los trabajadores negocian con más fuerza y los salarios suben.",
-    "mc.r.goodwin.3": "Si los salarios suben más que la productividad, sube su parte en la renta y bajan los beneficios.",
-    "mc.r.goodwin.4": "Con menos beneficios, las empresas invierten menos y cae la demanda.",
-    "mc.r.goodwin.5": "Se produce menos, se contrata menos y el paro vuelve a subir. El círculo se cierra: es el ciclo de Goodwin, el mundo 2 de arriba.",
-    "mc.r.goodwin.6": "Ojo: de la parte de los salarios sale otro camino, el del consumo, que empuja en sentido contrario. Si pesa más, el paro no vuelve a subir por esta vía. Es la misma pregunta que en «Las empresas bajan los sueldos».",
-    "mc.evid": "<p><strong>¿Qué dicen los estudios?</strong> Bhaduri y Marglin (1990) ordenaron este debate: una economía está «guiada por los salarios» si, al subir la parte de los salarios, crece la demanda (pesa más el camino del consumo), y «guiada por los beneficios» si cae (pesa más el de la inversión).</p><p>Para España, varios estudios encuentran que la demanda está guiada por los salarios (Onaran y Obst, 2016; Álvarez, Uxó y Febrero, 2019). Otros encuentran que moderar los salarios aumenta la actividad y el empleo (Doménech, García y Ulloa, 2018). El debate sigue abierto.</p><p>Oikos supone que en la comarca pesa más el camino de la demanda: es un supuesto del modelo, dicho en voz alta. Comprobad en Oikos qué pasa con el paro de la comarca los años 12 y 13.</p>",
-    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
-    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
-    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
-    "mc.mas": "+", "mc.menos": "−", "mc.sube": "sube", "mc.baja": "baja",
-    "mc.b.paroGasto": "El paro y el gasto", "mc.b.goodwin": "El ciclo de Goodwin", "mc.b.kalecki": "El salario y el gasto", "mc.b.coste": "El salario como coste",
-    "mc.b.bancos": "Los bancos", "mc.b.precios": "Los precios",
-    "mc.b.paroGasto.x": "Si cae el empleo, cae el gasto y vuelve a caer el empleo (y al revés en los años buenos). Es el círculo vicioso de las crisis.",
-    "mc.b.goodwin.x": "Si baja el paro, el propio bucle lo hace subir después: por eso da vueltas, como un ciclo.",
-    "mc.b.kalecki.x": "Más empleo da más fuerza, más salario, más gasto y otra vez más empleo. Es el camino que señalaba Kalecki.",
-    "mc.b.coste.x": "Si los salarios suben, se contrata menos, sube el paro y los salarios se frenan.",
-    "mc.b.bancos.x": "Con más paro, menos préstamos, menos inversión y más paro.",
-    "mc.b.precios.x": "Si cae la demanda, bajan los precios, cada euro compra más y el consumo se recupera un poco.",
-    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa",
-    "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.",
-    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
-    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
-    "mc.notas": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario (cuando sube una, baja la otra).</p><p><strong>Hacia dónde, no cuánto.</strong> Cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana: eso se mide con datos. Por eso el mismo mapa sirve para el mundo 1 y para el mundo 2: cada mundo da más peso a unas flechas que a otras.</p><p><strong>Lo que se queda fuera.</strong> Las ventas a otros países están dentro de «Demanda». El Estado (impuestos, prestaciones por desempleo) se ve en la SA 7, y el dinero y los tipos de interés, en la SA 8. En Oikos, todas estas flechas están dentro del motor del juego; allí se ve lo concreto: cuántas personas, en qué empresa, qué año.</p><p><strong>Fuentes.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. y Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. y Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. y Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. y Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
-    "tr.q.mapa": "Elige una noticia de Oikos de esta SA y explica con el mapa por qué pasó lo que pasó: qué flechas recorre y si algún camino empuja en sentido contrario."
-  }, va: {
-    "mc.eyebrow": "El que hi ha darrere", "mc.h": "El mapa de causes del mercat de treball",
-    "mc.lede": "En Oikos veureu el que és concret: quina empresa tanca, quantes persones es queden en atur, quant baixa el sou. Darrere hi ha unes poques relacions que es repetixen en qualsevol economia. Este mapa les dibuixa: <strong>cada caixa és una cosa que puja o baixa, i cada fletxa, què empeny a què</strong>. Feu-lo servir per a explicar el que passa a Vilanova i el que va passar a Espanya en els anys huitanta, quan l'atur va superar el 20 %.",
-    "mc.aria": "Mapa de causes: tretze magnituds del mercat de treball unides per fletxes amb signe més o menys",
-    "mc.p1.h": "1 · Seguir una notícia pel mapa",
-    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
-    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?",
-    "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
-    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)",
-    "mc.n.demanda": "Demanda|(el que es compra)", "mc.n.produccion": "Producció", "mc.n.empleo": "Ocupació|(hores de treball)", "mc.n.paro": "Atur",
-    "mc.n.fuerza": "Força per a|negociar", "mc.n.salario": "Salari|(en euros)", "mc.n.reparto": "Part dels salaris|en la renda",
-    "mc.n.ganancia": "Beneficis", "mc.n.inversion": "Inversió|(màquines, naus)", "mc.n.consumo": "Consum|de les llars", "mc.n.precios": "Preus",
-    "mc.n.productividad": "Productivitat|(el que dona cada hora)", "mc.n.credito": "Crèdit|(préstecs)",
-    "mc.t.fuerza": "Força per a negociar dels treballadors", "mc.t.ganancia": "Beneficis de les empreses",
-    "mc.d.demanda": "Tot el que es compra a les empreses de la comarca: el que gasten les llars, el que inverteixen les empreses, el que compra l'Estat i el que es ven fora.",
-    "mc.d.produccion": "El que fan les empreses. Produïxen el que esperen vendre: si les vendes cauen, retallen.",
-    "mc.d.empleo": "Les hores de treball que contracten les empreses. Abans d'acomiadar, moltes retallen hores.",
-    "mc.d.paro": "Les persones que busquen ocupació i no en troben. És la taxa d'atur que heu calculat amb l'EPA.",
-    "mc.d.fuerza": "El que poden aconseguir els treballadors en negociar el conveni. Depén dels sindicats, de les lleis i, sobretot, de com siga de fàcil substituir-los.",
-    "mc.d.salario": "El que es cobra pel treball, en euros. Es pacta en el conveni.",
-    "mc.d.reparto": "De cada 100 € que es produïxen, quants van a salaris i quants a beneficis. Puja si els salaris creixen més que la productivitat i que els preus.",
-    "mc.d.ganancia": "El que els queda a les empreses després de pagar els salaris i les compres.",
-    "mc.d.inversion": "El que gasten les empreses en màquines, naus i programes per a produir més o d'una altra manera.",
-    "mc.d.consumo": "El que gasten les llars en menjar, roba, oci… Depén del que guanyen, dels preus i de la confiança en el futur.",
-    "mc.d.precios": "El que costen les coses. Si pugen, amb el mateix salari es compra menys.",
-    "mc.d.productividad": "El que es produïx en una hora de treball. Puja amb millors màquines i millor organització (SA 3).",
-    "mc.d.credito": "Els diners que presten els bancs a les llars i a les empreses.",
-    "mc.x.productividad": "En este mapa ve de fora: de la tècnica, les màquines i l'organització.",
-    "mc.x.fuerza": "Kalecki (1943): la plena ocupació és també un problema polític. Amb poc atur durant molt de temps, l'acomiadament fa menys por i els treballadors negocien amb més força; per això, deia, molts empresaris no la volen, encara que vendrien més.",
-    "mc.x.reparto": "D'esta caixa ixen dos camins amb signes diferents: el del consum (més part per als salaris, més despesa) i el dels beneficis (menys beneficis, menys inversió). Quin pesa més és la pregunta de Bhaduri i Marglin (1990).",
-    "mc.o.demanda": "Any 11: tanca la gran clienta de la bolleria i la bolleria es queda sense vendes.",
-    "mc.o.produccion": "Mireu el que produïx cada empresa del poble i quant usa del que podria produir.",
-    "mc.o.empleo": "Anys 10 i 11: les empreses retallen hores abans d'acomiadar.",
-    "mc.o.paro": "L'atur del poble, de la comarca i d'Espanya, any rere any.",
-    "mc.o.fuerza": "No es veu directament: es nota en el que puja o baixa el conveni quan hi ha molt d'atur.",
-    "mc.o.salario": "Any 12: les empreses baixen els sous un 5 % «per a salvar ocupació»; el conveni també baixa.",
-    "mc.o.reparto": "Compareu el que cobren les llars pel seu treball amb els beneficis de les empreses.",
-    "mc.o.ganancia": "Els beneficis de cada empresa del poble, any rere any.",
-    "mc.o.inversion": "Quan una empresa amplia, en el mapa del poble es veu la nau nova.",
-    "mc.o.consumo": "Qui perd l'ocupació gasta menys i la resta estalvia per si de cas: mireu quant estalvien les llars.",
-    "mc.o.precios": "Anys 10 i 11: els preus baixen (deflació).",
-    "mc.o.productividad": "Any 6: una empresa del poble automatitza (SA 3).",
-    "mc.o.credito": "Des de l'any 10, els bancs deixen de prestar (SA 5).",
-    "mc.e.demanda>produccion": "Les empreses produïxen el que esperen vendre.",
-    "mc.e.produccion>empleo": "Per a produir més fan falta més hores de treball.",
-    "mc.e.empleo>paro": "Si es crea ocupació, baixa l'atur (si no arriba més gent a buscar treball).",
-    "mc.e.paro>fuerza": "Amb molt d'atur, és més fàcil substituir qui treballa: es negocia amb menys força.",
-    "mc.e.fuerza>salario": "Amb més força, els convenis pugen més.",
-    "mc.e.salario>reparto": "Si el salari puja més que el que dona cada hora i que els preus, puja la part dels salaris.",
-    "mc.e.productividad>reparto": "Si cada hora dona més i el salari no puja igual, baixa la part dels salaris.",
-    "mc.e.reparto>ganancia": "El que no va a salaris va a beneficis: si puja una part, baixa l'altra.",
-    "mc.e.ganancia>inversion": "Els beneficis paguen la inversió i animen a invertir.",
-    "mc.e.inversion>demanda": "Les màquines i les naus que es compren també són demanda.",
-    "mc.e.reparto>consumo": "Qui viu d'un sou gasta quasi tot el que guanya; dels beneficis s'estalvia més.",
-    "mc.e.consumo>demanda": "El que gasten les llars és la major part de la demanda.",
-    "mc.e.salario>empleo": "Si contractar costa més, les empreses contracten menys o canvien persones per màquines.",
-    "mc.e.productividad>empleo": "Per a produir el mateix, si cada hora dona més, fan falta menys hores.",
-    "mc.e.paro>consumo": "Qui perd l'ocupació gasta menys, i qui tem perdre-la estalvia per si de cas.",
-    "mc.e.demanda>precios": "Amb la demanda fluixa, les empreses pugen menys els preus o els baixen.",
-    "mc.e.salario>precios": "Les empreses traslladen als preus part del que els costa el treball.",
-    "mc.e.precios>consumo": "Amb els mateixos euros, si els preus pugen es compra menys.",
-    "mc.e.credito>inversion": "Moltes màquines i naus es paguen amb préstecs.",
-    "mc.e.credito>consumo": "Les compres grans de les llars (un cotxe, un pis) es paguen amb préstecs.",
-    "mc.e.paro>credito": "Amb més atur hi ha més impagaments i els bancs presten menys.",
-    "mc.r.clienta": "Tanca la gran clienta de la bolleria (Oikos, any 11)", "mc.r.sueldos": "Les empreses baixen els sous un 5 % (Oikos, any 12)",
-    "mc.r.automatiza": "Una empresa automatitza (Oikos, any 6)", "mc.r.goodwin": "Anys de poc atur (el cicle de Goodwin)",
-    "mc.r.clienta.1": "Una gran empresa de la comarca tanca i la bolleria perd la seua clienta més gran: cau la demanda.",
-    "mc.r.clienta.2": "Sense vendes, la bolleria produïx menys.",
-    "mc.r.clienta.3": "Retalla hores i, al final, tanca: cau l'ocupació.",
-    "mc.r.clienta.4": "Puja l'atur.",
-    "mc.r.clienta.5": "Qui perd l'ocupació gasta menys, i qui la conserva estalvia per si de cas: cau el consum i, amb ell, una altra vegada la demanda. El colp fa la volta i s'agranda.",
-    "mc.r.clienta.6": "Amb més atur, els treballadors negocien amb menys força: els salaris pugen menys o baixen.",
-    "mc.r.clienta.7": "Amb la demanda fluixa i els costos a la baixa, els preus baixen.",
-    "mc.r.clienta.8": "Amb més atur hi ha més impagaments i els bancs presten menys: cau la inversió.",
-    "mc.r.clienta.9": "Tot empeny cap avall. Hi ha alguna fletxa que frene la caiguda? Busqueu-la en el mapa (pista: què li passa al consum quan baixen els preus?).",
-    "mc.r.sueldos.1": "Les empreses de la comarca baixen els sous un 5 % «per a salvar ocupació». Del salari ixen diversos camins: seguiu-los un a un.",
-    "mc.r.sueldos.2": "Camí 1, el salari com a cost: contractar costa menys i les empreses poden contractar més. És el camí del món 1.",
-    "mc.r.sueldos.3": "Camí 2, el salari com a demanda: baixa la part dels salaris i les llars gasten menys. Cau la demanda.",
-    "mc.r.sueldos.4": "Amb menys vendes, les empreses produïxen menys i contracten menys. Este camí empeny l'ocupació cap avall: al revés que el camí 1.",
-    "mc.r.sueldos.5": "Camí 3, el salari com a repartiment: pugen els beneficis, les empreses poden invertir més, i la inversió també és demanda.",
-    "mc.r.sueldos.6": "Camí 4, els preus: amb costos més baixos, les empreses baixen els preus i cada euro compra més. Això suavitza el camí 2.",
-    "mc.r.sueldos.7": "L'ocupació rep estirades en els dos sentits (↑↓). Les fletxes diuen cap a on empeny cada camí, no quant. Quin pesa més? Això es mesura amb dades.",
-    "mc.r.automatiza.1": "Una empresa compra màquines que fan en una hora el que abans es feia en dues: puja la productivitat.",
-    "mc.r.automatiza.2": "Per a produir el mateix fan falta menys hores: baixa l'ocupació.",
-    "mc.r.automatiza.3": "Si ningú ven més, puja l'atur.",
-    "mc.r.automatiza.4": "Si els salaris no pugen igual que la productivitat, baixa la part dels salaris i pugen els beneficis, que poden anar a inversió.",
-    "mc.r.automatiza.5": "Amb menys part per als salaris, les llars gasten menys.",
-    "mc.r.automatiza.6": "El compte clau: hores de treball = producció ÷ productivitat. Si la producció creix tant com la productivitat, l'ocupació no baixa. Si creix menys, fan falta menys hores: menys persones o jornades més curtes. De què depén que es vena més?",
-    "mc.r.goodwin.1": "Anys de creixement: l'atur baixa molt.",
-    "mc.r.goodwin.2": "Amb poc atur, els treballadors negocien amb més força i els salaris pugen.",
-    "mc.r.goodwin.3": "Si els salaris pugen més que la productivitat, puja la seua part en la renda i baixen els beneficis.",
-    "mc.r.goodwin.4": "Amb menys beneficis, les empreses inverteixen menys i cau la demanda.",
-    "mc.r.goodwin.5": "Es produïx menys, es contracta menys i l'atur torna a pujar. El cercle es tanca: és el cicle de Goodwin, el món 2 de dalt.",
-    "mc.r.goodwin.6": "Compte: de la part dels salaris ix un altre camí, el del consum, que empeny en sentit contrari. Si pesa més, l'atur no torna a pujar per esta via. És la mateixa pregunta que en «Les empreses baixen els sous».",
-    "mc.evid": "<p><strong>Què diuen els estudis?</strong> Bhaduri i Marglin (1990) van ordenar este debat: una economia està «guiada pels salaris» si, en pujar la part dels salaris, creix la demanda (pesa més el camí del consum), i «guiada pels beneficis» si cau (pesa més el de la inversió).</p><p>Per a Espanya, diversos estudis troben que la demanda està guiada pels salaris (Onaran i Obst, 2016; Álvarez, Uxó i Febrero, 2019). Altres troben que moderar els salaris augmenta l'activitat i l'ocupació (Doménech, García i Ulloa, 2018). El debat continua obert.</p><p>Oikos suposa que en la comarca pesa més el camí de la demanda: és un supòsit del model, dit en veu alta. Comproveu en Oikos què passa amb l'atur de la comarca els anys 12 i 13.</p>",
-    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
-    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
-    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
-    "mc.mas": "+", "mc.menos": "−", "mc.sube": "puja", "mc.baja": "baixa",
-    "mc.b.paroGasto": "L'atur i la despesa", "mc.b.goodwin": "El cicle de Goodwin", "mc.b.kalecki": "El salari i la despesa", "mc.b.coste": "El salari com a cost",
-    "mc.b.bancos": "Els bancs", "mc.b.precios": "Els preus",
-    "mc.b.paroGasto.x": "Si cau l'ocupació, cau la despesa i torna a caure l'ocupació (i al revés en els anys bons). És el cercle viciós de les crisis.",
-    "mc.b.goodwin.x": "Si baixa l'atur, el mateix bucle el fa pujar després: per això fa voltes, com un cicle.",
-    "mc.b.kalecki.x": "Més ocupació dona més força, més salari, més despesa i una altra vegada més ocupació. És el camí que assenyalava Kalecki.",
-    "mc.b.coste.x": "Si els salaris pugen, es contracta menys, puja l'atur i els salaris es frenen.",
-    "mc.b.bancos.x": "Amb més atur, menys préstecs, menys inversió i més atur.",
-    "mc.b.precios.x": "Si cau la demanda, baixen els preus, cada euro compra més i el consum es recupera un poc.",
-    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa",
-    "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.",
-    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
-    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
-    "mc.notas": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari (quan puja una, baixa l'altra).</p><p><strong>Cap a on, no quant.</strong> Quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya: això es mesura amb dades. Per això el mateix mapa servix per al món 1 i per al món 2: cada món dona més pes a unes fletxes que a altres.</p><p><strong>El que es queda fora.</strong> Les vendes a altres països estan dins de «Demanda». L'Estat (impostos, prestacions per desocupació) es veu en la SA 7, i els diners i els tipus d'interés, en la SA 8. En Oikos, totes estes fletxes estan dins del motor del joc; allí es veu el que és concret: quantes persones, en quina empresa, quin any.</p><p><strong>Fonts.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. i Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. i Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. i Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. i Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
-    "tr.q.mapa": "Tria una notícia d'Oikos d'esta SA i explica amb el mapa per què va passar el que va passar: quines fletxes recorre i si algun camí empeny en sentit contrari."
-  } });
-
-  const mcNom = id => t("mc.n." + id).split("|");
-  const mcTitulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : mcNom(id).filter(s => !s.startsWith("(")).join(" "); };
-  const mcCorto = id => mcNom(id).filter(s => !s.startsWith("(")).join(" ");
-  const mcCaja = id => { const ls = mcNom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
-  function mcBorde(id, hacia) { // punto del borde de la caja «id» en la dirección de «hacia»
-    const [x, y] = MC_N[id], { w, h } = mcCaja(id), dx = hacia[0] - x, dy = hacia[1] - y;
-    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9));
-    return [x + dx * s, y + dy * s];
-  }
-  function mcEstado() { // qué nodos y flechas están encendidos y con qué flechas de movimiento
-    const on = new Set(), ult = new Set(), mov = {};
-    if (mc.rec) { const pasos = MC_REC[mc.rec];
-      for (let i = 0; i <= mc.paso && i < pasos.length; i++) { for (const a of pasos[i].a) { on.add(a); if (i === mc.paso) ult.add(a); }
-        for (const [n, d] of Object.entries(pasos[i].m)) { (mov[n] = mov[n] || new Set()).add(d); } } }
-    else if (mc.foco) { const c = mc.foco; for (let i = 0; i < c.length - 1; i++) on.add(mcK(c[i], c[i + 1])); }
-    else if (mc.sel) { for (const [a, b] of MC_E) if (a === mc.sel || b === mc.sel) on.add(mcK(a, b)); }
-    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
-    return { on, ult, mov, nOn, foco: !!(mc.rec || mc.foco || mc.sel) };
-  }
-  function mcSignos() { // dónde va el círculo del signo de cada flecha: el primer punto libre de cajas y de otros círculos
-    const puestos = [], res = {}, cajas = Object.keys(MC_N).map(id => { const [x, y] = MC_N[id], { w, h } = mcCaja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
-    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
-    for (const [a, b] of MC_E) { const p0 = mcBorde(a, MC_N[b]), p1 = mcBorde(b, MC_N[a]); let pt = null;
-      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
-      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
-      puestos.push(pt); res[mcK(a, b)] = pt; }
-    return res;
-  }
-  function mcDibujar() {
-    const svg = $("mc-svg"); svg.replaceChildren();
-    const est = mcEstado();
-    $("mc-lienzo").classList.toggle("foco", est.foco);
-    const defs = sv("defs");
-    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) {
-      const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" });
-      m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
-    svg.append(defs);
-    const SG = mcSignos();
-    for (const [a, b, s] of MC_E) {
-      const k = mcK(a, b), p0 = mcBorde(a, MC_N[b]), p1 = mcBorde(b, MC_N[a]);
-      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (est.on.has(k) ? " on" : "") });
-      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${est.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
-      if (est.ult.has(k)) path.setAttribute("style", "stroke-width:5");
-      const [mx, my] = SG[k];
-      const tit = sv("title", {}, `${mcTitulo(a)} → ${mcTitulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`);
-      g.append(tit, path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
-      svg.append(g);
-    }
-    for (const id of Object.keys(MC_N)) {
-      const [x, y] = MC_N[id], { w, h, ls } = mcCaja(id), mv = est.mov[id];
-      const flecha = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
-      const g = sv("g", { class: "mc-nodo" + (est.nOn.has(id) ? " on" : "") + (mc.sel === id ? " sel" : ""), tabindex: "0", role: "button",
-        "aria-label": mcTitulo(id) + (flecha ? " " + flecha : ""), "aria-pressed": String(mc.sel === id) });
-      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
-      ls.forEach((s, i) => { const yy = y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0);
-        g.append(sv("text", { x, y: yy, style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)); });
-      if (flecha) { const bw = 14 + flecha.length * 12;
-        g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }),
-          sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, flecha)); }
-      const elegir = () => { mc.sel = mc.sel === id ? null : id; if (!mc.rec) mc.foco = null; mcPintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
-      g.dataset.n = id;
-      g.addEventListener("click", elegir);
-      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
-      svg.append(g);
-    }
-  }
-  function mcFicha() {
-    const f = $("mc-ficha"); f.replaceChildren();
-    if (!mc.sel) { f.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
-    const id = mc.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + mcTitulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + mcK(a, b))))) : el("p", { class: "small", text: t("mc.f.nada") });
-    f.append(el("h3", { text: mcTitulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }),
-      el("h4", { text: t("mc.f.entra") }), lista(MC_E.filter(e => e[1] === id), "entra"),
-      el("h4", { text: t("mc.f.sale") }), lista(MC_E.filter(e => e[0] === id), "sale"));
-    const kx = "mc.x." + id; if (t(kx) !== kx) f.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
-    f.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t("mc.o." + id) })));
-  }
-  function mcPasoPintar() {
-    const p = $("mc-paso"); p.replaceChildren(); p.hidden = !mc.rec;
-    if (!mc.rec) return;
-    const pasos = MC_REC[mc.rec], n = mc.paso, paso = pasos[n];
-    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "btn" : "btn quiet", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
-    p.append(el("span", { class: "cuenta", text: t("mc.r." + mc.rec) + " · " + t("mc.paso", { n: n + 1, m: pasos.length }) }), el("p", { class: "txt", text: t("mc.r." + mc.rec + "." + (n + 1)) }));
-    if (paso.evid) p.append(el("div", { class: "mc-evid", html: t("mc.evid") }));
-    p.append(el("div", { class: "acc" }, b("mc.ant", () => { mc.paso--; mcPintar(); }, n === 0), b("mc.sig", () => { mc.paso++; mcPintar(); }, n === pasos.length - 1),
-      b("mc.todo", () => { mc.paso = pasos.length - 1; mcPintar(); }, n === pasos.length - 1), b("mc.quitar", () => { mc.rec = null; mcPintar(); })));
-  }
-  function mcRecBotones() {
-    const box = $("mc-rec"); box.replaceChildren();
-    for (const r of Object.keys(MC_REC)) { const x = el("button", { type: "button", "aria-pressed": String(mc.rec === r), text: t("mc.r." + r) });
-      x.addEventListener("click", () => { if (mc.rec === r) { mc.rec = null; } else { mc.rec = r; mc.paso = 0; mc.foco = null; } mcPintar(); }); box.append(x); }
-  }
-  function mcBucles() {
-    const box = $("mc-bucles"); box.replaceChildren();
-    for (const [id, c] of Object.entries(MC_B)) {
-      const r = mcBucleTipo(c), resp = mc.bucles[id];
-      let cad = mcCorto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${MC_SIG[mcK(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + mcCorto(c[i + 1]);
-      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
-      const ops = el("div", { class: "tz-ops" });
-      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp;
-        x.addEventListener("click", () => { mc.bucles[id] = o; mcPintar(); }); ops.append(x); }
-      const ver = el("button", { type: "button", "aria-pressed": String(mc.foco === c), text: t("mc.b.ver") });
-      ver.addEventListener("click", () => { mc.foco = mc.foco === c ? null : c; mc.rec = null; mcPintar(); $("mc-lienzo").scrollIntoView({ behavior: "smooth", block: "nearest" }); });
-      ops.append(ver); card.append(ops);
-      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
-        (r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
-      box.append(card);
-    }
-    const rg = $("mc-regla"); rg.replaceChildren(...tzRich("mc.regla")); rg.hidden = Object.keys(mc.bucles).length < 3;
-  }
-  function mcTabla() {
-    const tb = $("mc-tabla"); tb.replaceChildren();
-    tb.append(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
-      el("tbody", {}, MC_E.map(([a, b, s]) => el("tr", {}, el("td", { text: mcTitulo(a) }), el("td", { text: mcTitulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + mcK(a, b)) })))));
-    $("mc-notas").innerHTML = t("mc.notas");
-  }
-  function mcPintar() { mcRecBotones(); mcDibujar(); mcPasoPintar(); mcFicha(); mcBucles(); }
-  OBS.onLang(() => { mcPintar(); mcTabla(); });
-  mcPintar(); mcTabla();
 
   // =====================================================================
   // «EXPLÍCALO» Y «COPIAR MI TRABAJO» (06/12/2026, revisión didáctica). Al final de cada herramienta: una pregunta,
@@ -2898,13 +2507,1180 @@ window.OBS = (() => {
     OBS.onLang(() => cajas.forEach(f => f()));
   }
 
-  trabajoMontar([["tz", "tasas"], ["tp", "tipos"], ["mc", "mapa"], ["bs", "brecha"]]);
+  trabajoMontar([["tz", "tasas"], ["tp", "tipos"], ["bs", "brecha"]]);   // (09/12) el mapa de causas va con el motor común de los mapas (sa6.js)
   OBS.apply();
   OBS.onLang(() => { $("play").textContent = timer ? t("tl.pause") : t("tl.play"); render(); ltParar(); ltPintar(); });
   ltPintar();
   recompute(); syncSliders(); render();
 })();
 </script>
+<!-- MAPA-JS-INI -->
+<script>
+// (09/12) el mapa de la SA 6, sacado de su página al formato común (extraer-sa6.cjs): los mismos textos, cajas y flechas
+window.MAPA_SA = {
+ "explica": ["Elige una noticia de Oikos de esta SA y explica con el mapa por qué pasó lo que pasó: qué flechas recorre y si algún camino empuja en sentido contrario.", "Tria una notícia d'Oikos d'esta SA i explica amb el mapa per què va passar el que va passar: quines fletxes recorre i si algun camí empeny en sentit contrari."],
+ "titulo": [
+  "El mapa de causas del mercado de trabajo",
+  "El mapa de causes del mercat de treball"
+ ],
+ "lede": [
+  "En Oikos veréis lo concreto: qué empresa cierra, cuántas personas se quedan en paro, cuánto baja el sueldo. Detrás hay unas pocas relaciones que se repiten en cualquier economía. Este mapa las dibuja: <strong>cada caja es algo que sube o baja, y cada flecha, qué empuja a qué</strong>. Usadlo para explicar lo que pasa en Vilanova y lo que pasó en España en los años ochenta, cuando el paro superó el 20 %.",
+  "En Oikos veureu el que és concret: quina empresa tanca, quantes persones es queden en atur, quant baixa el sou. Darrere hi ha unes poques relacions que es repetixen en qualsevol economia. Este mapa les dibuixa: <strong>cada caixa és una cosa que puja o baixa, i cada fletxa, què empeny a què</strong>. Feu-lo servir per a explicar el que passa a Vilanova i el que va passar a Espanya en els anys huitanta, quan l'atur va superar el 20 %."
+ ],
+ "nodos": {
+  "inversion": {
+   "p": [
+    125,
+    70
+   ],
+   "n": [
+    "Inversión|(máquinas, naves)",
+    "Inversió|(màquines, naus)"
+   ],
+   "d": [
+    "Lo que gastan las empresas en máquinas, naves y programas para producir más o de otra manera.",
+    "El que gasten les empreses en màquines, naus i programes per a produir més o d'una altra manera."
+   ],
+   "o": [
+    "Cuando una empresa amplía, en el mapa del pueblo se ve la nave nueva.",
+    "Quan una empresa amplia, en el mapa del poble es veu la nau nova."
+   ]
+  },
+  "demanda": {
+   "p": [
+    425,
+    70
+   ],
+   "n": [
+    "Demanda|(lo que se compra)",
+    "Demanda|(el que es compra)"
+   ],
+   "d": [
+    "Todo lo que se compra a las empresas de la comarca: lo que gastan los hogares, lo que invierten las empresas, lo que compra el Estado y lo que se vende fuera.",
+    "Tot el que es compra a les empreses de la comarca: el que gasten les llars, el que inverteixen les empreses, el que compra l'Estat i el que es ven fora."
+   ],
+   "o": [
+    "Año 11: cierra la gran clienta de la bollería y la bollería se queda sin ventas.",
+    "Any 11: tanca la gran clienta de la bolleria i la bolleria es queda sense vendes."
+   ]
+  },
+  "produccion": {
+   "p": [
+    735,
+    70
+   ],
+   "n": [
+    "Producción",
+    "Producció"
+   ],
+   "d": [
+    "Lo que hacen las empresas. Producen lo que esperan vender: si las ventas caen, recortan.",
+    "El que fan les empreses. Produïxen el que esperen vendre: si les vendes cauen, retallen."
+   ],
+   "o": [
+    "Mirad lo que produce cada empresa del pueblo y cuánto usa de lo que podría producir.",
+    "Mireu el que produïx cada empresa del poble i quant usa del que podria produir."
+   ]
+  },
+  "empleo": {
+   "p": [
+    885,
+    230
+   ],
+   "n": [
+    "Empleo|(horas de trabajo)",
+    "Ocupació|(hores de treball)"
+   ],
+   "d": [
+    "Las horas de trabajo que contratan las empresas. Antes de despedir, muchas recortan horas.",
+    "Les hores de treball que contracten les empreses. Abans d'acomiadar, moltes retallen hores."
+   ],
+   "o": [
+    "Años 10 y 11: las empresas recortan horas antes de despedir.",
+    "Anys 10 i 11: les empreses retallen hores abans d'acomiadar."
+   ]
+  },
+  "paro": {
+   "p": [
+    885,
+    425
+   ],
+   "n": [
+    "Paro",
+    "Atur"
+   ],
+   "d": [
+    "Las personas que buscan empleo y no lo encuentran. Es la tasa de paro que habéis calculado con la EPA.",
+    "Les persones que busquen ocupació i no en troben. És la taxa d'atur que heu calculat amb l'EPA."
+   ],
+   "o": [
+    "El paro del pueblo, de la comarca y de España, año a año.",
+    "L'atur del poble, de la comarca i d'Espanya, any rere any."
+   ]
+  },
+  "fuerza": {
+   "p": [
+    690,
+    550
+   ],
+   "n": [
+    "Fuerza para|negociar",
+    "Força per a|negociar"
+   ],
+   "t": [
+    "Fuerza para negociar de los trabajadores",
+    "Força per a negociar dels treballadors"
+   ],
+   "d": [
+    "Lo que pueden conseguir los trabajadores al negociar el convenio. Depende de los sindicatos, de las leyes y, sobre todo, de lo fácil que sea sustituirlos.",
+    "El que poden aconseguir els treballadors en negociar el conveni. Depén dels sindicats, de les lleis i, sobretot, de com siga de fàcil substituir-los."
+   ],
+   "o": [
+    "No se ve directamente: se nota en lo que sube o baja el convenio cuando hay mucho paro.",
+    "No es veu directament: es nota en el que puja o baixa el conveni quan hi ha molt d'atur."
+   ],
+   "x": [
+    "Kalecki (1943): el pleno empleo es también un problema político. Con poco paro durante mucho tiempo, el despido asusta menos y los trabajadores negocian con más fuerza; por eso, decía, muchos empresarios no lo quieren, aunque venderían más.",
+    "Kalecki (1943): la plena ocupació és també un problema polític. Amb poc atur durant molt de temps, l'acomiadament fa menys por i els treballadors negocien amb més força; per això, deia, molts empresaris no la volen, encara que vendrien més."
+   ]
+  },
+  "salario": {
+   "p": [
+    425,
+    550
+   ],
+   "n": [
+    "Salario|(en euros)",
+    "Salari|(en euros)"
+   ],
+   "d": [
+    "Lo que se cobra por el trabajo, en euros. Se pacta en el convenio.",
+    "El que es cobra pel treball, en euros. Es pacta en el conveni."
+   ],
+   "o": [
+    "Año 12: las empresas bajan los sueldos un 5 % «para salvar empleos»; el convenio también baja.",
+    "Any 12: les empreses baixen els sous un 5 % «per a salvar ocupació»; el conveni també baixa."
+   ]
+  },
+  "reparto": {
+   "p": [
+    160,
+    465
+   ],
+   "n": [
+    "Parte de los salarios|en la renta",
+    "Part dels salaris|en la renda"
+   ],
+   "d": [
+    "De cada 100 € que se producen, cuántos van a salarios y cuántos a beneficios. Sube si los salarios crecen más que la productividad y que los precios.",
+    "De cada 100 € que es produïxen, quants van a salaris i quants a beneficis. Puja si els salaris creixen més que la productivitat i que els preus."
+   ],
+   "o": [
+    "Comparad lo que cobran los hogares por su trabajo con los beneficios de las empresas.",
+    "Compareu el que cobren les llars pel seu treball amb els beneficis de les empreses."
+   ],
+   "x": [
+    "De esta caja salen dos caminos con signos distintos: el del consumo (más parte para los salarios, más gasto) y el de los beneficios (menos beneficios, menos inversión). Cuál pesa más es la pregunta de Bhaduri y Marglin (1990).",
+    "D'esta caixa ixen dos camins amb signes diferents: el del consum (més part per als salaris, més despesa) i el dels beneficis (menys beneficis, menys inversió). Quin pesa més és la pregunta de Bhaduri i Marglin (1990)."
+   ]
+  },
+  "ganancia": {
+   "p": [
+    100,
+    272
+   ],
+   "n": [
+    "Beneficios",
+    "Beneficis"
+   ],
+   "t": [
+    "Beneficios de las empresas",
+    "Beneficis de les empreses"
+   ],
+   "d": [
+    "Lo que les queda a las empresas después de pagar los salarios y las compras.",
+    "El que els queda a les empreses després de pagar els salaris i les compres."
+   ],
+   "o": [
+    "Los beneficios de cada empresa del pueblo, año a año.",
+    "Els beneficis de cada empresa del poble, any rere any."
+   ]
+  },
+  "consumo": {
+   "p": [
+    335,
+    300
+   ],
+   "n": [
+    "Consumo|de los hogares",
+    "Consum|de les llars"
+   ],
+   "d": [
+    "Lo que gastan los hogares en comida, ropa, ocio… Depende de lo que ganan, de los precios y de la confianza en el futuro.",
+    "El que gasten les llars en menjar, roba, oci… Depén del que guanyen, dels preus i de la confiança en el futur."
+   ],
+   "o": [
+    "Quien pierde el empleo gasta menos y los demás ahorran por si acaso: mirad cuánto ahorran los hogares.",
+    "Qui perd l'ocupació gasta menys i la resta estalvia per si de cas: mireu quant estalvien les llars."
+   ]
+  },
+  "precios": {
+   "p": [
+    520,
+    400
+   ],
+   "n": [
+    "Precios",
+    "Preus"
+   ],
+   "d": [
+    "Lo que cuestan las cosas. Si suben, con el mismo salario se compra menos.",
+    "El que costen les coses. Si pugen, amb el mateix salari es compra menys."
+   ],
+   "o": [
+    "Años 10 y 11: los precios bajan (deflación).",
+    "Anys 10 i 11: els preus baixen (deflació)."
+   ]
+  },
+  "productividad": {
+   "p": [
+    650,
+    228
+   ],
+   "n": [
+    "Productividad|(lo que da cada hora)",
+    "Productivitat|(el que dona cada hora)"
+   ],
+   "d": [
+    "Lo que se produce en una hora de trabajo. Sube con mejores máquinas y mejor organización (SA 3).",
+    "El que es produïx en una hora de treball. Puja amb millors màquines i millor organització (SA 3)."
+   ],
+   "o": [
+    "Año 6: una empresa del pueblo automatiza (SA 3).",
+    "Any 6: una empresa del poble automatitza (SA 3)."
+   ],
+   "x": [
+    "En este mapa viene de fuera: de la técnica, las máquinas y la organización.",
+    "En este mapa ve de fora: de la tècnica, les màquines i l'organització."
+   ]
+  },
+  "credito": {
+   "p": [
+    240,
+    172
+   ],
+   "n": [
+    "Crédito|(préstamos)",
+    "Crèdit|(préstecs)"
+   ],
+   "d": [
+    "El dinero que prestan los bancos a los hogares y a las empresas.",
+    "Els diners que presten els bancs a les llars i a les empreses."
+   ],
+   "o": [
+    "Desde el año 10, los bancos dejan de prestar (SA 5).",
+    "Des de l'any 10, els bancs deixen de prestar (SA 5)."
+   ]
+  }
+ },
+ "flechas": [
+  [
+   "demanda",
+   "produccion",
+   1,
+   [
+    "Las empresas producen lo que esperan vender.",
+    "Les empreses produïxen el que esperen vendre."
+   ]
+  ],
+  [
+   "produccion",
+   "empleo",
+   1,
+   [
+    "Para producir más hacen falta más horas de trabajo.",
+    "Per a produir més fan falta més hores de treball."
+   ]
+  ],
+  [
+   "empleo",
+   "paro",
+   -1,
+   [
+    "Si se crea empleo, baja el paro (si no llega más gente a buscar trabajo).",
+    "Si es crea ocupació, baixa l'atur (si no arriba més gent a buscar treball)."
+   ]
+  ],
+  [
+   "paro",
+   "fuerza",
+   -1,
+   [
+    "Con mucho paro, es más fácil sustituir a quien trabaja: se negocia con menos fuerza.",
+    "Amb molt d'atur, és més fàcil substituir qui treballa: es negocia amb menys força."
+   ]
+  ],
+  [
+   "fuerza",
+   "salario",
+   1,
+   [
+    "Con más fuerza, los convenios suben más.",
+    "Amb més força, els convenis pugen més."
+   ]
+  ],
+  [
+   "salario",
+   "reparto",
+   1,
+   [
+    "Si el salario sube más que lo que da cada hora y que los precios, sube la parte de los salarios.",
+    "Si el salari puja més que el que dona cada hora i que els preus, puja la part dels salaris."
+   ]
+  ],
+  [
+   "productividad",
+   "reparto",
+   -1,
+   [
+    "Si cada hora da más y el salario no sube igual, baja la parte de los salarios.",
+    "Si cada hora dona més i el salari no puja igual, baixa la part dels salaris."
+   ]
+  ],
+  [
+   "reparto",
+   "ganancia",
+   -1,
+   [
+    "Lo que no va a salarios va a beneficios: si sube una parte, baja la otra.",
+    "El que no va a salaris va a beneficis: si puja una part, baixa l'altra."
+   ]
+  ],
+  [
+   "ganancia",
+   "inversion",
+   1,
+   [
+    "Los beneficios pagan la inversión y animan a invertir.",
+    "Els beneficis paguen la inversió i animen a invertir."
+   ]
+  ],
+  [
+   "inversion",
+   "demanda",
+   1,
+   [
+    "Las máquinas y las naves que se compran también son demanda.",
+    "Les màquines i les naus que es compren també són demanda."
+   ]
+  ],
+  [
+   "reparto",
+   "consumo",
+   1,
+   [
+    "Quien vive de un sueldo gasta casi todo lo que gana; de los beneficios se ahorra más.",
+    "Qui viu d'un sou gasta quasi tot el que guanya; dels beneficis s'estalvia més."
+   ]
+  ],
+  [
+   "consumo",
+   "demanda",
+   1,
+   [
+    "Lo que gastan los hogares es la mayor parte de la demanda.",
+    "El que gasten les llars és la major part de la demanda."
+   ]
+  ],
+  [
+   "salario",
+   "empleo",
+   -1,
+   [
+    "Si contratar cuesta más, las empresas contratan menos o cambian personas por máquinas.",
+    "Si contractar costa més, les empreses contracten menys o canvien persones per màquines."
+   ]
+  ],
+  [
+   "productividad",
+   "empleo",
+   -1,
+   [
+    "Para producir lo mismo, si cada hora da más, hacen falta menos horas.",
+    "Per a produir el mateix, si cada hora dona més, fan falta menys hores."
+   ]
+  ],
+  [
+   "paro",
+   "consumo",
+   -1,
+   [
+    "Quien pierde el empleo gasta menos, y quien teme perderlo ahorra por si acaso.",
+    "Qui perd l'ocupació gasta menys, i qui tem perdre-la estalvia per si de cas."
+   ]
+  ],
+  [
+   "demanda",
+   "precios",
+   1,
+   [
+    "Con la demanda floja, las empresas suben menos los precios o los bajan.",
+    "Amb la demanda fluixa, les empreses pugen menys els preus o els baixen."
+   ]
+  ],
+  [
+   "salario",
+   "precios",
+   1,
+   [
+    "Las empresas trasladan a los precios parte de lo que les cuesta el trabajo.",
+    "Les empreses traslladen als preus part del que els costa el treball."
+   ]
+  ],
+  [
+   "precios",
+   "consumo",
+   -1,
+   [
+    "Con los mismos euros, si los precios suben se compra menos.",
+    "Amb els mateixos euros, si els preus pugen es compra menys."
+   ]
+  ],
+  [
+   "credito",
+   "inversion",
+   1,
+   [
+    "Muchas máquinas y naves se pagan con préstamos.",
+    "Moltes màquines i naus es paguen amb préstecs."
+   ]
+  ],
+  [
+   "credito",
+   "consumo",
+   1,
+   [
+    "Las compras grandes de los hogares (un coche, un piso) se pagan con préstamos.",
+    "Les compres grans de les llars (un cotxe, un pis) es paguen amb préstecs."
+   ]
+  ],
+  [
+   "paro",
+   "credito",
+   -1,
+   [
+    "Con más paro hay más impagos y los bancos prestan menos.",
+    "Amb més atur hi ha més impagaments i els bancs presten menys."
+   ]
+  ]
+ ],
+ "recorridos": {
+  "clienta": {
+   "t": [
+    "Cierra la gran clienta de la bollería (Oikos, año 11)",
+    "Tanca la gran clienta de la bolleria (Oikos, any 11)"
+   ],
+   "pasos": [
+    {
+     "m": {
+      "demanda": -1
+     },
+     "a": [],
+     "x": [
+      "Una gran empresa de la comarca cierra y la bollería pierde a su mayor clienta: cae la demanda.",
+      "Una gran empresa de la comarca tanca i la bolleria perd la seua clienta més gran: cau la demanda."
+     ]
+    },
+    {
+     "m": {
+      "produccion": -1
+     },
+     "a": [
+      "demanda>produccion"
+     ],
+     "x": [
+      "Sin ventas, la bollería produce menos.",
+      "Sense vendes, la bolleria produïx menys."
+     ]
+    },
+    {
+     "m": {
+      "empleo": -1
+     },
+     "a": [
+      "produccion>empleo"
+     ],
+     "x": [
+      "Recorta horas y, al final, cierra: cae el empleo.",
+      "Retalla hores i, al final, tanca: cau l'ocupació."
+     ]
+    },
+    {
+     "m": {
+      "paro": 1
+     },
+     "a": [
+      "empleo>paro"
+     ],
+     "x": [
+      "Sube el paro.",
+      "Puja l'atur."
+     ]
+    },
+    {
+     "m": {
+      "consumo": -1,
+      "demanda": -1
+     },
+     "a": [
+      "paro>consumo",
+      "consumo>demanda"
+     ],
+     "x": [
+      "Quien pierde el empleo gasta menos, y quien lo conserva ahorra por si acaso: cae el consumo y, con él, otra vez la demanda. El golpe da la vuelta y se agranda.",
+      "Qui perd l'ocupació gasta menys, i qui la conserva estalvia per si de cas: cau el consum i, amb ell, una altra vegada la demanda. El colp fa la volta i s'agranda."
+     ]
+    },
+    {
+     "m": {
+      "fuerza": -1,
+      "salario": -1
+     },
+     "a": [
+      "paro>fuerza",
+      "fuerza>salario"
+     ],
+     "x": [
+      "Con más paro, los trabajadores negocian con menos fuerza: los salarios suben menos o bajan.",
+      "Amb més atur, els treballadors negocien amb menys força: els salaris pugen menys o baixen."
+     ]
+    },
+    {
+     "m": {
+      "precios": -1
+     },
+     "a": [
+      "demanda>precios",
+      "salario>precios"
+     ],
+     "x": [
+      "Con la demanda floja y los costes a la baja, los precios bajan.",
+      "Amb la demanda fluixa i els costos a la baixa, els preus baixen."
+     ]
+    },
+    {
+     "m": {
+      "credito": -1,
+      "inversion": -1
+     },
+     "a": [
+      "paro>credito",
+      "credito>inversion"
+     ],
+     "x": [
+      "Con más paro hay más impagos y los bancos prestan menos: cae la inversión.",
+      "Amb més atur hi ha més impagaments i els bancs presten menys: cau la inversió."
+     ]
+    },
+    {
+     "m": {},
+     "a": [],
+     "x": [
+      "Todo empuja hacia abajo. ¿Hay alguna flecha que frene la caída? Buscadla en el mapa (pista: ¿qué le pasa al consumo cuando bajan los precios?).",
+      "Tot empeny cap avall. Hi ha alguna fletxa que frene la caiguda? Busqueu-la en el mapa (pista: què li passa al consum quan baixen els preus?)."
+     ]
+    }
+   ]
+  },
+  "sueldos": {
+   "t": [
+    "Las empresas bajan los sueldos un 5 % (Oikos, año 12)",
+    "Les empreses baixen els sous un 5 % (Oikos, any 12)"
+   ],
+   "pasos": [
+    {
+     "m": {
+      "salario": -1
+     },
+     "a": [],
+     "x": [
+      "Las empresas de la comarca bajan los sueldos un 5 % «para salvar empleos». Del salario salen varios caminos: seguidlos uno a uno.",
+      "Les empreses de la comarca baixen els sous un 5 % «per a salvar ocupació». Del salari ixen diversos camins: seguiu-los un a un."
+     ]
+    },
+    {
+     "m": {
+      "empleo": 1
+     },
+     "a": [
+      "salario>empleo"
+     ],
+     "x": [
+      "Camino 1, el salario como coste: contratar cuesta menos y las empresas pueden contratar más. Es el camino del mundo 1.",
+      "Camí 1, el salari com a cost: contractar costa menys i les empreses poden contractar més. És el camí del món 1."
+     ]
+    },
+    {
+     "m": {
+      "reparto": -1,
+      "consumo": -1,
+      "demanda": -1
+     },
+     "a": [
+      "salario>reparto",
+      "reparto>consumo",
+      "consumo>demanda"
+     ],
+     "x": [
+      "Camino 2, el salario como demanda: baja la parte de los salarios y los hogares gastan menos. Cae la demanda.",
+      "Camí 2, el salari com a demanda: baixa la part dels salaris i les llars gasten menys. Cau la demanda."
+     ]
+    },
+    {
+     "m": {
+      "produccion": -1,
+      "empleo": -1
+     },
+     "a": [
+      "demanda>produccion",
+      "produccion>empleo"
+     ],
+     "x": [
+      "Con menos ventas, las empresas producen menos y contratan menos. Este camino empuja el empleo hacia abajo: al revés que el camino 1.",
+      "Amb menys vendes, les empreses produïxen menys i contracten menys. Este camí empeny l'ocupació cap avall: al revés que el camí 1."
+     ]
+    },
+    {
+     "m": {
+      "ganancia": 1,
+      "inversion": 1,
+      "demanda": 1
+     },
+     "a": [
+      "reparto>ganancia",
+      "ganancia>inversion",
+      "inversion>demanda"
+     ],
+     "x": [
+      "Camino 3, el salario como reparto: suben los beneficios, las empresas pueden invertir más, y la inversión también es demanda.",
+      "Camí 3, el salari com a repartiment: pugen els beneficis, les empreses poden invertir més, i la inversió també és demanda."
+     ]
+    },
+    {
+     "m": {
+      "precios": -1,
+      "consumo": 1
+     },
+     "a": [
+      "salario>precios",
+      "precios>consumo"
+     ],
+     "x": [
+      "Camino 4, los precios: con costes más bajos, las empresas bajan los precios y cada euro compra más. Esto suaviza el camino 2.",
+      "Camí 4, els preus: amb costos més baixos, les empreses baixen els preus i cada euro compra més. Això suavitza el camí 2."
+     ]
+    },
+    {
+     "m": {},
+     "a": [],
+     "x": [
+      "El empleo recibe tirones en los dos sentidos (↑↓). Las flechas dicen hacia dónde empuja cada camino, no cuánto. ¿Cuál pesa más? Eso se mide con datos.",
+      "L'ocupació rep estirades en els dos sentits (↑↓). Les fletxes diuen cap a on empeny cada camí, no quant. Quin pesa més? Això es mesura amb dades."
+     ],
+     "evid": [
+      "<p><strong>¿Qué dicen los estudios?</strong> Bhaduri y Marglin (1990) ordenaron este debate: una economía está «guiada por los salarios» si, al subir la parte de los salarios, crece la demanda (pesa más el camino del consumo), y «guiada por los beneficios» si cae (pesa más el de la inversión).</p><p>Para España, varios estudios encuentran que la demanda está guiada por los salarios (Onaran y Obst, 2016; Álvarez, Uxó y Febrero, 2019). Otros encuentran que moderar los salarios aumenta la actividad y el empleo (Doménech, García y Ulloa, 2018). El debate sigue abierto.</p><p>Oikos supone que en la comarca pesa más el camino de la demanda: es un supuesto del modelo, dicho en voz alta. Comprobad en Oikos qué pasa con el paro de la comarca los años 12 y 13.</p>",
+      "<p><strong>Què diuen els estudis?</strong> Bhaduri i Marglin (1990) van ordenar este debat: una economia està «guiada pels salaris» si, en pujar la part dels salaris, creix la demanda (pesa més el camí del consum), i «guiada pels beneficis» si cau (pesa més el de la inversió).</p><p>Per a Espanya, diversos estudis troben que la demanda està guiada pels salaris (Onaran i Obst, 2016; Álvarez, Uxó i Febrero, 2019). Altres troben que moderar els salaris augmenta l'activitat i l'ocupació (Doménech, García i Ulloa, 2018). El debat continua obert.</p><p>Oikos suposa que en la comarca pesa més el camí de la demanda: és un supòsit del model, dit en veu alta. Comproveu en Oikos què passa amb l'atur de la comarca els anys 12 i 13.</p>"
+     ]
+    }
+   ]
+  },
+  "automatiza": {
+   "t": [
+    "Una empresa automatiza (Oikos, año 6)",
+    "Una empresa automatitza (Oikos, any 6)"
+   ],
+   "pasos": [
+    {
+     "m": {
+      "productividad": 1
+     },
+     "a": [],
+     "x": [
+      "Una empresa compra máquinas que hacen en una hora lo que antes se hacía en dos: sube la productividad.",
+      "Una empresa compra màquines que fan en una hora el que abans es feia en dues: puja la productivitat."
+     ]
+    },
+    {
+     "m": {
+      "empleo": -1
+     },
+     "a": [
+      "productividad>empleo"
+     ],
+     "x": [
+      "Para producir lo mismo hacen falta menos horas: baja el empleo.",
+      "Per a produir el mateix fan falta menys hores: baixa l'ocupació."
+     ]
+    },
+    {
+     "m": {
+      "paro": 1
+     },
+     "a": [
+      "empleo>paro"
+     ],
+     "x": [
+      "Si nadie vende más, sube el paro.",
+      "Si ningú ven més, puja l'atur."
+     ]
+    },
+    {
+     "m": {
+      "reparto": -1,
+      "ganancia": 1,
+      "inversion": 1
+     },
+     "a": [
+      "productividad>reparto",
+      "reparto>ganancia",
+      "ganancia>inversion"
+     ],
+     "x": [
+      "Si los salarios no suben igual que la productividad, baja la parte de los salarios y suben los beneficios, que pueden ir a inversión.",
+      "Si els salaris no pugen igual que la productivitat, baixa la part dels salaris i pugen els beneficis, que poden anar a inversió."
+     ]
+    },
+    {
+     "m": {
+      "consumo": -1
+     },
+     "a": [
+      "reparto>consumo"
+     ],
+     "x": [
+      "Con menos parte para los salarios, los hogares gastan menos.",
+      "Amb menys part per als salaris, les llars gasten menys."
+     ]
+    },
+    {
+     "m": {},
+     "a": [],
+     "x": [
+      "La cuenta clave: horas de trabajo = producción ÷ productividad. Si la producción crece tanto como la productividad, el empleo no baja. Si crece menos, hacen falta menos horas: menos personas o jornadas más cortas. ¿De qué depende que se venda más?",
+      "El compte clau: hores de treball = producció ÷ productivitat. Si la producció creix tant com la productivitat, l'ocupació no baixa. Si creix menys, fan falta menys hores: menys persones o jornades més curtes. De què depén que es vena més?"
+     ]
+    }
+   ]
+  },
+  "goodwin": {
+   "t": [
+    "Años de poco paro (el ciclo de Goodwin)",
+    "Anys de poc atur (el cicle de Goodwin)"
+   ],
+   "pasos": [
+    {
+     "m": {
+      "paro": -1
+     },
+     "a": [],
+     "x": [
+      "Años de crecimiento: el paro baja mucho.",
+      "Anys de creixement: l'atur baixa molt."
+     ]
+    },
+    {
+     "m": {
+      "fuerza": 1,
+      "salario": 1
+     },
+     "a": [
+      "paro>fuerza",
+      "fuerza>salario"
+     ],
+     "x": [
+      "Con poco paro, los trabajadores negocian con más fuerza y los salarios suben.",
+      "Amb poc atur, els treballadors negocien amb més força i els salaris pugen."
+     ]
+    },
+    {
+     "m": {
+      "reparto": 1,
+      "ganancia": -1
+     },
+     "a": [
+      "salario>reparto",
+      "reparto>ganancia"
+     ],
+     "x": [
+      "Si los salarios suben más que la productividad, sube su parte en la renta y bajan los beneficios.",
+      "Si els salaris pugen més que la productivitat, puja la seua part en la renda i baixen els beneficis."
+     ]
+    },
+    {
+     "m": {
+      "inversion": -1,
+      "demanda": -1
+     },
+     "a": [
+      "ganancia>inversion",
+      "inversion>demanda"
+     ],
+     "x": [
+      "Con menos beneficios, las empresas invierten menos y cae la demanda.",
+      "Amb menys beneficis, les empreses inverteixen menys i cau la demanda."
+     ]
+    },
+    {
+     "m": {
+      "produccion": -1,
+      "empleo": -1,
+      "paro": 1
+     },
+     "a": [
+      "demanda>produccion",
+      "produccion>empleo",
+      "empleo>paro"
+     ],
+     "x": [
+      "Se produce menos, se contrata menos y el paro vuelve a subir. El círculo se cierra: es el ciclo de Goodwin, el mundo 2 de arriba.",
+      "Es produïx menys, es contracta menys i l'atur torna a pujar. El cercle es tanca: és el cicle de Goodwin, el món 2 de dalt."
+     ]
+    },
+    {
+     "m": {},
+     "a": [],
+     "x": [
+      "Ojo: de la parte de los salarios sale otro camino, el del consumo, que empuja en sentido contrario. Si pesa más, el paro no vuelve a subir por esta vía. Es la misma pregunta que en «Las empresas bajan los sueldos».",
+      "Compte: de la part dels salaris ix un altre camí, el del consum, que empeny en sentit contrari. Si pesa més, l'atur no torna a pujar per esta via. És la mateixa pregunta que en «Les empreses baixen els sous»."
+     ]
+    }
+   ]
+  }
+ },
+ "bucles": {
+  "paroGasto": {
+   "c": [
+    "empleo",
+    "paro",
+    "consumo",
+    "demanda",
+    "produccion",
+    "empleo"
+   ],
+   "t": [
+    "El paro y el gasto",
+    "L'atur i la despesa"
+   ],
+   "x": [
+    "Si cae el empleo, cae el gasto y vuelve a caer el empleo (y al revés en los años buenos). Es el círculo vicioso de las crisis.",
+    "Si cau l'ocupació, cau la despesa i torna a caure l'ocupació (i al revés en els anys bons). És el cercle viciós de les crisis."
+   ]
+  },
+  "goodwin": {
+   "c": [
+    "empleo",
+    "paro",
+    "fuerza",
+    "salario",
+    "reparto",
+    "ganancia",
+    "inversion",
+    "demanda",
+    "produccion",
+    "empleo"
+   ],
+   "t": [
+    "El ciclo de Goodwin",
+    "El cicle de Goodwin"
+   ],
+   "x": [
+    "Si baja el paro, el propio bucle lo hace subir después: por eso da vueltas, como un ciclo.",
+    "Si baixa l'atur, el mateix bucle el fa pujar després: per això fa voltes, com un cicle."
+   ]
+  },
+  "kalecki": {
+   "c": [
+    "empleo",
+    "paro",
+    "fuerza",
+    "salario",
+    "reparto",
+    "consumo",
+    "demanda",
+    "produccion",
+    "empleo"
+   ],
+   "t": [
+    "El salario y el gasto",
+    "El salari i la despesa"
+   ],
+   "x": [
+    "Más empleo da más fuerza, más salario, más gasto y otra vez más empleo. Es el camino que señalaba Kalecki.",
+    "Més ocupació dona més força, més salari, més despesa i una altra vegada més ocupació. És el camí que assenyalava Kalecki."
+   ]
+  },
+  "coste": {
+   "c": [
+    "salario",
+    "empleo",
+    "paro",
+    "fuerza",
+    "salario"
+   ],
+   "t": [
+    "El salario como coste",
+    "El salari com a cost"
+   ],
+   "x": [
+    "Si los salarios suben, se contrata menos, sube el paro y los salarios se frenan.",
+    "Si els salaris pugen, es contracta menys, puja l'atur i els salaris es frenen."
+   ]
+  },
+  "bancos": {
+   "c": [
+    "empleo",
+    "paro",
+    "credito",
+    "inversion",
+    "demanda",
+    "produccion",
+    "empleo"
+   ],
+   "t": [
+    "Los bancos",
+    "Els bancs"
+   ],
+   "x": [
+    "Con más paro, menos préstamos, menos inversión y más paro.",
+    "Amb més atur, menys préstecs, menys inversió i més atur."
+   ]
+  },
+  "precios": {
+   "c": [
+    "demanda",
+    "precios",
+    "consumo",
+    "demanda"
+   ],
+   "t": [
+    "Los precios",
+    "Els preus"
+   ],
+   "x": [
+    "Si cae la demanda, bajan los precios, cada euro compra más y el consumo se recupera un poco.",
+    "Si cau la demanda, baixen els preus, cada euro compra més i el consum es recupera un poc."
+   ]
+  }
+ },
+ "notas": [
+  "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario (cuando sube una, baja la otra).</p><p><strong>Hacia dónde, no cuánto.</strong> Cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana: eso se mide con datos. Por eso el mismo mapa sirve para el mundo 1 y para el mundo 2: cada mundo da más peso a unas flechas que a otras.</p><p><strong>Lo que se queda fuera.</strong> Las ventas a otros países están dentro de «Demanda». El Estado (impuestos, prestaciones por desempleo) se ve en la SA 7, y el dinero y los tipos de interés, en la SA 8. En Oikos, todas estas flechas están dentro del motor del juego; allí se ve lo concreto: cuántas personas, en qué empresa, qué año.</p><p><strong>Fuentes.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. y Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. y Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. y Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. y Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
+  "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari (quan puja una, baixa l'altra).</p><p><strong>Cap a on, no quant.</strong> Quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya: això es mesura amb dades. Per això el mateix mapa servix per al món 1 i per al món 2: cada món dona més pes a unes fletxes que a altres.</p><p><strong>El que es queda fora.</strong> Les vendes a altres països estan dins de «Demanda». L'Estat (impostos, prestacions per desocupació) es veu en la SA 7, i els diners i els tipus d'interés, en la SA 8. En Oikos, totes estes fletxes estan dins del motor del joc; allí es veu el que és concret: quantes persones, en quina empresa, quin any.</p><p><strong>Fonts.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. i Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. i Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. i Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. i Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>"
+ ],
+ "caja": [
+  1000,
+  610
+ ]
+};
+// (09/12, revisión de Fable de las causas, propuesta 7) las flechas que tardan en llegar: se dibujan con dos rayas («‖»)
+window.MAPA_SA.retrasos = ["fuerza>salario"];
+
+</script>
+<script>
+/* ===================== EL MAPA DE CAUSAS (08/12/2026): motor común a las SA (los datos de cada SA van en window.MAPA_SA) =====================
+   Cajas = magnitudes que suben o bajan; flechas con signo. Tres usos: seguir una noticia de Oikos paso a paso, tocar una caja (qué es, qué la
+   mueve, qué mueve, dónde verla en Oikos) y los bucles (regla de los signos). Fuera de las pestañas, plegado: se abre con «Lo que hay detrás». */
+(() => {
+  "use strict";
+  const M = window.MAPA_SA; if (!M || typeof OBS === "undefined") return;
+  const env = document.getElementById("mc-env"); if (!env) return;
+  const t = (k, v) => OBS.t(k, v), NS = "http://www.w3.org/2000/svg";
+  const el = (tag, attrs = {}, ...kids) => { const n = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs)) { if (k === "class") n.className = v; else if (k === "text") n.textContent = v; else if (k === "html") n.innerHTML = v; else if (v != null && v !== false) n.setAttribute(k, v === true ? "" : v); }
+    for (const k of kids.flat()) if (k != null) n.append(k.nodeType ? k : document.createTextNode(k)); return n; };
+  const sv = (tag, attrs = {}, text) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) if (v != null) n.setAttribute(k, v); if (text != null) n.textContent = text; return n; };
+  const rich = k => t(k).split(/\*\*(.+?)\*\*/).map((p, i) => i % 2 ? el("strong", { text: p }) : p);
+  // ---- textos: los de la SA y los comunes
+  const es = {}, va = {}, put = (k, par) => { if (!par) return; es[k] = par[0]; va[k] = par[1] ?? par[0]; };
+  put("mc.titulo", M.titulo); put("mc.explica", M.explica); put("mc.lede", M.lede); put("mc.notas", M.notas);
+  for (const [id, v] of Object.entries(M.nodos)) { put("mc.n." + id, v.n); put("mc.d." + id, v.d); put("mc.o." + id, v.o); put("mc.t." + id, v.t); put("mc.x." + id, v.x); }
+  const K = (a, b) => a + ">" + b;
+  for (const [a, b, , r] of M.flechas) put("mc.e." + K(a, b), r);
+  for (const [k, R] of Object.entries(M.recorridos)) { put("mc.r." + k, R.t); R.pasos.forEach((p, i) => { put(`mc.r.${k}.${i + 1}`, p.x); if (p.evid) put(`mc.r.${k}.${i + 1}.evid`, p.evid); }); }
+  for (const [k, B] of Object.entries(M.bucles)) { put("mc.b." + k, B.t); put("mc.b." + k + ".x", B.x); }
+  OBS.register({ es, va });
+  OBS.register({ es: {
+    "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
+    "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Primero, razonadlo con palabras: si la primera caja sube, ¿qué hace cada una hasta volver? Después, decidid si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena), y comprobadlo. Ojo: «se refuerza» no quiere decir que mejore; una crisis también se refuerza.",
+    "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
+    "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
+    "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
+    "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
+    "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
+    "mc.b.refuerza": "Se refuerza (se agranda)", "mc.b.frena": "Se frena (se corrige)", "mc.b.ver": "Verlo en el mapa", "mc.b.comprobar": "Comprobar", "mc.b.elegido": "Habéis elegido: {tipo}. ¿Por qué? Razonadlo antes de comprobar.", "mc.b.tipo.refuerza": "se refuerza", "mc.b.tipo.frena": "se frena", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**Para comprobarlo, la regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leyenda": "**Cómo se lee:** cada caja sube (↑) o baja (↓). **+** las dos van en el mismo sentido: sube → sube, baja → baja. **−** (línea discontinua) van en sentido contrario: sube → baja. **//** tarda en llegar. El mapa dice hacia dónde, no cuánto.",
+    "mc.ir": "↓ El mapa de causas de esta SA", "mc.lee": "Lo que dicen las flechas de este paso:", "mc.camino": "El recorrido, paso a paso",
+    "mc.sube": "sube", "mc.baja": "baja", "mc.mismo": "en el mismo sentido", "mc.contra": "en sentido contrario", "mc.tarda": "tarda en llegar", "mc.dos": "recibe dos empujones de sentido contrario", "mc.queda": "En este paso gana",
+    "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
+  }, va: {
+    "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
+    "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Primer, raoneu-lo amb paraules: si la primera caixa puja, què fa cadascuna fins a tornar? Després, decidiu si el que comença s'agranda (es reforça) o acaba corregint-se (es frena), i comproveu-ho. Compte: «es reforça» no vol dir que millore; una crisi també es reforça.",
+    "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
+    "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
+    "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
+    "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
+    "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
+    "mc.b.refuerza": "Es reforça (s'agranda)", "mc.b.frena": "Es frena (es corregix)", "mc.b.ver": "Veure-ho en el mapa", "mc.b.comprobar": "Comprovar", "mc.b.elegido": "Heu triat: {tipo}. Per què? Raoneu-ho abans de comprovar.", "mc.b.tipo.refuerza": "es reforça", "mc.b.tipo.frena": "es frena", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**Per a comprovar-ho, la regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leyenda": "**Com es llig:** cada caixa puja (↑) o baixa (↓). **+** les dues van en el mateix sentit: puja → puja, baixa → baixa. **−** (línia discontínua) van en sentit contrari: puja → baixa. **//** tarda a arribar. El mapa diu cap a on, no quant.",
+    "mc.ir": "↓ El mapa de causes d'esta SA", "mc.lee": "El que diuen les fletxes d'este pas:", "mc.camino": "El recorregut, pas a pas",
+    "mc.sube": "puja", "mc.baja": "baixa", "mc.mismo": "en el mateix sentit", "mc.contra": "en sentit contrari", "mc.tarda": "tarda a arribar", "mc.dos": "rep dues empentes de sentit contrari", "mc.queda": "En este pas guanya",
+    "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
+  } });
+  // ---- estructura
+  const W = (M.caja && M.caja[0]) || 1000, Hh = (M.caja && M.caja[1]) || 610;
+  const sum = el("summary", { class: "mc-sum" }), lienzo = el("div", { class: "mc-lienzo", id: "mc-lienzo" }), svg = sv("svg", { viewBox: `0 0 ${W} ${Hh}`, role: "group" });
+  lienzo.append(svg);
+  const rec = el("div", { class: "mc-ops", role: "group" }), paso = el("div", { class: "mc-paso", "aria-live": "polite", hidden: true }), ficha = el("div", { class: "mc-ficha", "aria-live": "polite" });
+  const bucles = el("div", { class: "mc-bucles" }), regla = el("p", { class: "mc-notice", hidden: true }), tabla = el("table", { class: "mc-tabla" }), notas = el("div", {});
+  const h2 = el("h2", { class: "mc-h2" }), lede = el("p", { class: "mc-lede" }), p1h = el("h3", { class: "mc-h3" }), p1a = el("p", { class: "mc-small" }), p2h = el("h3", { class: "mc-h3" }), p2a = el("p", { class: "mc-small" });
+  const sLista = el("summary", {}), sComo = el("summary", {});
+  // (08/12) 3 · «Explícalo con tus palabras» (como en la SA 6): se guarda en este navegador; no se envía a ningún sitio
+  const p3h = el("h3", { class: "mc-h3" }), p3q = el("p", { class: "mc-small" }), p3t = el("textarea", { class: "mc-texto", rows: "5" }), p3b = el("button", { type: "button", class: "mc-btn q" }), p3m = el("p", { class: "mc-small", "aria-live": "polite" }), p3n = el("p", { class: "mc-small" });
+  const p3k = "obs-mapa-txt-" + location.pathname;
+  try { p3t.value = localStorage.getItem(p3k) || ""; } catch (e) {}
+  p3t.addEventListener("input", () => { try { localStorage.setItem(p3k, p3t.value); } catch (e) {} });
+  p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
+    try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
+  const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
+  // (09/12, revisión de Fable de las causas) la leyenda siempre a la vista, encima del dibujo; en el móvil, el recorrido en lista
+  const leyenda = el("p", { class: "mc-leyenda" }), camino = el("div", { class: "mc-camino", "aria-hidden": "true" }), raiz = el("section", { class: "mc", "aria-labelledby": "mc-h2" });
+  env.append(sum, raiz); raiz.append(el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    leyenda, camino, lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas));
+  h2.id = "mc-h2";
+  try { env.open = localStorage.getItem("obs-mapa-" + location.pathname) !== "0"; } catch (e) { env.open = true; }
+  const recUrl = (() => { try { const r = new URLSearchParams(location.search).get("rec"); return r && M.recorridos[r] ? r : null; } catch (e) { return null; } })();
+  const ir = el("p", { class: "mc-ir" }, el("a", { href: "#mc-env" })); ir.querySelector("a").addEventListener("click", () => { env.open = true; });
+  { const h1 = document.querySelector("main h1, h1"); if (h1 && h1.parentNode) h1.parentNode.insertBefore(ir, h1.nextSibling); }
+  env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
+  // ---- lógica (la misma que el mapa de la SA 6)
+  const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
+  const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {}, comprobado: {} };
+  const RETRASO = new Set(M.retrasos || []);   // flechas que tardan (09/12): «a>b»
+  const nom = id => t("mc.n." + id).split("|");
+  const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
+  const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
+  const caja = id => { const ls = nom(id); const w = Math.max(120, ...ls.map(s => s.length * (s.startsWith("(") ? 7.6 : 10.2))) + 24; return { w, h: ls.length > 1 ? 58 : 42, ls }; };
+  const borde = (id, hacia) => { const [x, y] = N[id], { w, h } = caja(id), dx = hacia[0] - x, dy = hacia[1] - y;
+    const s = Math.min((w / 2 + 4) / Math.abs(dx || 1e-9), (h / 2 + 4) / Math.abs(dy || 1e-9)); return [x + dx * s, y + dy * s]; };
+  const tipo = c => { let n = 0; for (let i = 0; i < c.length - 1; i++) if (SIG[K(c[i], c[i + 1])] < 0) n++; return { menos: n, tipo: n % 2 ? "frena" : "refuerza" }; };
+  function signos() { const puestos = [], res = {}, cajas = Object.keys(N).map(id => { const [x, y] = N[id], { w, h } = caja(id); return [x - w / 2 - 14, y - h / 2 - 14, x + w / 2 + 14, y + h / 2 + 14]; });
+    const libre = (x, y) => cajas.every(([a, b, c, d]) => x < a || x > c || y < b || y > d) && puestos.every(([u, v]) => Math.hypot(u - x, v - y) > 34);
+    for (const [a, b] of E) { const p0 = borde(a, N[b]), p1 = borde(b, N[a]); let pt = null;
+      for (const f of [0.5, 0.4, 0.6, 0.32, 0.68, 0.25, 0.75]) { const x = p0[0] + (p1[0] - p0[0]) * f, y = p0[1] + (p1[1] - p0[1]) * f; if (libre(x, y)) { pt = [x, y]; break; } }
+      if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
+    return res; }
+  function estado() { const on = new Set(), ult = new Set(), mov = {};
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d);
+      // (09/12) también el empujón de cada flecha encendida: si una caja recibe dos de sentido contrario, se ve «↓↑»
+      for (const k of P[i].a || []) { const [x, y] = k.split(">"), dx = dirEn(P, i, x); if (dx && SIG[k]) (mov[y] = mov[y] || new Set()).add(dx * SIG[k]); } } }
+    else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
+    else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
+    const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
+    return { on, ult, mov, nOn, foco: !!(st.rec || st.foco || st.sel) }; }
+  function dibujar() {
+    svg.replaceChildren(); svg.setAttribute("aria-label", t("mc.aria"));
+    const es = estado(); lienzo.classList.toggle("foco", es.foco);
+    const defs = sv("defs");
+    for (const [idm, col] of [["mc-pt", "var(--muted)"], ["mc-pt-on", "var(--accent)"]]) { const m = sv("marker", { id: idm, viewBox: "0 0 10 10", refX: "9", refY: "5", markerWidth: "7", markerHeight: "7", orient: "auto-start-reverse" }); m.append(sv("path", { d: "M0,0 L10,5 L0,10 z", style: "fill:" + col })); defs.append(m); }
+    svg.append(defs); const SG = signos();
+    for (const [a, b, s] of E) { const k = K(a, b), p0 = borde(a, N[b]), p1 = borde(b, N[a]), [mx, my] = SG[k];
+      const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
+      const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
+      if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"})${RETRASO.has(k) ? " // " + t("mc.tarda") : ""}: ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      if (RETRASO.has(k)) { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, ux = (p1[0] - p0[0]) / L, uy = (p1[1] - p0[1]) / L, f = Math.hypot(mx - p0[0], my - p0[1]) / L > 0.5 ? 0.3 : 0.72;
+        for (const dd of [-4, 4]) { const cx = p0[0] + (p1[0] - p0[0]) * f + ux * dd, cy = p0[1] + (p1[1] - p0[1]) * f + uy * dd;
+          g.append(sv("line", { class: "retraso", x1: (cx - uy * 9).toFixed(1), y1: (cy + ux * 9).toFixed(1), x2: (cx + uy * 9).toFixed(1), y2: (cy - ux * 9).toFixed(1) })); } }
+      svg.append(g); }
+    for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
+      const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
+      const g = sv("g", { class: "mc-nodo" + (es.nOn.has(id) ? " on" : "") + (st.sel === id ? " sel" : ""), tabindex: "0", role: "button", "aria-label": titulo(id) + (fl ? " " + fl : ""), "aria-pressed": String(st.sel === id), "data-n": id });
+      g.append(sv("rect", { class: "caja", x: (x - w / 2).toFixed(1), y: (y - h / 2).toFixed(1), width: w.toFixed(1), height: h, rx: "4" }));
+      ls.forEach((s, i) => g.append(sv("text", { x, y: y + (ls.length > 1 ? (i === 0 ? -11 : 13) : 0), style: s.startsWith("(") ? "font-size:15px;font-weight:400;fill:var(--muted)" : null }, s)));
+      if (fl) { const bw = 14 + fl.length * 12; g.append(sv("rect", { class: "insignia", x: (x + w / 2 - bw + 6).toFixed(1), y: (y - h / 2 - 12).toFixed(1), width: bw, height: 24, rx: "3" }), sv("text", { class: "insignia", x: (x + w / 2 - bw / 2 + 6).toFixed(1), y: (y - h / 2).toFixed(1) }, fl)); }
+      const elegir = () => { st.sel = st.sel === id ? null : id; if (!st.rec) st.foco = null; pintar(); const n = svg.querySelector(`[data-n="${id}"]`); if (n) n.focus(); };
+      g.addEventListener("click", elegir); g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); elegir(); } });
+      svg.append(g); } }
+  function pintarFicha() { ficha.replaceChildren();
+    if (!st.sel) { ficha.append(el("h3", { text: t("mc.f.vacio.h") }), el("p", { text: t("mc.f.vacio") })); return; }
+    const id = st.sel, lista = (arr, lado) => arr.length ? el("ul", {}, arr.map(([a, b, s]) => el("li", {}, el("b", { text: (s > 0 ? "+" : "−") + " " + titulo(lado === "entra" ? a : b) + ". " }), t("mc.e." + K(a, b))))) : el("p", { class: "mc-small", text: t("mc.f.nada") });
+    ficha.append(el("h3", { text: titulo(id) }), el("h4", { text: t("mc.f.que") }), el("p", { text: t("mc.d." + id) }), el("h4", { text: t("mc.f.entra") }), lista(E.filter(e => e[1] === id), "entra"), el("h4", { text: t("mc.f.sale") }), lista(E.filter(e => e[0] === id), "sale"));
+    const kx = "mc.x." + id; if (t(kx) !== kx) ficha.append(el("h4", { text: t("mc.f.pensar") }), el("p", { text: t(kx) }));
+    const ko = "mc.o." + id; if (t(ko) !== ko) ficha.append(el("div", { class: "oikos" }, el("h4", { text: t("mc.f.oikos") }), el("p", { text: t(ko) }))); }
+  function pintarPaso() { paso.replaceChildren(); paso.hidden = !st.rec; if (!st.rec) return;
+    const P = M.recorridos[st.rec].pasos, n = st.paso;
+    const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
+    paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
+    if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    const lec = lecturas(P, n); if (lec.length) paso.append(el("div", { class: "mc-lee" }, el("b", { text: t("mc.lee") }), el("ul", {}, lec.map(x => el("li", { text: x })))));
+    paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
+      b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  // (09/12) hacia dónde va cada caja en el paso n (la última vez que se movió) y la lectura de cada flecha encendida
+  const dirEn = (P, n, id) => { for (let i = n; i >= 0; i--) { const d = (P[i].m || {})[id]; if (d) return d; } return 0; };
+  const pal = d => d > 0 ? t("mc.sube") : d < 0 ? t("mc.baja") : "";
+  function lecturas(P, n) { const out = [];
+    const emp = {};   // los empujones que recibe cada caja en este paso
+    for (const k of P[n].a || []) { const [a, b] = k.split(">"), s = SIG[k]; if (s == null) continue; const da = dirEn(P, n, a), db = da ? da * s : ((P[n].m || {})[b] || 0);
+      if (db) (emp[b] = emp[b] || new Set()).add(db);
+      out.push(`${titulo(a)}${da ? " (" + pal(da) + ")" : ""} → ${titulo(b)}${db ? " (" + pal(db) + ")" : ""} · ${s > 0 ? "+" : "−"}, ${t(s > 0 ? "mc.mismo" : "mc.contra")}${RETRASO.has(k) ? " · // " + t("mc.tarda") : ""}`); }
+    for (const [id, d] of Object.entries(P[n].m || {})) { const ant = dirEn(P, n - 1, id), e = emp[id] || new Set(); if (ant && ant !== d) e.add(ant); e.add(d);
+      if (e.size > 1) out.push(`${titulo(id)}: ${t("mc.dos")} (↑↓). ${t("mc.queda")}: ${d > 0 ? "↑" : "↓"}`); }
+    return out; }
+  function pintarCamino() { camino.replaceChildren(); if (!st.rec) return; const P = M.recorridos[st.rec].pasos;
+    camino.append(el("b", { text: t("mc.camino") }), el("ol", {}, P.slice(0, st.paso + 1).map((p, i) => el("li", {}, el("span", { text: Object.entries(p.m || {}).map(([id, d]) => `${titulo(id)} ${d > 0 ? "↑" : "↓"}`).join(" · ") || "—" }),
+      ...lecturas(P, i).map(x => el("small", { text: x })))))); }
+  function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
+    x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
+  function pintarBucles() { bucles.replaceChildren();
+    for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
+      let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
+      const hecho = !!st.comprobado[id];
+      const card = el("div", { class: "mc-bucle" + (resp && hecho ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const ops = el("div", { class: "mc-bops" });
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = hecho; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      if (resp && !hecho) { const cb = el("button", { type: "button", class: "mc-btn", text: t("mc.b.comprobar") }); cb.addEventListener("click", () => { st.comprobado[id] = true; pintar(); }); ops.append(cb); }
+      const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
+      ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+      ops.append(ver); card.append(ops);
+      if (resp && !hecho) card.append(el("p", { class: "res", text: t("mc.b.elegido", { tipo: t("mc.b.tipo." + resp) }) }));
+      if (resp && hecho) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+        (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
+      bucles.append(card); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.comprobado).length < 1; }
+  function textos() {
+    sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
+    if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
+    sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    leyenda.replaceChildren(...rich("mc.leyenda")); ir.querySelector("a").textContent = t("mc.ir");
+    tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: (s > 0 ? "+" : "−") + (RETRASO.has(K(a, b)) ? " //" : "") }), el("td", { text: t("mc.e." + K(a, b)) + (RETRASO.has(K(a, b)) ? " (" + t("mc.tarda") + ")" : "") })))));
+    notas.innerHTML = t("mc.leer") + t("mc.notas"); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarCamino(); pintarFicha(); pintarBucles(); raiz.classList.toggle("con-rec", !!st.rec); }
+  OBS.onLang(() => { textos(); pintar(); });
+  if (recUrl) { st.rec = recUrl; st.paso = 0; env.open = true; }
+  textos(); pintar();
+  if (recUrl) setTimeout(() => { try { (window.innerWidth < 640 ? camino : lienzo).scrollIntoView({ block: "start" }); } catch (e) {} }, 300);
+})();
+
+</script>
+<!-- MAPA-JS-FIN -->
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">

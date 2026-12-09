@@ -770,6 +770,20 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
 .mc-texto { display: block; width: 100%; box-sizing: border-box; font: 16px/1.5 var(--font-read, var(--font-body, inherit)); color: var(--ink); background: var(--bg); border: 1px solid var(--rule); padding: 10px 12px; margin: 8px 0; resize: vertical; }
 .mc-texto:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .mc-acc { margin: 4px 0; }
+/* (09/12, revisión de Fable de las causas) la leyenda a la vista, las flechas dichas con palabras, el retraso y el móvil */
+.mc-leyenda { margin: 0; font-size: 14.5px; line-height: 1.5; border-left: 3px solid var(--accent); padding: 6px 10px; background: var(--bg); }
+.mc-ir { margin: 6px 0 0; font-size: 15px; } .mc-ir a { color: var(--accent); }
+.mc-lee { border-top: 1px solid var(--rule); padding-top: 8px; font-size: 14.5px; line-height: 1.45; }
+.mc-lee ul { margin: 4px 0 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: 2px; }
+.mc-arista line.retraso { stroke: var(--ink); stroke-width: 2.5; }
+.mc-camino { display: none; }
+.mc-camino ol { margin: 6px 0 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 8px; }
+.mc-camino li span { font-weight: 600; } .mc-camino li small { display: block; color: var(--muted); font-size: 13.5px; line-height: 1.4; }
+@media (max-width: 640px) {
+  .mc.con-rec .mc-lienzo { display: none; }
+  .mc.con-rec .mc-camino { display: block; border: 1px solid var(--rule); padding: 10px 12px; background: var(--paper, var(--bg)); }
+  .mc-lienzo svg { min-width: 560px; }
+}
 /* MAPA-CSS-FIN */
 </style>
 
@@ -1137,7 +1151,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </div>
   </section>
 
-    <!-- MAPA-INI -->
+          <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -3620,6 +3634,8 @@ window.MAPA_SA = {
   notas: ["<p><strong>Fuentes.</strong> Blinder, A., Canetti, E., Lebow, D. y Rudd, J. (1998): <em>Asking About Prices: A New Approach to Understanding Price Stickiness</em>, Russell Sage Foundation. Lavoie, M. (2014): <em>Post-Keynesian Economics: New Foundations</em>, Edward Elgar, cap. 3. La productividad, como en la SA 3: producción ÷ horas de trabajo.</p>",
     "<p><strong>Fonts.</strong> Blinder, A., Canetti, E., Lebow, D. i Rudd, J. (1998): <em>Asking About Prices: A New Approach to Understanding Price Stickiness</em>, Russell Sage Foundation. Lavoie, M. (2014): <em>Post-Keynesian Economics: New Foundations</em>, Edward Elgar, cap. 3. La productivitat, com en la SA 3: producció ÷ hores de treball.</p>"],
 };
+// (09/12, revisión de Fable de las causas, propuesta 7) las flechas que tardan en llegar: se dibujan con dos rayas («‖»)
+window.MAPA_SA.retrasos = ["inversion>capacidad"];
 
 </script>
 <script>
@@ -3648,28 +3664,34 @@ window.MAPA_SA = {
   OBS.register({ es: {
     "mc.abrir": "Lo que hay detrás: el mapa de causas", "mc.p1.h": "1 · Seguir una noticia por el mapa",
     "mc.p1.ayuda": "Elige una noticia y avanza paso a paso. Antes de pulsar «Siguiente», piensa qué caja se moverá y hacia dónde. Toca cualquier caja para ver qué es, qué la mueve y dónde la veréis en Oikos.",
-    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Para cada uno, decide si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena).",
+    "mc.p2.h": "2 · Los bucles: ¿se refuerzan o se frenan?", "mc.p2.ayuda": "Un bucle es un camino de flechas que vuelve al punto de partida. Primero, razonadlo con palabras: si la primera caja sube, ¿qué hace cada una hasta volver? Después, decidid si lo que empieza se agranda (se refuerza) o acaba corrigiéndose (se frena), y comprobadlo. Ojo: «se refuerza» no quiere decir que mejore; una crisis también se refuerza.",
     "mc.p3.h": "3 · Explícalo con tus palabras", "mc.p3.ph": "Escribe aquí tu explicación…", "mc.p3.copiar": "Copiar mi explicación", "mc.p3.ok": "Copiado. Pégalo donde te diga tu profesor o profesora.", "mc.p3.mal": "No se ha podido copiar: selecciona el texto y cópialo a mano.", "mc.p3.nota": "No se envía a ningún sitio: se queda en este navegador hasta que lo copies.",
     "mc.lista": "Todas las flechas, en una lista", "mc.como": "Cómo leer el mapa (y de dónde sale)", "mc.aria": "Mapa de causas: magnitudes unidas por flechas con signo más o menos",
     "mc.paso": "Paso {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Siguiente →", "mc.todo": "Ver todo", "mc.quitar": "Quitar",
     "mc.f.vacio.h": "Toca una caja", "mc.f.vacio": "Verás qué es, qué la mueve, qué mueve ella y dónde la veréis en Oikos.",
     "mc.f.que": "Qué es", "mc.f.entra": "Lo mueve", "mc.f.sale": "Mueve", "mc.f.oikos": "Dónde verlo en Oikos", "mc.f.pensar": "Para pensar", "mc.f.nada": "Nada dentro de este mapa.",
-    "mc.b.refuerza": "Se refuerza", "mc.b.frena": "Se frena", "mc.b.ver": "Verlo en el mapa", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
-    "mc.regla": "**La regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
+    "mc.b.refuerza": "Se refuerza (se agranda)", "mc.b.frena": "Se frena (se corrige)", "mc.b.ver": "Verlo en el mapa", "mc.b.comprobar": "Comprobar", "mc.b.elegido": "Habéis elegido: {tipo}. ¿Por qué? Razonadlo antes de comprobar.", "mc.b.tipo.refuerza": "se refuerza", "mc.b.tipo.frena": "se frena", "mc.b.ok": "Bien: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signos menos.", "mc.b.menos1": "1 signo menos.", "mc.b.menos0": "Ningún signo menos.",
+    "mc.regla": "**Para comprobarlo, la regla de los signos:** contad los signos menos de un bucle. Si son pares (0, 2, 4…), el bucle se refuerza: lo que empieza sigue en la misma dirección. Si son impares, se frena: lo que empieza acaba corrigiéndose. En una economía real hay bucles de los dos tipos a la vez; lo que pasa depende de cuál pesa más.",
     "mc.th.de": "Desde", "mc.th.a": "Hacia", "mc.th.s": "Signo", "mc.th.p": "Por qué",
+    "mc.leyenda": "**Cómo se lee:** cada caja sube (↑) o baja (↓). **+** las dos van en el mismo sentido: sube → sube, baja → baja. **−** (línea discontinua) van en sentido contrario: sube → baja. **//** tarda en llegar. El mapa dice hacia dónde, no cuánto.",
+    "mc.ir": "↓ El mapa de causas de esta SA", "mc.lee": "Lo que dicen las flechas de este paso:", "mc.camino": "El recorrido, paso a paso",
+    "mc.sube": "sube", "mc.baja": "baja", "mc.mismo": "en el mismo sentido", "mc.contra": "en sentido contrario", "mc.tarda": "tarda en llegar", "mc.dos": "recibe dos empujones de sentido contrario", "mc.queda": "En este paso gana",
     "mc.leer": "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario. <strong>Hacia dónde, no cuánto:</strong> cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana; eso se mide con datos. En Oikos estas flechas están dentro del motor del juego; allí se ve lo concreto.</p>"
   }, va: {
     "mc.abrir": "El que hi ha darrere: el mapa de causes", "mc.p1.h": "1 · Seguir una notícia pel mapa",
     "mc.p1.ayuda": "Tria una notícia i avança pas a pas. Abans de prémer «Següent», pensa quina caixa es mourà i cap a on. Toca qualsevol caixa per a veure què és, què la mou i on la veureu en Oikos.",
-    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Per a cada un, decidix si el que comença s'agranda (es reforça) o acaba corregint-se (es frena).",
+    "mc.p2.h": "2 · Els bucles: es reforcen o es frenen?", "mc.p2.ayuda": "Un bucle és un camí de fletxes que torna al punt de partida. Primer, raoneu-lo amb paraules: si la primera caixa puja, què fa cadascuna fins a tornar? Després, decidiu si el que comença s'agranda (es reforça) o acaba corregint-se (es frena), i comproveu-ho. Compte: «es reforça» no vol dir que millore; una crisi també es reforça.",
     "mc.p3.h": "3 · Explica-ho amb les teues paraules", "mc.p3.ph": "Escriu ací la teua explicació…", "mc.p3.copiar": "Copiar la meua explicació", "mc.p3.ok": "Copiat. Apega-ho on et diga el teu professor o professora.", "mc.p3.mal": "No s'ha pogut copiar: selecciona el text i copia'l a mà.", "mc.p3.nota": "No s'envia a cap lloc: es queda en este navegador fins que el copies.",
     "mc.lista": "Totes les fletxes, en una llista", "mc.como": "Com llegir el mapa (i d'on ix)", "mc.aria": "Mapa de causes: magnituds unides per fletxes amb signe més o menys",
     "mc.paso": "Pas {n} de {m}", "mc.ant": "← Anterior", "mc.sig": "Següent →", "mc.todo": "Veure-ho tot", "mc.quitar": "Llevar",
     "mc.f.vacio.h": "Toca una caixa", "mc.f.vacio": "Veuràs què és, què la mou, què mou ella i on la veureu en Oikos.",
     "mc.f.que": "Què és", "mc.f.entra": "La mou", "mc.f.sale": "Mou", "mc.f.oikos": "On veure-ho en Oikos", "mc.f.pensar": "Per a pensar", "mc.f.nada": "Res dins d'este mapa.",
-    "mc.b.refuerza": "Es reforça", "mc.b.frena": "Es frena", "mc.b.ver": "Veure-ho en el mapa", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
-    "mc.regla": "**La regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
+    "mc.b.refuerza": "Es reforça (s'agranda)", "mc.b.frena": "Es frena (es corregix)", "mc.b.ver": "Veure-ho en el mapa", "mc.b.comprobar": "Comprovar", "mc.b.elegido": "Heu triat: {tipo}. Per què? Raoneu-ho abans de comprovar.", "mc.b.tipo.refuerza": "es reforça", "mc.b.tipo.frena": "es frena", "mc.b.ok": "Bé: {tipo}.", "mc.b.ko": "No: {tipo}.", "mc.b.menos": "{n} signes menys.", "mc.b.menos1": "1 signe menys.", "mc.b.menos0": "Cap signe menys.",
+    "mc.regla": "**Per a comprovar-ho, la regla dels signes:** compteu els signes menys d'un bucle. Si són parells (0, 2, 4…), el bucle es reforça: el que comença continua en la mateixa direcció. Si són imparells, es frena: el que comença acaba corregint-se. En una economia real hi ha bucles dels dos tipus alhora; el que passa depén de quin pesa més.",
     "mc.th.de": "Des de", "mc.th.a": "Cap a", "mc.th.s": "Signe", "mc.th.p": "Per què",
+    "mc.leyenda": "**Com es llig:** cada caixa puja (↑) o baixa (↓). **+** les dues van en el mateix sentit: puja → puja, baixa → baixa. **−** (línia discontínua) van en sentit contrari: puja → baixa. **//** tarda a arribar. El mapa diu cap a on, no quant.",
+    "mc.ir": "↓ El mapa de causes d'esta SA", "mc.lee": "El que diuen les fletxes d'este pas:", "mc.camino": "El recorregut, pas a pas",
+    "mc.sube": "puja", "mc.baja": "baixa", "mc.mismo": "en el mateix sentit", "mc.contra": "en sentit contrari", "mc.tarda": "tarda a arribar", "mc.dos": "rep dues empentes de sentit contrari", "mc.queda": "En este pas guanya",
     "mc.leer": "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari. <strong>Cap a on, no quant:</strong> quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya; això es mesura amb dades. En Oikos estes fletxes estan dins del motor del joc; allí es veu el que és concret.</p>"
   } });
   // ---- estructura
@@ -3688,16 +3710,22 @@ window.MAPA_SA = {
   p3b.addEventListener("click", async () => { const txt = t("mc.titulo") + "\n" + t("mc.explica") + "\n\n" + p3t.value;
     try { await navigator.clipboard.writeText(txt); p3m.textContent = t("mc.p3.ok"); } catch (e) { p3t.select(); p3m.textContent = t("mc.p3.mal"); } });
   const parte3 = M.explica ? el("div", { class: "mc-parte" }, p3h, p3q, p3t, el("div", { class: "mc-acc" }, p3b), p3m, p3n) : null;
-  env.append(sum, el("section", { class: "mc", "aria-labelledby": "mc-h2" }, el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
-    lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
-    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas)));
+  // (09/12, revisión de Fable de las causas) la leyenda siempre a la vista, encima del dibujo; en el móvil, el recorrido en lista
+  const leyenda = el("p", { class: "mc-leyenda" }), camino = el("div", { class: "mc-camino", "aria-hidden": "true" }), raiz = el("section", { class: "mc", "aria-labelledby": "mc-h2" });
+  env.append(sum, raiz); raiz.append(el("div", { class: "mc-prosa" }, h2, lede), el("div", { class: "mc-parte" }, p1h, p1a, rec),
+    leyenda, camino, lienzo, el("div", { class: "mc-lado" }, paso, ficha), el("div", { class: "mc-parte" }, p2h, p2a, bucles, regla), parte3,
+    el("details", { class: "mc-como" }, sLista, el("div", { class: "mc-scroll" }, tabla)), el("details", { class: "mc-como" }, sComo, notas));
   h2.id = "mc-h2";
-  try { if (localStorage.getItem("obs-mapa-" + location.pathname) === "1") env.open = true; } catch (e) {}
+  try { env.open = localStorage.getItem("obs-mapa-" + location.pathname) !== "0"; } catch (e) { env.open = true; }
+  const recUrl = (() => { try { const r = new URLSearchParams(location.search).get("rec"); return r && M.recorridos[r] ? r : null; } catch (e) { return null; } })();
+  const ir = el("p", { class: "mc-ir" }, el("a", { href: "#mc-env" })); ir.querySelector("a").addEventListener("click", () => { env.open = true; });
+  { const h1 = document.querySelector("main h1, h1"); if (h1 && h1.parentNode) h1.parentNode.insertBefore(ir, h1.nextSibling); }
   env.addEventListener("toggle", () => { try { localStorage.setItem("obs-mapa-" + location.pathname, env.open ? "1" : "0"); } catch (e) {} });
   // ---- lógica (la misma que el mapa de la SA 6)
   const N = Object.fromEntries(Object.entries(M.nodos).map(([id, v]) => [id, v.p]));
   const E = M.flechas.map(([a, b, s]) => [a, b, s]), SIG = Object.fromEntries(E.map(([a, b, s]) => [K(a, b), s]));
-  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {} };
+  const st = { rec: null, paso: 0, sel: null, foco: null, bucles: {}, comprobado: {} };
+  const RETRASO = new Set(M.retrasos || []);   // flechas que tardan (09/12): «a>b»
   const nom = id => t("mc.n." + id).split("|");
   const corto = id => nom(id).filter(s => !s.startsWith("(")).join(" ");
   const titulo = id => { const k = "mc.t." + id, v = t(k); return v !== k ? v : corto(id); };
@@ -3712,7 +3740,9 @@ window.MAPA_SA = {
       if (!pt) pt = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2]; puestos.push(pt); res[K(a, b)] = pt; }
     return res; }
   function estado() { const on = new Set(), ult = new Set(), mov = {};
-    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d); } }
+    if (st.rec) { const P = M.recorridos[st.rec].pasos; for (let i = 0; i <= st.paso && i < P.length; i++) { for (const a of P[i].a || []) { on.add(a); if (i === st.paso) ult.add(a); } for (const [n, d] of Object.entries(P[i].m || {})) (mov[n] = mov[n] || new Set()).add(d);
+      // (09/12) también el empujón de cada flecha encendida: si una caja recibe dos de sentido contrario, se ve «↓↑»
+      for (const k of P[i].a || []) { const [x, y] = k.split(">"), dx = dirEn(P, i, x); if (dx && SIG[k]) (mov[y] = mov[y] || new Set()).add(dx * SIG[k]); } } }
     else if (st.foco) { const c = st.foco; for (let i = 0; i < c.length - 1; i++) on.add(K(c[i], c[i + 1])); }
     else if (st.sel) { for (const [a, b] of E) if (a === st.sel || b === st.sel) on.add(K(a, b)); }
     const nOn = new Set(Object.keys(mov)); for (const k of on) { const [a, b] = k.split(">"); nOn.add(a); nOn.add(b); }
@@ -3727,7 +3757,10 @@ window.MAPA_SA = {
       const g = sv("g", { class: "mc-arista" + (s < 0 ? " neg" : "") + (es.on.has(k) ? " on" : "") });
       const path = sv("path", { d: `M${p0[0].toFixed(1)},${p0[1].toFixed(1)} L${p1[0].toFixed(1)},${p1[1].toFixed(1)}`, "marker-end": `url(#${es.on.has(k) ? "mc-pt-on" : "mc-pt"})` });
       if (es.ult.has(k)) path.setAttribute("style", "stroke-width:5");
-      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"}): ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      g.append(sv("title", {}, `${titulo(a)} → ${titulo(b)} (${s > 0 ? "+" : "−"})${RETRASO.has(k) ? " // " + t("mc.tarda") : ""}: ${t("mc.e." + k)}`), path, sv("circle", { cx: mx.toFixed(1), cy: my.toFixed(1), r: "12" }), sv("text", { x: mx.toFixed(1), y: (my + 0.5).toFixed(1) }, s > 0 ? "+" : "−"));
+      if (RETRASO.has(k)) { const L = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]) || 1, ux = (p1[0] - p0[0]) / L, uy = (p1[1] - p0[1]) / L, f = Math.hypot(mx - p0[0], my - p0[1]) / L > 0.5 ? 0.3 : 0.72;
+        for (const dd of [-4, 4]) { const cx = p0[0] + (p1[0] - p0[0]) * f + ux * dd, cy = p0[1] + (p1[1] - p0[1]) * f + uy * dd;
+          g.append(sv("line", { class: "retraso", x1: (cx - uy * 9).toFixed(1), y1: (cy + ux * 9).toFixed(1), x2: (cx + uy * 9).toFixed(1), y2: (cy - ux * 9).toFixed(1) })); } }
       svg.append(g); }
     for (const id of Object.keys(N)) { const [x, y] = N[id], { w, h, ls } = caja(id), mv = es.mov[id];
       const fl = mv ? [...mv].sort((p, q) => q - p).map(d => d > 0 ? "↑" : "↓").join("") : "";
@@ -3749,33 +3782,54 @@ window.MAPA_SA = {
     const b = (k, f, dis) => { const x = el("button", { type: "button", class: k === "mc.sig" ? "mc-btn" : "mc-btn q", text: t(k) }); x.disabled = !!dis; x.addEventListener("click", f); return x; };
     paso.append(el("span", { class: "cuenta", text: t("mc.r." + st.rec) + " · " + t("mc.paso", { n: n + 1, m: P.length }) }), el("p", { class: "txt", text: t(`mc.r.${st.rec}.${n + 1}`) }));
     if (P[n].evid) paso.append(el("div", { class: "mc-evid", html: t(`mc.r.${st.rec}.${n + 1}.evid`) }));
+    const lec = lecturas(P, n); if (lec.length) paso.append(el("div", { class: "mc-lee" }, el("b", { text: t("mc.lee") }), el("ul", {}, lec.map(x => el("li", { text: x })))));
     paso.append(el("div", { class: "acc" }, b("mc.ant", () => { st.paso--; pintar(); }, n === 0), b("mc.sig", () => { st.paso++; pintar(); }, n === P.length - 1),
       b("mc.todo", () => { st.paso = P.length - 1; pintar(); }, n === P.length - 1), b("mc.quitar", () => { st.rec = null; pintar(); }))); }
+  // (09/12) hacia dónde va cada caja en el paso n (la última vez que se movió) y la lectura de cada flecha encendida
+  const dirEn = (P, n, id) => { for (let i = n; i >= 0; i--) { const d = (P[i].m || {})[id]; if (d) return d; } return 0; };
+  const pal = d => d > 0 ? t("mc.sube") : d < 0 ? t("mc.baja") : "";
+  function lecturas(P, n) { const out = [];
+    const emp = {};   // los empujones que recibe cada caja en este paso
+    for (const k of P[n].a || []) { const [a, b] = k.split(">"), s = SIG[k]; if (s == null) continue; const da = dirEn(P, n, a), db = da ? da * s : ((P[n].m || {})[b] || 0);
+      if (db) (emp[b] = emp[b] || new Set()).add(db);
+      out.push(`${titulo(a)}${da ? " (" + pal(da) + ")" : ""} → ${titulo(b)}${db ? " (" + pal(db) + ")" : ""} · ${s > 0 ? "+" : "−"}, ${t(s > 0 ? "mc.mismo" : "mc.contra")}${RETRASO.has(k) ? " · // " + t("mc.tarda") : ""}`); }
+    for (const [id, d] of Object.entries(P[n].m || {})) { const ant = dirEn(P, n - 1, id), e = emp[id] || new Set(); if (ant && ant !== d) e.add(ant); e.add(d);
+      if (e.size > 1) out.push(`${titulo(id)}: ${t("mc.dos")} (↑↓). ${t("mc.queda")}: ${d > 0 ? "↑" : "↓"}`); }
+    return out; }
+  function pintarCamino() { camino.replaceChildren(); if (!st.rec) return; const P = M.recorridos[st.rec].pasos;
+    camino.append(el("b", { text: t("mc.camino") }), el("ol", {}, P.slice(0, st.paso + 1).map((p, i) => el("li", {}, el("span", { text: Object.entries(p.m || {}).map(([id, d]) => `${titulo(id)} ${d > 0 ? "↑" : "↓"}`).join(" · ") || "—" }),
+      ...lecturas(P, i).map(x => el("small", { text: x })))))); }
   function pintarRec() { rec.replaceChildren(); for (const r of Object.keys(M.recorridos)) { const x = el("button", { type: "button", "aria-pressed": String(st.rec === r), text: t("mc.r." + r) });
     x.addEventListener("click", () => { if (st.rec === r) st.rec = null; else { st.rec = r; st.paso = 0; st.foco = null; } pintar(); }); rec.append(x); } }
   function pintarBucles() { bucles.replaceChildren();
     for (const [id, B] of Object.entries(M.bucles)) { const c = B.c, r = tipo(c), resp = st.bucles[id];
       let cad = corto(c[0]); for (let i = 0; i < c.length - 1; i++) cad += ` →(${SIG[K(c[i], c[i + 1])] > 0 ? "+" : "−"}) ` + corto(c[i + 1]);
-      const card = el("div", { class: "mc-bucle" + (resp ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
+      const hecho = !!st.comprobado[id];
+      const card = el("div", { class: "mc-bucle" + (resp && hecho ? (resp === r.tipo ? " bien" : " mal") : "") }, el("span", { class: "t", text: t("mc.b." + id) }), el("span", { class: "cad", text: cad }));
       const ops = el("div", { class: "mc-bops" });
-      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = !!resp; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      for (const o of ["refuerza", "frena"]) { const x = el("button", { type: "button", "aria-pressed": String(resp === o), text: t("mc.b." + o) }); x.disabled = hecho; x.addEventListener("click", () => { st.bucles[id] = o; pintar(); }); ops.append(x); }
+      if (resp && !hecho) { const cb = el("button", { type: "button", class: "mc-btn", text: t("mc.b.comprobar") }); cb.addEventListener("click", () => { st.comprobado[id] = true; pintar(); }); ops.append(cb); }
       const ver = el("button", { type: "button", "aria-pressed": String(st.foco === c), text: t("mc.b.ver") });
       ver.addEventListener("click", () => { st.foco = st.foco === c ? null : c; st.rec = null; pintar(); lienzo.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
       ops.append(ver); card.append(ops);
-      if (resp) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
+      if (resp && !hecho) card.append(el("p", { class: "res", text: t("mc.b.elegido", { tipo: t("mc.b.tipo." + resp) }) }));
+      if (resp && hecho) card.append(el("p", { class: "res" }, el("b", { class: resp === r.tipo ? "ok" : "ko", text: (resp === r.tipo ? "✓ " : "✗ ") + t(resp === r.tipo ? "mc.b.ok" : "mc.b.ko", { tipo: t("mc.b." + r.tipo).toLowerCase() }) + " " }),
         (r.menos === 0 ? t("mc.b.menos0") : r.menos === 1 ? t("mc.b.menos1") : t("mc.b.menos", { n: r.menos })) + " " + t("mc.b." + id + ".x")));
       bucles.append(card); }
-    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.bucles).length < Math.min(3, Object.keys(M.bucles).length); }
+    regla.replaceChildren(...rich("mc.regla")); regla.hidden = Object.keys(st.comprobado).length < 1; }
   function textos() {
     sum.textContent = t("mc.abrir"); h2.textContent = t("mc.titulo"); lede.innerHTML = t("mc.lede"); p1h.textContent = t("mc.p1.h"); p1a.textContent = t("mc.p1.ayuda"); p2h.textContent = t("mc.p2.h"); p2a.textContent = t("mc.p2.ayuda");
     if (M.explica) { p3h.textContent = t("mc.p3.h"); p3q.textContent = t("mc.explica"); p3t.setAttribute("placeholder", t("mc.p3.ph")); p3t.setAttribute("aria-label", t("mc.explica")); p3b.textContent = t("mc.p3.copiar"); p3n.textContent = t("mc.p3.nota"); p3m.textContent = ""; }
     sLista.textContent = t("mc.lista"); sComo.textContent = t("mc.como"); rec.setAttribute("aria-label", t("mc.p1.h"));
+    leyenda.replaceChildren(...rich("mc.leyenda")); ir.querySelector("a").textContent = t("mc.ir");
     tabla.replaceChildren(el("thead", {}, el("tr", {}, ...["mc.th.de", "mc.th.a", "mc.th.s", "mc.th.p"].map(k => el("th", { text: t(k) })))),
-      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: s > 0 ? "+" : "−" }), el("td", { text: t("mc.e." + K(a, b)) })))));
+      el("tbody", {}, E.map(([a, b, s]) => el("tr", {}, el("td", { text: titulo(a) }), el("td", { text: titulo(b) }), el("td", { class: "s", text: (s > 0 ? "+" : "−") + (RETRASO.has(K(a, b)) ? " //" : "") }), el("td", { text: t("mc.e." + K(a, b)) + (RETRASO.has(K(a, b)) ? " (" + t("mc.tarda") + ")" : "") })))));
     notas.innerHTML = t("mc.leer") + t("mc.notas"); }
-  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarFicha(); pintarBucles(); }
+  function pintar() { pintarRec(); dibujar(); pintarPaso(); pintarCamino(); pintarFicha(); pintarBucles(); raiz.classList.toggle("con-rec", !!st.rec); }
   OBS.onLang(() => { textos(); pintar(); });
+  if (recUrl) { st.rec = recUrl; st.paso = 0; env.open = true; }
   textos(); pintar();
+  if (recUrl) setTimeout(() => { try { (window.innerWidth < 640 ? camino : lienzo).scrollIntoView({ block: "start" }); } catch (e) {} }, 300);
 })();
 
 </script>
