@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T16:33:21.511511+00:00",
+ "generado": "2026-12-09T20:06:24.303499+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -8,37 +8,47 @@
    "salmon": true,
    "items": [
     {
+     "titulo": "La Cámara de Representantes evita el cierre del Gobierno de EEUU con un proyecto de financiación temporal",
+     "enlace": "https://www.expansion.com/economia/2026/12/09/camara-representantes-evita-cierre-gobierno-eeuu-proyecto-financiacion-temporal.html",
+     "fecha": "2026-12-09T19:45:03+00:00"
+    },
+    {
+     "titulo": "La Policía vincula las joyas de Zapatero con la joyería libanesa Tufenkjian",
+     "enlace": "https://www.expansion.com/economia/politica/2026/12/09/policia-vincula-joyas-zapatero-joyeria-libanesa-tufenkjian.html",
+     "fecha": "2026-12-09T18:03:52+00:00"
+    },
+    {
+     "titulo": "La UE crea un arma comercial que permite restringe la inversión extranjera ante amenazas",
+     "enlace": "https://www.expansion.com/economia/2026/12/09/ue-crea-arma-comercial-permite-restringe-inversion-extranjera-amenazas.html",
+     "fecha": "2026-12-09T17:18:21+00:00"
+    },
+    {
+     "titulo": "‘Más Bismarck y menos Hitler’: cómo planea la AfD gobernar Sajonia-Anhalt",
+     "enlace": "https://www.expansion.com/economia/financial-times/2026/12/09/bismarck-hitler-planea-afd-gobernar-sajonia-anhalt.html",
+     "fecha": "2026-12-09T17:09:17+00:00"
+    },
+    {
      "titulo": "El shock chino 2.0 está sacudiendo el comercio mundial",
      "enlace": "https://www.expansion.com/economia/financial-times/2026/12/09/shock-chino-2-0-sacudiendo-comercio-mundial.html",
      "fecha": "2026-12-09T14:38:09+00:00"
-    },
-    {
-     "titulo": "Bruselas presiona a la empresa europea con aranceles e incentivos para que diversifique proveedores",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/bruselas-presiona-empresa-europea-aranceles-e-incentivos-diversifique-proveedores.html",
-     "fecha": "2026-12-09T13:51:21+00:00"
-    },
-    {
-     "titulo": "El coste por hora trabajada sube un 2,8% en el tercer trimestre, su menor alza en un año",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/coste-hora-trabajada-sube-2-8-tercer-trimestre-menor-alza-ano.html",
-     "fecha": "2026-12-09T08:56:42+00:00"
-    },
-    {
-     "titulo": "Riesgo de 'shutdown': La Administración de EEUU, de nuevo al filo de la parálisis",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/riesgo-shutdown-administracion-eeuu-nuevo-filo-paralisis.html",
-     "fecha": "2026-12-08T23:35:50+00:00"
-    },
-    {
-     "titulo": "Los diez obstáculos internos de Burnham para acercar Reino Unido a la UE",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/diez-obstaculos-internos-burnham-acercar-reino-unido-ue.html",
-     "fecha": "2026-12-08T23:35:07+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:16.904405+00:00"
+   "leido": "2026-12-09T20:06:21.237696+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
+    {
+     "titulo": "La Reserva Federal sube los tipos un cuarto de punto pese a las presiones de Trump para rebajarlos",
+     "enlace": "https://elpais.com/economia/2026-12-09/la-reserva-federal-sube-los-tipos-un-cuarto-de-punto-pese-a-las-presiones-de-trump-para-rebajarlos.html",
+     "fecha": "2026-12-09T19:00:19+00:00"
+    },
+    {
+     "titulo": "Renfe, Iryo y Ouigo reciben permiso para circular en pruebas en el corredor Madrid-Andalucía",
+     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
+     "fecha": "2026-12-09T18:38:12+00:00"
+    },
     {
      "titulo": "Bruselas lanza su arsenal de medidas para contener la avalancha comercial china",
      "enlace": "https://elpais.com/economia/2026-12-09/bruselas-lanza-su-arsenal-de-medidas-para-contener-la-avalancha-comercial-china.html",
@@ -50,54 +60,44 @@
      "fecha": "2026-12-09T12:46:46+00:00"
     },
     {
-     "titulo": "Renfe, Iryo y Ouigo apuntan a reanudar los trenes Madrid-Sevilla el 17 de diciembre, pero Adif sigue sin concretar la fecha",
-     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
-     "fecha": "2026-12-09T10:00:18+00:00"
-    },
-    {
      "titulo": "Spotify acelera su reorganización y recorta un 5% de su plantilla, unos 400 empleos",
      "enlace": "https://elpais.com/economia/2026-12-09/spotify-acelera-su-reorganizacion-y-recorta-un-5-de-su-plantilla-unos-400-empleos.html",
      "fecha": "2026-12-09T08:24:06+00:00"
-    },
-    {
-     "titulo": "Medicamentos, perfumería y alimentos frenan la sangría de las exportaciones de coches y muestran un cambio en la industria española",
-     "enlace": "https://elpais.com/economia/2026-12-09/medicamentos-perfumeria-y-alimentos-frenan-la-sangria-de-las-exportaciones-de-coches-y-muestran-un-cambio-en-la-industria-espanola.html",
-     "fecha": "2026-12-09T04:45:01+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:17.791141+00:00"
+   "leido": "2026-12-09T20:06:21.934784+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
     {
-     "titulo": "La Unión Europea eliminará las jaulas para gallinas en un plazo de 12 años y prohíbe la matanza sistemática de pollitos",
-     "enlace": "https://www.elespanol.com/invertia/empresas/20261209/union-europea-eliminara-jaulas-gallinas-plazo-anos-prohibe-matanza-sistematica-pollitos/1003744488221_0.html",
-     "fecha": "2026-12-09T15:35:58+00:00"
+     "titulo": "ACS se alía con Hyundai para explorar nuevos proyectos de energía nuclear en Norteamérica y Europa",
+     "enlace": "https://www.elespanol.com/invertia/empresas/20261209/acs-alia-hyundai-explorar-nuevos-proyectos-energia-nuclear-norteamerica-europa/1003744488736_0.html",
+     "fecha": "2026-12-09T19:44:36+00:00"
     },
     {
-     "titulo": "Ford plantea un nuevo ERTE para Almussafes: 4.200 trabajadores afectados y rebaja al 80 % el sueldo garantizado",
-     "enlace": "https://www.elespanol.com/valencia/economia/20261209/ford-plantea-nuevo-erte-almussafes-trabajadores-afectados-rebaja-sueldo-garantizado/1003744488243_0.html",
-     "fecha": "2026-12-09T15:02:04+00:00"
+     "titulo": "Las listas definitivas de admitidos al MIR 2027 ya son oficiales: 23.490 personas se presentarán para 9.676 plazas",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/listas-definitivas-admitidos-mir-oficiales-personas-presentaran-plazas/1003744488714_0.html",
+     "fecha": "2026-12-09T19:43:37+00:00"
     },
     {
-     "titulo": "La UE afila su arsenal comercial contra China: botón de desconexión, coche autónomo y secretos comerciales",
-     "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261209/ue-afila-arsenal-comercial-china-boton-desconexion-coche-autonomo-secretos-comerciales/1003744487377_0.html",
-     "fecha": "2026-12-09T13:34:26+00:00"
+     "titulo": "La Fed despide 2026 con la segunda subida de tipos del año, que deja las tasas en el 4,25%, y anticipa dos subidas en 2027",
+     "enlace": "https://www.elespanol.com/invertia/economia/bancos-centrales/20261209/fed-ignora-presiones-trump-despide-segunda-subida-tipos-ano-deja-tasas/1003744487933_0.html",
+     "fecha": "2026-12-09T19:00:19+00:00"
     },
     {
-     "titulo": "El consumo de alcohol, tabaco, cannabis y cocaína desciende en España en el último año",
-     "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/consumo-alcohol-tabaco-cannabis-cocaina-desciende-espana-ultimo-ano/1003744487923_0.html",
-     "fecha": "2026-12-09T12:54:53+00:00"
+     "titulo": "Adif autoriza a Renfe, Ouigo e Iryo a circular sin viajeros en el tramo de Urda como paso previo a la reapertura",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/movilidad/20261209/adif-autoriza-renfe-ouigo-iryo-circular-sin-viajeros-tramo-urda-paso-previo-reapertura/1003744488638_0.html",
+     "fecha": "2026-12-09T18:14:31+00:00"
     },
     {
-     "titulo": "Más del 75% de las terapias contra el cáncer recomendadas en Europa siguen sin acceso pleno en España",
-     "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/terapias-cancer-recomendadas-europa-siguen-sin-acceso-pleno-espana/1003744487895_0.html",
-     "fecha": "2026-12-09T12:36:07+00:00"
+     "titulo": "60 millones de euros para startups tecnológicas y cátedras sobre emprendimiento: la nueva apuesta de Unicaja",
+     "enlace": "https://www.elespanol.com/malaga/economia/20261209/millones-euros-startups-tecnologicas-catedras-emprendimiento-nueva-apuesta-unicaja/1003744488421_0.html",
+     "fecha": "2026-12-09T16:33:55+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:18.278116+00:00"
+   "leido": "2026-12-09T20:06:22.377025+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,21 +114,21 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:19.070595+00:00"
+   "leido": "2026-12-09T20:06:22.783833+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
     {
+     "titulo": "Renfe, Iryo y Ouigo reciben permiso para circular en pruebas en el corredor Madrid-Andalucía",
+     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
+     "fecha": "2026-12-09T18:38:12+00:00"
+    },
+    {
      "titulo": "Bruselas lanza su arsenal de medidas para contener la avalancha comercial china",
      "enlace": "https://elpais.com/economia/2026-12-09/bruselas-lanza-su-arsenal-de-medidas-para-contener-la-avalancha-comercial-china.html",
      "fecha": "2026-12-09T13:59:48+00:00"
-    },
-    {
-     "titulo": "Renfe, Iryo y Ouigo apuntan a reanudar los trenes Madrid-Sevilla el 17 de diciembre, pero Adif sigue sin concretar la fecha",
-     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
-     "fecha": "2026-12-09T10:00:18+00:00"
     },
     {
      "titulo": "La recaudación del impuesto de sociedades se sitúa por encima del récord de los años de la burbuja",
@@ -146,12 +146,22 @@
      "fecha": "2026-12-09T04:40:00+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:19.516748+00:00"
+   "leido": "2026-12-09T20:06:22.841939+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "La Reserva Federal desoye a Trump y vuelve a subir los tipos de interés un cuarto de punto ante la escalada de la inflación",
+     "enlace": "https://www.eldiario.es/economia/reserva-federal-desoye-trump-vuelve-subir-tipos-interes-cuarto-punto-escalada-inflacion_1_13724883.html",
+     "fecha": "2026-12-09T19:01:10+00:00"
+    },
+    {
+     "titulo": "Vox vuelve a poner el foco en las pensiones y señala el \"chollo\" de jubilarse en España",
+     "enlace": "https://www.eldiario.es/economia/vox-vuelve-poner-foco-pensiones-senala-chollo-jubilarse-espana_1_13725041.html",
+     "fecha": "2026-12-09T16:48:33+00:00"
+    },
     {
      "titulo": "Uno de cada cuatro pisos en España se vende en portales por más de medio millón de euros",
      "enlace": "https://www.eldiario.es/economia/cuatro-pisos-espana-vende-portales-medio-millon-euros_1_13723660.html",
@@ -166,24 +176,24 @@
      "titulo": "Facua denuncia a Ryanair ante Consumo por publicitar como destino marroquí una ciudad en el Sáhara Occidental",
      "enlace": "https://www.eldiario.es/economia/facua-denuncia-ryanair-consumo-publicitar-destino-marroqui-ciudad-sahara-occidental_1_13723655.html",
      "fecha": "2026-12-09T10:37:00+00:00"
-    },
-    {
-     "titulo": "Spotify recortará unos 400 empleos, el 5% de su plantilla",
-     "enlace": "https://www.eldiario.es/economia/spotify-recortara-400-empleos-5-plantilla_1_13723328.html",
-     "fecha": "2026-12-09T08:53:21+00:00"
-    },
-    {
-     "titulo": "EEUU y China se retan en una justa sin cuartel por controlar los eslabones competitivos de la IA",
-     "enlace": "https://www.eldiario.es/economia/eeuu-china-retan-justa-cuartel-controlar-eslabones-competitivos-ia_129_13716722.html",
-     "fecha": "2026-12-08T20:53:36+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:20.207818+00:00"
+   "leido": "2026-12-09T20:06:23.531532+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Adif permite circular a las operadoras con viajes sin pasajeros en la vía del accidente de Urda para que comprueben su estado",
+     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/09/6b199ddde85ece6e1c8b459c.html",
+     "fecha": "2026-12-09T18:41:10+00:00"
+    },
+    {
+     "titulo": "Airbus alerta sobre fallos en interruptores contra incendios de 13.600 aviones: \"Pueden apagar los motores en pleno vuelo, hay que inspeccionarlos y sustituirlos\"",
+     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b19924be9cf4a5b1d8b459e.html",
+     "fecha": "2026-12-09T17:39:29+00:00"
+    },
     {
      "titulo": "Facua denuncia a Ryanair por publicitar como marroquí una ciudad del Sáhara Occidental",
      "enlace": "https://www.elmundo.es/economia/2026/12/09/6b197c3de9cf4a0d068b45ad.html",
@@ -198,83 +208,73 @@
      "titulo": "La UE quiere que los coches cuenten con un \"modo avión\" para que China no pueda recopilar datos sensibles: \"El 'kill switch' debe estar en buenas manos\"",
      "enlace": "https://www.elmundo.es/economia/2026/12/09/6b191767e4d4d8d67d8b4580.html",
      "fecha": "2026-12-09T13:37:48+00:00"
-    },
-    {
-     "titulo": "Euríbor hoy, miércoles 9 de diciembre: tercera jornada consecutiva a la baja",
-     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b0969c2e85ece2e478b45ac.html",
-     "fecha": "2026-12-09T12:10:40+00:00"
-    },
-    {
-     "titulo": "San Basilio (CNMV) denuncia la falta de cooperación de las plataformas de redes sociales en la lucha contra el fraude financiero",
-     "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/09/6b19277021efa0bd628b4570.html",
-     "fecha": "2026-12-09T11:20:34+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:20.605637+00:00"
+   "leido": "2026-12-09T20:06:23.898497+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "La Comisión Europea propone prohibir la cría de aves en jaulas en doce años",
+     "titulo": "La Fed resiste a las presiones directas de Trump y vuelve a subir los tipos",
+     "enlace": "https://www.abc.es/economia/fed-resiste-presiones-directas-trump-vuelve-subir-20261209200612-nt.html",
+     "fecha": "2026-12-09T19:39:48+00:00"
+    },
+    {
+     "titulo": "La Comisión Europea propone prohibir la cría de aves en jaulas en un plazo de doce años",
      "enlace": "https://www.abc.es/economia/comision-europea-propone-prohibir-cria-aves-jaulas-20261209171236-nt.html",
-     "fecha": "2026-12-09T16:12:37+00:00"
+     "fecha": "2026-12-09T18:43:25+00:00"
     },
     {
-     "titulo": "La UE prepara represalias comerciales para proteger los suministros críticos y reducir su dependencia de China",
-     "enlace": "https://www.abc.es/economia/ue-prepara-represalias-comerciales-proteger-suministros-criticos-20261209093024-nt.html",
-     "fecha": "2026-12-09T15:58:25+00:00"
-    },
-    {
-     "titulo": "La ganadería de precisión, un cortafuegos frente a los grandes incendios",
-     "enlace": "https://www.abc.es/economia/ganaderia-precision-cortafuegos-frente-grandes-incendios-20261209162251-nt.html",
-     "fecha": "2026-12-09T15:39:39+00:00"
+     "titulo": "La hoja de ruta para avanzar hacia la movilidad del futuro",
+     "enlace": "https://www.abc.es/economia/hoja-ruta-avanzar-movilidad-futuro-20261206000700-nt.html",
+     "fecha": "2026-12-09T18:34:28+00:00"
     },
     {
      "titulo": "Los Premios Dr. Fleming reconocen la excelencia, la vocación y el compromiso de ocho referentes de la sanidad",
      "enlace": "https://www.abc.es/economia/premios-fleming-reconocen-excelencia-vocacion-compromiso-ocho-20261206104758-nt.html",
-     "fecha": "2026-12-09T14:58:40+00:00"
+     "fecha": "2026-12-09T18:32:34+00:00"
     },
     {
-     "titulo": "BME se alía con el Banco de Europeo de Inversiones para impulsar las salidas a Bolsa",
-     "enlace": "https://www.abc.es/economia/bme-alia-banco-europeo-inversiones-impulsar-salidas-20261209145029-nt.html",
-     "fecha": "2026-12-09T13:50:30+00:00"
+     "titulo": "La UE prepara represalias comerciales para proteger los suministros críticos y reducir su dependencia de China",
+     "enlace": "https://www.abc.es/economia/ue-prepara-represalias-comerciales-proteger-suministros-criticos-20261209093024-nt.html",
+     "fecha": "2026-12-09T17:23:28+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:21.125230+00:00"
+   "leido": "2026-12-09T20:06:24.010560+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Cine | La Filmoteca Valenciana pone el foco en el cineasta japonés Keisuke Kinoshita",
-     "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/la-filmoteca-valenciana-pone-el-foco-en-el-cineasta-japones-keisuke-kinoshita",
-     "fecha": "2026-12-09T16:26:32+00:00"
+     "titulo": "València | El nuevo edificio del Hospital Clínico de València abre con más de 230 camas, una nueva UCI y un área de Neurología",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/valencia/el-nuevo-edificio-del-hospital-clinico-de-valencia-abre-con-mas-de-230-camas-una-nueva-uci-y-un-area-de-neurologia",
+     "fecha": "2026-12-09T17:56:30+00:00"
     },
     {
-     "titulo": "Teatro y danza | El TEM acerca la música clásica al público familiar con la propuesta circense ‘Ad Libitum’",
-     "enlace": "https://valenciaplaza.com/teatro-danza-valencia-comunitat-valenciana/el-tem-acerca-la-musica-clasica-al-publico-familiar-con-la-propuesta-circense-ad-libitum",
-     "fecha": "2026-12-09T16:21:02+00:00"
+     "titulo": "Unión Europea | La consultora PwC deberá pagar una multa de 130 millones en Alemania por inflar facturas",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/europa/la-consultora-pwc-debera-pagar-una-multa-de-130-millones-en-alemania-por-inflar-facturas",
+     "fecha": "2026-12-09T17:42:53+00:00"
     },
     {
-     "titulo": "Teatro y danza | Ortí sobre el Teatre Principal: se barajan \"todas las posibilidades” pero \"no hay calendario\"",
-     "enlace": "https://valenciaplaza.com/teatro-danza-valencia-comunitat-valenciana/orti-sobre-el-teatre-principal-se-barajan-todas-las-posibilidades-pero-no-hay-calendario",
-     "fecha": "2026-12-09T15:36:13+00:00"
+     "titulo": "Música y ópera | Nick Cave añade nuevas fechas en València \"debido a la gran demanda\"",
+     "enlace": "https://valenciaplaza.com/musica-opera-valencia-comunitat-valenciana/nick-cave-anade-nuevas-fechas-en-valencia-debido-a-la-gran-demanda",
+     "fecha": "2026-12-09T17:01:35+00:00"
     },
     {
-     "titulo": "Arte y fotografía | María García Ibáñez ‘dibuja’ con cerámica en la galería Jorge López",
-     "enlace": "https://valenciaplaza.com/arte-museos-fotografia-valencia-comunitat-valenciana/maria-garcia-ibanez-dibuja-con-ceramica-en-la-galeria-jorge-lopez",
-     "fecha": "2026-12-09T15:27:07+00:00"
+     "titulo": "Libros y cómic | Paco Cerdà recoge el Premio del Libro Europeo: \"El futuro necesita una memoria que lo ilumine\"",
+     "enlace": "https://valenciaplaza.com/libros-comic-valencia-comunitat-valenciana/paco-cerda-recoge-el-premio-del-libro-europeo-el-futuro-necesita-una-memoria-que-lo-ilumine",
+     "fecha": "2026-12-09T17:00:58+00:00"
     },
     {
-     "titulo": "Comarca y empresa | La Generalitat y Benetússer estudian colaborar para reconstruir el patio de la residencia de mayores",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-y-benetusser-estudian-colaborar-para-reconstruir-el-patio-de-la-residencia-de-mayores",
-     "fecha": "2026-12-09T15:26:51+00:00"
+     "titulo": "València | Catalá defiende el papel de las universidades en el diseño de \"la realidad metropolitana de València\"",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/valencia/catala-defiende-el-papel-de-las-universidades-en-el-diseno-de-la-realidad-metropolitana-de-valencia",
+     "fecha": "2026-12-09T16:40:38+00:00"
     }
    ],
-   "leido": "2026-12-09T16:33:21.511480+00:00"
+   "leido": "2026-12-09T20:06:24.303479+00:00"
   }
  ]
 }
