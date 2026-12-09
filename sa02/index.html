@@ -579,6 +579,26 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
   .mc-lienzo svg { min-width: 560px; }
 }
 /* MAPA-CSS-FIN */
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 </style>
 
 <div class="wrap">
@@ -760,7 +780,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </div>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+<!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -2351,6 +2374,35 @@ window.OBS = (() => {
   })();
 })();
 </script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "Una inversión dudosa y marzo de 2020", "e": "A una familia le proponen una inversión: mitad de probabilidad de ganar 110 € y mitad de perder 100 €. ¿La acepta? Y en marzo de 2020, con 1.800 € de gasto al mes y 3.000 € ahorrados, ¿cuánto ahorra si quiere cubrir 4 meses?", "m1h": "Cálculo y desviaciones (manual)", "m1": "Valor esperado: 0,5 · 110 − 0,5 · 100 = <b>+5 €</b>: se acepta. Con aversión a la pérdida (las pérdidas pesan el doble): 0,5 · 110 − 2 · 0,5 · 100 = <b>−45</b>: se rechaza. Es lo que hace la mayoría en los experimentos.", "m2h": "Incertidumbre (Knight, Keynes)", "m2": "En marzo de 2020 nadie podía calcular la probabilidad de perder el empleo: no hay cuenta de valor esperado. Regla del colchón: 4 × 1.800 = <b>7.200 €</b>; tiene 3.000, ahorra 4.200 más. Si lo hacen 1.000 hogares, dejan de gastarse 4,2 millones en el pueblo.", "s": "Lo que separa: si se puede calcular la probabilidad (riesgo) o no (incertidumbre)."}, "va": {"h": "Una inversió dubtosa i el març de 2020", "e": "A una família li proposen una inversió: meitat de probabilitat de guanyar 110 € i meitat de perdre'n 100. L'accepta? I al març de 2020, amb 1.800 € de despesa al mes i 3.000 € estalviats, quant estalvia si vol cobrir 4 mesos?", "m1h": "Càlcul i desviacions (manual)", "m1": "Valor esperat: 0,5 · 110 − 0,5 · 100 = <b>+5 €</b>: s'accepta. Amb aversió a la pèrdua (les pèrdues pesen el doble): 0,5 · 110 − 2 · 0,5 · 100 = <b>−45</b>: es rebutja. És el que fa la majoria en els experiments.", "m2h": "Incertesa (Knight, Keynes)", "m2": "Al març de 2020 ningú no podia calcular la probabilitat de perdre l'ocupació: no hi ha compte de valor esperat. Regla del matalaf: 4 × 1.800 = <b>7.200 €</b>; en té 3.000, n'estalvia 4.200 més. Si ho fan 1.000 llars, es deixen de gastar 4,2 milions al poble.", "s": "El que les separa: si es pot calcular la probabilitat (risc) o no (incertesa)."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {

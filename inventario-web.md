@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-12-09 15:48
-- Commit de partida: `df4b178`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 3
+- Generado: 2026-12-09 17:33
+- Commit de partida: `95049fc`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 16
 
 ## Interruptores de la web
 
@@ -17,7 +17,7 @@
 ### sa01 · SA 1 · ¿Qué es la economía?
 
 - Web: `sa01/herramientas/index.html`
-- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-09 10:02, 270 KB)
+- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-09 17:31, 280 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -44,7 +44,7 @@
 ### sa02 · SA 2 · El comportamiento humano en la actividad económica
 
 - Web: `sa02/index.html`
-- Vault: `SA02-el-comportamiento-humano/material/SA2-herramientas.html` (2026-12-09 10:02, 230 KB)
+- Vault: `SA02-el-comportamiento-humano/material/SA2-herramientas.html` (2026-12-09 17:31, 240 KB)
 - Copia: ✓ copiada
 - En el menú: estado `open`, oculta: no
 - Pestañas:
@@ -70,7 +70,7 @@
 ### sa03 · SA 3 · La producción
 
 - Web: `sa03/index.html`
-- Vault: `SA03-la-produccion/material/observatorio-sa3.html` (2026-12-09 10:02, 413 KB)
+- Vault: `SA03-la-produccion/material/observatorio-sa3.html` (2026-12-09 17:31, 423 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -87,7 +87,7 @@
 - Fuentes que cita:
   - `ft.1`: Cifras de los ejemplos inventadas para el aula, salvo las indicadas en la pestaña de General Motors. El modelo 2 del laboratorio parte del Excel del Tema 3 (coste fijo 200 €, coste por unidad 15 €, precio 20 €); los ejercicios de «Practicar» son los de clase del Tema 3.
   - `g.src`: Fuente del dato real: IndustryWeek, «GM Sales Down 30% in 2009». GM se acogió al capítulo 11 de la ley de quiebras de EE. UU. el 1 de junio de 2009.
-  - `lb.sup.src`: Modelo 2: modelo de empresa poskeynesiano (Kalecki, 1954; Lavoie, 2005; evidencia: encuesta de Eiteman y Guthrie, 1952). Cifras inventadas para el aula.
+  - `lb.sup.src`: Modelo 2: la empresa de la competencia real, en la tradición poskeynesiana (Kalecki, 1954; Lavoie, 2014) y clásica (Shaikh, 2016); evidencia: encuesta de Eiteman y Guthrie, 1952. Cifras inventadas para el aula.
   - `mc.b.refuerza`: Se refuerza (se agranda)
   - `mc.b.tipo.refuerza`: se refuerza
   - `obs.fuentes`: Fuentes y notas
@@ -96,12 +96,14 @@
 ### sa04 · SA 4 · El mercado
 
 - Web: `sa04/index.html`
-- Vault: `SA04-el-mercado/material/observatorio-sa4.html` (2026-12-09 10:02, 527 KB)
+- Vault: `SA04-el-mercado/material/observatorio-sa4.html` (2026-12-09 17:31, 603 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
   - **El mercado**
     - Escribe las curvas y mira qué pasa
+  - **Mercado y empresa**
+    - El mismo mercado con dos modelos, y la fábrica al lado
   - **Elasticidad**
     - Si sube el precio, ¿se ingresa más o menos?
   - **El Estado interviene**
@@ -126,7 +128,7 @@
     - Tu mercado: ¿adónde lleva la competencia?
     - Tus dos empresas: ¿quién aguanta la guerra?
 - Fuentes que cita:
-  - `c.foot`: La idea de partida es la crítica de Sraffa (1926) a los rendimientos decrecientes; el coste marginal constante lo usan Shaikh y los postkeynesianos (por ejemplo, Lavoie). Cifras del ejemplo, inventadas para el aula.
+  - `c.foot`: La idea de partida es la crítica de Sraffa (1926) a los rendimientos decrecientes; el coste marginal constante lo usan Shaikh y los poskeynesianos (por ejemplo, Lavoie). Cifras del ejemplo, inventadas para el aula.
   - `ft.1`: Prototipo del 29 de octubre de 2026. Las cifras de los ejemplos están inventadas para el aula; los costes de la explotación están en el orden de magnitud del precio de la naranja en el campo.
   - `ft.2`: Competencia real: Anwar Shaikh, Capitalismo: competencia, conflicto y crisis, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 7, pp. 401-418. Las empresas y sus cifras son un ejemplo propio para el aula.
   - `ft.3`: Pactar precios entre empresas competidoras está prohibido por el artículo 1 de la Ley 15/2007, de Defensa de la Competencia; lo vigila la Comisión Nacional de los Mercados y la Competencia (CNMC).
@@ -139,7 +141,7 @@
 ### sa05 · SA 5 · Crecimiento económico y desarrollo
 
 - Web: `sa05/index.html`
-- Vault: `SA05-crecimiento-y-desarrollo/material/observatorio-sa5.html` (2026-12-09 10:02, 219 KB)
+- Vault: `SA05-crecimiento-y-desarrollo/material/observatorio-sa5.html` (2026-12-09 17:31, 267 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -147,6 +149,8 @@
     - Prueba esto
   - **Simulador de emisiones**
     - Cómo funciona el sistema
+  - **Oferta y demanda agregadas**
+    - ¿De qué depende lo que se produce?
 - Fuentes que cita:
   - `f.1`: Modelo didáctico, no una previsión. Producción: crece con el beneficio reinvertido y la destruyen en parte los daños. Emisiones = producción × emisiones por unidad, que bajan con la inversión en renovables. CO₂ acumulado: suben con las emisiones y bajan muy despacio por la absorción natural. Temperatura: se acerca con retraso al nivel que corresponde al CO₂ (3 °C por cada vez que se duplica). Daños: crecen con el cuadrado de la temperatura; en los años de riada, más.
   - `f.2`: Inspirado en Donella Meadows, Pensar en sistemas (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio.
@@ -158,7 +162,7 @@
 ### sa06 · SA 6 · El mercado laboral
 
 - Web: `sa06/index.html`
-- Vault: `SA06-el-mercado-laboral/material/observatorio-sa6.html` (2026-12-09 10:02, 289 KB)
+- Vault: `SA06-el-mercado-laboral/material/observatorio-sa6.html` (2026-12-09 17:31, 305 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas: ninguna (una sola pantalla)
@@ -166,7 +170,8 @@
   - ¿Por qué está en paro cada persona? ¿Qué la ayudaría?
   - El mismo mercado de trabajo, dos maneras de entenderlo
   - Mismo cambio, dos respuestas
-  - Los supuestos de cada mundo
+  - Los supuestos de cada modelo
+  - Un mercado de trabajo partido en dos
   - La brecha salarial: ¿de dónde sale?
 - Fuentes que cita:
   - `ft.note`: Cifras del ejemplo inventadas para el aula: los dos mundos muestran el mecanismo, no predicen el paro de España.
@@ -175,13 +180,14 @@
   - `mc.b.refuerza`: Se refuerza (se agranda)
   - `mc.b.tipo.refuerza`: se refuerza
   - `obs.fuentes`: Fuentes y notas
+  - `seg.src`: Fuente: Doeringer, P. y Piore, M. (1971): Internal Labor Markets and Manpower Analysis, Heath. En España se habla de «dualidad» del mercado de trabajo: contratos indefinidos y temporales.
   - `tzr.fuente`: Fuente: INE, Encuesta de Población Activa, tercer trimestre de 2026 (nota de prensa), consultada el 06/12/2026.
 - Versión en valenciano: sí
 
 ### sa07 · SA 7 · El Estado y sus cuentas
 
 - Web: `sa07/index.html`
-- Vault: `SA07-el-estado-y-sus-cuentas/material/observatorio-sa7.html` (2026-12-09 10:02, 225 KB)
+- Vault: `SA07-el-estado-y-sus-cuentas/material/observatorio-sa7.html` (2026-12-09 17:31, 234 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -210,7 +216,7 @@
 ### sa08 · SA 8 · El dinero
 
 - Web: `sa08/index.html`
-- Vault: `SA08-el-dinero/material/observatorio-sa8.html` (2026-12-09 10:02, 214 KB)
+- Vault: `SA08-el-dinero/material/observatorio-sa8.html` (2026-12-09 17:31, 230 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -233,12 +239,13 @@
   - `mc.b.refuerza`: Se refuerza (se agranda)
   - `mc.b.tipo.refuerza`: se refuerza
   - `obs.fuentes`: Fuentes y notas
+  - `pz.src`: Es la regla de precios de la SA 4 (coste más margen) con varios costes. La escalera del convenio es una adaptación de Rowthorn (1977), «Conflict, inflation and money», Cambridge Journal of Economics.
 - Versión en valenciano: sí
 
 ### sa09 · SA 9 · Comercio internacional
 
 - Web: `sa09/index.html`
-- Vault: `SA09-comercio-internacional/material/observatorio-sa9.html` (2026-12-09 10:02, 216 KB)
+- Vault: `SA09-comercio-internacional/material/observatorio-sa9.html` (2026-12-09 17:31, 228 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -258,12 +265,13 @@
   - `mc.b.refuerza`: Se refuerza (se agranda)
   - `mc.b.tipo.refuerza`: se refuerza
   - `obs.fuentes`: Fuentes y notas
+  - `rk.src`: Fuente: Rodrik, D. (2011): The Globalization Paradox, Oxford University Press.
 - Versión en valenciano: sí
 
 ### sa10
 
 - Web: `sa10/index.html`
-- Vault: `SA10-las-finanzas/material/observatorio-sa10.html` (2026-12-09 10:02, 169 KB)
+- Vault: `SA10-las-finanzas/material/observatorio-sa10.html` (2026-12-09 17:31, 180 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas:

@@ -387,6 +387,37 @@ body.obs-proj .obs-serie { font-size: 15px; }
 .check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
 .field output { font-family: var(--font-mono); font-size: 14px; }
 
+
+/* Cuenta de los pesos (09/12/2026) */
+.pesos { border-top: 1px solid var(--rule); margin-top: 18px; padding-top: 8px; }
+.pesos input[type=number] { width: 6em; font: inherit; padding: 4px 6px; }
+.pz-res { margin: 10px 0; font-size: 17px; }
+.pz-res .pz-err { color: var(--bad, #a4372c); }
+.pz-barras { display: flex; gap: 10px; align-items: flex-end; height: 120px; margin: 10px 0 4px; }
+.pz-barras div { flex: 0 0 56px; background: var(--s1, #2f4f8a); color: #fff; font-size: 12px; text-align: center; padding-top: 4px; }
+.pz-barras div:first-child { background: var(--accent, #c8412f); }
+.pz-etq { display: flex; gap: 10px; font-size: 12px; color: var(--muted); }
+.pz-etq span { flex: 0 0 56px; text-align: center; }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 /* MAPA-CSS-INI */
 /* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
 .mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
@@ -562,7 +593,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
   </section>
 
   <section class="view" id="view-esdinero" role="tabpanel" aria-labelledby="tab-esdinero" hidden>
-    <div class="prose"><h2 data-i18n="d.h">¿Es dinero?</h2><p data-i18n="d.p"></p></div>
+    <div class="prose"><h2 data-i18n="d.h">¿Es dinero?</h2><p data-i18n="d.p"></p><p class="small"><span data-i18n="d.sa10"></span> <a id="d-sa10" href="#" data-i18n="d.sa10.a"></a></p></div>
     <div id="d-tabla"></div>
   </section>
 
@@ -575,6 +606,20 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </div>
     <div id="e-tabla"></div>
     <p class="notice" data-i18n="e.ok"></p>
+    <div class="pesos" id="pesos">
+      <div class="prose"><h3 data-i18n="pz.h"></h3><p data-i18n="pz.p"></p></div>
+      <div class="controls">
+        <div class="field"><label for="pz-w" data-i18n="pz.w"></label><input type="number" id="pz-w" min="0" max="100" step="5" value="70"></div>
+        <div class="field"><label for="pz-e" data-i18n="pz.e"></label><input type="number" id="pz-e" min="0" max="100" step="5" value="10"></div>
+        <div class="field"><label for="pz-o" data-i18n="pz.o"></label><input type="number" id="pz-o" min="0" max="100" step="5" value="20"></div>
+        <div class="field"><label for="pz-se" data-i18n="pz.se"></label><input type="number" id="pz-se" min="-50" max="200" step="5" value="60"></div>
+        <div class="field"><label for="pz-sw" data-i18n="pz.sw"></label><input type="number" id="pz-sw" min="-20" max="30" step="1" value="0"></div>
+        <div class="field"><label for="pz-sm" data-i18n="pz.sm"></label><input type="number" id="pz-sm" min="-20" max="30" step="1" value="0"></div>
+      </div>
+      <div class="pz-res" id="pz-res" aria-live="polite"></div>
+      <details class="pz-rondas"><summary data-i18n="pz.r.h"></summary><p class="small" data-i18n="pz.r.p"></p><div id="pz-rondas"></div></details>
+      <p class="small" data-i18n="pz.src"></p>
+    </div>
     <div class="prose"><h3 data-i18n="e.g"></h3><p data-i18n="e.gp"></p></div>
     <div class="controls">
       <div class="field"><label for="e-inf" data-i18n="e.inf"></label><input type="range" id="e-inf" min="0" max="15" step="1" value="8"><output id="e-inf-o"></output></div>
@@ -590,7 +635,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     <div class="fin-preg" id="b-q"></div>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+  <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1661,7 +1709,7 @@ window.FIN = (() => {
       "p.e2b": "Joan cobra en otro banco: este banco tiene que pagar con reservas y no le llegan. Pide prestado al banco central (o a otros bancos) lo que le falta. El préstamo se dio primero y las reservas se buscaron después.",
       "p.e3": "Laura devuelve 10.000 €: bajan a la vez el préstamo y los depósitos. Al devolver un préstamo, desaparece dinero.",
       "p.dos": "Dos maneras de explicarlo",
-      "p.mult": "El multiplicador (en muchos manuales): el banco recibe depósitos, guarda una parte y presta el resto, que vuelve como depósitos a otro banco, que vuelve a prestar una parte… El total de dinero tiene un tope, que depende de la parte que se guarda. Acierta en que un banco no puede prestar sin límite.",
+      "p.mult": "El multiplicador del dinero (en muchos manuales): el banco recibe depósitos, guarda una parte y presta el resto, que vuelve como depósitos a otro banco, que vuelve a prestar una parte… El total de dinero tiene un tope, que depende de la parte que se guarda. Así se explicó durante décadas; hoy los bancos centrales describen otra cosa (Banco de Inglaterra, 2014): el banco central fija el tipo de interés, no la cantidad de dinero, y lo que limita a un banco es que el cliente pueda pagar, el capital del banco y el tipo.",
       "p.endo": "El dinero endógeno: el banco presta cuando ve un buen negocio y un cliente que puede pagar, y el préstamo crea el depósito; las reservas las busca después. Así lo describe el Banco de Inglaterra (McLeay, Radia y Thomas, 2014). Acierta en el orden de los pasos: primero el préstamo.",
       "p.limite": "En las dos, lo que frena al banco es lo mismo en la práctica: que el cliente pueda pagar, el tipo de interés que pone el banco central y el capital que la ley obliga a tener.",
       "p.q": "Si todos los vecinos devolvieran a la vez sus préstamos, ¿qué pasaría con el dinero de los depósitos?",
@@ -1709,7 +1757,7 @@ window.FIN = (() => {
       "p.e2b": "Joan cobra en un altre banc: aquest banc ha de pagar amb reserves i no li arriben. Demana prestat al banc central (o a altres bancs) el que li falta. El préstec es va donar primer i les reserves es van buscar després.",
       "p.e3": "Laura torna 10.000 €: baixen alhora el préstec i els depòsits. En tornar un préstec, desapareixen diners.",
       "p.dos": "Dues maneres d'explicar-ho",
-      "p.mult": "El multiplicador (en molts manuals): el banc rep depòsits, en guarda una part i presta la resta, que torna com a depòsits a un altre banc, que torna a prestar-ne una part… El total de diners té un sostre, que depén de la part que es guarda. Encerta en què un banc no pot prestar sense límit.",
+      "p.mult": "El multiplicador dels diners (en molts manuals): el banc rep depòsits, en guarda una part i presta la resta, que torna com a depòsits a un altre banc, que torna a prestar-ne una part… El total de diners té un sostre, que depén de la part que es guarda. Així es va explicar durant dècades; hui els bancs centrals descriuen una altra cosa (Banc d'Anglaterra, 2014): el banc central fixa el tipus d'interés, no la quantitat de diners, i el que limita un banc és que el client puga pagar, el capital del banc i el tipus.",
       "p.endo": "Els diners endògens: el banc presta quan veu un bon negoci i un client que pot pagar, i el préstec crea el depòsit; les reserves les busca després. Així ho descriu el Banc d'Anglaterra (McLeay, Radia i Thomas, 2014). Encerta en l'ordre dels passos: primer el préstec.",
       "p.limite": "En totes dues, el que frena el banc és el mateix a la pràctica: que el client puga pagar, el tipus d'interés que posa el banc central i el capital que la llei obliga a tindre.",
       "p.q": "Si tots els veïns tornaren alhora els seus préstecs, què passaria amb els diners dels depòsits?",
@@ -1803,6 +1851,66 @@ window.FIN = (() => {
 })();
 
 </script>
+<script>
+// «¿Es dinero?» → SA 10, y la cuenta de los pesos en «Tres explicaciones» (09/12/2026, revisión de Fable)
+(() => {
+  OBS.register({ es: {"d.sa10": "Las criptomonedas como inversión (riesgo, burbujas) se ven en la SA 10.", "d.sa10.a": "Ir a la SA 10 →", "pz.h": "La cuenta de los pesos", "pz.p": "La explicación de los costes se puede calcular: el precio sube lo que pesa cada coste por lo que sube, más lo que suba el margen. Escribe los pesos (en %, de cada 100 € de coste) y las subidas.", "pz.w": "Peso del trabajo (%)", "pz.e": "Peso de la energía (%)", "pz.o": "Peso de otros costes (%)", "pz.se": "Sube la energía (%)", "pz.sw": "Suben los salarios (%)", "pz.sm": "Sube el margen (%)", "pz.res": "Los precios suben un <strong>{p} %</strong> = {de} de la energía + {dw} de los salarios + el margen. El salario real cambia un <strong>{r} %</strong>.", "pz.err": "Los pesos tienen que sumar 100 (ahora suman {s}).", "pz.r.h": "¿Y si el convenio recupera cada año lo que subieron los precios?", "pz.r.p": "Cada año los salarios suben lo que subieron los precios el año anterior. Al precio vuelve solo la parte del trabajo, así que la subida es cada vez menor… salvo que los otros costes también sigan a los precios, o que suba el margen.", "pz.r.a": "Año {n}", "pz.src": "Es la regla de precios de la SA 4 (coste más margen) con varios costes. La escalera del convenio es una adaptación de Rowthorn (1977), «Conflict, inflation and money», Cambridge Journal of Economics."}, va: {"d.sa10": "Les criptomonedes com a inversió (risc, bombolles) es veuen en la SA 10.", "d.sa10.a": "Anar a la SA 10 →", "pz.h": "El compte dels pesos", "pz.p": "L'explicació dels costos es pot calcular: el preu puja el que pesa cada cost pel que puja, més el que puge el marge. Escriu els pesos (en %, de cada 100 € de cost) i les pujades.", "pz.w": "Pes del treball (%)", "pz.e": "Pes de l'energia (%)", "pz.o": "Pes d'altres costos (%)", "pz.se": "Puja l'energia (%)", "pz.sw": "Pugen els salaris (%)", "pz.sm": "Puja el marge (%)", "pz.res": "Els preus pugen un <strong>{p} %</strong> = {de} de l'energia + {dw} dels salaris + el marge. El salari real canvia un <strong>{r} %</strong>.", "pz.err": "Els pesos han de sumar 100 (ara sumen {s}).", "pz.r.h": "I si el conveni recupera cada any el que van pujar els preus?", "pz.r.p": "Cada any els salaris pugen el que van pujar els preus l'any anterior. Al preu només torna la part del treball, així que la pujada és cada vegada menor… llevat que els altres costos també seguisquen els preus, o que puge el marge.", "pz.r.a": "Any {n}", "pz.src": "És la regla de preus de la SA 4 (cost més marge) amb diversos costos. L'escala del conveni és una adaptació de Rowthorn (1977), «Conflict, inflation and money», Cambridge Journal of Economics."} });
+  OBS.apply();
+  const $ = id => document.getElementById(id), t = (k, v) => OBS.t(k, v);
+  const enWeb = /\/sa08\/(index\.html)?$/.test(location.pathname);
+  $("d-sa10").href = enWeb ? "../sa10/index.html" : "../../SA10-las-finanzas/material/observatorio-sa10.html";
+  const f = x => (Math.round(x * 10) / 10).toLocaleString(OBS.lang() === "va" ? "ca-ES" : "es-ES", { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+  const ids = ["pz-w", "pz-e", "pz-o", "pz-se", "pz-sw", "pz-sm"];
+  function pinta() {
+    const [w, e, o, se, sw, sm] = ids.map(i => Number($(i).value) || 0);
+    const suma = w + e + o, res = $("pz-res"), ron = $("pz-rondas");
+    if (Math.abs(suma - 100) > 0.01) { res.innerHTML = '<span class="pz-err">' + t("pz.err", { s: suma }) + "</span>"; ron.replaceChildren(); return; }
+    const de = e / 100 * se, dw = w / 100 * sw;
+    const p = ((1 + (de + dw) / 100) * (1 + sm / 100) - 1) * 100;
+    const r = ((1 + sw / 100) / (1 + p / 100) - 1) * 100;
+    res.innerHTML = t("pz.res", { p: f(p), de: f(de), dw: f(dw), r: f(r) });
+    // escalera: año 1 = la subida calculada; cada año siguiente, el convenio recupera la inflación anterior
+    const v = [p]; for (let k = 1; k < 5; k++) v.push(((1 + w / 100 * v[k - 1] / 100) * (1 + sm / 100) - 1) * 100);   // si el margen sigue subiendo cada año, la escalera no se para
+    const max = Math.max(...v.map(Math.abs), 0.1);
+    const barras = document.createElement("div"); barras.className = "pz-barras";
+    const etq = document.createElement("div"); etq.className = "pz-etq";
+    v.forEach((x, k) => { const b = document.createElement("div"); b.style.height = Math.max(4, Math.abs(x) / max * 110) + "px"; b.textContent = f(x) + " %"; barras.append(b);
+      const s = document.createElement("span"); s.textContent = t("pz.r.a", { n: k + 1 }); etq.append(s); });
+    ron.replaceChildren(barras, etq);
+  }
+  ids.forEach(i => $(i).addEventListener("input", pinta));
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "La energía sube un 60 %", "e": "En la comarca, el coste por unidad es 70 % trabajo, 10 % energía y 20 % otros. La energía sube un 60 % y el margen no cambia. El dinero crece un 8 % y la producción, un 2 %. ¿Cuánto suben los precios? ¿Y el salario real?", "m1h": "Modelo 1 · la cantidad de dinero", "m1": "Ecuación cuantitativa con la velocidad constante: inflación ≈ 8 − 2 = <b>6 %</b>. La causa es el dinero.", "m2h": "Modelo 2 · costes y conflicto", "m2": "El coste sube 0,10 × 60 = 6 % → los precios suben un <b>6 %</b>; el salario real baja un 5,7 %. Si el convenio recupera cada año la inflación anterior, vuelven al precio 0,7 × 6 = 4,2 %; después 2,9 %; 2,1 %… Se para porque solo sube el coste del trabajo; no se para si suben los márgenes o la energía vuelve a subir.", "s": "Mismo número, otra causa. Lo que separa: ¿qué pasó antes en 2021-2022, la energía o el dinero? Se mira en los datos."}, "va": {"h": "L'energia puja un 60 %", "e": "En la comarca, el cost per unitat és 70 % treball, 10 % energia i 20 % altres. L'energia puja un 60 % i el marge no canvia. Els diners creixen un 8 % i la producció, un 2 %. Quant pugen els preus? I el salari real?", "m1h": "Model 1 · la quantitat de diners", "m1": "Equació quantitativa amb la velocitat constant: inflació ≈ 8 − 2 = <b>6 %</b>. La causa són els diners.", "m2h": "Model 2 · costos i conflicte", "m2": "El cost puja 0,10 × 60 = 6 % → els preus pugen un <b>6 %</b>; el salari real baixa un 5,7 %. Si el conveni recupera cada any la inflació anterior, tornen al preu 0,7 × 6 = 4,2 %; després 2,9 %; 2,1 %… S'atura perquè només puja el cost del treball; no s'atura si pugen els marges o l'energia torna a pujar.", "s": "Mateix número, una altra causa. El que les separa: què va passar abans en 2021-2022, l'energia o els diners? Es mira en les dades."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {
@@ -1832,7 +1940,7 @@ window.MAPA_SA = {
     ["precios", "salarioReal", -1, ["Si los precios suben más que el salario, se compra menos.", "Si els preus pugen més que el salari, es compra menys."]],
     ["salarios", "salarioReal", 1, ["Si el salario sube, se compra más.", "Si el salari puja, es compra més."]],
     ["salarioReal", "demanda", 1, ["Con menos poder de compra, se gasta menos.", "Amb menys poder de compra, es gasta menys."]],
-    ["demanda", "precios", 1, ["Con la demanda fuerte, es más fácil subir los precios.", "Amb la demanda forta, és més fàcil pujar els preus."]],
+    ["demanda", "precios", 1, ["Cuando las fábricas están llenas, es más fácil subir los precios.", "Quan les fàbriques estan plenes, és més fàcil pujar els preus."]],
     ["precios", "bce", 1, ["Si la inflación pasa del 2 %, el BCE sube los tipos.", "Si la inflació passa del 2 %, el BCE puja els tipus."]],
     ["bce", "cuotas", 1, ["Las hipotecas variables siguen al euríbor.", "Les hipoteques variables seguixen l'euríbor."]],
     ["cuotas", "demanda", -1, ["Lo que se va en la cuota no se gasta en otra cosa.", "El que se'n va en la quota no es gasta en una altra cosa."]],

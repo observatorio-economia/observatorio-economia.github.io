@@ -601,6 +601,29 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
   .mc-lienzo svg { min-width: 560px; }
 }
 /* MAPA-CSS-FIN */
+
+.rodrik { border-top: 1px solid var(--rule); margin-top: 16px; padding-top: 6px; }
+.rodrik ul { margin: 4px 0 6px; }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 </style>
 
 <div class="wrap">
@@ -722,6 +745,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
         <h2 data-i18n="s.h2">¿Y si el comercio no se equilibra solo?</h2>
         <p data-i18n="s.p1"></p>
         <p data-i18n="s.p2"></p>
+        <p class="small" data-i18n="s.sa4"></p>
       </div>
       <blockquote class="quote"><span data-i18n="s.quote"></span><cite data-i18n-html="s.cite"></cite></blockquote>
       <div class="controls">
@@ -770,10 +794,20 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
       </div>
       <div class="scroll"><table class="payoff" id="c-table"></table></div>
       <div class="notice"><span data-i18n="c.hilo"></span></div>
+      <div class="prose rodrik">
+        <h3 data-i18n="rk.h"></h3>
+        <p data-i18n="rk.p"></p>
+        <ul><li data-i18n="rk.1"></li><li data-i18n="rk.2"></li><li data-i18n="rk.3"></li></ul>
+        <p class="small" data-i18n="rk.q"></p>
+        <p class="small" data-i18n="rk.src"></p>
+      </div>
     </div>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+<!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1346,7 +1380,7 @@ window.OBS = (() => {
     es: {
       "doc.title": "Observatorio · SA 9", "aria.tabs": "Modelos",
       "hd.eyebrow": "Observatorio · SA 9 · Comercio internacional", "hd.title": "Modelos de comercio internacional",
-      "hd.lede": "Dos países, dos productos y dos explicaciones. <strong>Ricardo:</strong> cada país gana especializándose en lo que hace relativamente mejor, y el comercio se equilibra solo. <strong>Shaikh:</strong> venden las empresas que producen más barato, y el país menos eficiente acumula déficit y deuda.",
+      "hd.lede": "Dos países, dos productos y dos explicaciones. <strong>Ricardo:</strong> cada país gana especializándose en lo que hace relativamente mejor, y el comercio se equilibra solo. <strong>Ventaja absoluta de costes (Smith; hoy, Shaikh):</strong> venden las empresas que producen más barato, y el país menos eficiente acumula déficit y deuda. Y si producir más abarata, quien va por delante se adelanta más (Myrdal, Kaldor; Prebisch, para las materias primas).",
       "tab.ricardo": "¿Ganan los dos?", "tab.shaikh": "¿Y si uno se endeuda?", "tab.sup": "Comparar supuestos",
       "r1.eyebrow": "1a · Ventaja comparativa (Ricardo, 1817)", "r1.h2": "¿Ganan los dos aunque uno sea mejor en todo?",
       "r1.p1": "El ejemplo de David Ricardo (1817): Inglaterra y Portugal producen paño y vino. Las cifras son las horas de trabajo que necesita cada país para producir una unidad. Portugal necesita menos horas en los dos productos: tiene ventaja absoluta en todo.",
@@ -1366,7 +1400,7 @@ window.OBS = (() => {
       "E": "Inglaterra", "P": "Portugal", 
       "tab.rq": "¿Adónde va la riqueza?", "rq.eyebrow": "2 · ¿Adónde va la riqueza?", "rq.h2": "Lo que cruza la frontera y lo que se queda en cada país",
       "rq.p1": "Las mercancías van en un sentido y el dinero en el otro. Mirad qué se acumula en cada país al cabo de los años: oro, deuda o fábricas. Elegid cómo funciona el comercio y pulsad «Reproducir».",
-      "rq.modo": "Cómo funciona el comercio", "rq.m.r": "Si el comercio se equilibra solo", "rq.m.r2": "Ricardo: el oro mueve los precios", "rq.m.s": "Si el comercio no se equilibra", "rq.m.s2": "Shaikh: el déficit se paga con préstamos",
+      "rq.modo": "Cómo funciona el comercio", "rq.m.r": "Si el comercio se equilibra solo", "rq.m.r2": "Ricardo: el oro mueve los precios", "rq.m.s": "Si el comercio no se equilibra", "rq.m.s2": "Ventaja absoluta: el déficit se paga con préstamos",
       "rq.play": "Reproducir los 20 años", "rq.fig": "Inglaterra y Portugal: lo que cruza la frontera y lo que se acumula en cada país",
       "rq.l.gEP": "Lo que vende Inglaterra", "rq.l.gPE": "Lo que vende Portugal", "rq.l.oro": "Oro para pagar el déficit", "rq.l.din": "Dinero para pagar el déficit",
       "rq.l.pre": "Préstamos de Portugal", "rq.l.int": "Intereses de la deuda", "rq.cero": "nada", "rq.u.r": "{v} onzas", "rq.u.s": "{v} M £",
@@ -1386,7 +1420,7 @@ window.OBS = (() => {
       "rq.th.exp": "Exportaciones inglesas", "rq.th.imp": "Importaciones inglesas", "rq.th.int": "Intereses", "rq.th.pre": "Préstamo nuevo", "rq.th.deuda": "Deuda de Inglaterra", "rq.th.fab": "Fábricas inglesas",
       "rq.calc": "Cómo se calcula",
       "rq.calc.r": "Mismo modelo que «¿Se equilibra solo el comercio?» (pestaña 1). Las cifras de mercancías son el valor de lo que vende cada país, en onzas de oro.\nOro que sale de Inglaterra = lo que compra − lo que vende (el déficit).\nOro de Inglaterra = oro del año anterior − oro que sale. Cada país empieza con {s0} onzas, la cantidad con la que la relación entre el oro de los dos países coincide con la relación de precios del modelo.\nCon menos oro bajan los precios y los salarios ingleses; con más oro suben los portugueses. Cuando cada país vende el bien en que tiene ventaja comparativa, el oro casi deja de moverse.",
-      "rq.calc.s": "Mismo modelo que la pestaña de Shaikh (docente), con sus palancas. Cifras en millones de libras.\nDéficit = importaciones − exportaciones.\nPréstamo nuevo = déficit + intereses (Inglaterra pide prestado también para pagar los intereses).\nIntereses = deuda del año anterior × 4 %.\nDeuda = deuda del año anterior × 1,04 + déficit.\nFábricas: 20 huecos por país; cada mercado (el inglés y el portugués, de paño y de vino) da trabajo a 5 fábricas cuando lo abastece entero. Las fábricas inglesas cierran a medida que los compradores se pasan a Portugal.",
+      "rq.calc.s": "Mismo modelo que la pestaña «¿Y si uno se endeuda?» (docente), con sus palancas. Cifras en millones de libras.\nDéficit = importaciones − exportaciones.\nPréstamo nuevo = déficit + intereses (Inglaterra pide prestado también para pagar los intereses).\nIntereses = deuda del año anterior × 4 %.\nDeuda = deuda del año anterior × 1,04 + déficit.\nFábricas: 20 huecos por país; cada mercado (el inglés y el portugués, de paño y de vino) da trabajo a 5 fábricas cuando lo abastece entero. Las fábricas inglesas cierran a medida que los compradores se pasan a Portugal.",
       "cloth": "paño", "wine": "vino", "Cloth": "Paño", "Wine": "Vino",
       "both": "los dos", "none": "ninguno",
       "card.spec": "{c} se especializa en", "card.why": "Renuncia a {o} de {other} por cada unidad de {good}; el otro país, a {o2}.",
@@ -1434,14 +1468,14 @@ window.OBS = (() => {
       "sh.year": "Año", "sh.cloth": "Paño: cuota inglesa", "sh.wine": "Vino: cuota inglesa", "sh.bal": "Saldo", "sh.debt": "Deuda", "sh.ind": "Producción (índice)",
       "c.eyebrow": "3 · Comparar supuestos", "c.h2": "Mismos países, dos maneras de explicar el comercio",
       "c.p1": "Los dos modelos usan las mismas horas de trabajo. Lo que cambia son los supuestos sobre quién comercia y qué hace el dinero.",
-      "c.th.q": "Pregunta", "c.th.r": "Ricardo (ventaja comparativa)", "c.th.s": "Shaikh (ventaja absoluta)",
+      "c.th.q": "Pregunta", "c.th.r": "Ricardo (ventaja comparativa)", "c.th.s": "Ventaja absoluta de costes (Smith; hoy, Shaikh)",
       "c.q1": "¿Quién comercia?", "c.r1": "Al final del razonamiento, los países, que se especializan.", "c.s1": "Empresas que buscan ganancia, también entre países.",
       "c.q2": "¿Qué decide quién exporta?", "c.r2": "El coste comparativo: lo que cada país hace relativamente mejor.", "c.s2": "El coste absoluto: salarios y productividad. Vende quien produce más barato.",
       "c.q3": "¿Qué hace el dinero que entra con el superávit?", "c.r3": "Sube los precios del país que exporta (teoría cuantitativa del dinero).", "c.s3": "Abarata el crédito en ese país y sale como préstamos al país con déficit.",
       "c.q4": "¿Se equilibra solo el comercio?", "c.r4": "Sí: los precios se ajustan hasta que exportaciones e importaciones se igualan.", "c.s4": "No: el déficit puede durar décadas, cubierto con deuda exterior.",
       "c.q5": "¿Qué pasa con el empleo?", "c.r5": "En su versión moderna se supone pleno empleo: quien pierde su trabajo en un sector lo encuentra en otro.", "c.s5": "Los sectores que pierden mercado cierran fábricas y puede aparecer paro.",
       "c.q6": "¿Qué política se deduce?", "c.r6": "Abrir el comercio: los dos países ganan.", "c.s6": "Mejorar los costes reales (productividad, técnica); el libre comercio favorece a quien ya es más competitivo.",
-      "c.hilo": "Hilo de la SA: en la guerra arancelaria actual se discute si los déficits comerciales persistentes se corrigen solos o hay que actuar sobre ellos. Cada modelo da una respuesta distinta.",
+      "c.hilo": "Hilo de la SA: con la subida de aranceles actual se discute si los déficits comerciales persistentes se corrigen solos o hay que actuar sobre ellos. Cada modelo da una respuesta distinta.",
       "ft.ricardo": "David Ricardo, <em>Principios de economía política y tributación</em> (1817), cap. 7: ejemplo de Inglaterra y Portugal con el paño y el vino.",
       "ft.shaikh": "Anwar Shaikh, <em>Capitalismo: competencia, conflicto y crisis</em>, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 11, pp. 704-747, que retoma a Smith, Marx y Harrod.",
       "ft.nums": "Las cifras de los años, los préstamos y la producción son un ejemplo propio para el aula: el modelo es simplificado y no reproduce ningún caso real."
@@ -1449,7 +1483,7 @@ window.OBS = (() => {
     va: {
       "doc.title": "Observatori · SA 9", "aria.tabs": "Models",
       "hd.eyebrow": "Observatori · SA 9 · Comerç internacional", "hd.title": "Models de comerç internacional",
-      "hd.lede": "Dos països, dos productes i dues explicacions. <strong>Ricardo:</strong> cada país guanya especialitzant-se en el que fa relativament millor, i el comerç s'equilibra a soles. <strong>Shaikh:</strong> venen les empreses que produïxen més barat, i el país menys eficient acumula dèficit i deute.",
+      "hd.lede": "Dos països, dos productes i dues explicacions. <strong>Ricardo:</strong> cada país guanya especialitzant-se en el que fa relativament millor, i el comerç s'equilibra a soles. <strong>Avantatge absolut de costos (Smith; hui, Shaikh):</strong> venen les empreses que produïxen més barat, i el país menys eficient acumula dèficit i deute. I si produir més abaratix, qui va per davant s'avança més (Myrdal, Kaldor; Prebisch, per a les matèries primeres).",
       "tab.ricardo": "Guanyen els dos?", "tab.shaikh": "I si un s'endeuta?", "tab.sup": "Comparar supòsits",
       "r1.eyebrow": "1a · Avantatge comparatiu (Ricardo, 1817)", "r1.h2": "Guanyen els dos encara que un siga millor en tot?",
       "r1.p1": "L'exemple de David Ricardo (1817): Anglaterra i Portugal produïxen drap i vi. Les xifres són les hores de treball que necessita cada país per a produir una unitat. Portugal necessita menys hores en els dos productes: té avantatge absolut en tot.",
@@ -1469,7 +1503,7 @@ window.OBS = (() => {
       "E": "Anglaterra", "P": "Portugal", 
       "tab.rq": "On va la riquesa?", "rq.eyebrow": "2 · On va la riquesa?", "rq.h2": "El que creua la frontera i el que es queda en cada país",
       "rq.p1": "Les mercaderies van en un sentit i els diners en l'altre. Mireu què s'acumula en cada país al cap dels anys: or, deute o fàbriques. Trieu com funciona el comerç i premeu «Reproduir».",
-      "rq.modo": "Com funciona el comerç", "rq.m.r": "Si el comerç s'equilibra a soles", "rq.m.r2": "Ricardo: l'or mou els preus", "rq.m.s": "Si el comerç no s'equilibra", "rq.m.s2": "Shaikh: el dèficit es paga amb préstecs",
+      "rq.modo": "Com funciona el comerç", "rq.m.r": "Si el comerç s'equilibra a soles", "rq.m.r2": "Ricardo: l'or mou els preus", "rq.m.s": "Si el comerç no s'equilibra", "rq.m.s2": "Avantatge absolut: el dèficit es paga amb préstecs",
       "rq.play": "Reproduir els 20 anys", "rq.fig": "Anglaterra i Portugal: el que creua la frontera i el que s'acumula en cada país",
       "rq.l.gEP": "El que ven Anglaterra", "rq.l.gPE": "El que ven Portugal", "rq.l.oro": "Or per a pagar el dèficit", "rq.l.din": "Diners per a pagar el dèficit",
       "rq.l.pre": "Préstecs de Portugal", "rq.l.int": "Interessos del deute", "rq.cero": "res", "rq.u.r": "{v} unces", "rq.u.s": "{v} M £",
@@ -1489,7 +1523,7 @@ window.OBS = (() => {
       "rq.th.exp": "Exportacions angleses", "rq.th.imp": "Importacions angleses", "rq.th.int": "Interessos", "rq.th.pre": "Préstec nou", "rq.th.deuda": "Deute d'Anglaterra", "rq.th.fab": "Fàbriques angleses",
       "rq.calc": "Com es calcula",
       "rq.calc.r": "El mateix model que «S'equilibra a soles el comerç?» (pestanya 1). Les xifres de mercaderies són el valor del que ven cada país, en unces d'or.\nOr que ix d'Anglaterra = el que compra − el que ven (el dèficit).\nOr d'Anglaterra = or de l'any anterior − or que ix. Cada país comença amb {s0} unces, la quantitat amb què la relació entre l'or dels dos països coincideix amb la relació de preus del model.\nAmb menys or baixen els preus i els salaris anglesos; amb més or pugen els portuguesos. Quan cada país ven el bé en què té avantatge comparatiu, l'or quasi deixa de moure's.",
-      "rq.calc.s": "El mateix model que la pestanya de Shaikh (docent), amb les seues palanques. Xifres en milions de lliures.\nDèficit = importacions − exportacions.\nPréstec nou = dèficit + interessos (Anglaterra demana prestat també per a pagar els interessos).\nInteressos = deute de l'any anterior × 4 %.\nDeute = deute de l'any anterior × 1,04 + dèficit.\nFàbriques: 20 buits per país; cada mercat (l'anglés i el portugués, de drap i de vi) dona treball a 5 fàbriques quan l'abasteix sencer. Les fàbriques angleses tanquen a mesura que els compradors se'n van a Portugal.",
+      "rq.calc.s": "El mateix model que la pestanya «I si un s'endeuta?» (docent), amb les seues palanques. Xifres en milions de lliures.\nDèficit = importacions − exportacions.\nPréstec nou = dèficit + interessos (Anglaterra demana prestat també per a pagar els interessos).\nInteressos = deute de l'any anterior × 4 %.\nDeute = deute de l'any anterior × 1,04 + dèficit.\nFàbriques: 20 buits per país; cada mercat (l'anglés i el portugués, de drap i de vi) dona treball a 5 fàbriques quan l'abasteix sencer. Les fàbriques angleses tanquen a mesura que els compradors se'n van a Portugal.",
       "cloth": "drap", "wine": "vi", "Cloth": "Drap", "Wine": "Vi",
       "both": "els dos", "none": "cap",
       "card.spec": "{c} s'especialitza en", "card.why": "Renuncia a {o} de {other} per cada unitat de {good}; l'altre país, a {o2}.",
@@ -1537,14 +1571,14 @@ window.OBS = (() => {
       "sh.year": "Any", "sh.cloth": "Drap: quota anglesa", "sh.wine": "Vi: quota anglesa", "sh.bal": "Saldo", "sh.debt": "Deute", "sh.ind": "Producció (índex)",
       "c.eyebrow": "3 · Comparar supòsits", "c.h2": "Mateixos països, dues maneres d'explicar el comerç",
       "c.p1": "Els dos models usen les mateixes hores de treball. El que canvia són els supòsits sobre qui comercia i què fan els diners.",
-      "c.th.q": "Pregunta", "c.th.r": "Ricardo (avantatge comparatiu)", "c.th.s": "Shaikh (avantatge absolut)",
+      "c.th.q": "Pregunta", "c.th.r": "Ricardo (avantatge comparatiu)", "c.th.s": "Avantatge absolut de costos (Smith; hui, Shaikh)",
       "c.q1": "Qui comercia?", "c.r1": "Al final del raonament, els països, que s'especialitzen.", "c.s1": "Empreses que busquen guany, també entre països.",
       "c.q2": "Què decidix qui exporta?", "c.r2": "El cost comparatiu: el que cada país fa relativament millor.", "c.s2": "El cost absolut: salaris i productivitat. Ven qui produïx més barat.",
       "c.q3": "Què fan els diners que entren amb el superàvit?", "c.r3": "Pugen els preus del país que exporta (teoria quantitativa dels diners).", "c.s3": "Abaratixen el crèdit en eixe país i ixen com a préstecs cap al país amb dèficit.",
       "c.q4": "S'equilibra a soles el comerç?", "c.r4": "Sí: els preus s'ajusten fins que exportacions i importacions s'igualen.", "c.s4": "No: el dèficit pot durar dècades, cobert amb deute exterior.",
       "c.q5": "Què passa amb l'ocupació?", "c.r5": "En la versió moderna se suposa plena ocupació: qui perd la feina en un sector la troba en un altre.", "c.s5": "Els sectors que perden mercat tanquen fàbriques i pot aparéixer desocupació.",
       "c.q6": "Quina política se'n deduïx?", "c.r6": "Obrir el comerç: els dos països guanyen.", "c.s6": "Millorar els costos reals (productivitat, tècnica); el lliure comerç afavorix qui ja és més competitiu.",
-      "c.hilo": "Fil de la SA: en la guerra aranzelària actual es discutix si els dèficits comercials persistents es corregixen a soles o cal actuar-hi. Cada model dona una resposta diferent.",
+      "c.hilo": "Fil de la SA: amb la pujada d'aranzels actual es discutix si els dèficits comercials persistents es corregixen a soles o cal actuar-hi. Cada model dona una resposta diferent.",
       "ft.ricardo": "David Ricardo, <em>Principis d'economia política i tributació</em> (1817), cap. 7: exemple d'Anglaterra i Portugal amb el drap i el vi.",
       "ft.shaikh": "Anwar Shaikh, <em>Capitalismo: competencia, conflicto y crisis</em>, Fondo de Cultura Económica, 2023 (ed. original en anglés, 2016), cap. 11, pp. 704-747, que reprén Smith, Marx i Harrod.",
       "ft.nums": "Les xifres dels anys, els préstecs i la producció són un exemple propi per a l'aula: el model és simplificat i no reproduïx cap cas real."
@@ -1570,8 +1604,8 @@ window.OBS = (() => {
       { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." }
     ],
     uso: {
-      es: "1 · Ricardo: ventaja comparativa con el ejemplo de Inglaterra y Portugal y el ajuste automático por los flujos de oro.\n2 · Shaikh: ventaja absoluta, déficit persistente y deuda exterior, con las palancas de la productividad y la devaluación.\n3 · Comparar supuestos: tabla para la controversia, ligada a la guerra arancelaria actual.",
-      va: "1 · Ricardo: avantatge comparatiu amb l'exemple d'Anglaterra i Portugal i l'ajust automàtic pels fluxos d'or.\n2 · Shaikh: avantatge absolut, dèficit persistent i deute exterior, amb les palanques de la productivitat i la devaluació.\n3 · Comparar supòsits: taula per a la controvèrsia, lligada a la guerra aranzelària actual."
+      es: "1 · Ricardo: ventaja comparativa con el ejemplo de Inglaterra y Portugal y el ajuste automático por los flujos de oro.\n2 · Ventaja absoluta de costes (Smith; hoy, Shaikh): déficit persistente y deuda exterior, con las palancas de la productividad y la devaluación.\n3 · Comparar supuestos: tabla para la controversia, ligada a la subida de aranceles actual, y el trilema de Rodrik (E10, E11).",
+      va: "1 · Ricardo: avantatge comparatiu amb l'exemple d'Anglaterra i Portugal i l'ajust automàtic pels fluxos d'or.\n2 · Avantatge absolut de costos (Smith; hui, Shaikh): dèficit persistent i deute exterior, amb les palanques de la productivitat i la devaluació.\n3 · Comparar supòsits: taula per a la controvèrsia, lligada a la pujada d'aranzels actual, i el trilema de Rodrik (E10, E11)."
     }
   };
   // MAPA_USO (08/12): el mapa de causas y cuándo usarlo
@@ -2188,6 +2222,39 @@ window.OBS = (() => {
   show(location.hash.slice(1));
 })();
 </script>
+<script>
+// SA 9 (09/12/2026, revisión de Fable): enlace con la SA 4 y el trilema de Rodrik
+(() => { OBS.register({ es: {"s.sa4": "Es la competencia real de la SA 4, ahora entre países: vende quien produce más barato, y el coste depende del salario, de la productividad y del tipo de cambio.", "rk.h": "El trilema de Rodrik", "rk.p": "Dani Rodrik (2011) propone que un país no puede tener a la vez estas tres cosas; como mucho, dos:", "rk.1": "Integración económica completa con el resto del mundo (comercio y capitales sin trabas).", "rk.2": "Soberanía nacional: que las reglas las decida el país.", "rk.3": "Democracia: que esas decisiones respondan a lo que vota la gente (por ejemplo, un Estado del bienestar).", "rk.q": "Pregunta: ¿cuál de las tres ha cedido la Unión Europea? ¿Y un país que sube aranceles?", "rk.src": "Fuente: Rodrik, D. (2011): The Globalization Paradox, Oxford University Press."}, va: {"s.sa4": "És la competència real de la SA 4, ara entre països: ven qui produïx més barat, i el cost depén del salari, de la productivitat i del tipus de canvi.", "rk.h": "El trilema de Rodrik", "rk.p": "Dani Rodrik (2011) proposa que un país no pot tindre alhora estes tres coses; com a molt, dues:", "rk.1": "Integració econòmica completa amb la resta del món (comerç i capitals sense traves).", "rk.2": "Sobirania nacional: que les regles les decidisca el país.", "rk.3": "Democràcia: que eixes decisions responguen al que vota la gent (per exemple, un Estat del benestar).", "rk.q": "Pregunta: quina de les tres ha cedit la Unió Europea? I un país que puja aranzels?", "rk.src": "Font: Rodrik, D. (2011): The Globalization Paradox, Oxford University Press."} }); OBS.apply(); })();
+</script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "El ejemplo de Ricardo", "e": "Horas por unidad: Inglaterra, paño 100 y vino 120; Portugal, paño 90 y vino 80. ¿Quién exporta qué? ¿Qué salario relativo haría coincidir los dos modelos?", "m1h": "Modelo 1 · ventaja comparativa", "m1": "Coste de oportunidad del paño: Inglaterra 100/120 = 0,83 de vino; Portugal 90/80 = 1,125. <b>Inglaterra exporta paño y Portugal, vino.</b> Los dos ganan, y el comercio se equilibra solo.", "m2h": "Modelo 2 · ventaja absoluta de costes", "m2": "Con el mismo salario, el paño cuesta 100 en Inglaterra y 90 en Portugal; el vino, 120 y 80: <b>Portugal vende los dos</b> e Inglaterra tiene déficit. Coinciden solo si el salario inglés está <b>entre el 67 % y el 90 %</b> del portugués.", "s": "Lo que separa: el manual dice que el salario relativo llega solo a esa franja; la alternativa, que nada lo garantiza y que mientras tanto hay déficit y deuda."}, "va": {"h": "L'exemple de Ricardo", "e": "Hores per unitat: Anglaterra, drap 100 i vi 120; Portugal, drap 90 i vi 80. Qui exporta què? Quin salari relatiu faria coincidir els dos models?", "m1h": "Model 1 · avantatge comparatiu", "m1": "Cost d'oportunitat del drap: Anglaterra 100/120 = 0,83 de vi; Portugal 90/80 = 1,125. <b>Anglaterra exporta drap i Portugal, vi.</b> Els dos guanyen, i el comerç s'equilibra a soles.", "m2h": "Model 2 · avantatge absolut de costos", "m2": "Amb el mateix salari, el drap costa 100 a Anglaterra i 90 a Portugal; el vi, 120 i 80: <b>Portugal ven els dos</b> i Anglaterra té dèficit. Coincidixen només si el salari anglés està <b>entre el 67 % i el 90 %</b> del portugués.", "s": "El que les separa: el manual diu que el salari relatiu arriba a soles a eixa franja; l'alternativa, que res no ho garantix i que mentrestant hi ha dèficit i deute."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {

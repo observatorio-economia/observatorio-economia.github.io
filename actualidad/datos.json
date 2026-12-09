@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T14:48:11.849987+00:00",
+ "generado": "2026-12-09T16:33:21.511511+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -33,7 +33,7 @@
      "fecha": "2026-12-08T23:35:07+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:07.622819+00:00"
+   "leido": "2026-12-09T16:33:16.904405+00:00"
   },
   {
    "nombre": "Cinco Días",
@@ -65,12 +65,22 @@
      "fecha": "2026-12-09T04:45:01+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:08.066400+00:00"
+   "leido": "2026-12-09T16:33:17.791141+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
+    {
+     "titulo": "La Unión Europea eliminará las jaulas para gallinas en un plazo de 12 años y prohíbe la matanza sistemática de pollitos",
+     "enlace": "https://www.elespanol.com/invertia/empresas/20261209/union-europea-eliminara-jaulas-gallinas-plazo-anos-prohibe-matanza-sistematica-pollitos/1003744488221_0.html",
+     "fecha": "2026-12-09T15:35:58+00:00"
+    },
+    {
+     "titulo": "Ford plantea un nuevo ERTE para Almussafes: 4.200 trabajadores afectados y rebaja al 80 % el sueldo garantizado",
+     "enlace": "https://www.elespanol.com/valencia/economia/20261209/ford-plantea-nuevo-erte-almussafes-trabajadores-afectados-rebaja-sueldo-garantizado/1003744488243_0.html",
+     "fecha": "2026-12-09T15:02:04+00:00"
+    },
     {
      "titulo": "La UE afila su arsenal comercial contra China: botón de desconexión, coche autónomo y secretos comerciales",
      "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261209/ue-afila-arsenal-comercial-china-boton-desconexion-coche-autonomo-secretos-comerciales/1003744487377_0.html",
@@ -85,19 +95,9 @@
      "titulo": "Más del 75% de las terapias contra el cáncer recomendadas en Europa siguen sin acceso pleno en España",
      "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/terapias-cancer-recomendadas-europa-siguen-sin-acceso-pleno-espana/1003744487895_0.html",
      "fecha": "2026-12-09T12:36:07+00:00"
-    },
-    {
-     "titulo": "Trump vuelve a meter presión a la Fed: el mandatario de EEUU pidió a sus miembros bajar los tipos por correo electrónico",
-     "enlace": "https://www.elespanol.com/invertia/economia/bancos-centrales/20261209/trump-vuelve-meter-presion-fed-mandatario-eeuu-pidio-miembros-bajar-tipos-correo-electronico/1003744487835_0.html",
-     "fecha": "2026-12-09T12:20:10+00:00"
-    },
-    {
-     "titulo": "Lagarde anuncia que el euro digital tendrá un límite de 3.000 euros por persona para no dañar a la banca",
-     "enlace": "https://www.elespanol.com/invertia/empresas/banca/20261209/lagarde-anuncia-euro-digital-limite-euros-persona-no-danar-banca/1003744487791_0.html",
-     "fecha": "2026-12-09T12:00:10+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:08.491665+00:00"
+   "leido": "2026-12-09T16:33:18.278116+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,7 +114,7 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:09.447096+00:00"
+   "leido": "2026-12-09T16:33:19.070595+00:00"
   },
   {
    "nombre": "El País · Economía",
@@ -146,7 +146,7 @@
      "fecha": "2026-12-09T04:40:00+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:09.888548+00:00"
+   "leido": "2026-12-09T16:33:19.516748+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -178,12 +178,17 @@
      "fecha": "2026-12-08T20:53:36+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:10.476248+00:00"
+   "leido": "2026-12-09T16:33:20.207818+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Facua denuncia a Ryanair por publicitar como marroquí una ciudad del Sáhara Occidental",
+     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b197c3de9cf4a0d068b45ad.html",
+     "fecha": "2026-12-09T16:05:25+00:00"
+    },
     {
      "titulo": "¿Resolverá Elon Musk el puzzle definitivo de la robótica universal? Él cree que sí",
      "enlace": "https://www.elmundo.es/economia/2026/12/09/6b1961acfdddff38178b45aa.html",
@@ -203,78 +208,73 @@
      "titulo": "San Basilio (CNMV) denuncia la falta de cooperación de las plataformas de redes sociales en la lucha contra el fraude financiero",
      "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/09/6b19277021efa0bd628b4570.html",
      "fecha": "2026-12-09T11:20:34+00:00"
-    },
-    {
-     "titulo": "Estas son las mejores cuentas de ahorro de diciembre de 2026",
-     "enlace": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/09/6b1921f6e85eceaf368b45a4.html",
-     "fecha": "2026-12-09T09:40:08+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:10.936659+00:00"
+   "leido": "2026-12-09T16:33:20.605637+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
+     "titulo": "La Comisión Europea propone prohibir la cría de aves en jaulas en doce años",
+     "enlace": "https://www.abc.es/economia/comision-europea-propone-prohibir-cria-aves-jaulas-20261209171236-nt.html",
+     "fecha": "2026-12-09T16:12:37+00:00"
+    },
+    {
+     "titulo": "La UE prepara represalias comerciales para proteger los suministros críticos y reducir su dependencia de China",
+     "enlace": "https://www.abc.es/economia/ue-prepara-represalias-comerciales-proteger-suministros-criticos-20261209093024-nt.html",
+     "fecha": "2026-12-09T15:58:25+00:00"
+    },
+    {
+     "titulo": "La ganadería de precisión, un cortafuegos frente a los grandes incendios",
+     "enlace": "https://www.abc.es/economia/ganaderia-precision-cortafuegos-frente-grandes-incendios-20261209162251-nt.html",
+     "fecha": "2026-12-09T15:39:39+00:00"
+    },
+    {
+     "titulo": "Los Premios Dr. Fleming reconocen la excelencia, la vocación y el compromiso de ocho referentes de la sanidad",
+     "enlace": "https://www.abc.es/economia/premios-fleming-reconocen-excelencia-vocacion-compromiso-ocho-20261206104758-nt.html",
+     "fecha": "2026-12-09T14:58:40+00:00"
+    },
+    {
      "titulo": "BME se alía con el Banco de Europeo de Inversiones para impulsar las salidas a Bolsa",
      "enlace": "https://www.abc.es/economia/bme-alia-banco-europeo-inversiones-impulsar-salidas-20261209145029-nt.html",
      "fecha": "2026-12-09T13:50:30+00:00"
-    },
-    {
-     "titulo": "Zara ha cambiado tu manera de comprar sin darte cuenta: así funciona la tecnología de Inditex",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/zara-cambiado-manera-comprar-darte-cuenta-funciona-20261209003906-nt.html",
-     "fecha": "2026-12-09T12:07:33+00:00"
-    },
-    {
-     "titulo": "El Gobierno de Sánchez deja más empleo fijo pero con fecha de caducidad",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/gobierno-deja-empleo-fijo-fecha-caducidad-20261209003840-nt.html",
-     "fecha": "2026-12-09T12:01:13+00:00"
-    },
-    {
-     "titulo": "La hora de la estabilidad: el reto de Feijóo y Abascal",
-     "enlace": "https://www.abc.es/economia/hora-estabilidad-reto-feijoo-abascal-20261206001300-nt.html",
-     "fecha": "2026-12-09T11:06:50+00:00"
-    },
-    {
-     "titulo": "Nueva subasta de Letras del Tesoro: esta es la rentabilidad a tres y nueve meses",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/nueva-subasta-letras-tesoro-rentabilidad-tres-nueve-20261209003808-nt.html",
-     "fecha": "2026-12-09T10:46:56+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:11.459873+00:00"
+   "leido": "2026-12-09T16:33:21.125230+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Comarca y empresa | La Diputación ayuda a Beniparrell a renovar la red de alcantarillado y ampliar aceras con un millón de euros",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-diputacion-ayuda-a-beniparrell-a-renovar-la-red-de-alcantarillado-y-ampliar-aceras-con-un-millon-de-euros",
-     "fecha": "2026-12-09T14:46:13+00:00"
+     "titulo": "Cine | La Filmoteca Valenciana pone el foco en el cineasta japonés Keisuke Kinoshita",
+     "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/la-filmoteca-valenciana-pone-el-foco-en-el-cineasta-japones-keisuke-kinoshita",
+     "fecha": "2026-12-09T16:26:32+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | Entidades sociales alertan en un balance anual del \"racismo institucional y estructural\" que sufren los migrantes",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/entidades-sociales-alertan-en-un-balance-anual-del-racismo-institucional-y-estructural-que-sufren-los-migrantes",
-     "fecha": "2026-12-09T14:18:58+00:00"
+     "titulo": "Teatro y danza | El TEM acerca la música clásica al público familiar con la propuesta circense ‘Ad Libitum’",
+     "enlace": "https://valenciaplaza.com/teatro-danza-valencia-comunitat-valenciana/el-tem-acerca-la-musica-clasica-al-publico-familiar-con-la-propuesta-circense-ad-libitum",
+     "fecha": "2026-12-09T16:21:02+00:00"
     },
     {
-     "titulo": "Arte y fotografía | Las reinas y princesas de Versalles, el Louvre y Patrimonio Nacional llegan a València",
-     "enlace": "https://valenciaplaza.com/arte-museos-fotografia-valencia-comunitat-valenciana/las-reinas-y-princesas-de-versalles-el-louvre-y-patrimonio-nacional-llegan-a-valencia",
-     "fecha": "2026-12-09T14:18:00+00:00"
+     "titulo": "Teatro y danza | Ortí sobre el Teatre Principal: se barajan \"todas las posibilidades” pero \"no hay calendario\"",
+     "enlace": "https://valenciaplaza.com/teatro-danza-valencia-comunitat-valenciana/orti-sobre-el-teatre-principal-se-barajan-todas-las-posibilidades-pero-no-hay-calendario",
+     "fecha": "2026-12-09T15:36:13+00:00"
     },
     {
-     "titulo": "Comarca y empresa | La Diputación estabiliza una ladera junto al Parc Cantalot de Tavernes de la Valldigna",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-diputacion-estabiliza-una-ladera-junto-al-parc-cantalot-de-tavernes-de-la-valldigna",
-     "fecha": "2026-12-09T13:34:35+00:00"
+     "titulo": "Arte y fotografía | María García Ibáñez ‘dibuja’ con cerámica en la galería Jorge López",
+     "enlace": "https://valenciaplaza.com/arte-museos-fotografia-valencia-comunitat-valenciana/maria-garcia-ibanez-dibuja-con-ceramica-en-la-galeria-jorge-lopez",
+     "fecha": "2026-12-09T15:27:07+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | Una periodista informó al asesor de Pradas sobre los pueblos de la cuenca del Poyo el 29-O",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/una-periodista-informo-al-asesor-de-pradas-sobre-los-pueblos-de-la-cuenca-del-poyo-el-29-o",
-     "fecha": "2026-12-09T13:27:56+00:00"
+     "titulo": "Comarca y empresa | La Generalitat y Benetússer estudian colaborar para reconstruir el patio de la residencia de mayores",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-generalitat-y-benetusser-estudian-colaborar-para-reconstruir-el-patio-de-la-residencia-de-mayores",
+     "fecha": "2026-12-09T15:26:51+00:00"
     }
    ],
-   "leido": "2026-12-09T14:48:11.849909+00:00"
+   "leido": "2026-12-09T16:33:21.511480+00:00"
   }
  ]
 }

@@ -443,6 +443,68 @@ body.obs-proj .obs-serie { font-size: 15px; }
 @media print { #c-sa3 { display: none !important; } }
 
 /* OBS-COMMON-CSS:END */
+
+/* Oferta y demanda agregadas (09/12/2026) */
+.ad-modo { display: inline-flex; border: 1px solid var(--ink); align-self: flex-start; }
+.ad-modo button { font: 600 15px var(--font-display); padding: 8px 16px; background: var(--bg); color: var(--ink); border: 0; cursor: pointer; text-align: left; display: flex; flex-direction: column; text-transform: uppercase; }
+.ad-modo button small { font: 400 12px var(--font-body); text-transform: none; color: var(--muted); }
+.ad-modo button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.ad-modo button[aria-pressed="true"] small { color: var(--bg); opacity: .8; }
+.ad-grid { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(240px, 1fr); gap: 22px; align-items: start; }
+.ad-fig { margin: 0; }
+.ad-fig figcaption { font: 600 15px var(--font-display); text-transform: uppercase; margin-bottom: 4px; }
+.ad-ley { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+.ad-ley span::before { content: ""; display: inline-block; width: 18px; height: 0; border-top: 3px solid; vertical-align: middle; margin-right: 6px; }
+.ad-ley .k-da::before { border-color: var(--ink); } .ad-ley .k-45::before { border-color: var(--ref); border-top-width: 1px; } .ad-ley .k-oa::before { border-color: var(--s1); } .ad-ley .k-olp::before { border-color: var(--s2); } .ad-ley .k-antes::before { border-color: var(--ref); border-top-style: dashed; }
+#ad-svg text { font: 12px var(--font-mono); fill: var(--muted); }
+#ad-svg .ad-axl { font: 13px var(--font-body); fill: var(--ink); }
+#ad-svg .ad-rej { stroke: var(--grid); } #ad-svg .ad-eje { stroke: var(--ink); }
+#ad-svg .ad-l { stroke-width: 2.5; fill: none; }
+#ad-svg .ad-da { stroke: var(--ink); } #ad-svg .ad-oa { stroke: var(--s1); } #ad-svg .ad-olp { stroke: var(--s2); stroke-dasharray: 2 0; }
+#ad-svg .ad-45 { stroke: var(--ref); stroke-width: 1.2; } #ad-svg .ad-antes { stroke: var(--ref); stroke-dasharray: 6 5; stroke-width: 1.6; }
+#ad-svg .ad-p { fill: var(--ink); stroke: var(--bg); stroke-width: 2; } #ad-svg .ad-p0 { fill: var(--bg); stroke: var(--ref); stroke-width: 2; } #ad-svg .ad-rastro { fill: var(--ref); r: 4; }
+#ad-svg .ad-tx { font: 600 12px var(--font-body); fill: var(--ink); } #ad-svg .ad-tx-olp { fill: var(--s2); } #ad-svg .ad-tx-oa { fill: var(--s1); }
+.ad-cif { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px; border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 10px 0; margin-bottom: 12px; }
+.ad-cifra span { display: block; font-size: 12px; color: var(--muted); }
+.ad-cifra strong { font: 600 20px var(--font-mono); }
+.ad-cifra.neg strong { color: var(--bad); } .ad-cifra.pos strong { color: var(--warn); }
+.ad-rot { font-size: 13px; color: var(--muted); margin: 6px 0; }
+.ad-casos { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.ad-casos button { font: 500 14px var(--font-body); padding: 7px 10px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); cursor: pointer; text-align: left; }
+.ad-casos button:hover { border-color: var(--ink); } .ad-casos .ad-ini { color: var(--muted); }
+.ad-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px 18px; }
+.ad-sliders label { display: flex; flex-wrap: wrap; justify-content: space-between; font-size: 14px; }
+.ad-sliders input { width: 100%; }
+.ad-sliders output { font: 600 14px var(--font-mono); }
+.ad-msg { margin-top: 4px; display: block; }
+.ad-sup { border-left: 5px solid var(--s1); padding: 4px 0 4px 14px; }
+.ad-sup.alt { border-left-color: var(--s2); }
+.ad-sup h3 { margin: 0 0 4px; font: 600 16px var(--font-display); text-transform: uppercase; }
+.ad-sup ul { margin: 0 0 6px; padding-left: 18px; }
+.ad-atr { font-size: 13px; color: var(--muted); margin: 0; }
+.ad-crec-res { font-size: 17px; }
+@media (max-width: 800px) { .ad-grid { grid-template-columns: 1fr; } }
+body.obs-proj .ad-casos button { font-size: 18px; } body.obs-proj .ad-cifra strong { font-size: 26px; }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 /* MAPA-CSS-INI */
 /* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
 .mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
@@ -537,13 +599,81 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     <div id="obs-bar"></div>
     <span class="eyebrow" data-i18n="h.eyebrow">Observatorio · SA 5 · Crecimiento económico y desarrollo</span>
     <h1 data-i18n="h.title">Pizarra de sistemas</h1>
-    <p class="lede" data-i18n-html="h.lede">Dibuja qué hace crecer y qué hace menguar a cada cosa, busca los <strong>bucles</strong> y ponlos en marcha. Después, el <strong>simulador de emisiones</strong> hace las cuentas año a año, de 2025 a 2100.</p>
+    <p class="lede" data-i18n-html="h.lede">Dibuja qué hace crecer y qué hace menguar a cada cosa, busca los <strong>bucles</strong> y ponlos en marcha. Después, el <strong>simulador de emisiones</strong> hace las cuentas año a año, de 2025 a 2100. Y <strong>oferta y demanda agregadas</strong> responde con dos modelos de qué depende lo que se produce.</p>
   </header>
 
   <nav class="tabs" role="tablist" data-i18n-attr="aria-label:tabs.label" aria-label="Herramientas">
     <button role="tab" id="tab-pizarra" aria-selected="true" data-view="pizarra" data-i18n="tabs.board">Pizarra</button>
     <button role="tab" id="tab-simulador" aria-selected="false" data-view="simulador" data-i18n="tabs.sim">Simulador de emisiones</button>
+    <button role="tab" id="tab-agregada" aria-selected="false" data-view="agregada" data-i18n="tabs.ad">Oferta y demanda agregadas</button>
   </nav>
+
+  <!-- ===================== OFERTA Y DEMANDA AGREGADAS (09/12/2026, revisión de Fable: saberes C2 y C4) ===================== -->
+  <section class="view" id="view-agregada" role="tabpanel" aria-labelledby="tab-agregada" hidden>
+    <section class="block">
+      <div class="prose">
+        <span class="eyebrow" data-i18n="ad.eyebrow">Oferta y demanda agregadas</span>
+        <h2 data-i18n="ad.h2">¿De qué depende lo que se produce?</h2>
+        <p data-i18n-html="ad.p"></p>
+      </div>
+      <div class="ad-modo" id="ad-modo" role="group" data-i18n-attr="aria-label:ad.modo">
+        <button type="button" data-modo="manual" aria-pressed="true"><span data-i18n="ad.m.b"></span><small data-i18n="ad.m.b2"></small></button>
+        <button type="button" data-modo="alt" aria-pressed="false"><span data-i18n="ad.a.b"></span><small data-i18n="ad.a.b2"></small></button>
+      </div>
+      <div class="ad-grid">
+        <figure class="ad-fig"><figcaption id="ad-cap"></figcaption>
+          <div class="ad-ley" id="ad-ley"></div>
+          <svg class="chart" id="ad-svg" role="img" data-i18n-attr="aria-label:ad.aria"></svg>
+        </figure>
+        <div class="ad-lado">
+          <div class="ad-cif" id="ad-cif"></div>
+          <div id="ad-mandos-m">
+            <p class="ad-rot" data-i18n="ad.casos"></p>
+            <div class="ad-casos" id="ad-casos-m">
+              <button type="button" data-caso="baja" data-i18n="ad.k.baja"></button>
+              <button type="button" data-caso="sube" data-i18n="ad.k.sube"></button>
+              <button type="button" data-caso="energia" data-i18n="ad.k.energia"></button>
+              <button type="button" data-caso="tecnica" data-i18n="ad.k.tecnica"></button>
+              <button type="button" data-caso="ini" class="ad-ini" data-i18n="ad.k.ini"></button>
+            </div>
+            <button type="button" class="btn" id="ad-largo" data-i18n="ad.largo"></button>
+          </div>
+          <div id="ad-mandos-a" hidden>
+            <div class="ad-sliders">
+              <label><span data-i18n="ad.in.A"></span> <output id="ad-out-A"></output><input type="range" id="ad-in-A" min="100" max="800" step="10"></label>
+              <label><span data-i18n="ad.in.w"></span> <output id="ad-out-w"></output><input type="range" id="ad-in-w" min="0.5" max="0.9" step="0.05"></label>
+              <label><span data-i18n="ad.in.cb"></span> <output id="ad-out-cb"></output><input type="range" id="ad-in-cb" min="0.1" max="0.7" step="0.05"></label>
+              <label><span data-i18n="ad.in.tx"></span> <output id="ad-out-tx"></output><input type="range" id="ad-in-tx" min="0" max="0.4" step="0.05"></label>
+              <label><span data-i18n="ad.in.mi"></span> <output id="ad-out-mi"></output><input type="range" id="ad-in-mi" min="0" max="0.4" step="0.05"></label>
+            </div>
+            <p class="ad-rot" data-i18n="ad.casos"></p>
+            <div class="ad-casos" id="ad-casos-a">
+              <button type="button" data-caso="gasto" data-i18n="ad.k.gasto"></button>
+              <button type="button" data-caso="margen" data-i18n="ad.k.margen"></button>
+              <button type="button" data-caso="fugas" data-i18n="ad.k.fugas"></button>
+              <button type="button" data-caso="ini" class="ad-ini" data-i18n="ad.k.ini"></button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="notice ad-msg" id="ad-msg" aria-live="polite"></div>
+      <div class="ad-sup" id="ad-sup"></div>
+      <p class="small ad-comun" data-i18n="ad.comun"></p>
+    </section>
+    <section class="block">
+      <div class="prose"><h2 data-i18n="ad.cr.h"></h2><p data-i18n="ad.cr.p"></p></div>
+      <div id="ad-crec-m" class="ad-sliders">
+        <label><span data-i18n="ad.cr.L"></span> <output id="ad-g-L-o"></output><input type="range" id="ad-g-L" min="-2" max="4" step="0.5"></label>
+        <label><span data-i18n="ad.cr.k"></span> <output id="ad-g-k-o"></output><input type="range" id="ad-g-k" min="0" max="8" step="0.5"></label>
+        <label><span data-i18n="ad.cr.tec"></span> <output id="ad-g-tec-o"></output><input type="range" id="ad-g-tec" min="0" max="3" step="0.5"></label>
+      </div>
+      <div id="ad-crec-a" class="ad-sliders" hidden>
+        <label><span data-i18n="ad.cr.gy"></span> <output id="ad-g-gy-o"></output><input type="range" id="ad-g-gy" min="-2" max="6" step="0.5"></label>
+      </div>
+      <p class="ad-crec-res" id="ad-crec-res" aria-live="polite"></p>
+      <p class="small" data-i18n="ad.cr.nota"></p>
+    </section>
+  </section>
 
   <!-- ===================== PIZARRA ===================== -->
   <section class="view" id="view-pizarra" role="tabpanel" aria-labelledby="tab-pizarra">
@@ -676,7 +806,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </section>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+  <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1808,7 +1941,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   OBS.register({
     es: {
       "h.eyebrow": "Observatorio · SA 5 · Crecimiento económico y desarrollo", "h.title": "Pizarra de sistemas",
-      "h.lede": "Dibuja qué hace crecer y qué hace menguar a cada cosa, busca los <strong>bucles</strong> y ponlos en marcha. Después, el <strong>simulador de emisiones</strong> hace las cuentas año a año, de 2025 a 2100.",
+      "h.lede": "Dibuja qué hace crecer y qué hace menguar a cada cosa, busca los <strong>bucles</strong> y ponlos en marcha. Después, el <strong>simulador de emisiones</strong> hace las cuentas año a año, de 2025 a 2100. Y <strong>oferta y demanda agregadas</strong> responde con dos modelos de qué depende lo que se produce.",
       "tabs.label": "Herramientas", "tabs.board": "Pizarra", "tabs.sim": "Simulador de emisiones",
       "b.mode": "Modo", "b.draw": "Dibujar", "b.play": "Jugar", "b.preset": "Ejemplo", "b.load": "Ver este ejemplo",
       "p.emisiones": "Emisiones y daños", "p.poblacion": "Población y alimentos", "p.blanco": "En blanco",
@@ -1872,7 +2005,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
     },
     va: {
       "h.eyebrow": "Observatori · SA 5 · Creixement econòmic i desenrotllament", "h.title": "Pissarra de sistemes",
-      "h.lede": "Dibuixa què fa créixer i què fa minvar cada cosa, busca els <strong>bucles</strong> i posa'ls en marxa. Després, el <strong>simulador d'emissions</strong> fa els comptes any a any, de 2025 a 2100.",
+      "h.lede": "Dibuixa què fa créixer i què fa minvar cada cosa, busca els <strong>bucles</strong> i posa'ls en marxa. Després, el <strong>simulador d'emissions</strong> fa els comptes any a any, de 2025 a 2100. I <strong>oferta i demanda agregades</strong> respon amb dos models de què depén el que es produïx.",
       "tabs.label": "Ferramentes", "tabs.board": "Pissarra", "tabs.sim": "Simulador d'emissions",
       "b.mode": "Mode", "b.draw": "Dibuixar", "b.play": "Jugar", "b.preset": "Exemple", "b.load": "Veure este exemple",
       "p.emisiones": "Emissions i danys", "p.poblacion": "Població i aliments", "p.blanco": "En blanc",
@@ -1957,11 +2090,12 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   OBS.mountBar($("obs-bar"), { ficha, fichaContainer: document.querySelector("header.top") });
 
   // ---------- Pestañas ----------
-  const VIEWS = ["pizarra", "simulador"];
+  const VIEWS = ["pizarra", "simulador", "agregada"];
   function show(view) {
     if (!VIEWS.includes(view)) view = "pizarra";
     for (const v of VIEWS) { $("view-" + v).hidden = v !== view; $("tab-" + v).setAttribute("aria-selected", String(v === view)); }
     if (view === "simulador") render();
+    if (view === "agregada" && window.adPintar) window.adPintar();
   }
   document.querySelectorAll("nav.tabs button").forEach(b => b.addEventListener("click", () => { location.hash = b.dataset.view; }));
   window.addEventListener("hashchange", () => show(location.hash.slice(1)));
@@ -2293,6 +2427,222 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   show(location.hash.slice(1));
 })();
 </script>
+<script>
+OBS.register({ es: {"tabs.ad": "Oferta y demanda agregadas", "ad.eyebrow": "Oferta y demanda agregadas", "ad.h2": "¿De qué depende lo que se produce?", "ad.p": "La misma pregunta con dos modelos. <strong>El del manual:</strong> a corto plazo manda la demanda; a largo plazo, lo que se puede producir con el trabajo, las máquinas y la técnica que hay. <strong>El alternativo:</strong> la demanda manda también a largo plazo, y el reparto entre salarios y beneficios cambia lo que se gasta.", "ad.modo": "Modelo", "ad.m.b": "Oferta y demanda agregadas", "ad.m.b2": "el modelo del manual", "ad.a.b": "La demanda con reparto", "ad.a.b2": "Kalecki: salarios, beneficios y gasto", "ad.ley.da": "Demanda agregada", "ad.ley.oa": "Oferta a corto plazo", "ad.ley.olp": "Oferta a largo plazo", "ad.ley.antes": "Antes", "ad.ley.gasto": "Gasto (según la renta)", "ad.ley.45": "45°: gasto = producción", "ad.ley.cap": "Capacidad de la comarca", "ad.aria": "Gráfico del modelo elegido con el punto de equilibrio", "ad.cap.m": "Precios y producción de la comarca", "ad.cap.a": "Gasto y producción de la comarca (millones de €)", "ad.m.xl": "Producción (millones de €)", "ad.m.yl": "Nivel de precios (hoy = 100)", "ad.a.xl": "Producción y renta, Y (millones de €)", "ad.a.yl": "Gasto (millones de €)", "ad.m.da": "DA", "ad.m.oa": "OA corto plazo", "ad.m.olp": "OA largo plazo", "ad.a.cap": "capacidad", "ad.a.gasto": "gasto", "ad.c.Y": "Producción", "ad.c.P": "Nivel de precios", "ad.c.Ys": "Producción potencial", "ad.c.brecha": "Diferencia con la potencial", "ad.c.paro": "Paro", "ad.c.paro.n": "el normal", "ad.c.paro.mas": "más que el normal", "ad.c.paro.menos": "menos que el normal", "ad.c.c": "Parte de la renta que se gasta", "ad.c.mult": "Multiplicador", "ad.c.Ya": "Producción (Y)", "ad.c.uso": "Uso de la capacidad", "ad.casos": "Elige qué pasa", "ad.k.baja": "Cae la demanda (1929, 2008)", "ad.k.sube": "El Estado gasta más", "ad.k.energia": "Sube la energía", "ad.k.tecnica": "Mejora la técnica", "ad.k.ini": "Volver al principio", "ad.largo": "Pasa el tiempo", "ad.k.gasto": "El Estado gasta 30 más", "ad.k.margen": "Suben los márgenes (salarios del 80 al 70 %)", "ad.k.fugas": "Con impuestos (25 %) y compras fuera (30 %)", "ad.in.A": "Gasto autónomo (inversión, Estado, ventas fuera)", "ad.in.w": "Parte de los salarios en la renta", "ad.in.cb": "Parte que se gasta de los beneficios", "ad.in.tx": "Impuestos", "ad.in.mi": "Compras fuera (de cada euro de renta)", "ad.msg.m0": "La comarca produce <b>{Y}</b> con precios en <b>{P}</b>: justo lo que puede producir con normalidad. Elige qué pasa.", "ad.msg.m.bajo": "La comarca produce <b>{Y}</b>, por debajo de su producción potencial ({Ys}): hay más paro que el normal. «Pasa el tiempo» enseña qué dice el manual que ocurre a largo plazo.", "ad.msg.m.alto": "La comarca produce <b>{Y}</b>, por encima de su producción potencial ({Ys}): hay menos paro que el normal y los precios suben.", "ad.msg.m.baja": "Cae la demanda: a corto plazo la producción baja a <b>{Y}</b> y los precios, a <b>{P}</b>. Hay más paro. Según el manual, con el tiempo bajan los precios y los salarios y se vuelve a la producción potencial ({Ys}) con precios en {PL}. Pulsa «Pasa el tiempo». La política fiscal y la monetaria sirven para acortar ese camino.", "ad.msg.m.sube": "El Estado gasta más: a corto plazo la producción sube a <b>{Y}</b> y los precios, a <b>{P}</b>. A largo plazo, según el manual, solo suben los precios (hasta {PL}): la producción vuelve a {Ys}.", "ad.msg.m.energia": "Sube la energía: la oferta a corto plazo se desplaza hacia arriba. Baja la producción (<b>{Y}</b>) y suben los precios (<b>{P}</b>) a la vez: es la estanflación de 1973 o de 2022.", "ad.msg.m.tecnica": "Mejora la técnica: se puede producir más (potencial {Ys}). A corto plazo la producción sube a <b>{Y}</b> y los precios bajan a <b>{P}</b>; con el tiempo, se llega a la nueva potencial con precios en {PL}.", "ad.msg.m.largo": "A largo plazo, la producción vuelve a la potencial (<b>{Ys}</b>) y lo que ha cambiado son los precios (<b>{P}</b>). Para el manual, el paro por falta de demanda dura lo que tardan en ajustarse precios y salarios.", "ad.msg.m.yaLargo": "Ya está en el largo plazo: la producción es la potencial ({Ys}).", "ad.msg.a0": "Con un gasto autónomo de 200 y un 80 % de la renta para salarios, se gasta el {c} de cada euro: el multiplicador es <b>{mult}</b> y la producción, <b>{Y}</b>. Elige qué pasa o mueve los mandos.", "ad.msg.a.gasto": "El Estado gasta 30 más: es renta de alguien, que gasta una parte, que es renta de otro… La producción sube a <b>{Y}</b> (30 × {mult}). Aquí el manual hace la misma cuenta.", "ad.msg.a.margen": "Suben los márgenes: de cada 100 €, ahora 70 van a salarios. Como de los beneficios se gasta menos, se gasta el {c} de cada euro, el multiplicador baja a <b>{mult}</b> y, si la inversión no cambia, la producción cae a <b>{Y}</b>. Para seguir en 1000, la inversión tendría que subir {need}. Es la pregunta de Bhaduri y Marglin (1990): ¿sube tanto? Se mide.", "ad.msg.a.fugas": "Con impuestos (25 %) y compras fuera (30 %), cada vuelta del gasto pierde más: el multiplicador baja a <b>{mult}</b>. Partimos otra vez de una producción de {Y} (ahora el gasto autónomo, con el del Estado, es 700). Los mismos 30 de gasto del Estado subirían la producción {d30}, no 150. Es el orden de magnitud que usa Oikos en recesión (1,4): el multiplicador no es un número fijo.", "ad.msg.a.mueve": "Producción: <b>{Y}</b>. Multiplicador: <b>{mult}</b>. Para producir 1000, el gasto autónomo tendría que cambiar en {need}.", "ad.msg.a.cap": "<b>No cabe en la capacidad de la comarca (1100):</b> las fábricas están llenas y aquí sí suben los precios.", "ad.sup.h": "Supuestos de este modelo", "ad.sup.m": "La demanda agregada es todo lo que se gasta: consumo, inversión, gasto público y ventas fuera menos compras fuera.|A corto plazo, los precios y los salarios tardan en ajustarse: si cae la demanda, cae la producción y sube el paro.|A largo plazo, la producción depende del trabajo, las máquinas y la técnica (la producción potencial), y los precios se ajustan.|Crecer es acumular capital, formar a las personas y mejorar la técnica.", "ad.sup.a": "Las empresas producen lo que esperan vender; lo normal es que les sobre capacidad.|Quien vive de un sueldo gasta casi todo; de los beneficios se ahorra más: el reparto cambia el gasto.|La inversión es gasto hoy y capacidad mañana; depende de la ganancia que se espera, y esa depende de lo que se espera vender.|Producir más enseña a producir mejor (Kaldor y Verdoorn): una crisis larga deja menos productividad.|Los precios siguen a los costes; la demanda los mueve cuando la capacidad se llena.", "ad.atr.m": "Tradición neoclásica y su síntesis con Keynes (Solow, 1956; manuales de Blanchard y Mankiw).", "ad.atr.a": "Tradición poskeynesiana (Keynes, 1936; Kalecki, 1954 y 1971; Kaldor, 1966; Bhaduri y Marglin, 1990). Las fórmulas son una adaptación para el aula.", "ad.comun": "Lo que comparten: a corto plazo, la demanda mueve la producción. Lo que se discute es el largo plazo. El modelo del manual une así sus dos explicaciones del paro: la falta de demanda (corto plazo, aquí) y el salario que no baja (SA 6).", "ad.cr.h": "¿De dónde sale el crecimiento?", "ad.cr.p": "Crecimiento de la producción = crecimiento del empleo + crecimiento de la productividad. Lo que se discute es de qué depende la productividad.", "ad.cr.L": "Crece el empleo", "ad.cr.k": "Crecen las máquinas por persona", "ad.cr.tec": "Mejora la técnica", "ad.cr.gy": "Crece la producción", "ad.cr.m.res": "Manual: la productividad crece un <strong>{prod} %</strong> ({k} de las máquinas, que pesan un 35 %, + {tec} de la técnica) y la producción, un <strong>{y} %</strong> (+ {L} del empleo).", "ad.cr.a.res": "Alternativa (Verdoorn): si la producción crece un {gy} %, la productividad crece un <strong>{prod} %</strong> (1 + 0,5 × {gy}) y el empleo cambia un <strong>{emp} %</strong>. Con poco crecimiento, se pierde empleo.", "ad.cr.nota": "El 35 % (parte de las máquinas) y el 0,5 de Verdoorn son cifras de aula. En contra de la alternativa: entre 1995 y 2007 la productividad española casi no creció pese a una demanda muy fuerte."}, va: {"tabs.ad": "Oferta i demanda agregades", "ad.eyebrow": "Oferta i demanda agregades", "ad.h2": "De què depén el que es produïx?", "ad.p": "La mateixa pregunta amb dos models. <strong>El del manual:</strong> a curt termini mana la demanda; a llarg termini, el que es pot produir amb el treball, les màquines i la tècnica que hi ha. <strong>L'alternatiu:</strong> la demanda mana també a llarg termini, i el repartiment entre salaris i beneficis canvia el que es gasta.", "ad.modo": "Model", "ad.m.b": "Oferta i demanda agregades", "ad.m.b2": "el model del manual", "ad.a.b": "La demanda amb repartiment", "ad.a.b2": "Kalecki: salaris, beneficis i despesa", "ad.ley.da": "Demanda agregada", "ad.ley.oa": "Oferta a curt termini", "ad.ley.olp": "Oferta a llarg termini", "ad.ley.antes": "Abans", "ad.ley.gasto": "Despesa (segons la renda)", "ad.ley.45": "45°: despesa = producció", "ad.ley.cap": "Capacitat de la comarca", "ad.aria": "Gràfic del model triat amb el punt d'equilibri", "ad.cap.m": "Preus i producció de la comarca", "ad.cap.a": "Despesa i producció de la comarca (milions d'€)", "ad.m.xl": "Producció (milions d'€)", "ad.m.yl": "Nivell de preus (hui = 100)", "ad.a.xl": "Producció i renda, Y (milions d'€)", "ad.a.yl": "Despesa (milions d'€)", "ad.m.da": "DA", "ad.m.oa": "OA curt termini", "ad.m.olp": "OA llarg termini", "ad.a.cap": "capacitat", "ad.a.gasto": "despesa", "ad.c.Y": "Producció", "ad.c.P": "Nivell de preus", "ad.c.Ys": "Producció potencial", "ad.c.brecha": "Diferència amb la potencial", "ad.c.paro": "Desocupació", "ad.c.paro.n": "la normal", "ad.c.paro.mas": "més que la normal", "ad.c.paro.menos": "menys que la normal", "ad.c.c": "Part de la renda que es gasta", "ad.c.mult": "Multiplicador", "ad.c.Ya": "Producció (Y)", "ad.c.uso": "Ús de la capacitat", "ad.casos": "Tria què passa", "ad.k.baja": "Cau la demanda (1929, 2008)", "ad.k.sube": "L'Estat gasta més", "ad.k.energia": "Puja l'energia", "ad.k.tecnica": "Millora la tècnica", "ad.k.ini": "Tornar al principi", "ad.largo": "Passa el temps", "ad.k.gasto": "L'Estat gasta 30 més", "ad.k.margen": "Pugen els marges (salaris del 80 al 70 %)", "ad.k.fugas": "Amb impostos (25 %) i compres fora (30 %)", "ad.in.A": "Despesa autònoma (inversió, Estat, vendes fora)", "ad.in.w": "Part dels salaris en la renda", "ad.in.cb": "Part que es gasta dels beneficis", "ad.in.tx": "Impostos", "ad.in.mi": "Compres fora (de cada euro de renda)", "ad.msg.m0": "La comarca produïx <b>{Y}</b> amb preus en <b>{P}</b>: just el que pot produir amb normalitat. Tria què passa.", "ad.msg.m.bajo": "La comarca produïx <b>{Y}</b>, per davall de la seua producció potencial ({Ys}): hi ha més desocupació que la normal. «Passa el temps» mostra què diu el manual que ocorre a llarg termini.", "ad.msg.m.alto": "La comarca produïx <b>{Y}</b>, per damunt de la seua producció potencial ({Ys}): hi ha menys desocupació que la normal i els preus pugen.", "ad.msg.m.baja": "Cau la demanda: a curt termini la producció baixa a <b>{Y}</b> i els preus, a <b>{P}</b>. Hi ha més desocupació. Segons el manual, amb el temps baixen els preus i els salaris i es torna a la producció potencial ({Ys}) amb preus en {PL}. Prem «Passa el temps». La política fiscal i la monetària servixen per a escurçar eixe camí.", "ad.msg.m.sube": "L'Estat gasta més: a curt termini la producció puja a <b>{Y}</b> i els preus, a <b>{P}</b>. A llarg termini, segons el manual, només pugen els preus (fins a {PL}): la producció torna a {Ys}.", "ad.msg.m.energia": "Puja l'energia: l'oferta a curt termini es desplaça cap amunt. Baixa la producció (<b>{Y}</b>) i pugen els preus (<b>{P}</b>) alhora: és l'estanflació de 1973 o de 2022.", "ad.msg.m.tecnica": "Millora la tècnica: es pot produir més (potencial {Ys}). A curt termini la producció puja a <b>{Y}</b> i els preus baixen a <b>{P}</b>; amb el temps, s'arriba a la nova potencial amb preus en {PL}.", "ad.msg.m.largo": "A llarg termini, la producció torna a la potencial (<b>{Ys}</b>) i el que ha canviat són els preus (<b>{P}</b>). Per al manual, la desocupació per falta de demanda dura el que tarden a ajustar-se preus i salaris.", "ad.msg.m.yaLargo": "Ja està en el llarg termini: la producció és la potencial ({Ys}).", "ad.msg.a0": "Amb una despesa autònoma de 200 i un 80 % de la renda per a salaris, es gasta el {c} de cada euro: el multiplicador és <b>{mult}</b> i la producció, <b>{Y}</b>. Tria què passa o mou els comandaments.", "ad.msg.a.gasto": "L'Estat gasta 30 més: és renda d'algú, que en gasta una part, que és renda d'un altre… La producció puja a <b>{Y}</b> (30 × {mult}). Ací el manual fa el mateix compte.", "ad.msg.a.margen": "Pugen els marges: de cada 100 €, ara 70 van a salaris. Com que dels beneficis es gasta menys, es gasta el {c} de cada euro, el multiplicador baixa a <b>{mult}</b> i, si la inversió no canvia, la producció cau a <b>{Y}</b>. Per a continuar en 1000, la inversió hauria de pujar {need}. És la pregunta de Bhaduri i Marglin (1990): puja tant? Es mesura.", "ad.msg.a.fugas": "Amb impostos (25 %) i compres fora (30 %), cada volta de la despesa en perd més: el multiplicador baixa a <b>{mult}</b>. Partim una altra vegada d'una producció de {Y} (ara la despesa autònoma, amb la de l'Estat, és 700). Els mateixos 30 de despesa de l'Estat pujarien la producció {d30}, no 150. És l'ordre de magnitud que fa servir Oikos en recessió (1,4): el multiplicador no és un número fix.", "ad.msg.a.mueve": "Producció: <b>{Y}</b>. Multiplicador: <b>{mult}</b>. Per a produir 1000, la despesa autònoma hauria de canviar en {need}.", "ad.msg.a.cap": "<b>No cap en la capacitat de la comarca (1100):</b> les fàbriques estan plenes i ací sí que pugen els preus.", "ad.sup.h": "Supòsits d'este model", "ad.sup.m": "La demanda agregada és tot el que es gasta: consum, inversió, despesa pública i vendes fora menys compres fora.|A curt termini, els preus i els salaris tarden a ajustar-se: si cau la demanda, cau la producció i puja la desocupació.|A llarg termini, la producció depén del treball, les màquines i la tècnica (la producció potencial), i els preus s'ajusten.|Créixer és acumular capital, formar les persones i millorar la tècnica.", "ad.sup.a": "Les empreses produïxen el que esperen vendre; el normal és que els sobre capacitat.|Qui viu d'un sou gasta quasi tot; dels beneficis s'estalvia més: el repartiment canvia la despesa.|La inversió és despesa hui i capacitat demà; depén del guany que s'espera, i este depén del que s'espera vendre.|Produir més ensenya a produir millor (Kaldor i Verdoorn): una crisi llarga deixa menys productivitat.|Els preus seguixen els costos; la demanda els mou quan la capacitat s'ompli.", "ad.atr.m": "Tradició neoclàssica i la seua síntesi amb Keynes (Solow, 1956; manuals de Blanchard i Mankiw).", "ad.atr.a": "Tradició postkeynesiana (Keynes, 1936; Kalecki, 1954 i 1971; Kaldor, 1966; Bhaduri i Marglin, 1990). Les fórmules són una adaptació per a l'aula.", "ad.comun": "El que compartixen: a curt termini, la demanda mou la producció. El que es discutix és el llarg termini. El model del manual unix així les seues dues explicacions de la desocupació: la falta de demanda (curt termini, ací) i el salari que no baixa (SA 6).", "ad.cr.h": "D'on ix el creixement?", "ad.cr.p": "Creixement de la producció = creixement de l'ocupació + creixement de la productivitat. El que es discutix és de què depén la productivitat.", "ad.cr.L": "Creix l'ocupació", "ad.cr.k": "Creixen les màquines per persona", "ad.cr.tec": "Millora la tècnica", "ad.cr.gy": "Creix la producció", "ad.cr.m.res": "Manual: la productivitat creix un <strong>{prod} %</strong> ({k} de les màquines, que pesen un 35 %, + {tec} de la tècnica) i la producció, un <strong>{y} %</strong> (+ {L} de l'ocupació).", "ad.cr.a.res": "Alternativa (Verdoorn): si la producció creix un {gy} %, la productivitat creix un <strong>{prod} %</strong> (1 + 0,5 × {gy}) i l'ocupació canvia un <strong>{emp} %</strong>. Amb poc creixement, es perd ocupació.", "ad.cr.nota": "El 35 % (part de les màquines) i el 0,5 de Verdoorn són xifres d'aula. En contra de l'alternativa: entre 1995 i 2007 la productivitat espanyola quasi no va créixer malgrat una demanda molt forta."} });
+OBS.apply();
+// SA 5 · Oferta y demanda agregadas (09/12/2026, revisión de Fable: saber C2 y C4).
+// Dos apartados con la misma pregunta: ¿de qué depende lo que se produce?
+//  - Manual: demanda agregada Y = Ad − k·P; oferta a corto plazo P = Pe + s·(Y − Y*); a largo plazo, vertical en Y*.
+//    «Pasa el tiempo»: los precios y salarios esperados (Pe) se ajustan hasta que Y = Y*.
+//  - Alternativa (adaptación didáctica de Kalecki): Y = A / (1 − c·(1 − t) + mi), con c = cw·ω + cb·(1 − ω).
+//    La producción es la que iguala el gasto; si no cabe en la capacidad, suben los precios.
+// Cifras de aula, las del documento «Los modelos del curso» (§ 2.5).
+(() => {
+  const $ = id => document.getElementById(id), t = (k, v) => OBS.t(k, v);
+  const NS = "http://www.w3.org/2000/svg";
+  const sv = (tag, at = {}, txt) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(at)) n.setAttribute(k, v); if (txt != null) n.textContent = txt; return n; };
+  const loc = () => (OBS.lang() === "va" ? "ca-ES" : "es-ES");
+  const f = (x, d = 0) => Number(x).toLocaleString(loc(), { minimumFractionDigits: d, maximumFractionDigits: d });
+
+  // ---------------- Estado ----------------
+  const K = 5, SP = 0.1;                       // pendiente de la demanda y de la oferta a corto plazo
+  const M0 = { Ad: 1500, Pe: 100, Ys: 1000 };
+  const A0 = { A: 200, w: 0.8, cw: 0.9, cb: 0.4, tx: 0, mi: 0 };
+  const CAP = 1100;                            // capacidad de la comarca (alternativa)
+  const st = { modo: "manual", m: { ...M0 }, a: { ...A0 }, antes: null, rastro: [], msg: null, g: { L: 1, k: 3, tec: 1, gy: 3 }, timer: null };
+
+  const eqM = m => { const Y = (m.Ad - K * m.Pe + K * SP * m.Ys) / (1 + K * SP); return { Y, P: m.Pe + SP * (Y - m.Ys) }; };
+  const PeLargo = m => (m.Ad - m.Ys) / K;
+  const eqA = a => { const c = a.cw * a.w + a.cb * (1 - a.w); const mult = 1 / (1 - c * (1 - a.tx) + a.mi); return { c, mult, Y: a.A * mult }; };
+
+  // ---------------- Dibujo ----------------
+  function ejes(svg, o) {
+    svg.replaceChildren();
+    const W = 640, H = 380, L = 64, R = 20, T = 14, B = 52;
+    svg.setAttribute("viewBox", `0 0 ${W} ${H}`);
+    const sx = x => L + (x - o.x0) / (o.x1 - o.x0) * (W - L - R), sy = y => T + (1 - (y - o.y0) / (o.y1 - o.y0)) * (H - T - B);
+    const g = sv("g", { class: "ad-ejes" });
+    for (const y of o.yt) { g.append(sv("line", { x1: L, x2: W - R, y1: sy(y), y2: sy(y), class: "ad-rej" })); g.append(sv("text", { x: L - 8, y: sy(y) + 4, "text-anchor": "end" }, f(y))); }
+    for (const x of o.xt) g.append(sv("text", { x: sx(x), y: H - B + 18, "text-anchor": "middle" }, f(x)));
+    g.append(sv("line", { x1: L, x2: W - R, y1: H - B, y2: H - B, class: "ad-eje" }), sv("line", { x1: L, x2: L, y1: T, y2: H - B, class: "ad-eje" }));
+    g.append(sv("text", { x: (L + W - R) / 2, y: H - 10, "text-anchor": "middle", class: "ad-axl" }, o.xl));
+    g.append(sv("text", { x: 16, y: (T + H - B) / 2, "text-anchor": "middle", class: "ad-axl", transform: `rotate(-90 16 ${(T + H - B) / 2})` }, o.yl));
+    svg.append(g);
+    const cp = sv("clipPath", { id: "ad-clip" + o.id }); cp.append(sv("rect", { x: L, y: T, width: W - L - R, height: H - T - B })); const d = sv("defs"); d.append(cp); svg.append(d);
+    const plot = sv("g", { "clip-path": `url(#ad-clip${o.id})` }); svg.append(plot);
+    return { sx, sy, plot, top: svg, L, R, T, B, W, H };
+  }
+  const linea = (fr, x0, y0, x1, y1, cls) => fr.plot.append(sv("line", { x1: fr.sx(x0), y1: fr.sy(y0), x2: fr.sx(x1), y2: fr.sy(y1), class: cls }));
+  const etq = (fr, x, y, s, cls, anchor = "start") => fr.top.append(sv("text", { x: fr.sx(x), y: fr.sy(y), class: cls, "text-anchor": anchor }, s));
+  const punto = (fr, x, y, cls) => fr.plot.append(sv("circle", { cx: fr.sx(x), cy: fr.sy(y), r: 6, class: cls }));
+
+  function dibujaManual() {
+    const fr = ejes($("ad-svg"), { id: "m", x0: 700, x1: 1300, y0: 40, y1: 160, xt: [700, 800, 900, 1000, 1100, 1200, 1300], yt: [40, 60, 80, 100, 120, 140, 160], xl: t("ad.m.xl"), yl: t("ad.m.yl") });
+    const da = (m, cls) => linea(fr, m.Ad - K * 40, 40, m.Ad - K * 160, 160, cls);
+    const oa = (m, cls) => linea(fr, 700, m.Pe + SP * (700 - m.Ys), 1300, m.Pe + SP * (1300 - m.Ys), cls);
+    const ol = (m, cls) => linea(fr, m.Ys, 40, m.Ys, 160, cls);
+    if (st.antes) { const a = st.antes; da(a, "ad-l ad-antes"); oa(a, "ad-l ad-antes"); if (a.Ys !== st.m.Ys) ol(a, "ad-l ad-antes"); const e0 = eqM(a); punto(fr, e0.Y, e0.P, "ad-p0"); }
+    ol(st.m, "ad-l ad-olp"); oa(st.m, "ad-l ad-oa"); da(st.m, "ad-l ad-da");
+    st.rastro.forEach(r => punto(fr, r.Y, r.P, "ad-rastro"));
+    const e = eqM(st.m); punto(fr, e.Y, e.P, "ad-p");
+    etq(fr, st.m.Ys, 154, t("ad.m.olp"), "ad-tx ad-tx-olp", "middle");
+    { const Pa = (st.m.Ad - 720) / K; if (Pa <= 154) etq(fr, 724, Pa + 4, t("ad.m.da"), "ad-tx ad-tx-da"); else etq(fr, st.m.Ad - K * 154 + 8, 154, t("ad.m.da"), "ad-tx ad-tx-da"); }
+    etq(fr, 1290, Math.min(156, Math.max(46, st.m.Pe + SP * (1290 - st.m.Ys) + 3)), t("ad.m.oa"), "ad-tx ad-tx-oa", "end");
+    etq(fr, e.Y + 10, e.P - 4, `${f(e.Y)} · ${f(e.P)}`, "ad-tx ad-tx-p");
+    return e;
+  }
+  function dibujaAlt() {
+    const r = eqA(st.a), mx = 1400;
+    const fr = ejes($("ad-svg"), { id: "a", x0: 0, x1: mx, y0: 0, y1: mx, xt: [0, 200, 400, 600, 800, 1000, 1200, 1400], yt: [0, 200, 400, 600, 800, 1000, 1200, 1400], xl: t("ad.a.xl"), yl: t("ad.a.yl") });
+    linea(fr, 0, 0, mx, mx, "ad-l ad-45");
+    linea(fr, CAP, 0, CAP, mx, "ad-l ad-olp");
+    const pend = r.c * (1 - st.a.tx) - st.a.mi;
+    if (st.antes) { const a = st.antes, ra = eqA(a), pa = ra.c * (1 - a.tx) - a.mi; linea(fr, 0, a.A, mx, a.A + pa * mx, "ad-l ad-antes"); punto(fr, ra.Y, ra.Y, "ad-p0"); }
+    linea(fr, 0, st.a.A, mx, st.a.A + pend * mx, "ad-l ad-da");
+    const Y = Math.min(r.Y, mx); punto(fr, Y, Y, "ad-p");
+    etq(fr, CAP, mx - 50, t("ad.a.cap"), "ad-tx ad-tx-olp", "middle");
+    etq(fr, mx - 20, mx - 40, "45°", "ad-tx", "end");
+    etq(fr, 30, st.a.A + pend * 30 + 40, t("ad.a.gasto"), "ad-tx ad-tx-da");
+    etq(fr, Y + 14, Y - 30, f(r.Y), "ad-tx ad-tx-p");
+    return r;
+  }
+
+  // ---------------- Textos de resultado ----------------
+  function cifras(e) {
+    const box = $("ad-cif"); box.replaceChildren();
+    const add = (k, v, cls = "") => { const d = document.createElement("div"); d.className = "ad-cifra " + cls; const s = document.createElement("span"); s.textContent = t(k); const b = document.createElement("strong"); b.textContent = v; d.append(s, b); box.append(d); };
+    if (st.modo === "manual") {
+      const brecha = (e.Y - st.m.Ys) / st.m.Ys * 100;
+      add("ad.c.Y", f(e.Y)); add("ad.c.P", f(e.P, 1)); add("ad.c.Ys", f(st.m.Ys));
+      add("ad.c.brecha", (brecha > 0 ? "+" : "") + f(brecha, 1) + " %", brecha < -0.05 ? "neg" : brecha > 0.05 ? "pos" : "");
+      add("ad.c.paro", Math.abs(brecha) < 0.05 ? t("ad.c.paro.n") : brecha < 0 ? t("ad.c.paro.mas") : t("ad.c.paro.menos"));
+    } else {
+      add("ad.c.c", f(e.c, 3)); add("ad.c.mult", f(e.mult, 2)); add("ad.c.Ya", f(e.Y));
+      add("ad.c.uso", f(Math.min(e.Y / CAP, 9.99) * 100) + " %", e.Y > CAP ? "pos" : "");
+    }
+  }
+  function mensaje(e) {
+    const m = $("ad-msg");
+    if (st.modo === "manual") {
+      let k = st.msg || "ad.msg.m0";
+      if (k === "ad.msg.m0" && Math.abs(e.Y - st.m.Ys) > 0.5) k = e.Y < st.m.Ys ? "ad.msg.m.bajo" : "ad.msg.m.alto";
+      m.innerHTML = t(k, { Y: f(e.Y), P: f(e.P), Ys: f(st.m.Ys), PL: f(PeLargo(st.m)) });
+    } else {
+      let k = st.msg || "ad.msg.a0";
+      m.innerHTML = t(k, { Y: f(e.Y), mult: f(e.mult, 2), c: f(e.c, 2), need: f(1000 * (1 - e.c * (1 - st.a.tx) + st.a.mi) - st.a.A), d30: f(30 * e.mult) }) + (e.Y > CAP ? " " + t("ad.msg.a.cap") : "");
+    }
+  }
+  function supuestos() {
+    const box = $("ad-sup"); box.replaceChildren();
+    const h = document.createElement("h3"); h.textContent = t("ad.sup.h"); const ul = document.createElement("ul");
+    t(st.modo === "manual" ? "ad.sup.m" : "ad.sup.a").split("|").forEach(x => { const li = document.createElement("li"); li.textContent = x; ul.append(li); });
+    const p = document.createElement("p"); p.className = "ad-atr"; p.textContent = t(st.modo === "manual" ? "ad.atr.m" : "ad.atr.a");
+    box.className = "ad-sup " + st.modo; box.append(h, ul, p);
+  }
+  function mandos() {
+    const esM = st.modo === "manual";
+    $("ad-mandos-m").hidden = !esM; $("ad-mandos-a").hidden = esM;
+    document.querySelectorAll("#ad-modo button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.modo === st.modo)));
+    if (!esM) for (const k of ["A", "w", "cb", "tx", "mi"]) { const i = $("ad-in-" + k); i.value = st.a[k]; $("ad-out-" + k).textContent = k === "A" ? f(st.a[k]) : f(st.a[k] * 100) + " %"; }
+    $("ad-cap").textContent = t(esM ? "ad.cap.m" : "ad.cap.a");
+    const ley = $("ad-ley"); ley.replaceChildren();
+    (esM ? [["k-da", "ad.ley.da"], ["k-oa", "ad.ley.oa"], ["k-olp", "ad.ley.olp"], ["k-antes", "ad.ley.antes"]] : [["k-da", "ad.ley.gasto"], ["k-45", "ad.ley.45"], ["k-olp", "ad.ley.cap"], ["k-antes", "ad.ley.antes"]])
+      .forEach(([c, k]) => { const s = document.createElement("span"); s.className = c; s.textContent = t(k); ley.append(s); });
+  }
+  function crecimiento() {
+    const g = st.g, box = $("ad-crec-res");
+    if (st.modo === "manual") {
+      const prod = 0.35 * g.k + g.tec, y = g.L + prod;
+      box.innerHTML = t("ad.cr.m.res", { prod: f(prod, 2), y: f(y, 2), k: f(0.35 * g.k, 2), tec: f(g.tec, 1), L: f(g.L, 1) });
+    } else {
+      const prod = 1 + 0.5 * g.gy, emp = g.gy - prod;
+      box.innerHTML = t("ad.cr.a.res", { gy: f(g.gy, 1), prod: f(prod, 1), emp: (emp > 0 ? "+" : "") + f(emp, 1) });
+    }
+    $("ad-crec-m").hidden = st.modo !== "manual"; $("ad-crec-a").hidden = st.modo === "manual";
+    for (const k of ["L", "k", "tec", "gy"]) { $("ad-g-" + k).value = g[k]; $("ad-g-" + k + "-o").textContent = f(g[k], 1) + " %"; }
+  }
+  function pinta() {
+    mandos();
+    const e = st.modo === "manual" ? dibujaManual() : dibujaAlt();
+    cifras(e); mensaje(e); supuestos(); crecimiento();
+    $("ad-largo").hidden = st.modo !== "manual";
+  }
+
+  // ---------------- Acciones ----------------
+  const parar = () => { if (st.timer) { clearInterval(st.timer); st.timer = null; } };
+  function caso(k) {
+    parar(); st.rastro = [];
+    if (st.modo === "manual") {
+      st.antes = { ...st.m };
+      if (k === "baja") { st.m.Ad -= 150; st.msg = "ad.msg.m.baja"; }
+      if (k === "sube") { st.m.Ad += 150; st.msg = "ad.msg.m.sube"; }
+      if (k === "energia") { st.m.Pe += 20; st.msg = "ad.msg.m.energia"; }
+      if (k === "tecnica") { st.m.Ys += 100; st.msg = "ad.msg.m.tecnica"; }
+      if (k === "ini") { st.m = { ...M0 }; st.antes = null; st.msg = null; }
+    } else {
+      st.antes = { ...st.a };
+      if (k === "gasto") { st.a.A += 30; st.msg = "ad.msg.a.gasto"; }
+      if (k === "margen") { st.a.w = 0.7; st.msg = "ad.msg.a.margen"; }
+      if (k === "fugas") { st.a.tx = 0.25; st.a.mi = 0.3; st.a.A = 700; st.msg = "ad.msg.a.fugas"; }   // con más gasto autónomo (el Estado que recauda y gasta), se parte otra vez de 1000
+      if (k === "ini") { st.a = { ...A0 }; st.antes = null; st.msg = null; }
+    }
+    pinta();
+  }
+  function pasaTiempo() {
+    parar(); if (st.modo !== "manual") return;
+    const objetivo = PeLargo(st.m);
+    if (Math.abs(st.m.Pe - objetivo) < 0.05) { st.msg = "ad.msg.m.yaLargo"; pinta(); return; }
+    st.antes = st.antes || { ...st.m };
+    const paso = () => {
+      const e = eqM(st.m); st.rastro.push(e);
+      st.m.Pe += (objetivo - st.m.Pe) * 0.5;
+      if (Math.abs(st.m.Pe - objetivo) < 0.3) { st.m.Pe = objetivo; parar(); st.msg = "ad.msg.m.largo"; }
+      pinta();
+    };
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) { while (Math.abs(st.m.Pe - objetivo) > 0) { paso(); if (!st.timer && st.m.Pe === objetivo) break; } return; }
+    paso(); if (st.m.Pe !== objetivo) st.timer = setInterval(paso, 600);
+  }
+
+  // ---------------- Arranque ----------------
+  document.querySelectorAll("#ad-modo button").forEach(b => b.addEventListener("click", () => { parar(); st.modo = b.dataset.modo; st.antes = null; st.rastro = []; st.msg = null; pinta(); }));
+  document.querySelectorAll("#ad-casos-m [data-caso], #ad-casos-a [data-caso]").forEach(b => b.addEventListener("click", () => caso(b.dataset.caso)));
+  $("ad-largo").addEventListener("click", pasaTiempo);
+  for (const k of ["A", "w", "cb", "tx", "mi"]) $("ad-in-" + k).addEventListener("input", e => { parar(); if (!st.antes) st.antes = { ...st.a }; st.a[k] = Number(e.target.value); st.msg = "ad.msg.a.mueve"; pinta(); });
+  for (const k of ["L", "k", "tec", "gy"]) $("ad-g-" + k).addEventListener("input", e => { st.g[k] = Number(e.target.value); crecimiento(); });
+  OBS.onLang(pinta);
+  window.adPintar = pinta;
+  pinta();
+})();
+</script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "La renta de la comarca", "e": "Millones de €. Gasto autónomo (inversión, Estado, ventas fuera) = 200. De cada 100 € de renta, 80 van a salarios. Quien vive de un sueldo gasta el 90 %; de los beneficios se gasta el 40 %. ¿Cuánto se produce? El Estado gasta 30 más: ¿cuánto sube? Y si las empresas suben el margen y los salarios pasan al 70 %?", "m1h": "Modelo 1 · el manual", "m1": "Con c = 0,8: multiplicador 1/(1 − 0,8) = 5, Y = <b>1000</b>; con 30 más de gasto, <b>+150</b> a corto plazo. El reparto no cambia el gasto total en el modelo básico. A largo plazo, la producción vuelve a la potencial y lo que cambian son los precios.", "m2h": "Modelo 2 · la demanda con reparto", "m2": "Parte gastada: 0,9 · 0,8 + 0,4 · 0,2 = 0,80 → <b>Y = 1000</b>; con 30 más, <b>+150</b> (aquí coinciden). Con salarios al 70 %: 0,63 + 0,12 = 0,75 → multiplicador 4 → <b>Y = 800</b>. Para seguir en 1000, la inversión tendría que subir 50 (Bhaduri y Marglin: ¿sube tanto?).", "s": "Lo que separa: si el reparto cambia el gasto y si la demanda manda también a largo plazo."}, "va": {"h": "La renda de la comarca", "e": "Milions d'€. Despesa autònoma (inversió, Estat, vendes fora) = 200. De cada 100 € de renda, 80 van a salaris. Qui viu d'un sou en gasta el 90 %; dels beneficis se'n gasta el 40 %. Quant es produïx? L'Estat gasta 30 més: quant puja? I si les empreses pugen el marge i els salaris passen al 70 %?", "m1h": "Model 1 · el manual", "m1": "Amb c = 0,8: multiplicador 1/(1 − 0,8) = 5, Y = <b>1000</b>; amb 30 més de despesa, <b>+150</b> a curt termini. El repartiment no canvia la despesa total en el model bàsic. A llarg termini, la producció torna a la potencial i el que canvia són els preus.", "m2h": "Model 2 · la demanda amb repartiment", "m2": "Part gastada: 0,9 · 0,8 + 0,4 · 0,2 = 0,80 → <b>Y = 1000</b>; amb 30 més, <b>+150</b> (ací coincidixen). Amb salaris al 70 %: 0,63 + 0,12 = 0,75 → multiplicador 4 → <b>Y = 800</b>. Per a continuar en 1000, la inversió hauria de pujar 50 (Bhaduri i Marglin: puja tant?).", "s": "El que les separa: si el repartiment canvia la despesa i si la demanda mana també a llarg termini."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {
@@ -2302,7 +2652,7 @@ window.MAPA_SA = {
     "En Oikos veureu el que és concret: quant perden els fons, quants aturats més hi ha, quant baixen els preus. Darrere hi ha unes poques relacions que expliquen la Gran Depressió de 1929: <strong>si es compra menys, es produïx menys i es guanya menys; i si els preus baixen, els deutes pesen més</strong>. I una idea de llarg termini: produir més també ensenya a produir millor."],
   nodos: {
     bolsa: { p: [130, 80], n: ["Bolsa|(lo que valen los ahorros)", "Borsa|(el que valen els estalvis)"], t: ["Bolsa", "Borsa"], d: ["Lo que valen las acciones y los fondos.", "El que valen les accions i els fons."], o: ["Año 9: la bolsa se hunde y los fondos de los hogares pierden un tercio.", "Any 9: la borsa s'enfonsa i els fons de les llars perden un terç."] },
-    inversion: { p: [450, 80], n: ["Inversión", "Inversió"], d: ["Lo que las empresas gastan en máquinas y naves.", "El que les empreses gasten en màquines i naus."] },
+    inversion: { p: [450, 80], n: ["Inversión", "Inversió"], d: ["Lo que las empresas gastan en máquinas y naves. Depende de la ganancia que esperan, y esa depende de lo que esperan vender.", "El que les empreses gasten en màquines i naus. Depén del guany que esperen, i este depén del que esperen vendre."] },
     credito: { p: [860, 200], n: ["Crédito|(lo que prestan los bancos)", "Crèdit|(el que presten els bancs)"], t: ["Crédito", "Crèdit"], d: ["Los préstamos a familias y empresas.", "Els préstecs a famílies i empreses."], o: ["Año 10: los bancos dejan de prestar y piden un 30 % de entrada.", "Any 10: els bancs deixen de prestar i demanen un 30 % d'entrada."] },
     consumo: { p: [130, 300], n: ["Gasto de|los hogares", "Despesa de|les llars"], t: ["Gasto de los hogares", "Despesa de les llars"], d: ["Lo que compran los hogares.", "El que compren les llars."] },
     demanda: { p: [450, 300], n: ["Demanda", "Demanda"], d: ["Todo lo que se compra: hogares, empresas, Estado y de fuera.", "Tot el que es compra: llars, empreses, Estat i de fora."], o: ["Año 10: en toda España se compra menos.", "Any 10: en tota Espanya es compra menys."] },
@@ -2322,7 +2672,7 @@ window.MAPA_SA = {
     ["demanda", "produccion", 1, ["Las empresas producen lo que esperan vender.", "Les empreses produïxen el que esperen vendre."]],
     ["produccion", "paro", -1, ["Si se produce menos, se contrata menos.", "Si es produïx menys, es contracta menys."]],
     ["paro", "consumo", -1, ["Quien pierde el empleo gasta menos.", "Qui perd l'ocupació gasta menys."]],
-    ["demanda", "precios", 1, ["Con la demanda floja, las empresas bajan los precios.", "Amb la demanda fluixa, les empreses baixen els preus."]],
+    ["demanda", "precios", 1, ["Si la demanda sigue floja mucho tiempo, las empresas acaban bajando los precios.", "Si la demanda continua fluixa molt de temps, les empreses acaben baixant els preus."]],
     ["precios", "consumo", -1, ["Si los precios bajan, cada euro compra más.", "Si els preus baixen, cada euro compra més."]],
     ["precios", "deudaReal", -1, ["Si los precios (y los sueldos) bajan, la misma deuda en euros pesa más.", "Si els preus (i els sous) baixen, el mateix deute en euros pesa més."]],
     ["deudaReal", "impagos", 1, ["Con las deudas más pesadas, más gente no puede pagar.", "Amb els deutes més pesats, més gent no pot pagar."]],
@@ -2343,7 +2693,7 @@ window.MAPA_SA = {
       { m: { demanda: -1 }, a: [], x: ["En toda España se compra menos.", "En tota Espanya es compra menys."] },
       { m: { produccion: -1, paro: 1 }, a: ["demanda>produccion", "produccion>paro"], x: ["Se produce menos y sube el paro.", "Es produïx menys i puja l'atur."] },
       { m: { consumo: -1 }, a: ["paro>consumo", "consumo>demanda"], x: ["Quien pierde el empleo gasta menos: la demanda vuelve a caer.", "Qui perd l'ocupació gasta menys: la demanda torna a caure."] },
-      { m: { precios: -1 }, a: ["demanda>precios"], x: ["Con la demanda floja, bajan los precios.", "Amb la demanda fluixa, baixen els preus."] },
+      { m: { precios: -1 }, a: ["demanda>precios"], x: ["La demanda sigue floja mucho tiempo y los precios acaban bajando.", "La demanda continua fluixa molt de temps i els preus acaben baixant."] },
       { m: { deudaReal: 1, impagos: 1, credito: -1, inversion: -1 }, a: ["precios>deudaReal", "deudaReal>impagos", "paro>impagos", "impagos>credito", "credito>inversion"], x: ["Camino de Fisher: las deudas pesan más, hay más impagos, los bancos prestan menos y se invierte menos.", "Camí de Fisher: els deutes pesen més, hi ha més impagaments, els bancs presten menys i s'inverteix menys."] },
       { m: { consumo: 1 }, a: ["precios>consumo"], x: ["Camino de Pigou: quien conserva el empleo y no debe, con los precios más bajos, compra algo más.", "Camí de Pigou: qui conserva l'ocupació i no deu, amb els preus més baixos, compra un poc més."] },
       { m: {}, a: [], x: ["Dos caminos de signo contrario. ¿Cuál pesa más? Depende de cuánto deben los hogares y las empresas.", "Dos camins de signe contrari. Quin pesa més? Depén de quant deuen les llars i les empreses."],
@@ -2359,7 +2709,7 @@ window.MAPA_SA = {
     multiplicador: { c: ["demanda", "produccion", "paro", "consumo", "demanda"], t: ["El gasto y el paro", "La despesa i l'atur"], x: ["Si cae la demanda, sube el paro, se gasta menos y la demanda cae otra vez.", "Si cau la demanda, puja l'atur, es gasta menys i la demanda cau una altra vegada."] },
     fisher: { c: ["demanda", "precios", "deudaReal", "impagos", "credito", "inversion", "demanda"], t: ["Deudas y deflación (Fisher)", "Deutes i deflació (Fisher)"], x: ["Precios bajando, deudas más pesadas, impagos, menos crédito y menos demanda.", "Preus baixant, deutes més pesats, impagaments, menys crèdit i menys demanda."] },
     bancos: { c: ["paro", "impagos", "credito", "consumo", "demanda", "produccion", "paro"], t: ["El paro y los bancos", "L'atur i els bancs"], x: ["Con más paro, más impagos, menos préstamos, menos gasto y más paro.", "Amb més atur, més impagaments, menys préstecs, menys despesa i més atur."] },
-    pigou: { c: ["demanda", "precios", "consumo", "demanda"], t: ["Precios más bajos (Pigou)", "Preus més baixos (Pigou)"], x: ["Si cae la demanda, bajan los precios, cada euro compra más y la demanda se recupera algo.", "Si cau la demanda, baixen els preus, cada euro compra més i la demanda es recupera un poc."] },
+    pigou: { c: ["demanda", "precios", "consumo", "demanda"], t: ["Precios más bajos (Pigou)", "Preus més baixos (Pigou)"], x: ["Si la demanda sigue floja mucho tiempo, los precios acaban bajando, cada euro compra más y la demanda se recupera algo.", "Si la demanda continua fluixa molt de temps, els preus acaben baixant, cada euro compra més i la demanda es recupera un poc."] },
   },
   notas: ["<p><strong>Fuentes.</strong> Fisher, I. (1933): «The debt-deflation theory of great depressions», <em>Econometrica</em>, 1(4). Pigou, A. C. (1943): «The classical stationary state», <em>The Economic Journal</em>, 53. Wheelock, D. (2008): «The federal response to home mortgage distress: lessons from the Great Depression», Federal Reserve Bank of St. Louis <em>Review</em>, 90(3). Kaldor, N. (1966): <em>Causes of the Slow Rate of Economic Growth of the United Kingdom</em>, Cambridge University Press.</p>",
     "<p><strong>Fonts.</strong> Fisher, I. (1933): «The debt-deflation theory of great depressions», <em>Econometrica</em>, 1(4). Pigou, A. C. (1943): «The classical stationary state», <em>The Economic Journal</em>, 53. Wheelock, D. (2008): «The federal response to home mortgage distress: lessons from the Great Depression», Federal Reserve Bank of St. Louis <em>Review</em>, 90(3). Kaldor, N. (1966): <em>Causes of the Slow Rate of Economic Growth of the United Kingdom</em>, Cambridge University Press.</p>"],

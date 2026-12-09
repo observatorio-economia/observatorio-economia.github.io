@@ -386,6 +386,26 @@ body.obs-proj .obs-serie { font-size: 15px; }
 .fin-tres > div { border-left: 3px solid var(--s1); padding-left: 10px; display: flex; flex-direction: column; gap: 4px; }
 .check { display: inline-flex; gap: 6px; align-items: center; font-size: 14px; }
 .field output { font-family: var(--font-mono); font-size: 14px; }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 /* MAPA-CSS-INI */
 /* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
 .mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
@@ -561,9 +581,13 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
   <section class="view" id="view-estafa" role="tabpanel" aria-labelledby="tab-estafa" hidden>
     <div class="prose"><h2 data-i18n="es.h"></h2><p data-i18n="es.p"></p></div>
     <div id="es-tabla"></div>
+    <p class="notice"><span data-i18n="cr10.p"></span> <a id="cr10-a" href="#" data-i18n="cr10.a"></a></p>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+  <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1431,6 +1455,41 @@ window.FIN = (() => {
 })();
 
 </script>
+<script>
+// Criptomonedas: enlace con «¿Es dinero?» de la SA 8 (09/12/2026, revisión de Fable)
+(() => { OBS.register({ es: {"cr10.p": "Las criptomonedas (saber C17): ¿son dinero? Se comprueba con las tres funciones del dinero en la SA 8. Como inversión, tienen el riesgo de la pestaña «Riesgo e incertidumbre» y pueden formar burbujas como la de la pestaña «Cuando prestar parece seguro»; y son un terreno frecuente de las estafas de esta pestaña.", "cr10.a": "«¿Es dinero?», en la SA 8 →"}, va: {"cr10.p": "Les criptomonedes (saber C17): són diners? Es comprova amb les tres funcions dels diners en la SA 8. Com a inversió, tenen el risc de la pestanya «Risc i incertesa» i poden formar bombolles com la de la pestanya «Quan prestar pareix segur»; i són un terreny freqüent de les estafes d'esta pestanya.", "cr10.a": "«Són diners?», en la SA 8 →"} }); OBS.apply();
+  const web = /\/sa10\/(index\.html)?$/.test(location.pathname);
+  document.getElementById("cr10-a").href = (web ? "../sa08/index.html" : "../../SA08-el-dinero/material/observatorio-sa8.html") + "#esdinero"; })();
+</script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "Un piso comprado a crédito", "e": "Un inversor compra un piso de 200.000 € todo a crédito, al 3 %, y devuelve 5.000 € al año. Cobra un alquiler neto de 7.000 € al año. ¿Cómo es su posición? ¿Y si el tipo sube al 4,5 %? ¿Qué diría cada lectura de un piso que se vende a 280.000 € con el mismo alquiler?", "m1h": "Modelo 1 · mercados eficientes", "m1": "Precio por lo que renta (rentabilidad exigida del 3,5 %): 7.000/0,035 = <b>200.000 €</b>. A 280.000 € renta un 2,5 %: si alguien lo paga, el precio recoge que el mercado espera más alquiler. Nadie puede adivinar cuándo bajará.", "m2h": "Modelo 2 · inestabilidad financiera (Minsky)", "m2": "Intereses al 3 %: 6.000 €; con la devolución, 11.000 €. Ingresos 7.000: pagan los intereses pero no la devolución → <b>especulativa</b>. Al 4,5 %: intereses 9.000 € > 7.000 → <b>Ponzi</b>: solo se paga si el piso sigue subiendo. Comprar a 280.000 € para cobrar un 2,5 % con un préstamo al 3 % ya es Ponzi.", "s": "Lo que separa: si el precio recoge la información o sigue al crédito y a lo que se espera que suba. Ninguno da la fecha."}, "va": {"h": "Un pis comprat a crèdit", "e": "Un inversor compra un pis de 200.000 € tot a crèdit, al 3 %, i en torna 5.000 € a l'any. Cobra un lloguer net de 7.000 € a l'any. Com és la seua posició? I si el tipus puja al 4,5 %? Què diria cada lectura d'un pis que es ven a 280.000 € amb el mateix lloguer?", "m1h": "Model 1 · mercats eficients", "m1": "Preu pel que renta (rendibilitat exigida del 3,5 %): 7.000/0,035 = <b>200.000 €</b>. A 280.000 € renta un 2,5 %: si algú el paga, el preu recull que el mercat espera més lloguer. Ningú no pot endevinar quan baixarà.", "m2h": "Model 2 · inestabilitat financera (Minsky)", "m2": "Interessos al 3 %: 6.000 €; amb la devolució, 11.000 €. Ingressos 7.000: paguen els interessos però no la devolució → <b>especulativa</b>. Al 4,5 %: interessos 9.000 € > 7.000 → <b>Ponzi</b>: només es paga si el pis continua pujant. Comprar a 280.000 € per a cobrar un 2,5 % amb un préstec al 3 % ja és Ponzi.", "s": "El que les separa: si el preu recull la informació o seguix el crèdit i el que s'espera que puge. Cap no dona la data."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {
@@ -1442,7 +1501,7 @@ window.MAPA_SA = {
     tipos: { p: [130, 80], n: ["Tipos de interés|(euríbor)", "Tipus d'interés|(euríbor)"], t: ["Tipos de interés", "Tipus d'interés"], d: ["Lo que cuesta pedir prestado. Lo marca el BCE.", "El que costa demanar prestat. Ho marca el BCE."], o: ["Año 17: el BCE baja los tipos; año 19, los vuelve a subir; año 21, los baja.", "Any 17: el BCE baixa els tipus; any 19, els torna a pujar; any 21, els baixa."] },
     credito: { p: [450, 80], n: ["Crédito|(lo que prestan los bancos)", "Crèdit|(el que presten els bancs)"], t: ["Crédito", "Crèdit"], d: ["Las hipotecas y préstamos nuevos.", "Les hipoteques i préstecs nous."], o: ["Año 17: los bancos dan hipotecas sin pedir entrada.", "Any 17: els bancs donen hipoteques sense demanar entrada."] },
     demandaViv: { p: [780, 80], n: ["Compras de vivienda", "Compres d'habitatge"], d: ["Los pisos que se compran, para vivir o para invertir.", "Els pisos que es compren, per a viure o per a invertir."] },
-    precioViv: { p: [650, 260], n: ["Precio de|la vivienda", "Preu de|l'habitatge"], t: ["Precio de la vivienda", "Preu de l'habitatge"], d: ["Lo que cuesta un piso.", "El que costa un pis."], o: ["El precio de la vivienda del pueblo, año a año: sube deprisa desde el año 17 y cae el año 20.", "El preu de l'habitatge del poble, any rere any: puja de pressa des de l'any 17 i cau l'any 20."] },
+    precioViv: { p: [650, 260], n: ["Precio de|la vivienda", "Preu de|l'habitatge"], t: ["Precio de la vivienda", "Preu de l'habitatge"], d: ["Lo que cuesta un piso: lo que justifica el alquiler (alquiler al año ÷ rentabilidad que se pide, SA 4) más lo que se espera que suba. Con crédito fácil, pesa cada vez más lo segundo.", "El que costa un pis: el que justifica el lloguer (lloguer a l'any ÷ rendibilitat que es demana, SA 4) més el que s'espera que puge. Amb crèdit fàcil, pesa cada vegada més el segon."], o: ["El precio de la vivienda del pueblo, año a año: sube deprisa desde el año 17 y cae el año 20.", "El preu de l'habitatge del poble, any rere any: puja de pressa des de l'any 17 i cau l'any 20."] },
     expectativas: { p: [880, 260], n: ["Esperar que|siga subiendo", "Esperar que|continue pujant"], t: ["Expectativas de que suba", "Expectatives que puge"], d: ["Lo que la gente cree que pasará con el precio. Si cree que subirá, compra antes.", "El que la gent creu que passarà amb el preu. Si creu que pujarà, compra abans."] },
     garantias: { p: [400, 260], n: ["Valor de|las garantías", "Valor de|les garanties"], t: ["Valor de las garantías", "Valor de les garanties"], d: ["Lo que vale la casa que respalda la hipoteca. Si vale más, el banco presta más.", "El que val la casa que recolza la hipoteca. Si val més, el banc presta més."] },
     deudaHog: { p: [130, 300], n: ["Deuda de|los hogares", "Deute de|les llars"], t: ["Deuda de los hogares", "Deute de les llars"], d: ["Lo que deben los hogares, sobre todo por las hipotecas.", "El que deuen les llars, sobretot per les hipoteques."] },

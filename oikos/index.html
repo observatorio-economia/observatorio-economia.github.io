@@ -621,6 +621,17 @@ body.con-menu .docente-panel, body.con-menu .pie, body.con-menu .barra, body.con
   .mi-form { grid-template-columns: 1fr; } .mi-op { flex-direction: column; align-items: flex-start; } .mi-op select { max-width: 100%; }
 }
 @media (prefers-reduced-motion: reduce) { .mi-item { transition: none; } .mi-item:hover { transform: none; } }
+.k b .unid { font-size: .6em; font-weight: 500; }
+
+/* Oikos simple (09/12, tarde): las tarjetas de los cuatro pasos */
+.tarjeta-paso .ts-titular { font: 700 clamp(26px, 3.4vw, 44px)/1.15 var(--f-tit, Georgia, serif); margin: 4px 0 10px; }
+.tarjeta-paso .ts-pregunta { font-size: clamp(17px, 1.7vw, 22px); color: var(--muted); margin: 0 0 12px; max-width: 60ch; }
+.tarjeta-paso .ts-cifra { display: flex; flex-direction: column; gap: 2px; border: 1px solid var(--rule); border-radius: 10px; padding: 14px 18px; max-width: 520px; }
+.tarjeta-paso .ts-cifra span { font-size: 14px; color: var(--muted); }
+.tarjeta-paso .ts-cifra b { font: 600 clamp(34px, 4vw, 52px) var(--f-num); }
+.tarjeta-paso .ts-cifra small { font-size: 14px; color: var(--muted); }
+.tarjeta-paso .ts-abrir { font-size: 19px; padding: 12px 22px; }
+.tarjeta-paso .ts-decide { margin-top: 12px; }
 </style>
 
 <div id="escena" role="region" aria-label="Maqueta del pueblo: arrastra para girar; pulsa un edificio para ver su ficha"></div>
@@ -787,7 +798,9 @@ const delta = (a, b, fmt, invertir = false) => { if (b == null) return ["", ""];
 const SIT = { asalariado: "asalariado/a", autonomo: "autónomo/a", parado: "en paro", pensionista: "pensionista", estudiante: "estudia", inactivo: "no trabaja fuera de casa", menor: "menor" };
 const TEN = { propiedad: "en propiedad, pagada", hipoteca: "con hipoteca", alquiler: "de alquiler", cedida: "cedida por la familia" };
 const GR = { alim: "Alimentación", energia: "Energía (luz, gas, agua)", transporte: "Transporte", hosteleria: "Bares, restaurantes y ocio", resto: "Lo demás" };
-const kcaja = (b, s, d = ["", ""]) => el("div", { class: "k" }, el("b", {}, b), el("span", {}, s), d[0] ? el("span", { class: "d " + d[1] }, d[0]) : null);
+// (09/12) las cifras en millones, cortas («2,77 M€»): con «millones de €» la caja se partía en tres líneas y descuadraba la fila (Jordi)
+const kcajaValor = b => typeof b === "string" && / millones de €$/.test(b) ? [b.replace(/ millones de €$/, ""), el("small", { class: "unid" }, " M€")] : [b];
+const kcaja = (b, s, d = ["", ""]) => el("div", { class: "k" }, el("b", {}, ...kcajaValor(b)), el("span", {}, s), d[0] ? el("span", { class: "d " + d[1] }, d[0]) : null);
 const tablaToda = (cab, filas, ops = {}) => el("div", { class: "tabla" }, el("table", {}, el("thead", {}, el("tr", {}, cab.map(x => el("th", { scope: "col" }, x)))), el("tbody", {}, filas.map(f => el("tr", ops.fila ? ops.fila(f) : {}, f.cells.map((c, i) => el("td", c && c.cls ? { class: c.cls } : {}, c && c.v != null ? c.v : c)))))));
 // las tablas año a año enseñan de partida el año 1, los años de la SA en curso y el último; los demás, a un toque (revisión de complejidad,
 // S6; Jordi, 07/12). La SA de cada año la apunta el docente al cerrarlo (SALA.aplicados[i].sa)
@@ -2428,6 +2441,11 @@ function pasoInicio() {
 // docente da paso (Jordi: «solamente avanza si todos los alumnos conectados han dado a listo y yo doy paso al siguiente turno»).
 // Conectado = ha dado señal en los últimos 45 segundos (el dispositivo la manda cada 15): un móvil que se apaga deja de contar.
 // En el pleno, quien ha votado todas las propuestas cuenta como listo. Sin clase conectada, la línea informa y no frena.
+// (09/12, tarde) Oikos simple (Jordi: «simplificar mucho la pantalla y el simulador, que sea más intuitivo para el alumnado y para el docente»;
+// «el hecho, los datos, la herramienta y el resultado, como un experimento»; maqueta «Oikos simplificat»). Cada año, cuatro pasos con una
+// sola tarjeta, la misma en el proyector y en el móvil; nada se abre solo; el docente solo pulsa «Siguiente». Lo de antes sigue en «Más».
+const SIMPLE = true;
+const FASES_S = [{ n: "El hecho", obj: "" }, { n: "Los datos", obj: "" }, { n: "La herramienta", obj: "" }, { n: "El resultado", obj: "" }];
 const FASES = [
   { n: "El hecho", obj: "Saber qué ha pasado este año, con un dato.", tarea: "Lee el diario. Cuando el docente pase el año, busca en el cierre la cifra que cuenta el hecho y apúntala en tu hoja." },
   { n: "En tu casa", obj: "Saber a quién le toca y cuánto.", tarea: "Primero, «El año pasado, un año después»: apunta en la casilla 5 de la fila del año pasado si el hecho sigue, se ha ido o ha cambiado. Después abre la ficha de tu hogar: qué le ha cambiado este año y de dónde viene. Lleva dos cifras a tu hoja." },
@@ -2447,7 +2465,7 @@ function listosFase() {
   if (esPasoPleno() && SALA.plenoAbierto) { const ids = propuestasAnio().map(q => q.id); for (const [n, v] of Object.entries(SALA.votosPleno)) if (ids.length && ids.every(id => v[id])) s.add(+n); }
   return s;
 }
-function faltanFase() { if (!SALA.canal || paso < 0) return []; const s = listosFase(); return conectados().filter(n => !s.has(n)); }
+function faltanFase() { if (!SALA.canal || paso < 0 || (SIMPLE && paso < 4)) return []; const s = listosFase(); return conectados().filter(n => !s.has(n)); }
 function avisoFaltan(f) {
   abrir("Todavía no", "Faltan alumnos por dar a «Listo»", [el("p", {}, `La fase «${faseTexto(paso, anioDeEleccion()).n}» sigue abierta: faltan ${f.length === 1 ? "el alumno" : "los alumnos"} ${f.join(", ")}.`),
     el("p", { class: "nota" }, "Cuando todos los conectados pulsen «Listo», el botón «Siguiente fase» se activa. Un dispositivo que se desconecta deja de contar en menos de un minuto. Si alguien se ha quedado atascado, podéis pasar igualmente.")],
@@ -2757,11 +2775,11 @@ function lineaFases({ actual, anio, objetivo, tarea, derecha, eleccionLinea = fa
   return [el("div", { class: "fases-fila" }, el("span", { class: "fases-anio" }, `Año ${anio}`),
       el("ol", { class: "fases-lista" }, pasosAnio().map((f, i) => faseTexto(i, eleccionLinea)).map((f, i) => el("li", { class: i < actual ? "hecha" : i === actual ? "actual" : "", "aria-current": i === actual ? "step" : null }, el("span", { class: "num" }, String(i + 1)), el("span", { class: "nom" }, f.n)))),
       ...derecha),
-    actual >= 0 ? el("p", { class: "fases-obj" }, el("b", {}, "Objetivo: "), objetivo, " ", el("span", { class: "fases-tarea" }, tarea)) : null].filter(Boolean);   // (09/12) sin el null, que se pintaba como texto tras «Avanzar»
+    actual >= 0 && objetivo ? el("p", { class: "fases-obj" }, el("b", {}, "Objetivo: "), objetivo, " ", el("span", { class: "fases-tarea" }, tarea)) : null].filter(Boolean);   // (09/12) sin el null, que se pintaba como texto tras «Avanzar»
 }
 const FASE_ELECCION = { n: "Elecciones", obj: "Elegir el pleno de los próximos cuatro años.", tarea: "Lee las candidaturas y vota la que mejor defienda a tu hogar y al pueblo. En tu hoja: a quién votas y por qué." };
 const FASE_PLENO = { n: "El pleno", obj: "Decidir qué hace el ayuntamiento el año que viene, con lo que habéis estudiado.", tarea: "Escucha las propuestas y vota. En tu hoja: qué medida, a quién ayuda, a quién no y qué se deja de hacer." };
-const faseTexto = (i, elec) => i === 4 ? (elec ? FASE_ELECCION : FASE_PLENO) : i === 1 && EMPRESA_SA[saVista()] ? FASE_EMPRESA : i === 1 && saVista() === 7 ? FASE_AYTO : FASES[i] || FASES[0];
+const faseTexto = (i, elec) => SIMPLE && i >= 0 && i < 4 ? FASES_S[i] : i === 4 ? (elec ? FASE_ELECCION : FASE_PLENO) : i === 1 && EMPRESA_SA[saVista()] ? FASE_EMPRESA : i === 1 && saVista() === 7 ? FASE_AYTO : FASES[i] || FASES[0];
 function pintarFases() {
   const nav = $("fases"); if (!nav) return;
   const v = (() => { try { return vista; } catch { return "docente"; } })(); if (v === "alumno") return pintarFasesAlumno();
@@ -2773,13 +2791,15 @@ function pintarFases() {
     el("button", { type: "button", class: "btn", onclick: () => ventanaEncargo() }, encargoDe(saActual) ? `Reto SA ${saActual}` : "Reto"),
     !abre("compromisos") ? null : el("button", { type: "button", class: "btn", onclick: ventanaCompromisos }, `Compromisos${compromisos.length ? ` (${compromisos.length})` : ""}`),
     sig];
-  nav.replaceChildren(...lineaFases({ actual: paso, anio: cicloAnio, objetivo: f ? f.obj : "", tarea: f ? f.tarea : "", derecha: der, eleccionLinea: anioDeEleccion() }));
+  const derS = SIMPLE && paso < 4 ? [paso >= 0 ? el("button", { type: "button", class: "btn", onclick: () => pasosAnio()[paso] && pasosAnio()[paso].f() }, "Ver el paso") : null, sig] : der;
+  nav.replaceChildren(...lineaFases({ actual: paso, anio: cicloAnio, objetivo: f ? f.obj : "", tarea: f ? f.tarea : "", derecha: derS, eleccionLinea: anioDeEleccion() }));
   $("b-sig").classList.toggle("en-espera", !!falta.length); if (falta.length) $("b-sig").setAttribute("aria-disabled", "true"); else $("b-sig").removeAttribute("aria-disabled"); $("b-sig").title = falta.length ? `Faltan por dar a «Listo»: ${falta.join(", ")}` : "";
   document.body.classList.add("con-fases");
 }
 const PIDE = ["La cifra que cuenta el hecho, con su unidad.", "Dos cifras de tu casa (o de la empresa) y qué ha cambiado.", "La cadena: el hecho → … → una casa o una empresa.", "Una cosa igual y una distinta en la realidad."];
 function pintarFasesAlumno() {
   const nav = $("fases"), m = CLIENTE.estado; if (!nav || !m || !m.fase) return;
+  if (SIMPLE && m.fase.paso < 4) { nav.replaceChildren(...lineaFases({ actual: m.fase.paso, anio: m.fase.anio, objetivo: "", tarea: "", eleccionLinea: !!m.fase.eleccion, derecha: [] })); document.body.classList.add("con-fases"); return; }
   const yaListo = CLIENTE.listo === m.fase.clave, f = m.fase.paso >= 0 ? faseTexto(m.fase.paso, m.fase.eleccion) : null;
   // (08/12, tarde; revisión de Fable, N2) «Listo» quiere decir «he guardado mi respuesta»: en las fases 1-4, una respuesta corta; en el pleno, el voto
   CLIENTE.resp = CLIENTE.resp || {}; const pide = m.fase.paso >= 0 && m.fase.paso <= 3 ? PIDE[m.fase.paso] : null, escrito = (CLIENTE.resp[m.fase.clave] || "").trim();
@@ -2831,7 +2851,7 @@ function decisionesHogares() {   // lo que han decidido los alumnos conectados, 
 const politicaClase = () => abre("plenoClase");
 let anioPasado = false, cicloAnio = 2, estudiado = null;
 const PLENO_DE_FONDO_APAGADO = true;   // ¿ya se ha calculado el año de este ciclo?; el año que se estudia; su noticia
-const PASOS = [
+const PASOS = SIMPLE ? [0, 1, 2, 3].map(i => ({ n: FASES_S[i].n, f: () => tarjetaPaso(i) })) : [
   { n: "El hecho", f: pasoHecho },
   { n: "En tu casa", f: pasoCasa },
   { n: "La causa", f: pasoCausa },
@@ -2852,7 +2872,7 @@ function pasoHecho() { pasoNoticia(); }
 function pasarAnio() {
   const n0 = noticiaHoy(), port = portadaDe({ ...n0, id: noticiaAnio });
   estudiado = { id: noticiaAnio, abre: port.abre, titular: port.abre !== noticiaAnio ? articuloDel(port.abre).titular : n0.titular, anio: ult().anio + 1 };
-  plenoDeFondo(); calcularElAnio(); anioPasado = true; pintarFases(); setTimeout(() => emitirEstado(), 0);
+  plenoDeFondo(); calcularElAnio(); anioPasado = true; if (SIMPLE) tarjetaPaso(0); pintarFases(); setTimeout(() => emitirEstado(), 0);
 }
 // (08/12, noche) en la SA 9 la ficha de la empresa (en las casas de la clase el hecho casi no se ve; la fase se llama «En la empresa»), y en la SA 7
 // el ayuntamiento (dosier de Fable de las herramientas, § 2.2, n.º 7, y decisión 12). La SA 3 sigue con la tabla de las casas y su columna de la fábrica
@@ -3461,6 +3481,7 @@ function estadoSala() {
     motor: motorCfg, // el motor del pueblo (dinámico o no, el tiempo de fuera, la fuerza del trabajo)
     fase: { anio: cicloAnio, anioDecide: anioPasado ? r.anio + 1 : null, paso, clave: claveFase(), eleccion: esPasoPleno() && anioDeEleccion() }, encargo: !!encargoDe(saActual), compromisos, empresa: EMPRESA_SA[saActual] || null,   // (08/12) la línea de fase
     testigo: anioPasado && paso >= 1 ? testigoSala() : null,   // (08/12) la casa testigo, para toda la clases
+    simple: SIMPLE ? simpleSala() : null,   // (09/12, tarde) las cifras de las cuatro tarjetas
   };
 }
 let TESTIGO = { clave: null, txt: null };
@@ -3666,6 +3687,7 @@ function pantallaAlumno(forzar = false) {
   const botones = (opciones, marcada, alPulsar) => el("div", { class: "alumno-voto fila" }, opciones.map(([val, t]) => el("button", { type: "button", class: "btn" + (val === marcada ? " prim" : ""), "aria-pressed": val === marcada ? "true" : "false", onclick: () => alPulsar(val) }, t)));
   const TXT = { si: "sí", no: "no", abs: "abstención" };
   const partes = [el("p", { class: "nota" }, `Partida ${CLIENTE.partida} · alumno ${n}${CLIENTE.canal && CLIENTE.canal.red ? "" : " · conectado en este ordenador"}`)];
+  if (SIMPLE && !m.eleccion && !m.pleno && !m.gas && !(m.fase && m.fase.paso >= 4)) { tarjetaAlumno(m, partes, { id, h, x, enviar, botones }); v.scrollTop = y; guardarAlumno(); return; }
   // P3 (auditoría de jugabilidad, 04/12): una frase arriba que dice qué toca en este paso
   { const rot = m.rotulo || "", toca = m.gas ? "Ahora: las gasolineras. Decidid en equipo." : m.eleccion ? "Ahora: vota una candidatura. Debajo de los botones tienes sus ideas."
       : m.pleno ? "Ahora: vota cada propuesta (sí, no o abstención)."
@@ -3723,6 +3745,85 @@ function pantallaAlumno(forzar = false) {
   abrir("Oikos · tu hogar", `${h.nombre} · ${h.direccion}`, partes, [el("button", { type: "button", class: "btn", onclick: miHogarAlumno }, "Ficha de mi hogar"), el("button", { type: "button", class: "btn", onclick: cuaderno }, "Mi cuaderno")], false, { tono: "hogar", marca: "partida", foco: !enPanel });
   v.scrollTop = y; guardarAlumno();
   if (!CLIENTE.recorridoOfrecido) { CLIENTE.recorridoOfrecido = true; setTimeout(ofrecerRecorrido, 800); }
+}
+
+// ================================================================ Oikos simple: las cuatro tarjetas del año (09/12, tarde)
+// los indicadores del hecho de la SA, este año y el anterior
+function filasInd(sa = saVista()) {
+  const H = est.historia, k = H.length - 1, r = H[k], a = H[k - 1]; if (!r || !a) return [];
+  return (IND_SA[sa] || IND_SA[1]).map(id => { const [t, f, ver] = INDH[id]; const v = f(r, a), v0 = k >= 2 ? f(a, H[k - 2]) : null;
+    if (v == null || !isFinite(v)) return null; return { t, v: ver(v), v0: v0 == null || !isFinite(v0) ? null : ver(v0) }; }).filter(Boolean);
+}
+// el mismo año, con el hecho y sin él (lo de «Con el hecho y sin él», sin la explicación larga)
+function filasConSin(sa = saVista()) {
+  const s = sinLaNoticia(), H = est.historia, r = H.at(-1), a = H.at(-2); if (!s || !a) return [];
+  return (IND_SA[sa] || IND_SA[1]).map(id => { const [t, f, ver] = INDH[id]; const v = f(r, a), v0 = f(s, a); if (v == null || v0 == null || !isFinite(v) || !isFinite(v0)) return null;
+    return { t, con: ver(v), sin: ver(v0), dif: difInd(ver, v, v0, id) }; }).filter(Boolean);
+}
+function titularPaso() { if (estudiado) return estudiado.titular; const n = noticiaHoy(), p = portadaDe({ ...n, id: noticiaAnio }); return p.abre !== noticiaAnio ? articuloDel(p.abre).titular : n.titular; }
+function datoRealPaso() { try { const a = estudiado ? articuloDel(estudiado.abre) : null; return a && a.P && a.P.dato ? a.P.dato : null; } catch { return null; } }
+function simpleSala() {
+  const out = { herr: (retoHoy() || [])[0] || null, cifras: anioPasado ? filasInd(saActual) : [], conSin: [], dato: anioPasado ? datoRealPaso() : null };
+  if (anioPasado && paso >= 3) { try { out.conSin = filasConSin(saActual); } catch (e) { console.warn(e); } }
+  return out;
+}
+const tsCifra = c => c ? el("div", { class: "ts-cifra" }, el("span", {}, "La cifra que lo cuenta"), el("b", {}, c.v), el("small", {}, c.t + (c.v0 ? ` · el año anterior: ${c.v0}` : ""))) : null;
+const tsCajas = cs => el("div", { class: "grid5" }, cs.map(c => kcaja(c.v, c.t, c.v0 ? [`el año anterior: ${c.v0}`, ""] : ["", ""])));
+const tsConSin = filas => filas.length ? tabla(["", "Con el hecho", "Sin él", "Lo que hace el hecho"], filas.map(f => ({ cells: [{ cls: "izq", v: f.t }, f.con, f.sin, { cls: "b", v: f.dif }] })))
+  : el("p", {}, "Este año no se puede calcular el pueblo sin el hecho.");
+const tsDato = d => d ? el("p", { class: "dato-real" }, el("b", {}, "El dato real"), d.t, el("cite", {}, "Fuente: " + d.fuente)) : null;
+// la tarjeta del proyector
+function tarjetaPaso(i) {
+  const tit = `${i + 1} · ${FASES_S[i].n}`, sub = `Año ${cicloAnio} · SA ${saActual}`, ultimo = i === pasosAnio().length - 1;
+  const sig = el("button", { type: "button", class: "btn prim", onclick: () => irPaso(paso + 1) }, i === 0 && !anioPasado ? "Pasar el año ▸" : ultimo ? "Año siguiente ▸" : "Siguiente ▸");
+  let cuerpo = [], extra = [];
+  if (i === 0) {
+    cuerpo = [el("h2", { class: "ts-titular" }, titularPaso()), anioPasado ? tsCifra(filasInd()[0]) : el("p", { class: "ts-pregunta" }, "¿Qué cambiará en Vilanova? Pasad el año y buscad la cifra que lo cuenta.")];
+    extra = [el("button", { type: "button", class: "btn", onclick: () => pasoNoticia(false) }, "Leer el diario")];
+  } else if (i === 1) {
+    cuerpo = [el("p", { class: "ts-pregunta" }, "Qué ha cambiado en el pueblo este año."), tsCajas(filasInd()), tsDato(datoRealPaso()), el("p", { class: "nota" }, "En el móvil, cada uno ve lo mismo en su casa.")];
+    extra = [el("button", { type: "button", class: "btn", onclick: () => pasoCasaHoy() }, "Más datos")];
+  } else if (i === 2) {
+    const rh = retoHoy();
+    cuerpo = rh ? [el("h2", { class: "ts-titular" }, rh[0]), el("p", { class: "ts-pregunta" }, rh[1]), el("p", {}, el("button", { type: "button", class: "btn prim ts-abrir", onclick: rh[2] }, "Abrir la herramienta ▸"))]
+      : [el("p", { class: "ts-pregunta" }, "Este año no hay una herramienta propia: mirad la casa testigo."), el("p", {}, el("button", { type: "button", class: "btn prim ts-abrir", onclick: () => pasoCausa() }, "Abrir la casa testigo ▸"))];
+  } else {
+    let fs = []; try { fs = filasConSin(); } catch (e) { console.warn(e); }
+    cuerpo = [el("p", { class: "ts-pregunta" }, "El mismo año, con el hecho y sin él. La diferencia es lo que ha hecho el hecho."), tsConSin(fs)];
+    extra = [porQueVisible() ? el("button", { type: "button", class: "btn", onclick: () => porQueAnio() }, "¿Por qué ha pasado?") : null];
+  }
+  abrir(sub, tit, cuerpo.filter(Boolean), [...extra.filter(Boolean), sig], true, { tono: "pueblo", marca: "paso", clase: "tarjeta-paso" });
+}
+// la tarjeta del móvil
+function tarjetaAlumno(m, partes, { id, h, x, enviar, botones }) {
+  partes.splice(0);   // sin la línea de la partida: está en «Mi hogar»
+  const p = m.fase ? m.fase.paso : -1, S = m.simple || {}, H = est.historia;
+  const xa = H.length > 1 ? res(id, H[H.length - 2]) : null;
+  const tit = p >= 0 ? `${p + 1} · ${FASES_S[p].n}` : "Antes de empezar";
+  if (p <= 0) {
+    partes.push(el("h2", { class: "ts-titular" }, m.noticia || "La noticia del año llega enseguida."));
+    partes.push(S.cifras && S.cifras.length ? tsCifra(S.cifras[0]) : el("p", { class: "ts-pregunta" }, "Mira el proyector. Cuando pase el año, aquí verás lo que le ha pasado a tu casa."));
+  } else if (p === 1) {
+    const dMes = xa ? libreMes(x) - libreMes(xa) : null;
+    partes.push(el("p", { class: "ts-pregunta" }, "En tu casa, este año."),
+      el("div", { class: "grid5" }, kcaja(eur(libreMes(x)), "le queda al mes después de la vivienda y lo básico", xa ? [`el año anterior: ${eur(libreMes(xa))}`, dMes > 0 ? "bien" : dMes < 0 ? "mal" : ""] : ["", ""]),
+        kcaja(eur(x.neta / 12), "renta neta al mes", xa ? [`el año anterior: ${eur(xa.neta / 12)}`, ""] : ["", ""])),
+      S.cifras && S.cifras.length ? el("p", { class: "nota" }, `En el pueblo: ${S.cifras[0].t.toLowerCase()}, ${S.cifras[0].v}.`) : null);
+  } else if (p === 2) {
+    const t = herrPorTitulo(S.herr);
+    partes.push(t ? el("h2", { class: "ts-titular" }, t[0]) : el("p", { class: "ts-pregunta" }, "Mira el proyector."), t ? el("p", {}, t[1]) : null,
+      t ? el("p", {}, el("button", { type: "button", class: "btn prim ts-abrir", onclick: t[2] }, "Abrir la herramienta ▸")) : null);
+  } else {
+    partes.push(el("p", { class: "ts-pregunta" }, "El mismo año, con el hecho y sin él."), tsConSin(S.conSin || []), el("p", { class: "nota" }, "La diferencia es lo que ha hecho el hecho."));
+    if (m.fase.anioDecide && (DECIDE_SA[m.sa] || []).length) {   // lo que decide la casa para el año que viene, plegado
+      CLIENTE.decide = CLIENTE.decide && CLIENTE.decide.anio === m.fase.anioDecide ? CLIENTE.decide : { anio: m.fase.anioDecide };
+      const hD = (est.hogares || []).find(q => q.id === id);
+      partes.push(el("details", { class: "ts-decide" }, el("summary", {}, `Tu casa decide para el año ${m.fase.anioDecide}`),
+        ...DECIDE.filter(D => (DECIDE_SA[m.sa] || []).includes(D.k)).map(D => D.aplica && hD && !D.aplica(hD) ? el("p", { class: "nota" }, D.noToca) : el("div", { class: "prop-alumno" }, el("p", {}, el("b", {}, D.t)),
+          botones(D.op, CLIENTE.decide[D.k] || "igual", val => { CLIENTE.decide[D.k] = val; enviar({ t: "hogar", d: CLIENTE.decide }); pantallaAlumno(true); })))));
+    }
+  }
+  abrir(tit, h.nombre, partes, [el("button", { type: "button", class: "btn", onclick: miHogarAlumno }, "Mi hogar")], false, { tono: "hogar", marca: "partida", clase: "tarjeta-paso" });
 }
 // la ficha del hogar, con un botón para volver a la partida
 function miHogarAlumno() {
@@ -4004,6 +4105,12 @@ addEventListener("keydown", e => {
 function vistaAlumno() {
   const h = fijoDe(miId()), qs = propuestasAnio();
   const grupoBotones = (opciones, marcada) => el("div", { class: "alumno-voto fila" }, opciones.map(([v, t]) => el("button", { type: "button", class: "btn" + (v === marcada ? " prim" : ""), onclick: e => { e.currentTarget.parentElement.querySelectorAll(".btn").forEach(b => b.classList.remove("prim")); e.currentTarget.classList.add("prim"); } }, t)));
+  // (09/12) antes de la SA 7 no hay elecciones ni pleno: la vista de prueba ya no los enseña (Jordi: «lo primero no puede ser el voto»)
+  if (!politicaClase()) return abrir("Vista del alumno", h.nombre, [
+    el("p", {}, `${h.descripcion} · ${h.direccion}.`),
+    el("p", { class: "nota" }, "Las elecciones y el pleno empiezan en la SA 7. Para ver exactamente lo que ve el alumnado, entra en la partida desde otro dispositivo (o en otra pestaña) con el código del proyector."),
+    el("button", { type: "button", class: "btn", onclick: () => pantallaEntrar() }, "Entrar en una partida")],
+    [el("button", { type: "button", class: "btn", onclick: miHogar }, "Ver la ficha de mi hogar"), el("button", { type: "button", class: "btn", onclick: () => { cerrar(); ponerVista("docente"); } }, "Volver a la vista del docente")], false, { tono: "hogar" });
   abrir("Vista del alumno", `${h.nombre}: tu hogar y tu voto`, [
     el("p", {}, `${h.descripcion} · ${h.direccion}. Antes de votar, mira cómo le afecta cada propuesta a tu hogar.`),
     eleccion ? el("p", {}, "Tu grupo en el pleno: ", chip(eleccion.de[miId()] || partidoDe(miId())), ". Tus concejales votan lo que decida la mayoría del grupo.")

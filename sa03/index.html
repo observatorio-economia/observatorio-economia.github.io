@@ -697,6 +697,26 @@ svg text.ef-t { font: 12px var(--font-body); fill: var(--ink); } svg text.ef-t.m
 .tr-nota { margin: 0; font-size: 13px; color: var(--muted); }
 body.obs-proj .tr-caja { display: none; }
 @media print { .tr-acc, .tr-nota { display: none; } }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 /* MAPA-CSS-INI */
 /* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
 .mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
@@ -844,7 +864,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
         <ul><li data-i18n="lb.sup.1a"></li><li data-i18n="lb.sup.1b"></li><li data-i18n="lb.sup.1c"></li></ul>
       </div>
       <div class="lab-cabm m2" id="lb-cab-m2" hidden>
-        <h3 data-i18n="lb.sup.h2">Modelo 2 · la empresa poskeynesiana (Kalecki, 1954)</h3>
+        <h3 data-i18n="lb.sup.h2">Modelo 2 · la empresa de la competencia real (Kalecki, 1954; Shaikh, 2016)</h3>
         <ul><li data-i18n="lb.sup.2a"></li><li data-i18n="lb.sup.2b"></li><li data-i18n="lb.sup.2c"></li></ul>
         <p class="small" data-i18n="lb.sup.nota"></p>
       </div>
@@ -978,7 +998,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
       <div class="lab-supuestos" id="lb-supuestos">
         <div class="sup sup1"><h3 data-i18n="lb.sup.h1">Modelo 1 · la empresa neoclásica (Marshall, 1890)</h3>
           <ul><li data-i18n="lb.sup.1a"></li><li data-i18n="lb.sup.1b"></li><li data-i18n="lb.sup.1c"></li></ul></div>
-        <div class="sup sup2"><h3 data-i18n="lb.sup.h2">Modelo 2 · la empresa poskeynesiana (Kalecki, 1954)</h3>
+        <div class="sup sup2"><h3 data-i18n="lb.sup.h2">Modelo 2 · la empresa de la competencia real (Kalecki, 1954; Shaikh, 2016)</h3>
           <ul><li data-i18n="lb.sup.2a"></li><li data-i18n="lb.sup.2b"></li><li data-i18n="lb.sup.2c"></li></ul>
           <p class="small" data-i18n="lb.sup.nota"></p></div>
       </div>
@@ -1151,7 +1171,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </div>
   </section>
 
-          <!-- MAPA-INI -->
+          <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+  <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1795,12 +1818,12 @@ window.OBS = (() => {
       "lb.sup.1a": "La fábrica es fija a corto plazo y solo cambia el trabajo.",
       "lb.sup.1b": "A partir de cierto punto, cada unidad más cuesta más (rendimientos decrecientes): el coste medio dibuja una U.",
       "lb.sup.1c": "La empresa se para donde el coste marginal alcanza al ingreso marginal.",
-      "lb.sup.h2": "Modelo 2 · la empresa poskeynesiana (Kalecki, 1954)",
+      "lb.sup.h2": "Modelo 2 · la empresa de la competencia real (Kalecki, 1954; Shaikh, 2016)",
       "lb.sup.2a": "Cada unidad cuesta lo mismo hasta llenar la fábrica: el coste marginal es plano.",
       "lb.sup.2b": "Al producir más, el coste medio siempre baja: los costes fijos se reparten entre más unidades.",
       "lb.sup.2c": "La empresa no se para por los costes: la frenan la capacidad o la falta de clientes.",
-      "lb.sup.nota": "Simplificación: el precio está dado. En la versión completa, la empresa fija el precio sumando un margen a su coste por unidad.",
-      "lb.sup.src": "Modelo 2: modelo de empresa poskeynesiano (Kalecki, 1954; Lavoie, 2005; evidencia: encuesta de Eiteman y Guthrie, 1952). Cifras inventadas para el aula.",
+      "lb.sup.nota": "Simplificación: aquí el precio está dado. En la SA 4 se ve cómo lo fija la empresa: su coste normal más un margen.",
+      "lb.sup.src": "Modelo 2: la empresa de la competencia real, en la tradición poskeynesiana (Kalecki, 1954; Lavoie, 2014) y clásica (Shaikh, 2016); evidencia: encuesta de Eiteman y Guthrie, 1952. Cifras inventadas para el aula.",
       "lg.cv": "Coste variable (CV)",
       "lg.cvme": "Coste variable medio (CVMe)",
       "v.CF": "Coste fijo (CF)",
@@ -1987,12 +2010,12 @@ window.OBS = (() => {
       "lb.sup.1a": "La fàbrica és fixa a curt termini i només canvia el treball.",
       "lb.sup.1b": "A partir d'un cert punt, cada unitat més costa més (rendiments decreixents): el cost mitjà dibuixa una U.",
       "lb.sup.1c": "L'empresa s'atura on el cost marginal arriba a l'ingrés marginal.",
-      "lb.sup.h2": "Model 2 · l'empresa postkeynesiana (Kalecki, 1954)",
+      "lb.sup.h2": "Model 2 · l'empresa de la competència real (Kalecki, 1954; Shaikh, 2016)",
       "lb.sup.2a": "Cada unitat costa el mateix fins a omplir la fàbrica: el cost marginal és pla.",
       "lb.sup.2b": "En produir més, el cost mitjà sempre baixa: els costos fixos es repartixen entre més unitats.",
       "lb.sup.2c": "L'empresa no s'atura pels costos: la frenen la capacitat o la falta de clients.",
-      "lb.sup.nota": "Simplificació: el preu està donat. En la versió completa, l'empresa fixa el preu sumant un marge al seu cost per unitat.",
-      "lb.sup.src": "Model 2: model d'empresa postkeynesià (Kalecki, 1954; Lavoie, 2005; evidència: enquesta d'Eiteman i Guthrie, 1952). Xifres inventades per a l'aula.",
+      "lb.sup.nota": "Simplificació: ací el preu està donat. En la SA 4 es veu com el fixa l'empresa: el seu cost normal més un marge.",
+      "lb.sup.src": "Model 2: l'empresa de la competència real, en la tradició postkeynesiana (Kalecki, 1954; Lavoie, 2014) i clàssica (Shaikh, 2016); evidència: enquesta d'Eiteman i Guthrie, 1952. Xifres inventades per a l'aula.",
       "lg.cv": "Cost variable (CV)",
       "lg.cvme": "Cost variable mitjà (CVMe)",
       "v.CF": "Cost fix (CF)",
@@ -2120,8 +2143,8 @@ window.OBS = (() => {
       { code: "6.1", es: "Plantear soluciones socioeconómicas que respondan a necesidades individuales y colectivas investigando y explorando la realidad económica teniendo en cuenta diversos factores y aplicando las herramientas propias del ámbito de la economía.", va: "Plantejar solucions socioeconòmiques que responguen a necessitats individuals i col·lectives, investigant i explorant la realitat econòmica, tenint en compte diversos factors i aplicant les ferramentes pròpies de l'àmbit de l'economia." }
     ],
     uso: {
-      es: "1 · Laboratorio de costes (A6, A10, A14, A3). Trastear, proyectado en S3 y S4: la función de costes se escribe (ejemplos del modelo 1, empresa neoclásica, y del modelo 2, empresa poskeynesiana), «Reproducir» sube la cantidad unidad a unidad y en pausa el deslizador deja la unidad que se quiera comentar; «Los dos a la vez» compara los dos supuestos. Practicar, en casa: ejercicios de clase del Tema 3 y otros nuevos, con corrección casilla a casilla; no guarda nada.\n2 · General Motors, 2009 (A6, A14): el peso de los costes fijos cuando se hunden las ventas.\n3 · Frontera de posibilidades (A4, A14): la construye la clase con sus tarjetas; coste de oportunidad creciente, ineficiencia, acumulación de capital y progreso técnico. 4 · Eficiencia (A14): cinco técnicas para empaquetar naranjas, técnicamente eficientes o no, cajas por persona y la más barata con los precios de hoy; tres «qué pasa si…» con predicción. Repite una herramienta de Oikos («Técnicas: ¿cuál es eficiente?»): decidir dónde se queda.",
-      va: "1 · Laboratori de costos (A6, A10, A14, A3). Trastejar, projectat en S3 i S4: la funció de costos s'escriu (exemples del model 1, empresa neoclàssica, i del model 2, empresa postkeynesiana), «Reproduir» puja la quantitat unitat a unitat i en pausa el lliscador deixa la unitat que es vulga comentar; «Els dos alhora» compara els dos supòsits. Practicar, a casa: exercicis de classe del Tema 3 i altres de nous, amb correcció casella a casella; no guarda res.\n2 · General Motors, 2009 (A6, A14): el pes dels costos fixos quan s'enfonsen les vendes.\n3 · Frontera de possibilitats (A4, A14): la construïx la classe amb les seues targetes; cost d'oportunitat creixent, ineficiència, acumulació de capital i progrés tècnic. 4 · Eficiència (A14): cinc tècniques per a empaquetar taronges, tècnicament eficients o no, caixes per persona i la més barata amb els preus d'avui; tres «què passa si…» amb predicció. Repetix una ferramenta d'Oikos («Tècniques: quina és eficient?»): decidir on es queda."
+      es: "1 · Laboratorio de costes (A6, A10, A14, A3). Trastear, proyectado en S3 y S4: la función de costes se escribe (ejemplos del modelo 1, empresa neoclásica, y del modelo 2, la empresa de la competencia real), «Reproducir» sube la cantidad unidad a unidad y en pausa el deslizador deja la unidad que se quiera comentar; «Los dos a la vez» compara los dos supuestos. Practicar, en casa: ejercicios de clase del Tema 3 y otros nuevos, con corrección casilla a casilla; no guarda nada.\n2 · General Motors, 2009 (A6, A14): el peso de los costes fijos cuando se hunden las ventas.\n3 · Frontera de posibilidades (A4, A14): la construye la clase con sus tarjetas; coste de oportunidad creciente, ineficiencia, acumulación de capital y progreso técnico. 4 · Eficiencia (A14): cinco técnicas para empaquetar naranjas, técnicamente eficientes o no, cajas por persona y la más barata con los precios de hoy; tres «qué pasa si…» con predicción. Repite una herramienta de Oikos («Técnicas: ¿cuál es eficiente?»): decidir dónde se queda.",
+      va: "1 · Laboratori de costos (A6, A10, A14, A3). Trastejar, projectat en S3 i S4: la funció de costos s'escriu (exemples del model 1, empresa neoclàssica, i del model 2, l'empresa de la competència real), «Reproduir» puja la quantitat unitat a unitat i en pausa el lliscador deixa la unitat que es vulga comentar; «Els dos alhora» compara els dos supòsits. Practicar, a casa: exercicis de classe del Tema 3 i altres de nous, amb correcció casella a casella; no guarda res.\n2 · General Motors, 2009 (A6, A14): el pes dels costos fixos quan s'enfonsen les vendes.\n3 · Frontera de possibilitats (A4, A14): la construïx la classe amb les seues targetes; cost d'oportunitat creixent, ineficiència, acumulació de capital i progrés tècnic. 4 · Eficiència (A14): cinc tècniques per a empaquetar taronges, tècnicament eficients o no, caixes per persona i la més barata amb els preus d'avui; tres «què passa si…» amb predicció. Repetix una ferramenta d'Oikos («Tècniques: quina és eficient?»): decidir on es queda."
     }
   };
   // MAPA_USO (08/12): el mapa de causas y cuándo usarlo
@@ -2687,7 +2710,7 @@ window.OBS = (() => {
       "du.real.avis.u": "Esta función no respeta el supuesto de la competencia real: el coste de una unidad más cambia (la U de los manuales). Es una empresa neoclásica.",
       "du.real.avis.baja": "Esta función no respeta el supuesto de la competencia real: cada unidad cuesta menos que la anterior.",
       "du.mercat": "Mirad qué pasa en el mercado (SA 4) →",
-      "du.mercat.p": "En la SA 4 se ve cómo se entiende el mercado con cada tipo de empresa: con la neoclásica, la competencia perfecta; con la de la competencia real, empresas que fijan sus precios y compiten bajándolos.",
+      "du.mercat.p": "En la SA 4, la pestaña «Mercado y empresa» pone juntos el mercado y una de sus fábricas, con los dos modelos: con la empresa neoclásica, la competencia perfecta; con la de la competencia real, empresas que ponen su precio (coste normal más margen) y compiten bajando costes.",
       "du.prop": "Propuesta {n}", "du.prop.h": "Funciones para el alumnado (las dos empresas)",
       "du.prop.p": "Una función por línea; si quieres, con un nombre delante: «Taller de cerámica = 300 + 8q + 0,5q^2». Aparecen como botones en «c · Las dos empresas». El enlace las lleva a los ordenadores del alumnado.",
       "du.prop.copia": "Copiar el enlace para el alumnado", "du.prop.ok": "Enlace copiado.", "du.prop.sel": "Copia este enlace:",
@@ -2732,7 +2755,7 @@ window.OBS = (() => {
       "du.real.avis.u": "Esta funció no respecta el supòsit de la competència real: el cost d'una unitat més canvia (la U dels manuals). És una empresa neoclàssica.",
       "du.real.avis.baja": "Esta funció no respecta el supòsit de la competència real: cada unitat costa menys que l'anterior.",
       "du.mercat": "Mireu què passa en el mercat (SA 4) →",
-      "du.mercat.p": "En la SA 4 es veu com s'entén el mercat amb cada tipus d'empresa: amb la neoclàssica, la competència perfecta; amb la de la competència real, empreses que fixen els seus preus i competixen abaixant-los.",
+      "du.mercat.p": "En la SA 4, la pestanya «Mercat i empresa» posa junts el mercat i una de les seues fàbriques, amb els dos models: amb l'empresa neoclàssica, la competència perfecta; amb la de la competència real, empreses que posen el seu preu (cost normal més marge) i competixen abaixant costos.",
       "du.prop": "Proposta {n}", "du.prop.h": "Funcions per a l'alumnat (les dues empreses)",
       "du.prop.p": "Una funció per línia; si vols, amb un nom davant: «Taller de ceràmica = 300 + 8q + 0,5q^2». Ixen com a botons en «c · Les dues empreses». L'enllaç les porta als ordinadors de l'alumnat.",
       "du.prop.copia": "Copiar l'enllaç per a l'alumnat", "du.prop.ok": "Enllaç copiat.", "du.prop.sel": "Copia este enllaç:",
@@ -3238,7 +3261,7 @@ window.OBS = (() => {
     return "neo=" + v("du-neo-ct") + "&qm=" + v("du-neo-qm") + "&real=" + v("du-real-ct") + "&p0=" + v("du-real-p") + "&cap=" + v("du-real-cap");
   }
   // 26/11/2026: la SA 4 se ha rehecho; el enlace lleva a su pantalla del mercado (sin pasar funciones)
-  const duEnllac = () => rutaSA4() + "#mercado";
+  const duEnllac = () => rutaSA4() + "#empresa";   // 09/12: a la pestaña «Mercado y empresa»
   function duParar() { if (du.reloj) { cancelAnimationFrame(du.reloj); du.reloj = null; } $("du-play").textContent = t("lb.play"); }
   $("du-play").addEventListener("click", () => {
     if (du.reloj) { duParar(); duPintar(); return; }
@@ -3563,6 +3586,35 @@ window.OBS = (() => {
   show(location.hash.slice(1).split("?")[0]);
 })();
 </script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "La fábrica de baldosas", "e": "Miles de m² a la semana y miles de €. Modelo 1: CT = 12,5 + 10·q + 0,5·q² y el precio del mercado es 16,5 €. Modelo 2: coste fijo 24, coste por unidad 9, capacidad 10, y la empresa pone un precio de 15 €. ¿Cuánto produce y cuánto gana? ¿Qué pasa si caen los pedidos?", "m1h": "Modelo 1 · empresa neoclásica", "m1": "CMg = 10 + q = 16,5 → <b>q = 6,5</b>. CT = 12,5 + 65 + 21,125 = 98,625; ingreso = 107,25; <b>B = 8,6</b>. Si el precio cae a 15 €: q = 5 y B = 0 (gana lo normal). Cuando caen los pedidos, baja el precio.", "m2h": "Modelo 2 · empresa de la competencia real", "m2": "Umbral: 24 / (15 − 9) = <b>4</b>. Si le piden 8: B = 6 · 8 − 24 = <b>24</b>; coste medio 12 €; uso del 80 %. Si le piden 6: <b>B = 12</b>; coste medio 13 €. El precio no cambia y gana la mitad (General Motors, 2009).", "s": "Lo que separa: si el coste de una unidad más sube (modelo 1) o es plano hasta la capacidad (modelo 2)."}, "va": {"h": "La fàbrica de rajoles", "e": "Milers de m² a la setmana i milers d'€. Model 1: CT = 12,5 + 10·q + 0,5·q² i el preu del mercat és 16,5 €. Model 2: cost fix 24, cost per unitat 9, capacitat 10, i l'empresa posa un preu de 15 €. Quant produïx i quant guanya? Què passa si cauen les comandes?", "m1h": "Model 1 · empresa neoclàssica", "m1": "CMg = 10 + q = 16,5 → <b>q = 6,5</b>. CT = 12,5 + 65 + 21,125 = 98,625; ingrés = 107,25; <b>B = 8,6</b>. Si el preu cau a 15 €: q = 5 i B = 0 (guanya el normal). Quan cauen les comandes, baixa el preu.", "m2h": "Model 2 · empresa de la competència real", "m2": "Llindar: 24 / (15 − 9) = <b>4</b>. Si li'n demanen 8: B = 6 · 8 − 24 = <b>24</b>; cost mitjà 12 €; ús del 80 %. Si li'n demanen 6: <b>B = 12</b>; cost mitjà 13 €. El preu no canvia i guanya la meitat (General Motors, 2009).", "s": "El que les separa: si el cost d'una unitat més puja (model 1) o és pla fins a la capacitat (model 2)."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 window.MAPA_SA = {
@@ -3576,8 +3628,8 @@ window.MAPA_SA = {
     uso: { p: [720, 90], n: ["Uso de|la capacidad", "Ús de|la capacitat"], t: ["Uso de la capacidad", "Ús de la capacitat"], d: ["Qué parte de lo que podría producir produce de verdad.", "Quina part del que podria produir produïx de veritat."], o: ["El uso de la capacidad de cada empresa, en los datos de empresas.", "L'ús de la capacitat de cada empresa, en les dades d'empreses."] },
     capacidad: { p: [870, 250], n: ["Capacidad|(lo que se puede producir)", "Capacitat|(el que es pot produir)"], t: ["Capacidad", "Capacitat"], d: ["Lo máximo que puede producir con sus naves y máquinas.", "El màxim que pot produir amb les seues naus i màquines."] },
     inversion: { p: [720, 330], n: ["Inversión|(ampliar la nave)", "Inversió|(ampliar la nau)"], t: ["Inversión", "Inversió"], d: ["Comprar máquinas o ampliar la nave.", "Comprar màquines o ampliar la nau."], o: ["Cuando una empresa amplía, en el mapa del pueblo se ve la nave nueva.", "Quan una empresa amplia, en el mapa del poble es veu la nau nova."] },
-    costeUnit: { p: [450, 300], n: ["Coste por unidad", "Cost per unitat"], d: ["Lo que cuesta producir cada pieza: materiales, trabajo y la parte de los costes fijos (la nave, las máquinas).", "El que costa produir cada peça: materials, treball i la part dels costos fixos (la nau, les màquines)."],
-      x: ["Con la nave a medias, los costes fijos se reparten entre menos piezas y cada una sale más cara. En el modelo 2 (la empresa poskeynesiana), el coste de una pieza más no sube hasta llenar la capacidad.", "Amb la nau a mitges, els costos fixos es repartixen entre menys peces i cada una ix més cara. En el model 2 (l'empresa postkeynesiana), el cost d'una peça més no puja fins a omplir la capacitat."] },
+    costeUnit: { p: [450, 300], n: ["Coste por unidad", "Cost per unitat"], d: ["Lo que cuesta producir cada pieza: materiales, trabajo y la parte de los costes fijos (la nave, las máquinas). Cuando la fábrica trabaja a su ritmo normal, lo llamamos coste normal.", "El que costa produir cada peça: materials, treball i la part dels costos fixos (la nau, les màquines). Quan la fàbrica treballa al seu ritme normal, l'anomenem cost normal."],
+      x: ["Con la nave a medias, los costes fijos se reparten entre menos piezas y cada una sale más cara. En el modelo 2 (la empresa de la competencia real), el coste de una pieza más no sube hasta llenar la capacidad.", "Amb la nau a mitges, els costos fixos es repartixen entre menys peces i cada una ix més cara. En el model 2 (l'empresa de la competència real), el cost d'una peça més no puja fins a omplir la capacitat."] },
     precio: { p: [130, 300], n: ["Precio", "Preu"], d: ["Lo que cobra por cada pieza: el coste por unidad más un margen.", "El que cobra per cada peça: el cost per unitat més un marge."] },
     beneficio: { p: [450, 470], n: ["Beneficios", "Beneficis"], d: ["Lo que le queda a la empresa después de pagar todos los costes.", "El que li queda a l'empresa després de pagar tots els costos."], o: ["Los beneficios de cada empresa, año a año.", "Els beneficis de cada empresa, any rere any."] },
     empleo: { p: [150, 520], n: ["Empleo", "Ocupació"], d: ["Las horas de trabajo que contrata la empresa.", "Les hores de treball que contracta l'empresa."] },
@@ -3611,8 +3663,8 @@ window.MAPA_SA = {
       { m: { costeUnit: 1, beneficio: -1, inversion: -1 }, a: ["uso>costeUnit", "costeUnit>beneficio", "uso>inversion"], x: ["Los costes fijos se reparten entre menos piezas: cada una sale más cara, se gana menos y no se amplía.", "Els costos fixos es repartixen entre menys peces: cada una ix més cara, es guanya menys i no s'amplia."] },
       { m: { empleo: -1 }, a: ["produccion>empleo"], x: ["Hacen falta menos horas: menos empleo.", "Calen menys hores: menys ocupació."] },
       { m: {}, a: [], x: ["Aquí lo que frena a la empresa no son los costes: son los pedidos. Es la idea del modelo 2.", "Ací el que frena l'empresa no són els costos: són les comandes. És la idea del model 2."],
-        evid: ["<p><strong>¿Qué dicen los datos?</strong> Cuando se pregunta a las empresas, la mayoría dice que producir una pieza más no les cuesta más mientras tengan sitio, y que lo que las limita son los pedidos, no los costes (Blinder, Canetti, Lebow y Rudd, 1998, con 200 empresas de EE. UU.). Es la base de la empresa poskeynesiana (Lavoie, 2014, cap. 3). El modelo 1, con costes que suben al producir más, es el del manual.</p>",
-          "<p><strong>Què diuen les dades?</strong> Quan es pregunta a les empreses, la majoria diu que produir una peça més no els costa més mentre tinguen lloc, i que el que les limita són les comandes, no els costos (Blinder, Canetti, Lebow i Rudd, 1998, amb 200 empreses dels EUA). És la base de l'empresa postkeynesiana (Lavoie, 2014, cap. 3). El model 1, amb costos que pugen en produir més, és el del manual.</p>"] }] },
+        evid: ["<p><strong>¿Qué dicen los datos?</strong> Cuando se pregunta a las empresas, la mayoría dice que producir una pieza más no les cuesta más mientras tengan sitio, y que lo que las limita son los pedidos, no los costes (Blinder, Canetti, Lebow y Rudd, 1998, con 200 empresas de EE. UU.). Es la base de la empresa de la competencia real (Lavoie, 2014, cap. 3; Shaikh, 2016, cap. 7). El modelo 1, con costes que suben al producir más, es el del manual.</p>",
+          "<p><strong>Què diuen les dades?</strong> Quan es pregunta a les empreses, la majoria diu que produir una peça més no els costa més mentre tinguen lloc, i que el que les limita són les comandes, no els costos (Blinder, Canetti, Lebow i Rudd, 1998, amb 200 empreses dels EUA). És la base de l'empresa de la competència real (Lavoie, 2014, cap. 3; Shaikh, 2016, cap. 7). El model 1, amb costos que pugen en produir més, és el del manual.</p>"] }] },
     automatiza: { t: ["Una empresa automatiza (Oikos, año 6)", "Una empresa automatitza (Oikos, any 6)"], pasos: [
       { m: { tecnica: 1 }, a: [], x: ["La empresa compra máquinas nuevas.", "L'empresa compra màquines noves."] },
       { m: { productividad: 1 }, a: ["tecnica>productividad"], x: ["Cada hora de trabajo da más.", "Cada hora de treball dona més."] },

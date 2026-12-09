@@ -474,6 +474,36 @@ body.obs-proj .obs-serie { font-size: 15px; }
 .tr-nota { margin: 0; font-size: 13px; color: var(--muted); }
 body.obs-proj .tr-caja { display: none; }
 @media print { .tr-acc, .tr-nota { display: none; } }
+
+/* La segmentación (09/12/2026) */
+.seg-grid { display: grid; grid-template-columns: 1fr auto 1fr; gap: 14px; align-items: stretch; }
+.seg-caja { border: 1px solid var(--rule); border-top: 5px solid var(--s1, #2f4f8a); background: var(--paper, #fff); padding: 10px 14px; }
+.seg-caja.seg-b { border-top-color: var(--s2, #b35c1e); }
+.seg-caja h3 { margin: 0 0 6px; font-size: 17px; }
+.seg-caja ul { margin: 0; padding-left: 18px; }
+.seg-puerta { display: flex; flex-direction: column; align-items: center; justify-content: center; max-width: 150px; text-align: center; font-size: 13px; color: var(--muted); }
+.seg-flecha { font-size: 28px; line-height: 1; }
+@media (max-width: 700px) { .seg-grid { grid-template-columns: 1fr; } .seg-puerta { max-width: none; flex-direction: row; gap: 8px; } }
+
+/* EJ2-CSS-INI · Ejercicio «mismo enunciado, dos modelos» y glosario (09/12/2026) */
+.ej2-env { display: flex; flex-direction: column; gap: 10px; margin: 28px 0 8px; }
+.ej2-env details.ej2 { border: 1px solid var(--rule); background: var(--paper); }
+.ej2-env details.ej2 > summary { cursor: pointer; padding: 12px 16px; font: 600 17px var(--font-display, sans-serif); text-transform: uppercase; letter-spacing: .01em; }
+.ej2-env details.ej2 > summary small { font: 400 13px var(--font-body, sans-serif); text-transform: none; color: var(--muted); margin-left: 8px; }
+.ej2-in { padding: 0 16px 14px; display: flex; flex-direction: column; gap: 10px; }
+.ej2-in .ej2-enun { font-size: 16px; margin: 0; max-width: 80ch; }
+.ej2-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.ej2-dos details { border-left: 4px solid var(--s1, #2f4f8a); padding: 6px 10px; background: var(--bg); }
+.ej2-dos details + details { border-left-color: var(--s2, #b35c1e); }
+.ej2-dos summary { cursor: pointer; font-weight: 600; }
+.ej2-dos p { margin: 8px 0 0; }
+.ej2-sep { font-size: 14px; color: var(--muted); margin: 0; }
+.ej2-glos table { border-collapse: collapse; width: 100%; font-size: 14px; }
+.ej2-glos th, .ej2-glos td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.ej2-glos th { font-weight: 600; white-space: nowrap; }
+@media (max-width: 700px) { .ej2-dos { grid-template-columns: 1fr; } .ej2-glos th { white-space: normal; } }
+@media print { .ej2-env details { display: block; } }
+/* EJ2-CSS-FIN */
 /* MAPA-CSS-INI */
 /* ===== El mapa de causas (08/12/2026): fuera de las pestañas, plegado ===== */
 .mc-env { border: 1px solid var(--rule); border-left: 5px solid var(--accent); background: var(--paper, var(--bg)); margin-top: 8px; }
@@ -649,7 +679,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
         <div class="scroll"><table class="lt-cifras" id="lt-n-cif"></table></div>
       </section>
       <section class="lt-col lt-g" aria-labelledby="lt-gh">
-        <span class="k" data-i18n="lt.g.k">El salario como negociación (Goodwin, Shaikh)</span>
+        <span class="k" data-i18n="lt.g.k">El salario como negociación (tradición clásica: Goodwin, 1967)</span>
         <h3 id="lt-gh" data-i18n="lt.g.h">¿Qué pasa si los trabajadores tienen más fuerza?</h3>
         <p class="lt-ef" id="lt-g-ef" aria-live="polite"></p>
         <figure>
@@ -672,7 +702,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
       <details><summary data-i18n="lt.anyo">Goodwin año a año</summary><div class="scroll"><table class="lt-cifras" id="lt-g-tabla"></table></div></details>
     </details>
   </section>
-  <p class="notice" id="q-top" data-i18n="tb.qtop">La pregunta: ¿qué mundo se parece más a lo que pasó en España en los años ochenta, cuando el paro llegó a superar el 20 %?</p>
+  <p class="notice" id="q-top" data-i18n="tb.qtop">La pregunta: ¿qué modelo se parece más a lo que pasó en España en los años ochenta, cuando el paro llegó a superar el 20 %?</p>
 
   <div class="timeline" hidden>
     <span class="yr" id="yr-label"></span>
@@ -699,7 +729,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
 
   <div class="duo" hidden>
     <section class="world" id="w-neo" aria-labelledby="neo-h">
-      <span class="k" data-i18n="neo.k">Mundo 1</span>
+      <span class="k" data-i18n="neo.k">Modelo 1</span>
       <h3 id="neo-h" data-i18n="neo.h">El salario como precio</h3>
       <p class="small" data-i18n="neo.d">Modelo neoclásico: la demanda de trabajo sale de la productividad del último trabajador contratado y la oferta, de cuántas personas quieren trabajar a cada salario.</p>
       <div class="notice" id="neo-note" aria-live="polite" data-obs-result></div>
@@ -735,7 +765,7 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     </section>
 
     <section class="world" id="w-gw" aria-labelledby="gw-h">
-      <span class="k" data-i18n="gw.k">Mundo 2</span>
+      <span class="k" data-i18n="gw.k">Modelo 2</span>
       <h3 id="gw-h" data-i18n="gw.h">El salario como negociación</h3>
       <p class="small" data-i18n="gw.d">Modelo de Goodwin (1967): el salario depende de la fuerza de los trabajadores, que crece cuando hay poco paro; los beneficios que quedan financian la inversión y el empleo.</p>
       <div class="notice" id="gw-note" aria-live="polite" data-obs-result></div>
@@ -774,10 +804,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
   </div>
 
   <section class="prose" style="max-width:none;gap:12px">
-    <h2 data-i18n="tb.title">Los supuestos de cada mundo</h2>
+    <h2 data-i18n="tb.title">Los supuestos de cada modelo</h2>
     <div class="scroll">
       <table class="cmp">
-        <thead><tr><th></th><th data-i18n="tb.c1">Mundo 1 · El salario como precio</th><th data-i18n="tb.c2">Mundo 2 · El salario como negociación</th></tr></thead>
+        <thead><tr><th></th><th data-i18n="tb.c1">Modelo 1 · El salario como precio</th><th data-i18n="tb.c2">Modelo 2 · El salario como negociación</th></tr></thead>
         <tbody>
           <tr><th data-i18n="tb.r1">¿Qué es el salario?</th><td data-i18n="tb.r1a"></td><td data-i18n="tb.r1b"></td></tr>
           <tr><th data-i18n="tb.r2">¿Qué es el paro?</th><td data-i18n="tb.r2a"></td><td data-i18n="tb.r2b"></td></tr>
@@ -786,9 +816,23 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
         </tbody>
       </table>
     </div>
-    <p class="small" data-i18n="tb.q">Pregunta para cerrar: ¿qué mundo se parece más a lo que pasó en España en los años ochenta?</p>
+    <p class="small" data-i18n="tb.q">Pregunta para cerrar: ¿qué modelo se parece más a lo que pasó en España en los años ochenta?</p>
   </section>
 
+
+  <!-- ===================== LA SEGMENTACIÓN: DOS SEGMENTOS (09/12/2026, revisión de Fable) ===================== -->
+  <section class="prose seg-dos" id="seg" aria-labelledby="seg-h" style="max-width:none;gap:12px">
+    <span class="eyebrow" data-i18n="seg.eyebrow">La segmentación</span>
+    <h2 id="seg-h" data-i18n="seg.h">Un mercado de trabajo partido en dos</h2>
+    <p data-i18n="seg.p"></p>
+    <div class="seg-grid">
+      <div class="seg-caja seg-a"><h3 data-i18n="seg.a.h"></h3><ul><li data-i18n="seg.a.1"></li><li data-i18n="seg.a.2"></li><li data-i18n="seg.a.3"></li><li data-i18n="seg.a.4"></li></ul></div>
+      <div class="seg-puerta" aria-hidden="true"><span class="seg-flecha">⇄</span><span data-i18n="seg.puerta"></span></div>
+      <div class="seg-caja seg-b"><h3 data-i18n="seg.b.h"></h3><ul><li data-i18n="seg.b.1"></li><li data-i18n="seg.b.2"></li><li data-i18n="seg.b.3"></li><li data-i18n="seg.b.4"></li></ul></div>
+    </div>
+    <p class="small" data-i18n="seg.q"></p>
+    <p class="small" data-i18n="seg.src"></p>
+  </section>
 
   <!-- ===================== LA BRECHA SALARIAL: ¿DE DÓNDE SALE? (06/12/2026) ===================== -->
   <section class="tz" id="bs" aria-labelledby="bs-h">
@@ -811,7 +855,10 @@ body.obs-proj .mc-ficha, body.obs-proj .mc-paso .txt, body.obs-proj .mc-lede { f
     <details class="tz-como"><summary data-i18n="bs.como">Cómo se calcula</summary><div id="bs-formulas"></div></details>
   </section>
 
-      <!-- MAPA-INI -->
+      <!-- EJ2-INI -->
+  <section class="ej2-env" id="ej2" aria-label="Ejercicio y glosario"></section>
+<!-- EJ2-FIN -->
+  <!-- MAPA-INI -->
   <details class="mc-env" id="mc-env"></details>
 <!-- MAPA-FIN -->
   <footer>
@@ -1400,30 +1447,30 @@ window.OBS = (() => {
       "doc.title": "Observatorio · SA 6",
       "hdr.eyebrow": "Observatorio · SA 6 · El mercado laboral",
       "hdr.title": "Dos modelos del mercado de trabajo",
-      "hdr.lede": "El mismo mercado visto desde dos supuestos. <strong>Mundo 1:</strong> el salario es un precio que se ajusta hasta que todo el que quiere trabajar encuentra empleo. <strong>Mundo 2:</strong> el salario sale de una negociación, y el paro y los beneficios se empujan el uno al otro en un ciclo que no se para.",
+      "hdr.lede": "El mismo mercado visto desde dos supuestos. <strong>Modelo 1:</strong> el salario es un precio que se ajusta hasta que todo el que quiere trabajar encuentra empleo. <strong>Modelo 2:</strong> el salario sale de una negociación, y el paro y los beneficios se empujan el uno al otro en un ciclo que no se para.",
       "tl.years": "Años", "tl.play": "Reproducir", "tl.pause": "Pausa", "tl.year": "Año {n}", "tl.of": "{n} de {m}",
       "sh.title": "Mismo cambio, dos respuestas",
       "sh.help": "Cada botón aplica el cambio en los dos mundos a la vez, a partir del año en que estáis. Seguid avanzando los años para ver qué pasa después.",
       "sh.wage": "Subir el salario mínimo / más fuerza negociadora", "sh.crisis": "Crisis que hunde la inversión", "sh.reset": "Volver a empezar",
       "esc.desc": "Año en pantalla: {y}. Cambios: {c}", "esc.sin": "ninguno, los valores de partida.",
       "esc.cambio": "año {y}, salario mínimo {w}, productividad {a}, fuerza negociadora {b}, beneficios invertidos {s} %",
-      "esc.r1": "Paro, mundo 1, año 60", "esc.r2": "Paro, mundo 2, año 60", "esc.r3": "Paro máximo, mundo 2", "esc.r4": "Parte de los salarios, mundo 2, año 60",
+      "esc.r1": "Paro, modelo 1, año 60", "esc.r2": "Paro, modelo 2, año 60", "esc.r3": "Paro máximo, modelo 2", "esc.r4": "Parte de los salarios, modelo 2, año 60",
       "sh.logWage": "Año {n}: suben el salario mínimo y la fuerza negociadora.", "sh.logCrisis": "Año {n}: crisis de la inversión.", "sh.logSlider": "Año {n}: cambio en los controles.",
-      "neo.k": "Mundo 1", "neo.h": "El salario como precio",
-      "neo.d": "Las empresas contratan mientras lo que produce la última persona contratada vale más que su salario. Cuanto más alto es el salario, más gente quiere trabajar. (Modelo neoclásico.)",
+      "neo.k": "Modelo 1", "neo.h": "El salario como precio",
+      "neo.d": "Las empresas contratan mientras lo que produce la última persona contratada vale más que su salario. Cuanto más alto es el salario, más gente quiere trabajar. (Modelo neoclásico.) El manual también explica paro por falta de demanda a corto plazo: se ve en la SA 5.",
       "neo.fig1": "Oferta y demanda de trabajo", "neo.lgD": "Demanda (productividad marginal)", "neo.lgS": "Oferta", "neo.lgMin": "Salario mínimo", "neo.lgGap": "Paro",
-      "neo.aria1": "Oferta y demanda de trabajo con el salario mínimo y el paro que genera", "neo.aria2": "Paro involuntario del mundo neoclásico año a año",
+      "neo.aria1": "Oferta y demanda de trabajo con el salario mínimo y el paro que genera", "neo.aria2": "Paro involuntario del modelo neoclásico año a año",
       "neo.min": "Salario mínimo", "neo.A": "Productividad", "neo.none": "sin mínimo",
       "neo.xl": "Millones de personas", "neo.yl": "€ por hora",
       "neo.sW": "Salario", "neo.sL": "Empleo", "neo.sU": "Paro involuntario", "neo.mill": "{v} mill.",
       "neo.ok": "<strong>Nadie se queda sin trabajo.</strong> Con un salario de {w} € por hora, trabaja todo el que quiere trabajar a ese salario. Si nada cambia, el punto se queda quieto año tras año.",
       "neo.gap": "<strong>Sobran {g} millones de personas.</strong> El salario mínimo ({m} €) está por encima del de equilibrio ({w} €): más gente quiere trabajar y las empresas contratan menos. Este paro no se mueve mientras no cambie el salario.",
       "neo.D": "D", "neo.S": "O", "neo.eq": "equilibrio",
-      "gw.k": "Mundo 2", "gw.h": "El salario como negociación",
-      "gw.d": "El salario depende de la fuerza de los trabajadores para negociar, que crece cuando hay poco paro. Lo que queda para beneficios paga la inversión, y la inversión crea empleo. (Modelo de Goodwin, 1967.)",
+      "gw.k": "Modelo 2", "gw.h": "El salario como negociación",
+      "gw.d": "El salario depende de la fuerza de los trabajadores para negociar, que crece cuando hay poco paro. Lo que queda para beneficios paga la inversión, y la inversión crea empleo. (Modelo de Goodwin, 1967.) Simplificación: aquí los precios están fijos. En la realidad, las empresas pasan a los precios buena parte de una subida de salarios, y con el tiempo casi toda (SA 4 y SA 8).",
       "gw.fig1": "Paro y parte de los salarios en la renta", "gw.lgPath": "Camino de la economía, año a año", "gw.lgCentre": "Punto alrededor del que gira",
       "gw.lgU": "Paro", "gw.lgW": "Parte de los salarios",
-      "gw.aria1": "Diagrama del ciclo: tasa de paro frente a la parte de la renta que va a salarios", "gw.aria2": "Paro y parte de los salarios del mundo de Goodwin año a año",
+      "gw.aria1": "Diagrama del ciclo: tasa de paro frente a la parte de la renta que va a salarios", "gw.aria2": "Paro y parte de los salarios del modelo de Goodwin año a año",
       "gw.b": "Fuerza negociadora de los trabajadores", "gw.s": "Parte de los beneficios que se invierte",
       "gw.xl": "Tasa de paro (%)", "gw.yl": "Salarios, % de la renta",
       "gw.sW": "De cada 100 € que se producen, para salarios", "gw.sU": "Paro", "gw.sC": "El punto alrededor del que gira la economía", "gw.centre": "{u} de paro · {w} para salarios",
@@ -1433,8 +1480,8 @@ window.OBS = (() => {
       "gw.q4": "<strong>Vuelve el paro y se debilita la negociación.</strong> Los salarios se frenan y los beneficios se recuperan poco a poco. El ciclo vuelve a empezar.",
       "fig.unemp": "Paro a lo largo de los años", "time.xl": "Años", "time.yl": "%",
       "tip.year": "Año {n}", "tip.u": "Paro", "tip.w": "Salarios", "tip.wage": "Salario", "tip.dem": "Demanda", "tip.sup": "Oferta",
-      "tb.title": "Los supuestos de cada mundo",
-      "tb.c1": "Mundo 1 · El salario como precio", "tb.c2": "Mundo 2 · El salario como negociación",
+      "tb.title": "Los supuestos de cada modelo",
+      "tb.c1": "Modelo 1 · El salario como precio", "tb.c2": "Modelo 2 · El salario como negociación",
       "tb.r1": "¿Qué es el salario?", "tb.r2": "¿Qué es el paro?", "tb.r3": "¿Hay equilibrio?", "tb.r4": "¿Qué política se deduce?",
       "tb.r1a": "Un precio: paga lo que aporta el último trabajador contratado (su productividad marginal).",
       "tb.r1b": "El resultado de una negociación entre trabajadores y empresas, que depende de la fuerza de cada parte.",
@@ -1444,9 +1491,9 @@ window.OBS = (() => {
       "tb.r3b": "No hay un punto de reposo: la economía gira alrededor de un centro, en ciclos de años buenos y malos.",
       "tb.r4a": "Hacer más flexible el salario para que el paro desaparezca.",
       "tb.r4b": "El pleno empleo duradero choca con los beneficios: es una cuestión de poder y de decisión política (Kalecki).",
-      "tb.qtop": "La pregunta: ¿qué mundo se parece más a lo que pasó en España en los años ochenta, cuando el paro llegó a superar el 20 %?",
+      "tb.qtop": "La pregunta: ¿qué modelo se parece más a lo que pasó en España en los años ochenta, cuando el paro llegó a superar el 20 %?",
       "evol": "Ver la evolución año a año", "cambiar": "Cambiar los supuestos",
-      "tab.anyos": "Ver los datos cada cinco años", "tab.y": "Año", "tab.u1": "Paro · mundo 1", "tab.u2": "Paro · mundo 2", "tab.w2": "Para salarios · mundo 2",
+      "tab.anyos": "Ver los datos cada cinco años", "tab.y": "Año", "tab.u1": "Paro · modelo 1", "tab.u2": "Paro · modelo 2", "tab.w2": "Para salarios · modelo 2",
       "mi.neo": "Mira el <b>hueco</b> entre las dos líneas: son las personas que quieren trabajar a ese salario y no encuentran empleo. Si no hay salario mínimo, no hay hueco.",
       "mi.gw": "Cada punto es un año. Pulsa «Reproducir»: el punto <b>da vueltas</b> alrededor de la cruz. Hacia la derecha, más paro; hacia arriba, más parte de lo producido para salarios.",
       "pal.min": "Salario mínimo", "pal.min.d": "El salario más bajo que la ley permite pagar.",
@@ -1455,7 +1502,7 @@ window.OBS = (() => {
       "pal.parte": "Parte de los salarios", "pal.parte.d": "De cada 100 € que produce un país, cuántos se pagan en salarios. El resto va a beneficios.",
       "pal.fuerza": "Fuerza negociadora", "pal.fuerza.d": "La capacidad de los trabajadores para conseguir subidas de salario: crece cuando hay poco paro.",
       "pal.inversion": "Inversión", "pal.inversion.d": "Lo que gastan las empresas en máquinas, naves o tecnología para producir más adelante.",
-      "tb.q": "Pregunta para cerrar: ¿qué mundo se parece más a lo que pasó en España en los años ochenta?",
+      "tb.q": "Pregunta para cerrar: ¿qué modelo se parece más a lo que pasó en España en los años ochenta?",
       "ft.src1": "Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.",
       "ft.src2": "Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) y apéndice 14.1 (p. 1228), donde retoma el modelo de Goodwin.",
       "ft.note": "Cifras del ejemplo inventadas para el aula: los dos mundos muestran el mecanismo, no predicen el paro de España.",
@@ -1466,30 +1513,30 @@ window.OBS = (() => {
       "doc.title": "Observatori · SA 6",
       "hdr.eyebrow": "Observatori · SA 6 · El mercat laboral",
       "hdr.title": "Dos models del mercat de treball",
-      "hdr.lede": "El mateix mercat vist des de dos supòsits. <strong>Món 1:</strong> el salari és un preu que s'ajusta fins que tot el que vol treballar troba ocupació. <strong>Món 2:</strong> el salari ix d'una negociació, i la desocupació i els beneficis s'empenyen l'un a l'altre en un cicle que no s'atura.",
+      "hdr.lede": "El mateix mercat vist des de dos supòsits. <strong>Model 1:</strong> el salari és un preu que s'ajusta fins que tot el que vol treballar troba ocupació. <strong>Model 2:</strong> el salari ix d'una negociació, i la desocupació i els beneficis s'empenyen l'un a l'altre en un cicle que no s'atura.",
       "tl.years": "Anys", "tl.play": "Reproduir", "tl.pause": "Pausa", "tl.year": "Any {n}", "tl.of": "{n} de {m}",
       "sh.title": "El mateix canvi, dues respostes",
       "sh.help": "Cada botó aplica el canvi en els dos mons alhora, a partir de l'any en què esteu. Continueu avançant els anys per a veure què passa després.",
       "sh.wage": "Pujar el salari mínim / més força negociadora", "sh.crisis": "Crisi que enfonsa la inversió", "sh.reset": "Tornar a començar",
       "esc.desc": "Any en pantalla: {y}. Canvis: {c}", "esc.sin": "cap, els valors de partida.",
       "esc.cambio": "any {y}, salari mínim {w}, productivitat {a}, força negociadora {b}, beneficis invertits {s} %",
-      "esc.r1": "Atur, món 1, any 60", "esc.r2": "Atur, món 2, any 60", "esc.r3": "Atur màxim, món 2", "esc.r4": "Part dels salaris, món 2, any 60",
+      "esc.r1": "Atur, model 1, any 60", "esc.r2": "Atur, model 2, any 60", "esc.r3": "Atur màxim, model 2", "esc.r4": "Part dels salaris, model 2, any 60",
       "sh.logWage": "Any {n}: pugen el salari mínim i la força negociadora.", "sh.logCrisis": "Any {n}: crisi de la inversió.", "sh.logSlider": "Any {n}: canvi en els controls.",
-      "neo.k": "Món 1", "neo.h": "El salari com a preu",
-      "neo.d": "Les empreses contracten mentre el que produïx l'última persona contractada val més que el seu salari. Com més alt és el salari, més gent vol treballar. (Model neoclàssic.)",
+      "neo.k": "Model 1", "neo.h": "El salari com a preu",
+      "neo.d": "Les empreses contracten mentre el que produïx l'última persona contractada val més que el seu salari. Com més alt és el salari, més gent vol treballar. (Model neoclàssic.) El manual també explica desocupació per falta de demanda a curt termini: es veu en la SA 5.",
       "neo.fig1": "Oferta i demanda de treball", "neo.lgD": "Demanda (productivitat marginal)", "neo.lgS": "Oferta", "neo.lgMin": "Salari mínim", "neo.lgGap": "Desocupació",
-      "neo.aria1": "Oferta i demanda de treball amb el salari mínim i la desocupació que genera", "neo.aria2": "Desocupació involuntària del món neoclàssic any a any",
+      "neo.aria1": "Oferta i demanda de treball amb el salari mínim i la desocupació que genera", "neo.aria2": "Desocupació involuntària del model neoclàssic any a any",
       "neo.min": "Salari mínim", "neo.A": "Productivitat", "neo.none": "sense mínim",
       "neo.xl": "Milions de persones", "neo.yl": "€ per hora",
       "neo.sW": "Salari", "neo.sL": "Ocupació", "neo.sU": "Desocupació involuntària", "neo.mill": "{v} mil.",
       "neo.ok": "<strong>Ningú es queda sense treball.</strong> Amb un salari de {w} € per hora, treballa tot el que vol treballar a eixe salari. Si res no canvia, el punt es queda quiet any rere any.",
       "neo.gap": "<strong>Sobren {g} milions de persones.</strong> El salari mínim ({m} €) està per damunt del d'equilibri ({w} €): més gent vol treballar i les empreses contracten menys. Esta desocupació no es mou mentre no canvie el salari.",
       "neo.D": "D", "neo.S": "O", "neo.eq": "equilibri",
-      "gw.k": "Món 2", "gw.h": "El salari com a negociació",
-      "gw.d": "El salari depén de la força dels treballadors per a negociar, que creix quan hi ha poca desocupació. El que queda per a beneficis paga la inversió, i la inversió crea ocupació. (Model de Goodwin, 1967.)",
+      "gw.k": "Model 2", "gw.h": "El salari com a negociació",
+      "gw.d": "El salari depén de la força dels treballadors per a negociar, que creix quan hi ha poca desocupació. El que queda per a beneficis paga la inversió, i la inversió crea ocupació. (Model de Goodwin, 1967.) Simplificació: ací els preus estan fixos. En la realitat, les empreses passen als preus bona part d'una pujada de salaris, i amb el temps quasi tota (SA 4 i SA 8).",
       "gw.fig1": "Desocupació i part dels salaris en la renda", "gw.lgPath": "Camí de l'economia, any a any", "gw.lgCentre": "Punt al voltant del qual gira",
       "gw.lgU": "Desocupació", "gw.lgW": "Part dels salaris",
-      "gw.aria1": "Diagrama del cicle: taxa de desocupació enfront de la part de la renda que va a salaris", "gw.aria2": "Desocupació i part dels salaris del món de Goodwin any a any",
+      "gw.aria1": "Diagrama del cicle: taxa de desocupació enfront de la part de la renda que va a salaris", "gw.aria2": "Desocupació i part dels salaris del model de Goodwin any a any",
       "gw.b": "Força negociadora dels treballadors", "gw.s": "Part dels beneficis que s'inverteix",
       "gw.xl": "Taxa de desocupació (%)", "gw.yl": "Salaris, % de la renda",
       "gw.sW": "De cada 100 € que es produïxen, per a salaris", "gw.sU": "Desocupació", "gw.sC": "El punt al voltant del qual gira l'economia", "gw.centre": "{u} de desocupació · {w} per a salaris",
@@ -1499,8 +1546,8 @@ window.OBS = (() => {
       "gw.q4": "<strong>Torna la desocupació i s'afebleix la negociació.</strong> Els salaris es frenen i els beneficis es recuperen a poc a poc. El cicle torna a començar.",
       "fig.unemp": "Desocupació al llarg dels anys", "time.xl": "Anys", "time.yl": "%",
       "tip.year": "Any {n}", "tip.u": "Desocupació", "tip.w": "Salaris", "tip.wage": "Salari", "tip.dem": "Demanda", "tip.sup": "Oferta",
-      "tb.title": "Els supòsits de cada món",
-      "tb.c1": "Món 1 · El salari com a preu", "tb.c2": "Món 2 · El salari com a negociació",
+      "tb.title": "Els supòsits de cada model",
+      "tb.c1": "Model 1 · El salari com a preu", "tb.c2": "Model 2 · El salari com a negociació",
       "tb.r1": "Què és el salari?", "tb.r2": "Què és la desocupació?", "tb.r3": "Hi ha equilibri?", "tb.r4": "Quina política se'n deduïx?",
       "tb.r1a": "Un preu: paga el que aporta l'últim treballador contractat (la seua productivitat marginal).",
       "tb.r1b": "El resultat d'una negociació entre treballadors i empreses, que depén de la força de cada part.",
@@ -1510,9 +1557,9 @@ window.OBS = (() => {
       "tb.r3b": "No hi ha un punt de repòs: l'economia gira al voltant d'un centre, en cicles d'anys bons i roïns.",
       "tb.r4a": "Fer més flexible el salari perquè la desocupació desaparega.",
       "tb.r4b": "La plena ocupació duradora xoca amb els beneficis: és una qüestió de poder i de decisió política (Kalecki).",
-      "tb.qtop": "La pregunta: quin món s'assembla més al que va passar a Espanya en els anys huitanta, quan la desocupació va arribar a superar el 20 %?",
+      "tb.qtop": "La pregunta: quin model s'assembla més al que va passar a Espanya en els anys huitanta, quan la desocupació va arribar a superar el 20 %?",
       "evol": "Veure l'evolució any a any", "cambiar": "Canviar els supòsits",
-      "tab.anyos": "Veure les dades cada cinc anys", "tab.y": "Any", "tab.u1": "Desocupació · món 1", "tab.u2": "Desocupació · món 2", "tab.w2": "Per a salaris · món 2",
+      "tab.anyos": "Veure les dades cada cinc anys", "tab.y": "Any", "tab.u1": "Desocupació · model 1", "tab.u2": "Desocupació · model 2", "tab.w2": "Per a salaris · model 2",
       "mi.neo": "Mira el <b>buit</b> entre les dues línies: són les persones que volen treballar a eixe salari i no troben ocupació. Si no hi ha salari mínim, no hi ha buit.",
       "mi.gw": "Cada punt és un any. Prem «Reproduir»: el punt <b>fa voltes</b> al voltant de la creu. Cap a la dreta, més desocupació; cap amunt, més part del que es produïx per a salaris.",
       "pal.min": "Salari mínim", "pal.min.d": "El salari més baix que la llei permet pagar.",
@@ -1521,7 +1568,7 @@ window.OBS = (() => {
       "pal.parte": "Part dels salaris", "pal.parte.d": "De cada 100 € que produïx un país, quants es paguen en salaris. La resta va a beneficis.",
       "pal.fuerza": "Força negociadora", "pal.fuerza.d": "La capacitat dels treballadors per a aconseguir pujades de salari: creix quan hi ha poca desocupació.",
       "pal.inversion": "Inversió", "pal.inversion.d": "El que gasten les empreses en màquines, naus o tecnologia per a produir més avant.",
-      "tb.q": "Pregunta per a tancar: quin món s'assembla més al que va passar a Espanya en els anys huitanta?",
+      "tb.q": "Pregunta per a tancar: quin model s'assembla més al que va passar a Espanya en els anys huitanta?",
       "ft.src1": "Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.",
       "ft.src2": "Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) i apèndix 14.1 (p. 1228), on reprén el model de Goodwin.",
       "ft.note": "Xifres de l'exemple inventades per a l'aula: els dos mons mostren el mecanisme, no prediuen la desocupació d'Espanya.",
@@ -1546,7 +1593,7 @@ window.OBS = (() => {
       { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." },
       { code: "2.2 (◐)", es: "Entender el funcionamiento del mercado y la naturaleza de las transacciones que tienen lugar en él, analizando elementos como la oferta, la demanda, los precios, los tipos de mercado y los agentes implicados y reflexionado sobre su importancia como fuente de mejora económica y social.", va: "Entendre el funcionament del mercat i la naturalesa de les transaccions que tenen lloc en este, analitzant elements com l'oferta, la demanda, els preus, els tipus de mercat i els agents implicats, i reflexionant sobre la seua importància com a font de millora econòmica i social." }
     ],
-    uso: { es: "Contar el trabajo (C7): clasificar doce personas con las definiciones de la EPA y predecir las tasas en seis casos. ¿Por qué está en paro cada persona? (C7, C8): tipo de paro y medida que más ayuda. Los dos modelos del mercado de trabajo: proyectar en la fase de herramientas para comparar los mismos cambios. La brecha salarial (C9): reparto de los empleos, jornada parcial y diferencia en el mismo puesto. Lorenz y Gini (C5), pendientes de decidir si van aquí o en la SA 7. El mapa de causas (C5, C7, E7): seguir una noticia de Oikos por las flechas (la clienta que cierra, la bajada de sueldos, la automatización, el ciclo de Goodwin) y decidir si cada bucle se refuerza o se frena; después de jugar el año, antes de la puesta en común.", va: "Comptar el treball (C7): classificar dotze persones amb les definicions de l'EPA i predir les taxes en sis casos. Per què està en atur cada persona? (C7, C8): tipus d'atur i mesura que més ajuda. Els dos models del mercat de treball: projectar en la fase de ferramentes per a comparar els mateixos canvis. La bretxa salarial (C9): repartiment de les ocupacions, jornada parcial i diferència en el mateix lloc. Lorenz i Gini (C5), pendents de decidir si van ací o en la SA 7. El mapa de causes (C5, C7, E7): seguir una notícia d'Oikos per les fletxes (la clienta que tanca, la baixada de sous, l'automatització, el cicle de Goodwin) i decidir si cada bucle es reforça o es frena; després de jugar l'any, abans de la posada en comú." }
+    uso: { es: "Contar el trabajo (C7): clasificar doce personas con las definiciones de la EPA y predecir las tasas en seis casos. ¿Por qué está en paro cada persona? (C7, C8): tipo de paro y medida que más ayuda. Los dos modelos del mercado de trabajo: proyectar en la fase de herramientas para comparar los mismos cambios. La brecha salarial (C9): reparto de los empleos, jornada parcial y diferencia en el mismo puesto. Lorenz y Gini (C5), pendientes de decidir si van aquí o en la SA 7. El mapa de causas (C5, C7, E7): seguir una noticia de Oikos por las flechas (la clienta que cierra, la bajada de sueldos, la automatización, el ciclo de Goodwin) y decidir si cada bucle se refuerza o se frena; después de jugar el año, antes de la puesta en común. Roce con la SA 4 (revisión de Fable, 09/12): en el modelo 2 una subida de salarios se come beneficios porque los precios están fijos; con la regla de precios de la SA 4, una subida de costes pasa al precio. Las dos cosas pueden ser ciertas a la vez: pasa una parte (Oikos usa el 75 %). Si el traslado fuera total, subir o bajar sueldos no cambiaría el reparto. La segmentación (C9): el esquema de los dos segmentos, antes de la brecha salarial.", va: "Comptar el treball (C7): classificar dotze persones amb les definicions de l'EPA i predir les taxes en sis casos. Per què està en atur cada persona? (C7, C8): tipus d'atur i mesura que més ajuda. Els dos models del mercat de treball: projectar en la fase de ferramentes per a comparar els mateixos canvis. La bretxa salarial (C9): repartiment de les ocupacions, jornada parcial i diferència en el mateix lloc. Lorenz i Gini (C5), pendents de decidir si van ací o en la SA 7. El mapa de causes (C5, C7, E7): seguir una notícia d'Oikos per les fletxes (la clienta que tanca, la baixada de sous, l'automatització, el cicle de Goodwin) i decidir si cada bucle es reforça o es frena; després de jugar l'any, abans de la posada en comú. Fregament amb la SA 4 (revisió de Fable, 09/12): en el model 2 una pujada de salaris es menja beneficis perquè els preus estan fixos; amb la regla de preus de la SA 4, una pujada de costos passa al preu. Les dues coses poden ser certes alhora: en passa una part (Oikos fa servir el 75 %). Si el trasllat fóra total, pujar o baixar sous no canviaria el repartiment. La segmentació (C9): l'esquema dels dos segments, abans de la bretxa salarial." }
   };
 
   // ---------------- Motor de gráficos ----------------
@@ -1942,7 +1989,7 @@ window.OBS = (() => {
     "lt.h": "El mismo mercado de trabajo, dos maneras de entenderlo",
     "lt.p": "A la izquierda, el <b>salario como precio</b>: el mercado de trabajo funciona como cualquier otro, y el paro aparece cuando algo, como un salario mínimo, impide que el salario baje. A la derecha, el <b>salario como negociación</b>: lo que cobran los trabajadores depende de su fuerza, y su fuerza depende del paro que haya.",
     "lt.n.k": "El salario como precio (neoclásico)", "lt.n.h": "¿Qué pasa si sube el salario mínimo?",
-    "lt.g.k": "El salario como negociación (Goodwin, Shaikh)", "lt.g.h": "¿Qué pasa si los trabajadores tienen más fuerza?",
+    "lt.g.k": "El salario como negociación (tradición clásica: Goodwin, 1967)", "lt.g.h": "¿Qué pasa si los trabajadores tienen más fuerza?",
     "lt.n.fig": "Oferta y demanda de trabajo: arrastra las curvas o la línea del salario mínimo", "lt.g.fig": "Paro y parte de los salarios en la renta, año a año",
     "lt.lg.d": "Demanda de trabajo (empresas)", "lt.lg.s": "Oferta de trabajo (personas)", "lt.lg.m": "Salario mínimo", "lt.lg.paro": "Paro",
     "lt.lg.u": "Paro (%)", "lt.lg.w": "Parte de los salarios en la renta (%)",
@@ -1979,7 +2026,7 @@ window.OBS = (() => {
     "lt.h": "El mateix mercat de treball, dues maneres d'entendre'l",
     "lt.p": "A l'esquerra, el <b>salari com a preu</b>: el mercat de treball funciona com qualsevol altre, i la desocupació apareix quan alguna cosa, com un salari mínim, impedix que el salari baixe. A la dreta, el <b>salari com a negociació</b>: el que cobren els treballadors depén de la seua força, i la seua força depén de la desocupació que hi haja.",
     "lt.n.k": "El salari com a preu (neoclàssic)", "lt.n.h": "Què passa si puja el salari mínim?",
-    "lt.g.k": "El salari com a negociació (Goodwin, Shaikh)", "lt.g.h": "Què passa si els treballadors tenen més força?",
+    "lt.g.k": "El salari com a negociació (tradició clàssica: Goodwin, 1967)", "lt.g.h": "Què passa si els treballadors tenen més força?",
     "lt.n.fig": "Oferta i demanda de treball: arrossega les corbes o la línia del salari mínim", "lt.g.fig": "Desocupació i part dels salaris en la renda, any a any",
     "lt.lg.d": "Demanda de treball (empreses)", "lt.lg.s": "Oferta de treball (persones)", "lt.lg.m": "Salari mínim", "lt.lg.paro": "Desocupació",
     "lt.lg.u": "Desocupació (%)", "lt.lg.w": "Part dels salaris en la renda (%)",
@@ -2514,6 +2561,39 @@ window.OBS = (() => {
   recompute(); syncSliders(); render();
 })();
 </script>
+<script>
+// La segmentación (09/12/2026): textos
+(() => { OBS.register({ es: {"seg.eyebrow": "La segmentación", "seg.h": "Un mercado de trabajo partido en dos", "seg.p": "Los dos modelos de arriba hablan de «el» mercado de trabajo. Doeringer y Piore (1971) propusieron que en realidad hay dos segmentos, con puertas distintas: quien entra por una no suele pasar a la otra.", "seg.a.h": "Segmento primario", "seg.a.1": "Contrato indefinido.", "seg.a.2": "Una escalera dentro de la empresa: se asciende con la antigüedad y la formación.", "seg.a.3": "Salario que sube con los años.", "seg.a.4": "Despedir cuesta: en una crisis, la empresa prefiere mantener a la gente (los ERTE de 2020).", "seg.b.h": "Segmento secundario", "seg.b.1": "Contrato temporal o a tiempo parcial que no se ha elegido.", "seg.b.2": "Sin escalera: se rota de un empleo a otro.", "seg.b.3": "Salario bajo que casi no sube.", "seg.b.4": "No renovar es barato: en una crisis, el ajuste cae aquí primero.", "seg.puerta": "La puerta entre los dos es estrecha", "seg.q": "Pregunta: en España, entre 2008 y 2013 el paro subió mucho más que en países con una caída parecida de la producción. ¿Qué tiene que ver con la segmentación? ¿Y la brecha salarial de abajo: en qué segmento hay más mujeres?", "seg.src": "Fuente: Doeringer, P. y Piore, M. (1971): Internal Labor Markets and Manpower Analysis, Heath. En España se habla de «dualidad» del mercado de trabajo: contratos indefinidos y temporales."}, va: {"seg.eyebrow": "La segmentació", "seg.h": "Un mercat de treball partit en dos", "seg.p": "Els dos models de dalt parlen d'«el» mercat de treball. Doeringer i Piore (1971) van proposar que en realitat hi ha dos segments, amb portes diferents: qui entra per una no sol passar a l'altra.", "seg.a.h": "Segment primari", "seg.a.1": "Contracte indefinit.", "seg.a.2": "Una escala dins de l'empresa: s'ascendix amb l'antiguitat i la formació.", "seg.a.3": "Salari que puja amb els anys.", "seg.a.4": "Acomiadar costa: en una crisi, l'empresa preferix mantindre la gent (els ERTO de 2020).", "seg.b.h": "Segment secundari", "seg.b.1": "Contracte temporal o a temps parcial que no s'ha triat.", "seg.b.2": "Sense escala: es rota d'una ocupació a una altra.", "seg.b.3": "Salari baix que quasi no puja.", "seg.b.4": "No renovar és barat: en una crisi, l'ajust cau ací primer.", "seg.puerta": "La porta entre els dos és estreta", "seg.q": "Pregunta: a Espanya, entre 2008 i 2013 la desocupació va pujar molt més que en països amb una caiguda semblant de la producció. Què hi té a veure la segmentació? I la bretxa salarial de davall: en quin segment hi ha més dones?", "seg.src": "Font: Doeringer, P. i Piore, M. (1971): Internal Labor Markets and Manpower Analysis, Heath. A Espanya es parla de «dualitat» del mercat de treball: contractes indefinits i temporals."} }); OBS.apply(); })();
+</script>
+<!-- EJ2-JS-INI -->
+<script>
+// Ejercicio «mismo enunciado, dos modelos» y glosario único del curso (09/12/2026, revisión de Fable)
+(() => {
+  const D = {"ej": {"es": {"h": "Bajar los sueldos para salvar empleos", "e": "«Las empresas de la comarca bajan los sueldos un 5 % para salvar empleos» (Oikos, año 12). Modelo 1: demanda de trabajo w = 20 − L, oferta w = 5 + 0,5·L, y hay un salario fijado en 12 €. Modelo 2: margen del 25 %, productividad 2 unidades por hora, salario 10 €; las empresas pasan al precio el 75 % de la bajada. ¿Qué pasa con el empleo?", "m1h": "Modelo 1 · el salario como precio", "m1": "Equilibrio: L = 10, w = 10 €. Con 12 €: las empresas piden 8 y se ofrecen 14: <b>paro = 6</b>. Si el salario baja hacia 10 €, el paro desaparece: <b>bajar sueldos crea empleo</b>.", "m2h": "Modelo 2 · el empleo sale de las ventas", "m2": "Coste laboral por unidad = 10/2 = 5 €; precio = 6,25 €; parte de los salarios = 1/1,25 = 80 %. Con la bajada, el precio baja un 3,75 %, el salario real un 1,3 % y la parte de los salarios pasa al 79 %. Se gasta 0,795 de cada euro en vez de 0,800: <b>menos ventas, menos horas</b>, salvo que suban la inversión o las ventas fuera.", "s": "Lo que separa: si el salario es solo un coste o también el gasto con que se compra lo que se produce. Cuál pesa más se mide."}, "va": {"h": "Baixar els sous per a salvar ocupacions", "e": "«Les empreses de la comarca baixen els sous un 5 % per a salvar ocupacions» (Oikos, any 12). Model 1: demanda de treball w = 20 − L, oferta w = 5 + 0,5·L, i hi ha un salari fixat en 12 €. Model 2: marge del 25 %, productivitat 2 unitats per hora, salari 10 €; les empreses passen al preu el 75 % de la baixada. Què passa amb l'ocupació?", "m1h": "Model 1 · el salari com a preu", "m1": "Equilibri: L = 10, w = 10 €. Amb 12 €: les empreses en demanen 8 i se n'oferixen 14: <b>desocupació = 6</b>. Si el salari baixa cap a 10 €, la desocupació desapareix: <b>baixar sous crea ocupació</b>.", "m2h": "Model 2 · l'ocupació ix de les vendes", "m2": "Cost laboral per unitat = 10/2 = 5 €; preu = 6,25 €; part dels salaris = 1/1,25 = 80 %. Amb la baixada, el preu baixa un 3,75 %, el salari real un 1,3 % i la part dels salaris passa al 79 %. Es gasta 0,795 de cada euro en compte de 0,800: <b>menys vendes, menys hores</b>, llevat que pugen la inversió o les vendes fora.", "s": "El que les separa: si el salari és només un cost o també la despesa amb què es compra el que es produïx. Quin pesa més es mesura."}}, "glos": [{"es": ["precio normal", "coste normal de la mejor técnica más el beneficio normal"], "va": ["preu normal", "cost normal de la millor tècnica més el benefici normal"]}, {"es": ["coste normal", "coste medio cuando la fábrica trabaja a su ritmo normal (80 %)"], "va": ["cost normal", "cost mitjà quan la fàbrica treballa al seu ritme normal (80 %)"]}, {"es": ["coste por unidad", "lo que cuesta una unidad más: materiales, energía y trabajo directo"], "va": ["cost per unitat", "el que costa una unitat més: materials, energia i treball directe"]}, {"es": ["margen", "lo que se suma al coste normal para poner el precio"], "va": ["marge", "el que se suma al cost normal per a posar el preu"]}, {"es": ["beneficio normal / extraordinario", "el que da el margen con el uso normal / lo que se gana por encima"], "va": ["benefici normal / extraordinari", "el que dona el marge amb l'ús normal / el que es guanya per damunt"]}, {"es": ["la empresa que marca el precio", "la de la mejor técnica"], "va": ["l'empresa que marca el preu", "la de la millor tècnica"]}, {"es": ["competencia real", "el modelo de empresas que ponen el precio y compiten bajando costes"], "va": ["competència real", "el model d'empreses que posen el preu i competixen abaixant costos"]}, {"es": ["capacidad y uso de la capacidad", "lo máximo que se puede producir; qué parte se usa"], "va": ["capacitat i ús de la capacitat", "el màxim que es pot produir; quina part se n'usa"]}, {"es": ["parte de los salarios", "de cada 100 € producidos, cuántos van a salarios"], "va": ["part dels salaris", "de cada 100 € produïts, quants van a salaris"]}, {"es": ["coste laboral por unidad", "salario dividido por productividad"], "va": ["cost laboral per unitat", "salari dividit per productivitat"]}, {"es": ["fuerza para negociar", "lo que pueden conseguir los trabajadores en el convenio"], "va": ["força per a negociar", "el que poden aconseguir els treballadors en el conveni"]}, {"es": ["dinero que crean los bancos al prestar", "el depósito que nace con el préstamo"], "va": ["diners que creen els bancs en prestar", "el depòsit que naix amb el préstec"]}, {"es": ["inflación de costes / de conflicto", "suben los costes / salarios y márgenes intentan no perder"], "va": ["inflació de costos / de conflicte", "pugen els costos / salaris i marges intenten no perdre"]}, {"es": ["multiplicador (del gasto)", "cuánto cambia la producción por cada euro de gasto"], "va": ["multiplicador (de la despesa)", "quant canvia la producció per cada euro de despesa"]}, {"es": ["multiplicador del dinero", "el del manual: base dividida por el coeficiente de reservas"], "va": ["multiplicador dels diners", "el del manual: base dividida pel coeficient de reserves"]}, {"es": ["respaldo del BCE", "el compromiso de comprar deuda"], "va": ["suport del BCE", "el compromís de comprar deute"]}, {"es": ["renta del suelo", "lo que se paga por estar en un sitio, descontado el edificio"], "va": ["renda del sòl", "el que es paga per estar en un lloc, descomptat l'edifici"]}, {"es": ["riesgo / incertidumbre", "se puede calcular la probabilidad / no se puede"], "va": ["risc / incertesa", "es pot calcular la probabilitat / no es pot"]}, {"es": ["modelo 1 y modelo 2", "las dos lecturas de cada SA, de la SA 2 a la SA 10: la del manual y la alternativa (en la SA 1 no compiten: son el primer piso, la elección, y el segundo, el reparto que hay detrás)"], "va": ["model 1 i model 2", "les dues lectures de cada SA, de la SA 2 a la SA 10: la del manual i l'alternativa (en la SA 1 no competixen: són el primer pis, l'elecció, i el segon, el repartiment que hi ha darrere)"]}]};
+  const T = { es: { h: "Ejercicio: mismo enunciado, dos modelos", sub: "con la solución de cada modelo", m: "Solución", g: "Glosario del curso: un nombre para cada cosa", gsub: "los mismos nombres en la web, en Oikos y en el libro", c1: "Nombre", c2: "Qué es" },
+              va: { h: "Exercici: mateix enunciat, dos models", sub: "amb la solució de cada model", m: "Solució", g: "Glossari del curs: un nom per a cada cosa", gsub: "els mateixos noms en la web, en Oikos i en el llibre", c1: "Nom", c2: "Què és" } };
+  const box = document.getElementById("ej2");
+  const el = (tag, cls, html) => { const n = document.createElement(tag); if (cls) n.className = cls; if (html != null) n.innerHTML = html; return n; };
+  function pinta() {
+    const l = OBS.lang() === "va" ? "va" : "es", t = T[l], e = D.ej[l];
+    const abiertos = [...box.querySelectorAll("details")].map(d => d.open);
+    box.replaceChildren();
+    const d1 = el("details", "ej2"); d1.append(el("summary", null, t.h + " · " + e.h + "<small>" + t.sub + "</small>"));
+    const in1 = el("div", "ej2-in"); in1.append(el("p", "ej2-enun", e.e));
+    const dos = el("div", "ej2-dos");
+    for (const [h, m] of [[e.m1h, e.m1], [e.m2h, e.m2]]) { const d = el("details"); d.append(el("summary", null, t.m + ": " + h), el("p", null, m)); dos.append(d); }
+    in1.append(dos, el("p", "ej2-sep", e.s)); d1.append(in1);
+    const d2 = el("details", "ej2 ej2-glos"); d2.append(el("summary", null, t.g + "<small>" + t.gsub + "</small>"));
+    const in2 = el("div", "ej2-in"), tb = el("table"); tb.append(el("thead", null, "<tr><th>" + t.c1 + "</th><th>" + t.c2 + "</th></tr>"));
+    const body = el("tbody"); D.glos.forEach(g => { const tr = el("tr"); tr.append(el("th", null, g[l][0]), el("td", null, g[l][1])); body.append(tr); }); tb.append(body);
+    const sc = el("div", "scroll"); sc.append(tb); in2.append(sc); d2.append(in2);
+    box.append(d1, d2);
+    [...box.querySelectorAll("details")].forEach((d, i) => { if (abiertos[i]) d.open = true; });
+  }
+  OBS.onLang(pinta); pinta();
+})();
+</script>
+<!-- EJ2-JS-FIN -->
 <!-- MAPA-JS-INI -->
 <script>
 // (09/12) el mapa de la SA 6, sacado de su página al formato común (extraer-sa6.cjs): los mismos textos, cajas y flechas
@@ -2924,8 +3004,8 @@ window.MAPA_SA = {
    "precios",
    1,
    [
-    "Con la demanda floja, las empresas suben menos los precios o los bajan.",
-    "Amb la demanda fluixa, les empreses pugen menys els preus o els baixen."
+    "Si la demanda sigue floja mucho tiempo, las empresas suben menos los precios o acaban bajándolos.",
+    "Si la demanda continua fluixa molt de temps, les empreses pugen menys els preus o acaben baixant-los."
    ]
   ],
   [
@@ -3064,8 +3144,8 @@ window.MAPA_SA = {
       "salario>precios"
      ],
      "x": [
-      "Con la demanda floja y los costes a la baja, los precios bajan.",
-      "Amb la demanda fluixa i els costos a la baixa, els preus baixen."
+      "Con la demanda floja mucho tiempo y los costes a la baja, los precios acaban bajando.",
+      "Amb la demanda fluixa molt de temps i els costos a la baixa, els preus acaben baixant."
      ]
     },
     {
@@ -3116,8 +3196,8 @@ window.MAPA_SA = {
       "salario>empleo"
      ],
      "x": [
-      "Camino 1, el salario como coste: contratar cuesta menos y las empresas pueden contratar más. Es el camino del mundo 1.",
-      "Camí 1, el salari com a cost: contractar costa menys i les empreses poden contractar més. És el camí del món 1."
+      "Camino 1, el salario como coste: contratar cuesta menos y las empresas pueden contratar más. Es el camino del modelo 1.",
+      "Camí 1, el salari com a cost: contractar costa menys i les empreses poden contractar més. És el camí del model 1."
      ]
     },
     {
@@ -3342,8 +3422,8 @@ window.MAPA_SA = {
       "empleo>paro"
      ],
      "x": [
-      "Se produce menos, se contrata menos y el paro vuelve a subir. El círculo se cierra: es el ciclo de Goodwin, el mundo 2 de arriba.",
-      "Es produïx menys, es contracta menys i l'atur torna a pujar. El cercle es tanca: és el cicle de Goodwin, el món 2 de dalt."
+      "Se produce menos, se contrata menos y el paro vuelve a subir. El círculo se cierra: es el ciclo de Goodwin, el modelo 2 de arriba.",
+      "Es produïx menys, es contracta menys i l'atur torna a pujar. El cercle es tanca: és el cicle de Goodwin, el model 2 de dalt."
      ]
     },
     {
@@ -3467,14 +3547,14 @@ window.MAPA_SA = {
     "Els preus"
    ],
    "x": [
-    "Si cae la demanda, bajan los precios, cada euro compra más y el consumo se recupera un poco.",
-    "Si cau la demanda, baixen els preus, cada euro compra més i el consum es recupera un poc."
+    "Si la demanda sigue floja mucho tiempo, los precios acaban bajando, cada euro compra más y el consumo se recupera un poco.",
+    "Si la demanda continua fluixa molt de temps, els preus acaben baixant, cada euro compra més i el consum es recupera un poc."
    ]
   }
  },
  "notas": [
-  "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario (cuando sube una, baja la otra).</p><p><strong>Hacia dónde, no cuánto.</strong> Cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana: eso se mide con datos. Por eso el mismo mapa sirve para el mundo 1 y para el mundo 2: cada mundo da más peso a unas flechas que a otras.</p><p><strong>Lo que se queda fuera.</strong> Las ventas a otros países están dentro de «Demanda». El Estado (impuestos, prestaciones por desempleo) se ve en la SA 7, y el dinero y los tipos de interés, en la SA 8. En Oikos, todas estas flechas están dentro del motor del juego; allí se ve lo concreto: cuántas personas, en qué empresa, qué año.</p><p><strong>Fuentes.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. y Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. y Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. y Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. y Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
-  "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari (quan puja una, baixa l'altra).</p><p><strong>Cap a on, no quant.</strong> Quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya: això es mesura amb dades. Per això el mateix mapa servix per al món 1 i per al món 2: cada món dona més pes a unes fletxes que a altres.</p><p><strong>El que es queda fora.</strong> Les vendes a altres països estan dins de «Demanda». L'Estat (impostos, prestacions per desocupació) es veu en la SA 7, i els diners i els tipus d'interés, en la SA 8. En Oikos, totes estes fletxes estan dins del motor del joc; allí es veu el que és concret: quantes persones, en quina empresa, quin any.</p><p><strong>Fonts.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. i Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. i Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. i Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. i Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>"
+  "<p><strong>Cómo se lee.</strong> Cada caja es algo que puede subir o bajar. Cada flecha dice qué empuja a qué: «+» si las dos van en el mismo sentido (cuando sube una, sube la otra) y «−», con línea discontinua, si van en sentido contrario (cuando sube una, baja la otra).</p><p><strong>Hacia dónde, no cuánto.</strong> Cuando dos caminos empujan en sentidos contrarios, el mapa no dice cuál gana: eso se mide con datos. Por eso el mismo mapa sirve para el modelo 1 y para el modelo 2: cada modelo da más peso a unas flechas que a otras.</p><p><strong>Lo que se queda fuera.</strong> Las ventas a otros países están dentro de «Demanda». El Estado (impuestos, prestaciones por desempleo) se ve en la SA 7, y el dinero y los tipos de interés, en la SA 8. En Oikos, todas estas flechas están dentro del motor del juego; allí se ve lo concreto: cuántas personas, en qué empresa, qué año.</p><p><strong>Fuentes.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. y Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. y Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. y Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. y Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>",
+  "<p><strong>Com es llig.</strong> Cada caixa és una cosa que pot pujar o baixar. Cada fletxa diu què empeny a què: «+» si les dues van en el mateix sentit (quan puja una, puja l'altra) i «−», amb línia discontínua, si van en sentit contrari (quan puja una, baixa l'altra).</p><p><strong>Cap a on, no quant.</strong> Quan dos camins empenyen en sentits contraris, el mapa no diu quin guanya: això es mesura amb dades. Per això el mateix mapa servix per al model 1 i per al model 2: cada model dona més pes a unes fletxes que a altres.</p><p><strong>El que es queda fora.</strong> Les vendes a altres països estan dins de «Demanda». L'Estat (impostos, prestacions per desocupació) es veu en la SA 7, i els diners i els tipus d'interés, en la SA 8. En Oikos, totes estes fletxes estan dins del motor del joc; allí es veu el que és concret: quantes persones, en quina empresa, quin any.</p><p><strong>Fonts.</strong> Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), <em>Socialism, Capitalism and Economic Growth</em>, Cambridge University Press. Kalecki, M. (1943): «Political aspects of full employment», <em>The Political Quarterly</em>, 14(4). Bhaduri, A. i Marglin, S. (1990): «Unemployment and the real wage», <em>Cambridge Journal of Economics</em>, 14(4). Onaran, Ö. i Obst, T. (2016): «Wage-led growth in the EU15 member-states», <em>Cambridge Journal of Economics</em>, 40(6). Álvarez, I., Uxó, J. i Febrero, E. (2019): «Internal devaluation in a wage-led economy: the case of Spain», <em>Cambridge Journal of Economics</em>, 43(2). Doménech, R., García, J. R. i Ulloa, C. (2018): «The effects of wage flexibility on activity and employment in Spain», <em>Journal of Policy Modeling</em>, 40(6).</p>"
  ],
  "caja": [
   1000,
