@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-09T10:01:11.317615+00:00",
+ "generado": "2026-12-09T14:48:11.849987+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -7,6 +7,16 @@
    "nombre": "Expansión",
    "salmon": true,
    "items": [
+    {
+     "titulo": "El shock chino 2.0 está sacudiendo el comercio mundial",
+     "enlace": "https://www.expansion.com/economia/financial-times/2026/12/09/shock-chino-2-0-sacudiendo-comercio-mundial.html",
+     "fecha": "2026-12-09T14:38:09+00:00"
+    },
+    {
+     "titulo": "Bruselas presiona a la empresa europea con aranceles e incentivos para que diversifique proveedores",
+     "enlace": "https://www.expansion.com/economia/2026/12/09/bruselas-presiona-empresa-europea-aranceles-e-incentivos-diversifique-proveedores.html",
+     "fecha": "2026-12-09T13:51:21+00:00"
+    },
     {
      "titulo": "El coste por hora trabajada sube un 2,8% en el tercer trimestre, su menor alza en un año",
      "enlace": "https://www.expansion.com/economia/2026/12/09/coste-hora-trabajada-sube-2-8-tercer-trimestre-menor-alza-ano.html",
@@ -21,28 +31,28 @@
      "titulo": "Los diez obstáculos internos de Burnham para acercar Reino Unido a la UE",
      "enlace": "https://www.expansion.com/economia/2026/12/09/diez-obstaculos-internos-burnham-acercar-reino-unido-ue.html",
      "fecha": "2026-12-08T23:35:07+00:00"
-    },
-    {
-     "titulo": "El Gobierno francés se expone a una moción de censura al aprobar sin voto parte del presupuesto",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/gobierno-frances-expone-mocion-censura-aprobar-voto-parte-presupuesto.html",
-     "fecha": "2026-12-08T23:34:48+00:00"
-    },
-    {
-     "titulo": "La ultraderecha de AfD logra su primer Gobierno regional en Alemania",
-     "enlace": "https://www.expansion.com/economia/2026/12/09/ultraderecha-afd-logra-primer-gobierno-regional-alemania.html",
-     "fecha": "2026-12-08T23:34:37+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:07.523509+00:00"
+   "leido": "2026-12-09T14:48:07.622819+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
     {
+     "titulo": "Bruselas lanza su arsenal de medidas para contener la avalancha comercial china",
+     "enlace": "https://elpais.com/economia/2026-12-09/bruselas-lanza-su-arsenal-de-medidas-para-contener-la-avalancha-comercial-china.html",
+     "fecha": "2026-12-09T13:59:48+00:00"
+    },
+    {
      "titulo": "Trump escribió a los miembros de la Reserva Federal para exigir que bajen tipos en la reunión de hoy",
      "enlace": "https://elpais.com/economia/2026-12-09/trump-escribio-a-los-miembros-de-la-reserva-federal-para-exigir-que-bajen-tipos-en-la-reunion-de-hoy.html",
-     "fecha": "2026-12-09T08:51:30+00:00"
+     "fecha": "2026-12-09T12:46:46+00:00"
+    },
+    {
+     "titulo": "Renfe, Iryo y Ouigo apuntan a reanudar los trenes Madrid-Sevilla el 17 de diciembre, pero Adif sigue sin concretar la fecha",
+     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
+     "fecha": "2026-12-09T10:00:18+00:00"
     },
     {
      "titulo": "Spotify acelera su reorganización y recorta un 5% de su plantilla, unos 400 empleos",
@@ -53,51 +63,41 @@
      "titulo": "Medicamentos, perfumería y alimentos frenan la sangría de las exportaciones de coches y muestran un cambio en la industria española",
      "enlace": "https://elpais.com/economia/2026-12-09/medicamentos-perfumeria-y-alimentos-frenan-la-sangria-de-las-exportaciones-de-coches-y-muestran-un-cambio-en-la-industria-espanola.html",
      "fecha": "2026-12-09T04:45:01+00:00"
-    },
-    {
-     "titulo": "La recaudación del impuesto de sociedades se sitúa por encima del récord de los años de la burbuja",
-     "enlace": "https://elpais.com/economia/2026-12-09/la-recaudacion-del-impuesto-de-sociedades-se-situa-por-encima-del-record-de-los-anos-de-la-burbuja.html",
-     "fecha": "2026-12-09T04:45:01+00:00"
-    },
-    {
-     "titulo": "Decathlon saca ventaja de su marca blanca en la carrera de los precios bajos",
-     "enlace": "https://elpais.com/economia/negocios/2026-12-09/decathlon-saca-ventaja-de-su-marca-blanca-en-la-carrera-de-los-precios-bajos.html",
-     "fecha": "2026-12-09T04:30:00+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:09.466989+00:00"
+   "leido": "2026-12-09T14:48:08.066400+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
     {
-     "titulo": "Spotify recortará unos 400 empleos, el 5% de su plantilla",
-     "enlace": "https://www.elespanol.com/invertia/empresas/tecnologia/20261209/spotify-recortara-empleos-plantilla/1003744487379_0.html",
-     "fecha": "2026-12-09T08:37:04+00:00"
+     "titulo": "La UE afila su arsenal comercial contra China: botón de desconexión, coche autónomo y secretos comerciales",
+     "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261209/ue-afila-arsenal-comercial-china-boton-desconexion-coche-autonomo-secretos-comerciales/1003744487377_0.html",
+     "fecha": "2026-12-09T13:34:26+00:00"
     },
     {
-     "titulo": "El Gobierno ultima el decreto para que el Estado asuma los 1.000 millones del IVA de RTVE y frenar el cese de su presidente",
-     "enlace": "https://www.elespanol.com/invertia/medios/20261209/gobierno-ultima-decreto-asuma-millones-iva-rtve-evitar-disolucion/1003744487336_0.html",
-     "fecha": "2026-12-09T08:18:05+00:00"
+     "titulo": "El consumo de alcohol, tabaco, cannabis y cocaína desciende en España en el último año",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/consumo-alcohol-tabaco-cannabis-cocaina-desciende-espana-ultimo-ano/1003744487923_0.html",
+     "fecha": "2026-12-09T12:54:53+00:00"
     },
     {
-     "titulo": "La cartera de acciones de Eduardo Bolinches para la sesión de hoy",
-     "enlace": "https://www.elespanol.com/invertia/mercados/cartera-acciones-eduardo-bolinches-sesion-hoy/1003744487352_0.html",
-     "fecha": "2026-12-09T08:02:38+00:00"
+     "titulo": "Más del 75% de las terapias contra el cáncer recomendadas en Europa siguen sin acceso pleno en España",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/sanidad/20261209/terapias-cancer-recomendadas-europa-siguen-sin-acceso-pleno-espana/1003744487895_0.html",
+     "fecha": "2026-12-09T12:36:07+00:00"
     },
     {
-     "titulo": "Los niveles clave para invertir en el Ibex 35 según el análisis técnico de Eduardo Bolinches",
-     "enlace": "https://www.elespanol.com/invertia/empresas/niveles-clave-invertir-ibex-analisis-tecnico-eduardo-bolinches/1003744487332_0.html",
-     "fecha": "2026-12-09T07:36:05+00:00"
+     "titulo": "Trump vuelve a meter presión a la Fed: el mandatario de EEUU pidió a sus miembros bajar los tipos por correo electrónico",
+     "enlace": "https://www.elespanol.com/invertia/economia/bancos-centrales/20261209/trump-vuelve-meter-presion-fed-mandatario-eeuu-pidio-miembros-bajar-tipos-correo-electronico/1003744487835_0.html",
+     "fecha": "2026-12-09T12:20:10+00:00"
     },
     {
-     "titulo": "Ibex 35, la bolsa en directo hoy | El Ibex 35 abre con leve subida del 0,34%, en espera de decisión tipos de la Fed",
-     "enlace": "https://www.elespanol.com/invertia/mercados/20261209/ibex-bolsa-directo-hoy-cotizaciones-noticias-tiempo-real/1003744487310_10.html",
-     "fecha": "2026-12-09T06:31:22+00:00"
+     "titulo": "Lagarde anuncia que el euro digital tendrá un límite de 3.000 euros por persona para no dañar a la banca",
+     "enlace": "https://www.elespanol.com/invertia/empresas/banca/20261209/lagarde-anuncia-euro-digital-limite-euros-persona-no-danar-banca/1003744487791_0.html",
+     "fecha": "2026-12-09T12:00:10+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:09.839693+00:00"
+   "leido": "2026-12-09T14:48:08.491665+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,12 +114,22 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:10.146043+00:00"
+   "leido": "2026-12-09T14:48:09.447096+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Bruselas lanza su arsenal de medidas para contener la avalancha comercial china",
+     "enlace": "https://elpais.com/economia/2026-12-09/bruselas-lanza-su-arsenal-de-medidas-para-contener-la-avalancha-comercial-china.html",
+     "fecha": "2026-12-09T13:59:48+00:00"
+    },
+    {
+     "titulo": "Renfe, Iryo y Ouigo apuntan a reanudar los trenes Madrid-Sevilla el 17 de diciembre, pero Adif sigue sin concretar la fecha",
+     "enlace": "https://elpais.com/economia/2026-12-09/renfe-iryo-y-ouigo-apuntan-a-reanudar-los-trenes-madrid-sevilla-el-17-de-diciembre-pero-adif-sigue-sin-concretar-la-fecha.html",
+     "fecha": "2026-12-09T10:00:18+00:00"
+    },
     {
      "titulo": "La recaudación del impuesto de sociedades se sitúa por encima del récord de los años de la burbuja",
      "enlace": "https://elpais.com/economia/2026-12-09/la-recaudacion-del-impuesto-de-sociedades-se-situa-por-encima-del-record-de-los-anos-de-la-burbuja.html",
@@ -134,24 +144,29 @@
      "titulo": "El riesgo silencioso de la financiación de las rentas bajas",
      "enlace": "https://cincodias.elpais.com/opinion/2026-12-09/el-riesgo-silencioso-de-la-financiacion-de-las-rentas-bajas.html",
      "fecha": "2026-12-09T04:40:00+00:00"
-    },
-    {
-     "titulo": "Tareas económicas de la legislatura",
-     "enlace": "https://cincodias.elpais.com/opinion/2026-12-09/tareas-economicas-de-la-legislatura.html",
-     "fecha": "2026-12-09T04:40:00+00:00"
-    },
-    {
-     "titulo": "SpaceX acierta al abortar la misión Tesla",
-     "enlace": "https://cincodias.elpais.com/opinion/2026-12-09/spacex-acierta-al-abortar-la-mision-tesla.html",
-     "fecha": "2026-12-09T04:40:00+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:10.318227+00:00"
+   "leido": "2026-12-09T14:48:09.888548+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Uno de cada cuatro pisos en España se vende en portales por más de medio millón de euros",
+     "enlace": "https://www.eldiario.es/economia/cuatro-pisos-espana-vende-portales-medio-millon-euros_1_13723660.html",
+     "fecha": "2026-12-09T13:44:02+00:00"
+    },
+    {
+     "titulo": "Impedir el acceso a vehículos conectados o más rapidez para aprobar aranceles: la UE refuerza sus herramientas de defensa comercial",
+     "enlace": "https://www.eldiario.es/economia/impedir-acceso-vehiculos-conectados-rapidez-aprobar-aranceles-ue-refuerza-herramientas-defensa-comercial_1_13723877.html",
+     "fecha": "2026-12-09T13:34:49+00:00"
+    },
+    {
+     "titulo": "Facua denuncia a Ryanair ante Consumo por publicitar como destino marroquí una ciudad en el Sáhara Occidental",
+     "enlace": "https://www.eldiario.es/economia/facua-denuncia-ryanair-consumo-publicitar-destino-marroqui-ciudad-sahara-occidental_1_13723655.html",
+     "fecha": "2026-12-09T10:37:00+00:00"
+    },
     {
      "titulo": "Spotify recortará unos 400 empleos, el 5% de su plantilla",
      "enlace": "https://www.eldiario.es/economia/spotify-recortara-400-empleos-5-plantilla_1_13723328.html",
@@ -161,120 +176,105 @@
      "titulo": "EEUU y China se retan en una justa sin cuartel por controlar los eslabones competitivos de la IA",
      "enlace": "https://www.eldiario.es/economia/eeuu-china-retan-justa-cuartel-controlar-eslabones-competitivos-ia_129_13716722.html",
      "fecha": "2026-12-08T20:53:36+00:00"
-    },
-    {
-     "titulo": "Las pensiones quedan en manos de una derecha más extrema que ataca dos pilares clave: los ingresos y la inmigración",
-     "enlace": "https://www.eldiario.es/economia/pensiones-quedan-manos-derecha-extrema-ataca-pilares-clave-ingresos-inmigracion_1_13716198.html",
-     "fecha": "2026-12-07T21:10:02+00:00"
-    },
-    {
-     "titulo": "Rebajas de impuestos y tijera al gasto social: la motosierra de PP y Vox que amenaza el Estado de Bienestar",
-     "enlace": "https://www.eldiario.es/economia/rebajas-impuestos-tijera-gasto-social-motosierra-pp-vox-amenaza-bienestar_1_13716163.html",
-     "fecha": "2026-12-07T21:10:02+00:00"
-    },
-    {
-     "titulo": "Hernández de Cos marca su política al frente del BCE: \"La mejor contribución para la competitividad es combatir la inflación\"",
-     "enlace": "https://www.eldiario.es/economia/hernandez-cos-marca-politica-frente-bce-mejor-contribucion-competitividad-combatir-inflacion_1_13721138.html",
-     "fecha": "2026-12-07T14:25:02+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:10.517449+00:00"
+   "leido": "2026-12-09T14:48:10.476248+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
     {
+     "titulo": "¿Resolverá Elon Musk el puzzle definitivo de la robótica universal? Él cree que sí",
+     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b1961acfdddff38178b45aa.html",
+     "fecha": "2026-12-09T14:15:56+00:00"
+    },
+    {
+     "titulo": "La UE quiere que los coches cuenten con un \"modo avión\" para que China no pueda recopilar datos sensibles: \"El 'kill switch' debe estar en buenas manos\"",
+     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b191767e4d4d8d67d8b4580.html",
+     "fecha": "2026-12-09T13:37:48+00:00"
+    },
+    {
+     "titulo": "Euríbor hoy, miércoles 9 de diciembre: tercera jornada consecutiva a la baja",
+     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b0969c2e85ece2e478b45ac.html",
+     "fecha": "2026-12-09T12:10:40+00:00"
+    },
+    {
+     "titulo": "San Basilio (CNMV) denuncia la falta de cooperación de las plataformas de redes sociales en la lucha contra el fraude financiero",
+     "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/09/6b19277021efa0bd628b4570.html",
+     "fecha": "2026-12-09T11:20:34+00:00"
+    },
+    {
      "titulo": "Estas son las mejores cuentas de ahorro de diciembre de 2026",
      "enlace": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/09/6b1921f6e85eceaf368b45a4.html",
      "fecha": "2026-12-09T09:40:08+00:00"
-    },
-    {
-     "titulo": "Renfe, Iryo y Ouigo retrasan hasta el 17 de diciembre la venta de billetes de tren entre Madrid y Andalucía",
-     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/09/6b1917d0fc6c8313538b4575.html",
-     "fecha": "2026-12-09T09:24:23+00:00"
-    },
-    {
-     "titulo": "Las ocho mejores cuentas remuneradas de diciembre de 2026",
-     "enlace": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/01/6b0e7ff9e9cf4a9a218b45a5.html",
-     "fecha": "2026-12-09T09:08:41+00:00"
-    },
-    {
-     "titulo": "Miles de pasajeros se quedan varados en Japón por problemas en el sistema de gestión de embarques operado por la empresa española Amadeus",
-     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b191a1ffdddff1c738b456d.html",
-     "fecha": "2026-12-09T09:06:49+00:00"
-    },
-    {
-     "titulo": "Parece un simple tabique, pero puede comprometer la estructura de tu casa: lo que debes comprobar antes de tirarlo",
-     "enlace": "https://www.elmundo.es/economia/2026/12/09/6b17049521efa023098b456d.html",
-     "fecha": "2026-12-09T07:27:30+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:10.785075+00:00"
+   "leido": "2026-12-09T14:48:10.936659+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "El Gobierno de Feijóo llevará al primer Consejo de Ministros su ley de Suelo y Vivienda que derogará la de Sánchez",
-     "enlace": "https://www.abc.es/economia/gobierno-fejoo-llevara-primer-consejo-ministros-ley-20261205012901-nt.html",
-     "fecha": "2026-12-09T09:15:41+00:00"
-    },
-    {
-     "titulo": "El fin de los topes al alquiler anticipa un vuelco en el mercado inmobiliario catalán",
-     "enlace": "https://www.abc.es/economia/fin-topes-alquiler-anticipa-vuelco-mercado-inmobiliario-20261208013500-nt.html",
-     "fecha": "2026-12-09T08:58:46+00:00"
-    },
-    {
-     "titulo": "Spotify recortará unos 400 empleos, el 5% de su plantilla, y cerrará su oficina de Países Bajos",
-     "enlace": "https://www.abc.es/economia/spotify-recortara-400-empleos-plantilla-cerrara-oficina-20261209095728-nt.html",
-     "fecha": "2026-12-09T08:57:29+00:00"
-    },
-    {
-     "titulo": "La UE prepara represalias comerciales para proteger los suministros críticos y reducir su dependencia de China",
-     "enlace": "https://www.abc.es/economia/ue-prepara-represalias-comerciales-proteger-suministros-criticos-20261209093024-nt.html",
-     "fecha": "2026-12-09T08:30:24+00:00"
+     "titulo": "BME se alía con el Banco de Europeo de Inversiones para impulsar las salidas a Bolsa",
+     "enlace": "https://www.abc.es/economia/bme-alia-banco-europeo-inversiones-impulsar-salidas-20261209145029-nt.html",
+     "fecha": "2026-12-09T13:50:30+00:00"
     },
     {
      "titulo": "Zara ha cambiado tu manera de comprar sin darte cuenta: así funciona la tecnología de Inditex",
      "enlace": "https://www.abc.es/economia/cuentas-corrientes/zara-cambiado-manera-comprar-darte-cuenta-funciona-20261209003906-nt.html",
-     "fecha": "2026-12-09T08:15:16+00:00"
+     "fecha": "2026-12-09T12:07:33+00:00"
+    },
+    {
+     "titulo": "El Gobierno de Sánchez deja más empleo fijo pero con fecha de caducidad",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/gobierno-deja-empleo-fijo-fecha-caducidad-20261209003840-nt.html",
+     "fecha": "2026-12-09T12:01:13+00:00"
+    },
+    {
+     "titulo": "La hora de la estabilidad: el reto de Feijóo y Abascal",
+     "enlace": "https://www.abc.es/economia/hora-estabilidad-reto-feijoo-abascal-20261206001300-nt.html",
+     "fecha": "2026-12-09T11:06:50+00:00"
+    },
+    {
+     "titulo": "Nueva subasta de Letras del Tesoro: esta es la rentabilidad a tres y nueve meses",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/nueva-subasta-letras-tesoro-rentabilidad-tres-nueve-20261209003808-nt.html",
+     "fecha": "2026-12-09T10:46:56+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:10.954661+00:00"
+   "leido": "2026-12-09T14:48:11.459873+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Empresas | Juan Roig invierte en Airway Shield, que cierra una ronda de 350.000 euros e impulsa la expansión de la compañía",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/empresas1/juan-roig-invierte-en-airway-shield-que-cierra-una-ronda-de-350000-euros-e-impulsa-la-expansion-de-la-compania",
-     "fecha": "2026-12-09T09:56:31+00:00"
+     "titulo": "Comarca y empresa | La Diputación ayuda a Beniparrell a renovar la red de alcantarillado y ampliar aceras con un millón de euros",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-diputacion-ayuda-a-beniparrell-a-renovar-la-red-de-alcantarillado-y-ampliar-aceras-con-un-millon-de-euros",
+     "fecha": "2026-12-09T14:46:13+00:00"
     },
     {
-     "titulo": "Empresas | Invext refuerza su apuesta internacional con una inversión de cinco millones de euros en Estados Unidos",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/empresas1/invext-refuerza-su-apuesta-internacional-con-una-inversion-de-cinco-millones-de-euros-en-estados-unidos",
-     "fecha": "2026-12-09T09:50:56+00:00"
+     "titulo": "Comunitat Valenciana | Entidades sociales alertan en un balance anual del \"racismo institucional y estructural\" que sufren los migrantes",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/entidades-sociales-alertan-en-un-balance-anual-del-racismo-institucional-y-estructural-que-sufren-los-migrantes",
+     "fecha": "2026-12-09T14:18:58+00:00"
     },
     {
-     "titulo": "Empresas | Bolboreta Innova Group entra en el accionariado de Matteco para el desarrollo del hidrógeno verde y su llegada al mercado",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/empresas1/bolboreta-innova-group-entra-en-el-accionariado-de-matteco-para-potenciar-el-desarrollo-del-hidrogeno-verde-y-su-llegada-al-mercado",
-     "fecha": "2026-12-09T09:47:09+00:00"
+     "titulo": "Arte y fotografía | Las reinas y princesas de Versalles, el Louvre y Patrimonio Nacional llegan a València",
+     "enlace": "https://valenciaplaza.com/arte-museos-fotografia-valencia-comunitat-valenciana/las-reinas-y-princesas-de-versalles-el-louvre-y-patrimonio-nacional-llegan-a-valencia",
+     "fecha": "2026-12-09T14:18:00+00:00"
     },
     {
-     "titulo": "Salud y Vida | La primera menstruación llega dos años antes que hace ocho décadas, según un estudio liderado por la UV",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/vivir-mejor/la-primera-menstruacion-llega-dos-anos-antes-que-hace-ocho-decadas-segun-un-estudio-liderado-por-la-uv",
-     "fecha": "2026-12-09T09:42:44+00:00"
+     "titulo": "Comarca y empresa | La Diputación estabiliza una ladera junto al Parc Cantalot de Tavernes de la Valldigna",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comarca-y-empresa/la-diputacion-estabiliza-una-ladera-junto-al-parc-cantalot-de-tavernes-de-la-valldigna",
+     "fecha": "2026-12-09T13:34:35+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | La cesta de la compra navideña sube un 14%, según la Unión de Consumidores de la Comunitat",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/la-cesta-de-la-compra-navidena-sube-un-14-segun-la-union-de-consumidores-de-la-comunitat",
-     "fecha": "2026-12-09T09:23:13+00:00"
+     "titulo": "Comunitat Valenciana | Una periodista informó al asesor de Pradas sobre los pueblos de la cuenca del Poyo el 29-O",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/una-periodista-informo-al-asesor-de-pradas-sobre-los-pueblos-de-la-cuenca-del-poyo-el-29-o",
+     "fecha": "2026-12-09T13:27:56+00:00"
     }
    ],
-   "leido": "2026-12-09T10:01:11.317553+00:00"
+   "leido": "2026-12-09T14:48:11.849909+00:00"
   }
  ]
 }
