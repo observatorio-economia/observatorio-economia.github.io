@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna de trabajo (máx. 1040px); línea de tiempo fija arriba y dos mundos lado a lado (neoclásico | Goodwin), cada uno con su diagrama y su serie de paro; debajo, la tabla de supuestos. Curvas: grafito = demanda, azul = oferta y trayectoria, ocre = parte salarial, acento rojo = salario mínimo */
 :root {
@@ -752,7 +752,7 @@ body.obs-proj .tr-caja { display: none; }
           <footer>
     <span data-i18n="ft.src1">Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.</span>
     <span data-i18n="ft.src2">Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) y apéndice 14.1 (p. 1228), donde retoma el modelo de Goodwin.</span>
-    <span data-i18n="ft.note">Cifras del ejemplo inventadas para el aula: los dos mundos muestran el mecanismo, no predicen el paro de España.</span>
+    <span data-i18n="ft.note">Cifras del ejemplo inventadas para el aula: los dos modelos muestran el mecanismo, no predicen el paro de España.</span>
   </footer>
 </div>
 
@@ -1393,7 +1393,7 @@ window.OBS = (() => {
       "tb.q": "Pregunta para cerrar: ¿qué modelo se parece más a lo que pasó en España en los años ochenta?",
       "ft.src1": "Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.",
       "ft.src2": "Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) y apéndice 14.1 (p. 1228), donde retoma el modelo de Goodwin.",
-      "ft.note": "Cifras del ejemplo inventadas para el aula: los dos mundos muestran el mecanismo, no predicen el paro de España.",
+      "ft.note": "Cifras del ejemplo inventadas para el aula: los dos modelos muestran el mecanismo, no predicen el paro de España.",
       "f.ses": "Por definir.",
       "f.uso": "Proyectar en la fase de herramientas para comparar los dos modelos con los mismos cambios; el juego de negociación entre sindicato y patronal llegará después."
     },
@@ -1459,7 +1459,7 @@ window.OBS = (() => {
       "tb.q": "Pregunta per a tancar: quin model s'assembla més al que va passar a Espanya en els anys huitanta?",
       "ft.src1": "Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.",
       "ft.src2": "Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) i apèndix 14.1 (p. 1228), on reprén el model de Goodwin.",
-      "ft.note": "Xifres de l'exemple inventades per a l'aula: els dos mons mostren el mecanisme, no prediuen la desocupació d'Espanya.",
+      "ft.note": "Xifres de l'exemple inventades per a l'aula: els dos models mostren el mecanisme, no prediuen la desocupació d'Espanya.",
       "f.ses": "Per definir.",
       "f.uso": "Projectar en la fase de ferramentes per a comparar els dos models amb els mateixos canvis; el joc de negociació entre sindicat i patronal arribarà després."
     }
@@ -1470,15 +1470,11 @@ window.OBS = (() => {
     saberes: [
       { code: "C5", es: "La distribución de la renta y la acumulación de capital: relación entre eficiencia y equidad.", va: "La distribució de la renda i l'acumulació de capital: relació entre eficiència i equitat." },
       { code: "C7", es: "Economía laboral. El funcionamiento y las tendencias de los mercados de trabajo. Tipos de desempleo.", va: "Economia laboral. El funcionament i les tendències dels mercats de treball. Tipus de desocupació." },
-      { code: "C8", es: "Efectos y medidas correctoras. Políticas de empleo.", va: "Efectes i mesures correctores. Polítiques d'ocupació." },
-      { code: "C9", es: "La segmentación y tendencias del mercado de trabajo. La brecha salarial.", va: "La segmentació i tendències del mercat de treball. La bretxa salarial." },
-      { code: "E7", es: "El impacto de la revolución digital sobre el empleo y la distribución de la renta.", va: "L'impacte de la revolució digital sobre l'ocupació i la distribució de la renda." },
-      { code: "E8", es: "La adaptación de la población activa ante los retos de la revolución digital.", va: "L'adaptació de la població activa davant els reptes de la revolució digital." }
-    ],
+      { code: "C8", es: "Efectos y medidas correctoras. Políticas de empleo.", va: "Efectes i mesures correctores. Polítiques d'ocupació." }
+      ],
     criterios: [
       { code: "3.2", es: "Diferenciar los costes y beneficios que se generan en el flujo circular de la renta para cada uno de los agentes económicos, estableciendo relaciones entre ellos y determinando su repercusión en el desarrollo económico y bienestar social.", va: "Diferenciar els costos i beneficis que es generen en el flux circular de la renda per a cada un dels agents econòmics, establint relacions entre estos i determinant-ne la repercussió en el desenrotllament econòmic i benestar social." },
       { code: "5.1", es: "Proponer iniciativas que fomenten la equidad, la justicia y la sostenibilidad a partir de la identificación de los retos y desafíos que plantea la economía actual, analizando, con sentido crítico, el impacto que provocan la globalización, la nueva economía y la revolución digital en el bienestar económico y social de los ciudadanos y ciudadanas.", va: "Proposar iniciatives que fomenten l'equitat, la justícia i la sostenibilitat a partir de la identificació dels reptes i desafiaments que planteja l'economia actual, analitzant, amb sentit crític, l'impacte que provoquen la globalització, la nova economia i la revolució digital en el benestar econòmic i social dels ciutadans i ciutadanes." },
-      { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." },
       { code: "2.2 (◐)", es: "Entender el funcionamiento del mercado y la naturaleza de las transacciones que tienen lugar en él, analizando elementos como la oferta, la demanda, los precios, los tipos de mercado y los agentes implicados y reflexionado sobre su importancia como fuente de mejora económica y social.", va: "Entendre el funcionament del mercat i la naturalesa de les transaccions que tenen lloc en este, analitzant elements com l'oferta, la demanda, els preus, els tipus de mercat i els agents implicats, i reflexionant sobre la seua importància com a font de millora econòmica i social." }
     ],
     uso: { es: "Los dos modelos del mercado de trabajo, con la tabla de sus supuestos: proyectar en la fase de herramientas para comparar los mismos cambios. Roce con la SA 4 (revisión de Fable, 09/12): en el modelo 2 una subida de salarios se come beneficios porque los precios están fijos; con la regla de precios de la SA 4, una subida de costes pasa al precio. Las dos cosas pueden ser ciertas a la vez: pasa una parte (Oikos usa el 75 %). Si el traslado fuera total, subir o bajar sueldos no cambiaría el reparto.", va: "Els dos models del mercat de treball, amb la taula dels seus supòsits: projectar en la fase de ferramentes per a comparar els mateixos canvis. Fregament amb la SA 4 (revisió de Fable, 09/12): en el model 2 una pujada de salaris es menja beneficis perquè els preus estan fixos; amb la regla de preus de la SA 4, una pujada de costos passa al preu. Les dues coses poden ser certes alhora: en passa una part (Oikos fa servir el 75 %). Si el trasllat fóra total, pujar o baixar sous no canviaria el repartiment." }
@@ -2452,6 +2448,9 @@ window.OBS = (() => {
 <script>
 // La segmentación (09/12/2026): textos
 (() => { OBS.register({ es: {"seg.eyebrow": "La segmentación", "seg.h": "Un mercado de trabajo partido en dos", "seg.p": "Los dos modelos de arriba hablan de «el» mercado de trabajo. Doeringer y Piore (1971) propusieron que en realidad hay dos segmentos, con puertas distintas: quien entra por una no suele pasar a la otra.", "seg.a.h": "Segmento primario", "seg.a.1": "Contrato indefinido.", "seg.a.2": "Una escalera dentro de la empresa: se asciende con la antigüedad y la formación.", "seg.a.3": "Salario que sube con los años.", "seg.a.4": "Despedir cuesta: en una crisis, la empresa prefiere mantener a la gente (los ERTE de 2020).", "seg.b.h": "Segmento secundario", "seg.b.1": "Contrato temporal o a tiempo parcial que no se ha elegido.", "seg.b.2": "Sin escalera: se rota de un empleo a otro.", "seg.b.3": "Salario bajo que casi no sube.", "seg.b.4": "No renovar es barato: en una crisis, el ajuste cae aquí primero.", "seg.puerta": "La puerta entre los dos es estrecha", "seg.q": "Pregunta: en España, entre 2008 y 2013 el paro subió mucho más que en países con una caída parecida de la producción. ¿Qué tiene que ver con la segmentación? ¿Y la brecha salarial de abajo: en qué segmento hay más mujeres?", "seg.src": "Fuente: Doeringer, P. y Piore, M. (1971): Internal Labor Markets and Manpower Analysis, Heath. En España se habla de «dualidad» del mercado de trabajo: contratos indefinidos y temporales."}, va: {"seg.eyebrow": "La segmentació", "seg.h": "Un mercat de treball partit en dos", "seg.p": "Els dos models de dalt parlen d'«el» mercat de treball. Doeringer i Piore (1971) van proposar que en realitat hi ha dos segments, amb portes diferents: qui entra per una no sol passar a l'altra.", "seg.a.h": "Segment primari", "seg.a.1": "Contracte indefinit.", "seg.a.2": "Una escala dins de l'empresa: s'ascendix amb l'antiguitat i la formació.", "seg.a.3": "Salari que puja amb els anys.", "seg.a.4": "Acomiadar costa: en una crisi, l'empresa preferix mantindre la gent (els ERTO de 2020).", "seg.b.h": "Segment secundari", "seg.b.1": "Contracte temporal o a temps parcial que no s'ha triat.", "seg.b.2": "Sense escala: es rota d'una ocupació a una altra.", "seg.b.3": "Salari baix que quasi no puja.", "seg.b.4": "No renovar és barat: en una crisi, l'ajust cau ací primer.", "seg.puerta": "La porta entre els dos és estreta", "seg.q": "Pregunta: a Espanya, entre 2008 i 2013 la desocupació va pujar molt més que en països amb una caiguda semblant de la producció. Què hi té a veure la segmentació? I la bretxa salarial de davall: en quin segment hi ha més dones?", "seg.src": "Font: Doeringer, P. i Piore, M. (1971): Internal Labor Markets and Manpower Analysis, Heath. A Espanya es parla de «dualitat» del mercat de treball: contractes indefinits i temporals."} }); OBS.apply(); })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

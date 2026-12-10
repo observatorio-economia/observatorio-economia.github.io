@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna de trabajo (máx. 920px) con tres vistas en pestañas (Ricardo, Shaikh, comparar supuestos). Curvas: azul = nivel relativo y producción, ocre = saldo comercial, rojo = deuda */
 :root {
@@ -1475,20 +1475,11 @@ window.OBS = (() => {
   const FICHA = {
     sesiones: { es: "Por definir.", va: "Per definir." },
     saberes: [
-      { code: "C10", es: "El comercio internacional, los procesos de integración económica y sus efectos.", va: "El comerç internacional, els processos d'integració econòmica i els seus efectes." },
       { code: "C11", es: "Proteccionismo y libre comercio.", va: "Proteccionisme i lliure comerç." },
-      { code: "C13", es: "Funcionamiento del comercio internacional y sus efectos económico-sociales.", va: "Funcionament del comerç internacional i els seus efectes economicosocials." },
-      { code: "E1", es: "La globalización: factores explicativos, oportunidades y riesgos.", va: "La globalització: factors explicatius, oportunitats i riscos." },
-      { code: "E2", es: "La convergencia económica entre países.", va: "La convergència econòmica entre països." },
-      { code: "E3", es: "La reducción de las desigualdades.", va: "La reducció de les desigualtats." },
-      { code: "E10", es: "Democracia y estado del bienestar.", va: "Democràcia i estat del benestar." },
-      { code: "E11", es: "El futuro del estado del bienestar y su relación con la democracia.", va: "El futur de l'estat del benestar i la seua relació amb la democràcia." },
-      { code: "E13", es: "Los flujos migratorios y sus implicaciones socioeconómicas.", va: "Els fluxos migratoris i les seues implicacions socioeconòmiques." }
-    ],
+      { code: "C13", es: "Funcionamiento del comercio internacional y sus efectos económico-sociales.", va: "Funcionament del comerç internacional i els seus efectes economicosocials." }
+      ],
     criterios: [
       { code: "1.1", es: "Comprender la realidad económica actual, analizando la repercusión de las decisiones adoptadas en el ámbito económico, valorando los procesos de integración económica y estableciendo comparaciones sobre las soluciones alternativas que ofrecen los distintos sistemas.", va: "Comprendre la realitat econòmica actual, analitzant la repercussió de les decisions adoptades en l'àmbit econòmic, valorant els processos d'integració econòmica i establint comparacions sobre les solucions alternatives que oferixen els diferents sistemes." },
-      { code: "3.2", es: "Diferenciar los costes y beneficios que se generan en el flujo circular de la renta para cada uno de los agentes económicos, estableciendo relaciones entre ellos y determinando su repercusión en el desarrollo económico y bienestar social.", va: "Diferenciar els costos i beneficis que es generen en el flux circular de la renda per a cada un dels agents econòmics, establint relacions entre estos i determinant-ne la repercussió en el desenrotllament econòmic i benestar social." },
-      { code: "5.1", es: "Proponer iniciativas que fomenten la equidad, la justicia y la sostenibilidad a partir de la identificación de los retos y desafíos que plantea la economía actual, analizando, con sentido crítico, el impacto que provocan la globalización, la nueva economía y la revolución digital en el bienestar económico y social de los ciudadanos y ciudadanas.", va: "Proposar iniciatives que fomenten l'equitat, la justícia i la sostenibilitat a partir de la identificació dels reptes i desafiaments que planteja l'economia actual, analitzant, amb sentit crític, l'impacte que provoquen la globalització, la nova economia i la revolució digital en el benestar econòmic i social dels ciutadans i ciutadanes." },
       { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." }
     ],
     uso: {
@@ -2112,6 +2103,9 @@ window.OBS = (() => {
 <script>
 // SA 9 (09/12/2026, revisión de Fable): enlace con la SA 4 y el trilema de Rodrik
 (() => { OBS.register({ es: {"s.sa4": "Es la competencia real de la SA 4, ahora entre países: vende quien produce más barato, y el coste depende del salario, de la productividad y del tipo de cambio.", "rk.h": "El trilema de Rodrik", "rk.p": "Dani Rodrik (2011) propone que un país no puede tener a la vez estas tres cosas; como mucho, dos:", "rk.1": "Integración económica completa con el resto del mundo (comercio y capitales sin trabas).", "rk.2": "Soberanía nacional: que las reglas las decida el país.", "rk.3": "Democracia: que esas decisiones respondan a lo que vota la gente (por ejemplo, un Estado del bienestar).", "rk.q": "Pregunta: ¿cuál de las tres ha cedido la Unión Europea? ¿Y un país que sube aranceles?", "rk.src": "Fuente: Rodrik, D. (2011): The Globalization Paradox, Oxford University Press."}, va: {"s.sa4": "És la competència real de la SA 4, ara entre països: ven qui produïx més barat, i el cost depén del salari, de la productivitat i del tipus de canvi.", "rk.h": "El trilema de Rodrik", "rk.p": "Dani Rodrik (2011) proposa que un país no pot tindre alhora estes tres coses; com a molt, dues:", "rk.1": "Integració econòmica completa amb la resta del món (comerç i capitals sense traves).", "rk.2": "Sobirania nacional: que les regles les decidisca el país.", "rk.3": "Democràcia: que eixes decisions responguen al que vota la gent (per exemple, un Estat del benestar).", "rk.q": "Pregunta: quina de les tres ha cedit la Unió Europea? I un país que puja aranzels?", "rk.src": "Font: Rodrik, D. (2011): The Globalization Paradox, Oxford University Press."} }); OBS.apply(); })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

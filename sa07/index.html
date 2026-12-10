@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Observatorio · SA 7 · El Estado y sus cuentas (06/12/2026). Una columna (máx. 920px) con cuatro vistas en pestañas;
    misma línea gráfica que las SA 4 y 6: azul = ingresos y saldo, ocre = finanzas funcionales y pensiones, verde = gasto público. */
@@ -624,7 +624,7 @@ body.obs-proj .obs-serie { font-size: 15px; }
     <span data-i18n="ft.src1">Lerner, A. P. (1943): «Functional Finance and the Federal Debt», Social Research, 10(1), pp. 38-51.</span>
     <span data-i18n="ft.src2">Blanchard, O. y Leigh, D. (2013): «Growth Forecast Errors and Fiscal Multipliers», IMF Working Paper 13/1.</span>
     <span data-i18n="ft.src3">Tratado de la Unión Europea (Maastricht, 1992), Protocolo sobre el procedimiento aplicable en caso de déficit excesivo: valores de referencia del 3 % (déficit) y del 60 % (deuda) del PIB.</span>
-    <span data-i18n="ft.note">Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda), Agencia Tributaria (IRPF), Seguridad Social (afiliación y pensiones) e INE.</span>
+    <span data-i18n="ft.note">Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda) e INE.</span>
   </footer>
 </div>
 
@@ -1205,7 +1205,7 @@ window.OBS = (() => {
     "ft.src1": "Lerner, A. P. (1943): «Functional Finance and the Federal Debt», Social Research, 10(1), pp. 38-51.",
     "ft.src2": "Blanchard, O. y Leigh, D. (2013): «Growth Forecast Errors and Fiscal Multipliers», IMF Working Paper 13/1.",
     "ft.src3": "Tratado de la Unión Europea (Maastricht, 1992), Protocolo sobre el procedimiento aplicable en caso de déficit excesivo: valores de referencia del 3 % (déficit) y del 60 % (deuda) del PIB.",
-    "ft.note": "Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda), Agencia Tributaria (IRPF), Seguridad Social (afiliación y pensiones) e INE.",
+    "ft.note": "Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda) e INE.",
     // 1a · cuentas
     "cu.eyebrow": "1a · Las cuentas de un año", "cu.h2": "¿De dónde sale el dinero y en qué se gasta?",
     "cu.p": "Las cuentas de un país inventado, en porcentaje de lo que produce en un año (su PIB). Cambia las cifras: si los gastos superan a los ingresos, hay déficit, y el Estado pide prestada la diferencia.",
@@ -1314,7 +1314,7 @@ window.OBS = (() => {
     "ft.src1": "Lerner, A. P. (1943): «Functional Finance and the Federal Debt», Social Research, 10(1), pp. 38-51.",
     "ft.src2": "Blanchard, O. i Leigh, D. (2013): «Growth Forecast Errors and Fiscal Multipliers», IMF Working Paper 13/1.",
     "ft.src3": "Tractat de la Unió Europea (Maastricht, 1992), Protocol sobre el procediment aplicable en cas de dèficit excessiu: valors de referència del 3 % (dèficit) i del 60 % (deute) del PIB.",
-    "ft.note": "Les xifres dels exemples són inventades per a l'aula. Les dades d'Espanya: IGAE (comptes de les administracions públiques), Banc d'Espanya (deute), Agència Tributària (IRPF), Seguretat Social (afiliació i pensions) i INE.",
+    "ft.note": "Les xifres dels exemples són inventades per a l'aula. Les dades d'Espanya: IGAE (comptes de les administracions públiques), Banc d'Espanya (deute) i INE.",
     "cu.eyebrow": "1a · Els comptes d'un any", "cu.h2": "D'on ixen els diners i en què es gasten?",
     "cu.p": "Els comptes d'un país inventat, en percentatge del que produïx en un any (el seu PIB). Canvia les xifres: si les despeses superen els ingressos, hi ha dèficit, i l'Estat demana prestada la diferència.",
     "cu.ing": "Ingressos (% del PIB)", "cu.gas": "Despeses (% del PIB)", "cu.total": "Total",
@@ -1727,18 +1727,14 @@ window.OBS = (() => {
     saberes: [
       { code: "D3", es: "La política económica y sus efectos.", va: "La política econòmica i els seus efectes." },
       { code: "D4", es: "La política fiscal.", va: "La política fiscal." },
-      { code: "D5", es: "El estado del bienestar y su financiación.", va: "L'estat del benestar i el seu finançament." },
-      { code: "D6", es: "El principio de solidaridad y los impuestos.", va: "El principi de solidaritat i els impostos." },
       { code: "D7", es: "El déficit público, la deuda pública y sus efectos.", va: "El dèficit públic, el deute públic i els seus efectes." },
-      { code: "D8", es: "La economía sumergida y la pérdida de ingresos del Estado.", va: "L'economia submergida i la pèrdua d'ingressos de l'Estat." },
-      { code: "E12", es: "Sostenibilidad de las pensiones.", va: "Sostenibilitat de les pensions." }
-    ],
+      { code: "D8", es: "La economía sumergida y la pérdida de ingresos del Estado.", va: "L'economia submergida i la pèrdua d'ingressos de l'Estat." }
+      ],
     criterios: [
       { code: "2.3", es: "Analizar con espíritu crítico los fallos del mercado, evaluando sus consecuencias y reflexionando sobre sus posibles soluciones.", va: "Analitzar amb esperit crític les fallades del mercat, avaluant-ne les conseqüències i reflexionant sobre les seues possibles solucions." },
       { code: "3.1", es: "Conocer cómo se produce el desarrollo económico y el bienestar social valorando, con sentido crítico, el papel de los distintos agentes económicos que intervienen en el flujo circular de la renta.", va: "Conéixer com es produïx el desenrotllament econòmic i el benestar social, valorant, amb sentit crític, el paper dels diferents agents econòmics que intervenen en el flux circular de la renda." },
-      { code: "3.2", es: "Diferenciar los costes y beneficios que se generan en el flujo circular de la renta para cada uno de los agentes económicos, estableciendo relaciones entre ellos y determinando su repercusión en el desarrollo económico y bienestar social.", va: "Diferenciar els costos i beneficis que es generen en el flux circular de la renda per a cada un dels agents econòmics, establint relacions entre estos i determinant-ne la repercussió en el desenrotllament econòmic i benestar social." },
-      { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.", va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." }
-    ],
+      { code: "3.2", es: "Diferenciar los costes y beneficios que se generan en el flujo circular de la renta para cada uno de los agentes económicos, estableciendo relaciones entre ellos y determinando su repercusión en el desarrollo económico y bienestar social.", va: "Diferenciar els costos i beneficis que es generen en el flux circular de la renda per a cada un dels agents econòmics, establint relacions entre estos i determinant-ne la repercussió en el desenrotllament econòmic i benestar social." }
+      ],
     uso: { es: "1 · Déficit y deuda: las cuentas de un año, con la economía sumergida (D8), y la deuda en diez años, con dos apartados que juzgan con criterios distintos, finanzas sanas (déficit y deuda: 3 % y 60 %) y finanzas funcionales (empleo y precios: Lerner, 1943), y dos mandos empíricos comunes (multiplicador y confianza; Blanchard y Leigh, 2013). 2 · Política fiscal: multiplicador y estabilizadores automáticos. Lorenz y Gini (C5) quedan fuera hasta decidir si van en la SA 6 o en la 7.", va: "1 · Dèficit i deute: els comptes d'un any, amb l'economia submergida (D8), i el deute en deu anys, amb dos apartats que jutgen amb criteris diferents, finances sanes (dèficit i deute: 3 % i 60 %) i finances funcionals (ocupació i preus: Lerner, 1943), i dos comandaments empírics comuns (multiplicador i confiança; Blanchard i Leigh, 2013). 2 · Política fiscal: multiplicador i estabilitzadors automàtics. Lorenz i Gini (C5) queden fora fins a decidir si van en la SA 6 o en la 7." }
   };
 
@@ -1830,6 +1826,9 @@ window.OBS = (() => {
 
   trabajoMontar([["view-deuda", "deuda"], ["view-fiscal", "fiscal"], ["view-impuestos", "impuestos"], ["view-pensiones", "pensiones"]]);
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

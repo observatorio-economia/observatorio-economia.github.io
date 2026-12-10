@@ -1,5 +1,5 @@
 /* Generado por actualizar.sh: no editar a mano. Web instalable del Observatorio. */
-const VERSION = "obs-6ba0ce0be18c";
+const VERSION = "obs-590d16991b54";
 const ARCHIVOS = [
 "./",
 "actualidad/datos.json",

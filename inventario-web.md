@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-12-09 21:42
-- Commit de partida: `4e51304`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 20
+- Generado: 2026-12-10 19:04
+- Commit de partida: `03c931c`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 17
 
 ## Interruptores de la web
 
@@ -17,21 +17,19 @@
 ### sa01 · SA 1 · ¿Qué es la economía?
 
 - Web: `sa01/herramientas/index.html`
-- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-09 21:39, 221 KB)
+- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-10 18:16, 248 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
-  - **El juego del arroz → Mercado**
-    - Pujas de la ronda
-    - Qué ha pasado
+  - **La subasta del grano → Mercado**
     - Las tres rondas
-    - Lo que espera la clase
+    - Para unir las piezas
   - **El flujo de la renta → Pizarra**
     - Dibuja el circuito
   - **Positiva o normativa → Clasificar frases**
     - ¿Se puede comprobar o es una opinión?
 - Fuentes que cita:
-  - `foot.arroz`: Juego del arroz: reglas, rentas y raciones del material de la SA 1 (sesión 1). Las cifras son del juego, no datos históricos; reproducen el patrón que describe Amartya Sen en Poverty and Famines (1981), cap. 6.
+  - `foot.arroz`: Subasta del grano: modelo de clase para la sesión 3 de la SA 1 (crisis alimentaria 2007-2008). Presupuestos y cantidades inventados para que el mecanismo se vea; no son datos históricos. Las fuentes del caso están en el dosier de recursos de la SA 1.
   - `foot.store`: Lo que se escribe aquí se guarda solo en este navegador, para no perderlo si se recarga la página.
   - `obs.fuentes`: Fuentes y notas
 - Versión en valenciano: sí
@@ -39,7 +37,7 @@
 ### sa02 · SA 2 · El comportamiento humano en la actividad económica
 
 - Web: `sa02/index.html`
-- Vault: `SA02-el-comportamiento-humano/material/SA2-herramientas.html` (2026-12-09 21:38, 182 KB)
+- Vault: `SA02-el-comportamiento-humano/material/SA2-herramientas.html` (2026-12-09 22:05, 180 KB)
 - Copia: ✓ copiada
 - En el menú: estado `open`, oculta: no
 - Pestañas:
@@ -47,14 +45,14 @@
     - ¿Se cierran los institutos un día de alerta roja por lluvias?
 - Fuentes que cita:
   - `f.esf`: La encuesta B se inspira en la actividad «Mis usos del tiempo» de Economistas sin Fronteras.
-  - `f.ine`: Dato de referencia: INE, Encuesta de Empleo del Tiempo 2009-2010, «Distribución de actividades en un día promedio por sexo», documento de trabajo del INE (2014), tabla 1 (población de 10 años o más). Es la última edición publicada que se ha podido consultar.
+  - `f.ine`: Las cifras de la tabla son inventadas para el aula: cámbialas y mira qué sale.
   - `obs.fuentes`: Fuentes y notas
 - Versión en valenciano: sí
 
 ### sa03 · SA 3 · La producción
 
 - Web: `sa03/index.html`
-- Vault: `SA03-la-produccion/material/observatorio-sa3.html` (2026-12-09 21:39, 364 KB)
+- Vault: `SA03-la-produccion/material/observatorio-sa3.html` (2026-12-09 21:59, 365 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -77,7 +75,7 @@
 ### sa04 · SA 4 · El mercado
 
 - Web: `sa04/index.html`
-- Vault: `SA04-el-mercado/material/observatorio-sa4.html` (2026-12-09 21:39, 543 KB)
+- Vault: `SA04-el-mercado/material/observatorio-sa4.html` (2026-12-10 18:05, 553 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -95,7 +93,7 @@
     - Tu monopolio: ¿qué cambia frente a la competencia?
 - Fuentes que cita:
   - `c.foot`: La idea de partida es la crítica de Sraffa (1926) a los rendimientos decrecientes; el coste marginal constante lo usan Shaikh y los poskeynesianos (por ejemplo, Lavoie). Cifras del ejemplo, inventadas para el aula.
-  - `ft.1`: Prototipo del 29 de octubre de 2026. Las cifras de los ejemplos están inventadas para el aula; los costes de la explotación están en el orden de magnitud del precio de la naranja en el campo.
+  - `ft.1`: Las cifras de los ejemplos son inventadas para el aula.
   - `ft.2`: Competencia real: Anwar Shaikh, Capitalismo: competencia, conflicto y crisis, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 7, pp. 401-418. Las empresas y sus cifras son un ejemplo propio para el aula.
   - `ft.3`: Pactar precios entre empresas competidoras está prohibido por el artículo 1 de la Ley 15/2007, de Defensa de la Competencia; lo vigila la Comisión Nacional de los Mercados y la Competencia (CNMC).
   - `o.foot`: Como no sabemos qué gasolinera tiene enfrente cada persona, la ganancia media se calcula emparejando a cada una con todas las demás de la clase.
@@ -105,14 +103,14 @@
 ### sa05 · SA 5 · Crecimiento económico y desarrollo
 
 - Web: `sa05/index.html`
-- Vault: `SA05-crecimiento-y-desarrollo/material/observatorio-sa5.html` (2026-12-09 21:39, 206 KB)
+- Vault: `SA05-crecimiento-y-desarrollo/material/observatorio-sa5.html` (2026-12-09 22:05, 206 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
   - **Oferta y demanda agregadas**
     - ¿De qué depende lo que se produce?
 - Fuentes que cita:
-  - `f.1`: Modelo didáctico, no una previsión. Producción: crece con el beneficio reinvertido y la destruyen en parte los daños. Emisiones = producción × emisiones por unidad, que bajan con la inversión en renovables. CO₂ acumulado: suben con las emisiones y bajan muy despacio por la absorción natural. Temperatura: se acerca con retraso al nivel que corresponde al CO₂ (3 °C por cada vez que se duplica). Daños: crecen con el cuadrado de la temperatura; en los años de riada, más.
+  - `f.1`: Modelo didáctico con cifras de aula, no una previsión. Modelo del manual: la tradición neoclásica y su síntesis con Keynes (Solow, 1956; manuales de Blanchard y Mankiw). Modelo alternativo: la demanda manda también a largo plazo y el reparto entre salarios y beneficios cambia lo que se gasta (Kalecki).
   - `f.2`: Inspirado en Donella Meadows, Pensar en sistemas (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio.
   - `obs.fuentes`: Fuentes y notas
 - Versión en valenciano: sí
@@ -120,7 +118,7 @@
 ### sa06 · SA 6 · El mercado laboral
 
 - Web: `sa06/index.html`
-- Vault: `SA06-el-mercado-laboral/material/observatorio-sa6.html` (2026-12-09 21:39, 227 KB)
+- Vault: `SA06-el-mercado-laboral/material/observatorio-sa6.html` (2026-12-09 22:05, 226 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas: ninguna (una sola pantalla)
@@ -128,7 +126,7 @@
   - Mismo cambio, dos respuestas
   - Los supuestos de cada modelo
 - Fuentes que cita:
-  - `ft.note`: Cifras del ejemplo inventadas para el aula: los dos mundos muestran el mecanismo, no predicen el paro de España.
+  - `ft.note`: Cifras del ejemplo inventadas para el aula: los dos modelos muestran el mecanismo, no predicen el paro de España.
   - `ft.src1`: Goodwin, R. M. (1967): «A growth cycle», en C. H. Feinstein (ed.), Socialism, Capitalism and Economic Growth, Cambridge University Press.
   - `ft.src2`: Shaikh, A. (2023): Capitalismo: competencia, conflicto y crisis, FCE, cap. 14 (pp. 903-909) y apéndice 14.1 (p. 1228), donde retoma el modelo de Goodwin.
   - `obs.fuentes`: Fuentes y notas
@@ -139,7 +137,7 @@
 ### sa07 · SA 7 · El Estado y sus cuentas
 
 - Web: `sa07/index.html`
-- Vault: `SA07-el-estado-y-sus-cuentas/material/observatorio-sa7.html` (2026-12-09 21:39, 172 KB)
+- Vault: `SA07-el-estado-y-sus-cuentas/material/observatorio-sa7.html` (2026-12-09 22:05, 171 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -150,7 +148,7 @@
     - Si el Estado gasta más, ¿cuánto crece la economía? ¿Y el déficit?
 - Fuentes que cita:
   - `de.ley.ref`: 60 %: valor de referencia de la UE
-  - `ft.note`: Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda), Agencia Tributaria (IRPF), Seguridad Social (afiliación y pensiones) e INE.
+  - `ft.note`: Las cifras de los ejemplos son inventadas para el aula. Los datos de España: IGAE (cuentas de las administraciones públicas), Banco de España (deuda) e INE.
   - `ft.src1`: Lerner, A. P. (1943): «Functional Finance and the Federal Debt», Social Research, 10(1), pp. 38-51.
   - `ft.src2`: Blanchard, O. y Leigh, D. (2013): «Growth Forecast Errors and Fiscal Multipliers», IMF Working Paper 13/1.
   - `ft.src3`: Tratado de la Unión Europea (Maastricht, 1992), Protocolo sobre el procedimiento aplicable en caso de déficit excesivo: valores de referencia del 3 % (déficit) y del 60 % (deuda) del PIB.
@@ -161,7 +159,7 @@
 ### sa08 · SA 8 · El dinero
 
 - Web: `sa08/index.html`
-- Vault: `SA08-el-dinero/material/observatorio-sa8.html` (2026-12-09 21:39, 170 KB)
+- Vault: `SA08-el-dinero/material/observatorio-sa8.html` (2026-12-09 22:05, 167 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -172,7 +170,7 @@
 - Fuentes que cita:
   - `fin.ref`: Referencia
   - `ft.note`: Antes de 2002 la serie se reconstruye con las tasas publicadas (redondeadas a un decimal): puede haber diferencias de una o dos décimas. Para años anteriores al euro, las pesetas se pasan a euros al cambio fijo de 166,386 pesetas.
-  - `ft.src`: Datos: INE, Índice de Precios de Consumo, base 2021: medias anuales por grupos (tabla 50934), ponderaciones (tabla 50946) y tasas desde 1961 (tabla 50911). Consulta: 29 de octubre de 2026.
+  - `ft.src`: Las cifras de los ejemplos son inventadas para el aula.
   - `obs.fuentes`: Fuentes y notas
   - `pz.src`: Es la regla de precios de la SA 4 (coste más margen) con varios costes. La escalera del convenio es una adaptación de Rowthorn (1977), «Conflict, inflation and money», Cambridge Journal of Economics.
 - Versión en valenciano: sí
@@ -180,7 +178,7 @@
 ### sa09 · SA 9 · Comercio internacional
 
 - Web: `sa09/index.html`
-- Vault: `SA09-comercio-internacional/material/observatorio-sa9.html` (2026-12-09 21:39, 170 KB)
+- Vault: `SA09-comercio-internacional/material/observatorio-sa9.html` (2026-12-09 21:59, 168 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
@@ -200,7 +198,7 @@
 ### sa10
 
 - Web: `sa10/index.html`
-- Vault: `SA10-las-finanzas/material/observatorio-sa10.html` (2026-12-09 21:39, 117 KB)
+- Vault: `SA10-las-finanzas/material/observatorio-sa10.html` (2026-12-09 22:05, 117 KB)
 - Copia: ✓ copiada
 - En el menú: no aparece
 - Pestañas:
@@ -210,7 +208,7 @@
     - Cuando prestar parece seguro
 - Fuentes que cita:
   - `fin.ref`: Referencia
-  - `ft.src`: Fuentes: cuadro de amortización por el sistema francés (cuota constante). TAE calculada como el tipo anual que iguala lo que recibes con lo que pagas. Las cifras de los casos son inventadas. La CNMV y el Banco de España publican avisos sobre entidades no autorizadas.
+  - `ft.src`: Las cifras de los casos son inventadas para el aula.
   - `obs.fuentes`: Fuentes y notas
 - Versión en valenciano: sí
 

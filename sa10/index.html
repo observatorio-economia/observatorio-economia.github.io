@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna (máx. 1040px) con seis pestañas: préstamo, interés compuesto, riesgo e incertidumbre, seguros, burbuja y estafas (07/12/2026). */
 :root {
@@ -479,7 +479,7 @@ body.obs-proj .obs-serie { font-size: 15px; }
   </section>
 
               <footer>
-    <span data-i18n="ft.src"></span>
+    <span data-i18n="ft.src">Las cifras de los casos son inventadas para el aula.</span>
   </footer>
 </div>
 
@@ -1180,7 +1180,7 @@ window.FIN = (() => {
       "bu.l2": "«La calma trae el riesgo»", "bu.l2d": "La inestabilidad financiera (Hyman Minsky): los años buenos hacen que se preste con menos cuidado, sin entrada y a más plazo, hasta que la deuda solo se puede pagar si los precios siguen subiendo. Acierta en por qué las burbujas se repiten.",
       "es.h": "¿Inversión o estafa?", "es.p": "Seis anuncios. Para cada uno, marca las señales de alarma que tiene: promete una rentabilidad garantizada y alta, gana más quien trae a otros, o no se sabe de dónde sale el dinero. Pulsa «Comprobar».",
       "es.c1": "Rentabilidad alta garantizada", "es.c2": "Gana más quien trae a otros", "es.c3": "No se sabe de dónde sale el dinero",
-      "ft.src": "Fuentes: cuadro de amortización por el sistema francés (cuota constante). TAE calculada como el tipo anual que iguala lo que recibes con lo que pagas. Las cifras de los casos son inventadas. La CNMV y el Banco de España publican avisos sobre entidades no autorizadas."
+      "ft.src": "Las cifras de los casos son inventadas para el aula."
     },
     va: {
       "doc.title": "Observatori · SA 10", "hd.eyebrow": "Observatori · SA 10 · Les finances", "hd.title": "Les finances", "tabs.aria": "Eines",
@@ -1222,7 +1222,7 @@ window.FIN = (() => {
       "bu.l2": "«La calma porta el risc»", "bu.l2d": "La inestabilitat financera (Hyman Minsky): els anys bons fan que es preste amb menys cura, sense entrada i a més termini, fins que el deute només es pot pagar si els preus continuen pujant. Encerta en per què les bombolles es repeteixen.",
       "es.h": "Inversió o estafa?", "es.p": "Sis anuncis. Per a cadascun, marca els senyals d'alarma que té: promet una rendibilitat garantida i alta, guanya més qui porta altres, o no se sap d'on ixen els diners. Prem «Comprovar».",
       "es.c1": "Rendibilitat alta garantida", "es.c2": "Guanya més qui porta altres", "es.c3": "No se sap d'on ixen els diners",
-      "ft.src": "Fonts: quadre d'amortització pel sistema francés (quota constant). TAE calculada com el tipus anual que iguala el que reps amb el que pagues. Les xifres dels casos són inventades. La CNMV i el Banc d'Espanya publiquen avisos sobre entitats no autoritzades."
+      "ft.src": "Les xifres dels casos són inventades per a l'aula."
     }
   });
   // ---------- pestañas ----------
@@ -1321,13 +1321,9 @@ window.FIN = (() => {
     sesiones: { es: "Por definir", va: "Per definir" },
     saberes: [
       { code: "A15", es: "Riesgo e incertidumbre.", va: "Risc i incertesa." },
-      { code: "A17", es: "Planificación y gestión de las decisiones financieras: la inversión, el ahorro y el consumo.", va: "Planificació i gestió de les decisions financeres: la inversió, l'estalvi i el consum." },
       { code: "A19", es: "Riesgo y beneficio.", va: "Risc i benefici." },
-      { code: "A21", es: "Funcionamiento de los productos financieros como préstamos, hipotecas, y sus sustitutos.", va: "Funcionament dels productes financers com ara préstecs, hipoteques i els seus substituts." },
-      { code: "A22", es: "Los seguros.", va: "Les assegurances." },
-      { code: "C14", es: "El sistema financiero, su funcionamiento y sus efectos.", va: "El sistema financer, el seu funcionament i els seus efectes." },
-      { code: "C15", es: "Evolución del panorama financiero.", va: "Evolució del panorama financer." },
-      { code: "C17", es: "Evolución del panorama financiero: la cadena de bloques o blockchain, las criptomonedas y la ciberseguridad.", va: "Evolució del panorama financer: la cadena de blocs o blockchain, les criptomonedes i la ciberseguretat." }],
+      { code: "C14", es: "El sistema financiero, su funcionamiento y sus efectos.", va: "El sistema financer, el seu funcionament i els seus efectes." }
+      ],
     criterios: [
       { code: "4.1", es: "Conocer y comprender el funcionamiento del sistema financiero valorando sus efectos sobre la economía real y analizando los elementos que intervienen en las decisiones financieras relacionadas con la inversión, el ahorro, los productos financieros y la búsqueda de fuentes de financiación.", va: "Conéixer i comprendre el funcionament del sistema financer valorant els seus efectes sobre l'economia real i analitzant els elements que intervenen en les decisions financeres relacionades amb la inversió, l'estalvi, els productes financers i la busca de fonts de finançament." },
       { code: "4.2", es: "Planificar y gestionar con responsabilidad y progresiva autonomía las finanzas personales y adoptar decisiones fundamentadas a partir del conocimiento y comprensión del sistema financiero y de los elementos que intervienen en las decisiones financieras, valorando los efectos que estas pueden provocar en la economía real.", va: "Planificar i gestionar amb responsabilitat i progressiva autonomia les finances personals i adoptar decisions fonamentades a partir del coneixement i la comprensió del sistema financer i dels elements que intervenen en les decisions financeres, valorant els efectes que aquestes poden provocar en l'economia real." },
@@ -1347,6 +1343,9 @@ window.FIN = (() => {
 (() => { OBS.register({ es: {"cr10.p": "Las criptomonedas (saber C17): ¿son dinero? Se comprueba con las tres funciones del dinero en la SA 8. Como inversión, tienen el riesgo de la pestaña «Riesgo e incertidumbre» y pueden formar burbujas como la de la pestaña «Cuando prestar parece seguro»; y son un terreno frecuente de las estafas de esta pestaña.", "cr10.a": "«¿Es dinero?», en la SA 8 →"}, va: {"cr10.p": "Les criptomonedes (saber C17): són diners? Es comprova amb les tres funcions dels diners en la SA 8. Com a inversió, tenen el risc de la pestanya «Risc i incertesa» i poden formar bombolles com la de la pestanya «Quan prestar pareix segur»; i són un terreny freqüent de les estafes d'esta pestanya.", "cr10.a": "«Són diners?», en la SA 8 →"} }); OBS.apply();
   const web = /\/sa10\/(index\.html)?$/.test(location.pathname);
   document.getElementById("cr10-a").href = (web ? "../sa08/index.html" : "../../SA08-el-dinero/material/observatorio-sa8.html") + "#esdinero"; })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

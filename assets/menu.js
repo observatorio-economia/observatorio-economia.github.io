@@ -360,13 +360,13 @@
   const CRISIS = [
     { cuando: { es: "1929", va: "1929" }, sa: 5, t: { es: "La Gran Depresión", va: "La Gran Depressió" } },
     { cuando: { es: "1943", va: "1943" }, sa: 1, t: { es: "El hambre de Bengala", va: "La fam de Bengala" } },
-    { cuando: { es: "1973", va: "1973" }, sa: 8, t: { es: "La crisis del petróleo y la estanflación", va: "La crisi del petroli i l'estagflació" } },
     { cuando: { es: "Años ochenta", va: "Anys huitanta" }, sa: 6, t: { es: "La crisis industrial y el paro en España", va: "La crisi industrial i l'atur a Espanya" } },
     { cuando: { es: "2008", va: "2008" }, sa: 10, t: { es: "La crisis de las hipotecas subprime", va: "La crisi de les hipoteques subprime" } },
     { cuando: { es: "2009", va: "2009" }, sa: 3, t: { es: "La quiebra de General Motors", va: "La fallida de General Motors" } },
     { cuando: { es: "2010-2012", va: "2010-2012" }, sa: 7, t: { es: "La crisis de la deuda soberana europea", va: "La crisi del deute sobirà europeu" } },
     { cuando: { es: "2020", va: "2020" }, sa: 2, t: { es: "La pandemia", va: "La pandèmia" } },
-    { cuando: { es: "2022", va: "2022" }, sa: 4, t: { es: "La crisis energética europea", va: "La crisi energètica europea" } },
+    { cuando: { es: "2021-2023", va: "2021-2023" }, sa: 8, t: { es: "La inflación (eco de 1973)", va: "La inflació (ressò del 1973)" } },   // 09/12/2026: crisis hilo decidida el 07/12
+    { cuando: { es: "2023", va: "2023" }, sa: 4, t: { es: "La crisis del alquiler", va: "La crisi del lloguer" } },   // 09/12/2026: crisis hilo decidida el 07/12
     { cuando: { es: "Hoy", va: "Hui" }, sa: 9, t: { es: "La guerra arancelaria (eco de 1930)", va: "La guerra aranzelària (ressò del 1930)" } },
   ];
   function portadaCrisis() {

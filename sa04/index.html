@@ -18,7 +18,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}
+  /* 10/12/2026: la curva antes de cambiarla */
+  .curve.od-fantasma { stroke: var(--muted) !important; stroke-dasharray: 6 5; opacity: .9; }
+  .ela-barras { margin-top: 10px; }
+</style>
 <style>
 /* Layout: una columna de trabajo (máx. 920px) con cuatro vistas en pestañas; línea gráfica del Observatorio: papel blanco, grafito y azul tinta. Curvas: azul = CMg y oferta, ocre = CTMe e IMg, verde = CVMe, grafito = demanda y precio */
 :root {
@@ -672,7 +676,7 @@ body.obs-proj .tr-caja { display: none; }
     <div id="obs-bar"></div>
     <span class="eyebrow" data-i18n="hd.eyebrow">Observatorio · SA 4 · El mercado</span>
     <h1 data-i18n="hd.h1">Modelos de mercado</h1>
-    <p class="lede" data-i18n-html="hd.lede">Herramientas para proyectar en clase. <strong>El mercado:</strong> la oferta y la demanda, con funciones que escribe el alumnado. <strong>Mercado y empresa:</strong> el mismo mercado con dos modelos, la competencia perfecta y la competencia real, con una de sus fábricas al lado. Después, la elasticidad, la intervención del Estado y los fallos de mercado; <strong>la competencia real</strong> con esas mismas herramientas; y <strong>pocas empresas o una:</strong> el monopolio y el oligopolio.</p>
+    <p class="lede" data-i18n-html="hd.lede">Herramientas para proyectar en clase: el mercado, la elasticidad, la intervención del Estado y los fallos de mercado. En el mercado, la intervención y los fallos, un botón pasa de la <strong>competencia perfecta</strong> a la <strong>competencia real</strong>. Y <strong>pocas empresas o una:</strong> el monopolio y el oligopolio.</p>
   </header>
 
   <nav class="tabs" role="tablist" aria-label="Modelos" data-i18n-attr="aria-label:aria.tabs">
@@ -1364,7 +1368,7 @@ body.obs-proj .tr-caja { display: none; }
   </section>
 
               <footer>
-    <span data-i18n="ft.1">Prototipo del 29 de octubre de 2026. Las cifras de los ejemplos están inventadas para el aula; los costes de la explotación están en el orden de magnitud del precio de la naranja en el campo.</span>
+    <span data-i18n="ft.1">Las cifras de los ejemplos son inventadas para el aula.</span>
     <span data-i18n-html="ft.2">Competencia real: Anwar Shaikh, <em>Capitalismo: competencia, conflicto y crisis</em>, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 7, pp. 401-418. Las empresas y sus cifras son un ejemplo propio para el aula.</span>
     <span data-i18n="ft.3">Pactar precios entre empresas competidoras está prohibido por el artículo 1 de la Ley 15/2007, de Defensa de la Competencia; lo vigila la Comisión Nacional de los Mercados y la Competencia (CNMC).</span>
   </footer>
@@ -1933,7 +1937,7 @@ window.OBS = (() => {
 "es": {
 "hd.eyebrow": "Observatorio · SA 4 · El mercado",
 "hd.h1": "Modelos de mercado",
-"hd.lede": "Herramientas para proyectar en clase. <strong>El mercado:</strong> la oferta y la demanda, con funciones que escribe el alumnado. <strong>Mercado y empresa:</strong> el mismo mercado con dos modelos, la competencia perfecta y la competencia real, con una de sus fábricas al lado. Después, la elasticidad, la intervención del Estado y los fallos de mercado; <strong>la competencia real</strong> con esas mismas herramientas; y <strong>pocas empresas o una:</strong> el monopolio y el oligopolio.",
+"hd.lede": "Herramientas para proyectar en clase: el mercado, la elasticidad, la intervención del Estado y los fallos de mercado. En el mercado, la intervención y los fallos, un botón pasa de la <strong>competencia perfecta</strong> a la <strong>competencia real</strong>. Y <strong>pocas empresas o una:</strong> el monopolio y el oligopolio.",
 "tab.1": "Competencia perfecta",
 "tab.2": "Competencia imperfecta",
 "tab.3": "Competencia real",
@@ -2024,7 +2028,7 @@ window.OBS = (() => {
 "lg.mediaeco": "Media de la economía",
 "s.prep": "En preparación",
 "s.p": "Una tabla que la clase rellena con lo que supone cada modelo: información, número de empresas, quién fija el precio y si hay equilibrio.",
-"ft.1": "Prototipo del 29 de octubre de 2026. Las cifras de los ejemplos están inventadas para el aula; los costes de la explotación están en el orden de magnitud del precio de la naranja en el campo.",
+"ft.1": "Las cifras de los ejemplos son inventadas para el aula.",
 "ft.2": "Competencia real: Anwar Shaikh, <em>Capitalismo: competencia, conflicto y crisis</em>, Fondo de Cultura Económica, 2023 (ed. original en inglés, 2016), cap. 7, pp. 401-418. Las empresas y sus cifras son un ejemplo propio para el aula.",
 "ft.3": "Pactar precios entre empresas competidoras está prohibido por el artículo 1 de la Ley 15/2007, de Defensa de la Competencia; lo vigila la Comisión Nacional de los Mercados y la Competencia (CNMC).",
 "aria.tabs": "Modelos",
@@ -2191,7 +2195,7 @@ window.OBS = (() => {
 "va": {
 "hd.eyebrow": "Observatori · SA 4 · El mercat",
 "hd.h1": "Models de mercat",
-"hd.lede": "Ferramentes per a projectar a classe. <strong>El mercat:</strong> l'oferta i la demanda, amb funcions que escriu l'alumnat. <strong>Mercat i empresa:</strong> el mateix mercat amb dos models, la competència perfecta i la competència real, amb una de les seues fàbriques al costat. Després, l'elasticitat, la intervenció de l'Estat i les fallades de mercat; <strong>la competència real</strong> amb eixes mateixes ferramentes; i <strong>poques empreses o una:</strong> el monopoli i l'oligopoli.",
+"hd.lede": "Ferramentes per a projectar a classe: el mercat, l'elasticitat, la intervenció de l'Estat i les fallades de mercat. En el mercat, la intervenció i les fallades, un botó passa de la <strong>competència perfecta</strong> a la <strong>competència real</strong>. I <strong>poques empreses o una:</strong> el monopoli i l'oligopoli.",
 "tab.1": "Competència perfecta",
 "tab.2": "Competència imperfecta",
 "tab.3": "Competència real",
@@ -2282,7 +2286,7 @@ window.OBS = (() => {
 "lg.mediaeco": "Mitjana de l'economia",
 "s.prep": "En preparació",
 "s.p": "Una taula que la classe emplena amb el que suposa cada model: informació, nombre d'empreses, qui fixa el preu i si hi ha equilibri.",
-"ft.1": "Prototip del 29 d'octubre de 2026. Les xifres dels exemples són inventades per a l'aula; els costos de l'explotació estan en l'orde de magnitud del preu de la taronja al camp.",
+"ft.1": "Les xifres dels exemples són inventades per a l'aula.",
 "ft.2": "Competència real: Anwar Shaikh, <em>Capitalismo: competencia, conflicto y crisis</em>, Fondo de Cultura Económica, 2023 (ed. original en anglés, 2016), cap. 7, p. 401-418. Les empreses i les seues xifres són un exemple propi per a l'aula.",
 "ft.3": "Pactar preus entre empreses competidores està prohibit per l'article 1 de la Llei 15/2007, de defensa de la competència; ho vigila la Comissió Nacional dels Mercats i la Competència (CNMC).",
 "aria.tabs": "Models",
@@ -3808,7 +3812,7 @@ window.OBS = (() => {
   function odAbrirPred(tipo) { od.pred = { tipo, p: null, q: null, hecho: false }; od.ver = false; od.largo = false; }
   // un cambio: guarda el punto de antes, añade una curva (o cambia las empresas) y abre la predicción
   function odCambio(tipo, fn, causa, conPred = true) {
-    odGuardarAntes(); od.mes = 0; if (typeof odParar === "function") odParar();
+    odGuardarAntes(); od.fant = null; od.mes = 0; if (typeof odParar === "function") odParar();
     if (tipo === "dem") { const L = od.dem[odUlt(od.dem)]; const n = { a: L.a, b: L.b, vis: true, causa }; fn(n); od.dem.push(n); }
     else if (tipo === "ofe") { const L = od.ofe[odUlt(od.ofe)]; const n = { c: L.c, d: L.d, vis: true, causa }; fn(n); od.ofe.push(n); }
     else { fn(); od.causaEmp = causa; }
@@ -3986,8 +3990,9 @@ window.OBS = (() => {
     const base = tipo === "dem" ? "D" : "O", nom = odNom(base, i), ult = i === odUlt(od[tipo]);
     const fila = el("div", { class: "od-fila" + (!x.vis ? " oculta" : ult ? "" : " vieja"), style: "--c:" + (tipo === "dem" ? "var(--ink)" : "var(--s2)") });
     fila.append(el("span", { class: "nom", text: nom }));
-    if (tipo === "dem") fila.append("Qd = ", odNum(x.a, v => { x.a = v; }, { aria: nom + ": a" }), " − ", odNum(x.b, v => { x.b = Math.max(0.1, v); }, { step: "0.5", min: "0.1", aria: nom + ": b" }), "·P");
-    else fila.append("Qs = ", odNum(x.c, v => { x.c = v; }, { aria: nom + ": c" }), " + ", odNum(x.d, v => { x.d = Math.max(0.1, v); }, { step: "0.5", min: "0.1", aria: nom + ": d" }), "·P");
+    const fant = () => { if (!od.fant || od.fant.ref !== x) od.fant = { ref: x, tipo, copia: { ...x } }; };   // 10/12/2026: la curva tal como estaba, para ver cómo se tumba
+    if (tipo === "dem") fila.append("Qd = ", odNum(x.a, v => { fant(); x.a = v; }, { aria: nom + ": a" }), " − ", odNum(x.b, v => { fant(); x.b = Math.max(0.1, v); }, { step: "0.5", min: "0.1", aria: nom + ": b" }), "·P");
+    else fila.append("Qs = ", odNum(x.c, v => { fant(); x.c = v; }, { aria: nom + ": c" }), " + ", odNum(x.d, v => { fant(); x.d = Math.max(0.1, v); }, { step: "0.5", min: "0.1", aria: nom + ": d" }), "·P");
     const mini = el("span", { class: "mini" });
     const ojo = el("button", { type: "button", "aria-pressed": String(x.vis), "aria-label": t("od.ver.a", { n: nom }), title: x.vis ? t("od.ocultar") : t("od.ver"), text: x.vis ? "👁" : "◌" });
     ojo.addEventListener("click", () => { x.vis = !x.vis; if (odUlt(od[tipo]) < 0) x.vis = true; odPintar(); });
@@ -4031,12 +4036,45 @@ window.OBS = (() => {
     const rs = el("button", { type: "button", class: "btn quiet small", text: t("od.reset") }); rs.addEventListener("click", odReset);
     m.append(el("h3", { text: t("od.h.causas") }), cs, el("div", { class: "od-acciones" }, rs));
   }
-  function odReset() { const o = JSON.parse(OD0); odParar(); Object.assign(od, o, { mes: 0, antes: null, pred: null, ver: true, largo: false, pTest: null, practicar: false }); odPintar(); }
+  function odReset() { const o = JSON.parse(OD0); odParar(); Object.assign(od, o, { mes: 0, antes: null, pred: null, ver: true, largo: false, pTest: null, practicar: false, fant: null }); delete EJES.od; odPintar(); }
 
   // ---------- Gráfico ----------
   const NICE = [20, 25, 40, 50, 60, 80, 100, 120, 150, 160, 200, 250, 300, 400, 500, 600, 800, 1000];
   const nice = v => NICE.find(x => x >= v) || Math.ceil(v / 500) * 500;
   const ticks = (max, n = 5) => { const s = max / n; return Array.from({ length: n + 1 }, (_, i) => odR1(i * s)); };
+  // 10/12/2026 (Jordi): los ejes ya no se reescalan con cada cambio, para que se vea cómo se tumba la curva al cambiar la pendiente.
+  // La escala se fija la primera vez; solo crece si un punto que importa (el equilibrio, los precios) se sale. «Ajustar los ejes» la recalcula.
+  const EJES = {};
+  function escalaEstable(id, ajuste, puntos) {
+    const e = EJES[id] || (EJES[id] = { xMax: ajuste.xMax, yMax: ajuste.yMax });
+    let x = 0, y = 0; for (const [q, pr] of puntos) { if (isFinite(q)) x = Math.max(x, q); if (isFinite(pr)) y = Math.max(y, pr); }
+    if (x * 1.08 > e.xMax) e.xMax = nice(x * 1.15);
+    if (y * 1.08 > e.yMax) e.yMax = nice(y * 1.15);
+    return { xMax: e.xMax, yMax: e.yMax };
+  }
+  OBS.register({ es: {
+    "ejes.ajustar": "Ajustar los ejes", "ejes.title": "Los ejes no se mueven solos cuando cambias la pendiente: así se ve cómo se tumba la curva. Púlsalo para ajustarlos a lo que hay ahora.",
+    "od.ley.fant": "La curva antes de cambiarla", "ela.ley.antes": "La demanda antes de cambiarla",
+    "ela.b.h": "¿Qué cambia más, el precio o la cantidad?", "ela.b.p": "Precio", "ela.b.q": "Cantidad", "ela.b.dif": "{d} puntos de diferencia",
+    "ela.b.mas": "La cantidad cambia **{r} veces** lo que cambia el precio: |ε| = {e}, mayor que 1.",
+    "ela.b.menos": "La cantidad cambia **{r} veces** lo que cambia el precio, menos que el precio: |ε| = {e}, menor que 1.",
+    "ela.b.igual": "La cantidad cambia lo mismo que el precio: |ε| = 1.",
+    "ela.b.aria": "Barras de las dos variaciones: precio {vp}, cantidad {vq}."
+  }, va: {
+    "ejes.ajustar": "Ajustar els eixos", "ejes.title": "Els eixos no es mouen sols quan canvies el pendent: així es veu com es tomba la corba. Prem-lo per a ajustar-los al que hi ha ara.",
+    "od.ley.fant": "La corba abans de canviar-la", "ela.ley.antes": "La demanda abans de canviar-la",
+    "ela.b.h": "Què canvia més, el preu o la quantitat?", "ela.b.p": "Preu", "ela.b.q": "Quantitat", "ela.b.dif": "{d} punts de diferència",
+    "ela.b.mas": "La quantitat canvia **{r} vegades** el que canvia el preu: |ε| = {e}, major que 1.",
+    "ela.b.menos": "La quantitat canvia **{r} vegades** el que canvia el preu, menys que el preu: |ε| = {e}, menor que 1.",
+    "ela.b.igual": "La quantitat canvia el mateix que el preu: |ε| = 1.",
+    "ela.b.aria": "Barres de les dues variacions: preu {vp}, quantitat {vq}."
+  } });
+  function botonEjes(svgId, id, repintar) {
+    const fig = $(svgId).closest("figure"); if (!fig || fig.querySelector(".ejes-ajustar")) return;
+    const b = el("button", { type: "button", class: "btn quiet small ejes-ajustar", "data-i18n": "ejes.ajustar", "data-i18n-attr": "title:ejes.title", title: t("ejes.title"), text: t("ejes.ajustar") });
+    b.addEventListener("click", () => { delete EJES[id]; repintar(); });
+    fig.append(el("div", { class: "od-acciones", style: "justify-content:flex-end;margin-top:4px" }, b));
+  }
   let odF = null;
   function odEscala() {
     const dv = od.dem.filter(x => x.vis), real = od.modo === "real" ? odReal(od.dem[odUlt(od.dem)]) : null;
@@ -4046,7 +4084,11 @@ window.OBS = (() => {
     return { xMax: nice(xM * 1.05), yMax: nice(yM * 1.05) };
   }
   function odGrafico() {
-    const svg = $("od-svg"), esc = odEscala();
+    const svg = $("od-svg"), pt0 = odPunto(), pa0 = odPuntoAntes(), ptsE = [];
+    for (const x of [pt0, pa0]) if (x && x.ok) ptsE.push([x.Q, x.P]);
+    if (od.modo === "real") { const R0 = odReal(od.dem[odUlt(od.dem)]); ptsE.push([R0.K, R0.Pr * 1.3]); for (const e of od.emp) ptsE.push([0, e.coste * 1.15]); }
+    if (od.vista === "precio" && od.pTest != null) ptsE.push([0, od.pTest]);
+    const esc = escalaEstable("od", odEscala(), ptsE);
     const F = frame(svg, { w: 560, h: 420, xMax: esc.xMax, yMax: esc.yMax, xTicks: ticks(esc.xMax), yTicks: ticks(esc.yMax), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
     odF = F;
     const pt = odPunto(), pa = od.pred && !od.ver ? null : odPuntoAntes();
@@ -4068,6 +4110,11 @@ window.OBS = (() => {
       const K = od.largo ? Math.max(R.K, R.QdPr) : R.K;
       F.plot.append(sv("path", { class: "curve c-s1", d: path([[F.sx(0), F.sy(R.Pr)], [F.sx(K), F.sy(R.Pr)], [F.sx(K), F.sy(F.o.yMax)]]) }));
       F.top.append(sv("text", { class: "od-t b", x: F.sx(0) + 6, y: F.sy(R.Pr) - 7, fill: "var(--s1)", style: "fill:var(--s1)" }, f1(R.Pr) + " €"));
+    }
+    // 10/12/2026: la curva editada, tal como estaba antes del cambio (discontinua)
+    if (od.fant && od.fant.ref && od.fant.ref.vis && (od.fant.tipo === "dem" ? od.dem : od.ofe).includes(od.fant.ref)) {
+      const k = od.fant.copia, r = od.fant.ref, igual = od.fant.tipo === "dem" ? (k.a === r.a && k.b === r.b) : (k.c === r.c && k.d === r.d);
+      if (!igual) { if (od.fant.tipo === "dem") curve(F, q => (k.a - q) / k.b, 0, Math.max(0, k.a), "c-ink od-fantasma", 80); else curve(F, q => (q - k.c) / k.d, Math.max(0, k.c), F.o.xMax, "c-s2 od-fantasma", 80); }
     }
     // vista «cambiar el precio»: una línea de precio que se arrastra y lo que sobra o falta
     if (od.vista === "precio" && od.modo === "perfecta" && !velo) {
@@ -4236,6 +4283,7 @@ window.OBS = (() => {
     lg.append(it("var(--ink)", t("od.ley.dem")));
     if (od.modo === "perfecta") lg.append(it("var(--s2)", t("od.ley.ofe"))); else lg.append(it("var(--s1)", t("od.ley.pr")), it("var(--muted)", t("od.ley.coste"), true));
     if (od.dem.length + od.ofe.length > 2 || od.antes) lg.append(it("var(--muted)", t("od.ley.vieja"), true));
+    if (od.fant && od.fant.ref) { const k = od.fant.copia, r = od.fant.ref; if (od.fant.tipo === "dem" ? (k.a !== r.a || k.b !== r.b) : (k.c !== r.c || k.d !== r.d)) lg.append(it("var(--muted)", t("od.ley.fant"), true)); }
   }
   // ---------- ¿Quién aguanta? La competencia real mes a mes (06/12/2026, petición de Jordi: «que se vea cómo cierran») ----------
   // Si la empresa reguladora puede vender por debajo del coste de otra, baja el precio poco a poco (0,5 € al mes) para
@@ -4353,7 +4401,7 @@ window.OBS = (() => {
     if (conMandos) odMandos();
     odGrafico(); odResultado(); odPrediccion(); odGuerra(); odSolucion(); odTabla(); odLeyenda();
   }
-  document.querySelectorAll(".od-modo-b").forEach(b => b.addEventListener("click", () => { if (od.modo === b.dataset.modo) return; od.modo = b.dataset.modo; od.antes = null; od.pred = null; od.ver = true; od.largo = false; if (od.modo === "real") od.vista = "curva"; odPintar(); }));
+  document.querySelectorAll(".od-modo-b").forEach(b => b.addEventListener("click", () => { if (od.modo === b.dataset.modo) return; od.modo = b.dataset.modo; od.antes = null; od.fant = null; delete EJES.od; od.pred = null; od.ver = true; od.largo = false; if (od.modo === "real") od.vista = "curva"; odPintar(); }));
   document.querySelectorAll(".od-vista button").forEach(b => b.addEventListener("click", () => { od.vista = b.dataset.vista; od.pTest = null; odPintar(false); }));
   OBS.onLang(() => odPintar());
 
@@ -4421,10 +4469,11 @@ window.OBS = (() => {
   const elaNum = numCon(c => elaPintar(c));
   const pct = (v, d = 1) => (v > 0 ? "+" : v < 0 ? "−" : "") + fmt(Math.abs(v * 100), d) + " %";
   function elaCambio() { ela.hecho = false; ela.resp = null; elaPintar(false); }
+  function elaAntesD() { if (!ela.antesD) ela.antesD = { a: ela.a, b: ela.b }; }   // 10/12/2026: la demanda tal como estaba antes de editarla
   function elaMandos() {
     const m = $("ela-mandos"); m.replaceChildren();
     m.append(el("h3", { text: t("ela.h.dem") }), el("div", { class: "od-fila" }, el("span", { class: "nom", text: "D" }), "Qd = ",
-      elaNum(ela.a, v => { ela.a = Math.max(1, v); ela.hecho = false; }, { aria: "a" }), " − ", elaNum(ela.b, v => { ela.b = Math.max(0.1, v); ela.hecho = false; }, { step: "0.5", min: "0.1", aria: "b" }), "·P"));
+      elaNum(ela.a, v => { elaAntesD(); ela.a = Math.max(1, v); ela.hecho = false; }, { aria: "a" }), " − ", elaNum(ela.b, v => { elaAntesD(); ela.b = Math.max(0.1, v); ela.hecho = false; }, { step: "0.5", min: "0.1", aria: "b" }), "·P"));
     const pmax = ela.a / ela.b;
     const sl = (k, lab) => { const out = el("output", { text: f1(ela[k]) + " €" }); const r = el("input", { type: "range", min: "0", max: String(odR1(pmax)), step: "0.5", value: String(ela[k]), "aria-label": lab });
       r.addEventListener("input", () => { ela[k] = parseFloat(r.value); out.textContent = f1(ela[k]) + " €"; ela.hecho = false; elaPintar(false); });
@@ -4432,16 +4481,30 @@ window.OBS = (() => {
     m.append(el("h3", { text: t("ela.h.precio") }), sl("p1", t("ela.p1")), sl("p2", t("ela.p2")));
     const fo = el("div", { class: "od-vista" }); for (const f of ["inicial", "medio"]) { const b = el("button", { type: "button", "aria-pressed": String(ela.formula === f), text: t("ela.f." + f) }); b.addEventListener("click", () => { ela.formula = f; elaPintar(); }); fo.append(b); }
     m.append(el("h3", { text: t("ela.h.formula") }), fo);
-    const ej = el("div", { class: "od-causas" }); for (const k of Object.keys(ELA_EJ)) { const b = el("button", { type: "button", class: "od-causa", text: t("ela.ej." + k) }); b.addEventListener("click", () => { Object.assign(ela, ELA_EJ[k], { hecho: false, resp: null }); elaPintar(); }); ej.append(b); }
+    const ej = el("div", { class: "od-causas" }); for (const k of Object.keys(ELA_EJ)) { const b = el("button", { type: "button", class: "od-causa", text: t("ela.ej." + k) }); b.addEventListener("click", () => { Object.assign(ela, ELA_EJ[k], { hecho: false, resp: null, antesD: null }); delete EJES.ela; elaPintar(); }); ej.append(b); }
     m.append(el("h3", { text: t("ela.h.ej") }), ej);
   }
   function elaGrafico() {
-    const svg = $("ela-svg"), c = elaCalc(), yM = nice(ela.a / ela.b * 1.05), xM = nice(ela.a * 1.05);
+    const svg = $("ela-svg"), c = elaCalc(), E = escalaEstable("ela", { xMax: nice(ela.a * 1.05), yMax: nice(ela.a / ela.b * 1.05) }, [[c.q1, ela.p1], [c.q2, ela.p2]]), yM = E.yMax, xM = E.xMax;
     const F = frame(svg, { w: 560, h: 420, xMax: xM, yMax: yM, xTicks: ticks(xM), yTicks: ticks(yM), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
     const rect = (p, q, cls, st) => F.plot.append(sv("rect", { x: F.sx(0), y: F.sy(p), width: F.sx(q) - F.sx(0), height: F.sy(0) - F.sy(p), style: st }));
     rect(ela.p1, c.q1, "", "fill:none;stroke:var(--muted);stroke-width:1.5;stroke-dasharray:5 4");
     if (ela.hecho) rect(ela.p2, c.q2, "", "fill:var(--accent-soft);fill-opacity:.85;stroke:var(--accent);stroke-width:1.5");
+    if (ela.antesD && (ela.antesD.a !== ela.a || ela.antesD.b !== ela.b)) { const k = ela.antesD; curve(F, q => (k.a - q) / k.b, 0, k.a, "c-ink od-fantasma", 60); }   // 10/12/2026
     const fn = q => (ela.a - q) / ela.b; curve(F, fn, 0, ela.a, "c-ink", 60); endLabel(F, fn, 0, ela.a, "D", 0);
+    // 10/12/2026 (Jordi): las dos variaciones también en el gráfico, como un escalón entre el punto de antes y el nuevo
+    if (Math.abs(ela.p2 - ela.p1) > 1e-9) {
+      const defs = svg.querySelector("defs");
+      for (const [id, col] of [["ela-fl-p", "var(--accent)"], ["ela-fl-q", "var(--ink)"]]) { const mk = sv("marker", { id, viewBox: "0 0 10 10", refX: 9, refY: 5, markerWidth: 9, markerHeight: 9, markerUnits: "userSpaceOnUse", orient: "auto" }); mk.append(sv("path", { d: "M0 0L10 5L0 10z", style: "fill:" + col })); defs.append(mk); }
+      // el escalón entre los dos puntos: primero cambia el precio (vertical) y, por eso, la cantidad (horizontal)
+      const xA = F.sx(c.q1), yA = F.sy(ela.p1), yB = F.sy(ela.p2), xB = F.sx(c.q2);
+      F.top.append(sv("line", { x1: xA, x2: xA, y1: yA, y2: yB, style: "stroke:var(--accent);stroke-width:2.5", "marker-end": Math.abs(yA - yB) > 12 ? "url(#ela-fl-p)" : null }));
+      F.top.append(sv("text", { class: "od-t b", x: xA + 8, y: (yA + yB) / 2 + 4, style: "fill:var(--accent)" }, "ΔP" + (ela.hecho ? " " + pct(c.vp) : "")));
+      if (Math.abs(c.q2 - c.q1) > 1e-9) {
+        F.top.append(sv("line", { x1: xA, x2: xB, y1: yB, y2: yB, style: "stroke:var(--ink);stroke-width:2.5", "marker-end": Math.abs(xA - xB) > 12 ? "url(#ela-fl-q)" : null }));
+        F.top.append(sv("text", { class: "od-t b", x: (xA + xB) / 2, y: yB + (ela.p2 >= ela.p1 ? -12 : 18), "text-anchor": "middle" }, "ΔQ" + (ela.hecho ? " " + pct(c.vq) : "")));
+      }
+    }
     if (ela.hecho) {   // los tramos y |ε| = 1, solo después de predecir (revisión del 06/12)
       F.top.append(sv("circle", { cx: F.sx(ela.a / 2), cy: F.sy(c.pu), r: 3.5, style: "fill:var(--muted)" }), sv("text", { class: "od-t m", x: F.sx(ela.a / 2) + 8, y: F.sy(c.pu) - 6 }, t("ela.unit")));
       F.top.append(sv("text", { class: "od-t m", x: F.sx(ela.a * 0.18) + 8, y: F.sy(fn(ela.a * 0.18)) - 10 }, t("ela.tramo.e")), sv("text", { class: "od-t m", x: F.sx(ela.a * 0.78) + 8, y: F.sy(fn(ela.a * 0.78)) - 10 }, t("ela.tramo.i")));
@@ -4469,10 +4532,36 @@ window.OBS = (() => {
     box.append(q);
     if (!st.hecho) { const s = el("button", { type: "button", class: "btn quiet small", text: t("od.pred.saltar") }); s.addEventListener("click", () => { st.hecho = true; alHacer(); }); box.append(el("div", { class: "od-acciones" }, s)); }
   }
+  // 10/12/2026 (Jordi): la distancia entre la variación del precio y la de la cantidad, en barras con la misma escala
+  function elaBarras(c) {
+    let box = $("ela-barras"); if (!box) { box = el("div", { id: "ela-barras", class: "ela-barras" }); $("ela-leyenda").after(box); }
+    box.replaceChildren();
+    if (!ela.hecho || !isFinite(c.e) || !c.vp) { box.hidden = true; return; }
+    box.hidden = false;
+    const W = 560, H = 150, L = 92, R = 78, y1 = 34, alto = 24, y2 = y1 + alto + 12, ap = Math.abs(c.vp), aq = Math.abs(c.vq), m = Math.max(ap, aq) || 1, sx = v => L + v / m * (W - L - R);
+    const svg = sv("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-label": t("ela.b.aria", { vp: pct(c.vp), vq: pct(c.vq) }) });
+    svg.append(sv("text", { class: "od-t b", x: 0, y: 16 }, t("ela.b.h")));
+    const lo = Math.min(ap, aq), hi = Math.max(ap, aq);
+    if (hi - lo > 1e-9) svg.append(sv("rect", { x: sx(lo), y: y1 - 4, width: sx(hi) - sx(lo), height: y2 + alto + 4 - (y1 - 4), style: "fill:var(--accent-soft);fill-opacity:.55" }));
+    svg.append(sv("line", { x1: L, x2: L, y1: y1 - 6, y2: y2 + alto + 6, style: "stroke:var(--muted);stroke-width:1" }));
+    for (const [y, v, lab, col] of [[y1, c.vp, t("ela.b.p"), "var(--accent)"], [y2, c.vq, t("ela.b.q"), "var(--ink)"]]) {
+      svg.append(sv("text", { class: "od-t", x: L - 8, y: y + alto / 2 + 4, "text-anchor": "end" }, lab));
+      svg.append(sv("rect", { x: L, y, width: Math.max(1, sx(Math.abs(v)) - L), height: alto, rx: 3, style: "fill:" + col }));
+      svg.append(sv("text", { class: "od-t b", x: sx(Math.abs(v)) + 6, y: y + alto / 2 + 4 }, pct(v)));
+    }
+    if (hi - lo > 1e-9) {
+      const yb = y2 + alto + 16; svg.append(sv("path", { d: `M${sx(lo)} ${yb - 5}V${yb}H${sx(hi)}V${yb - 5}`, style: "fill:none;stroke:var(--ink);stroke-width:1.5" }));
+      svg.append(sv("text", { class: "od-t m", x: (sx(lo) + sx(hi)) / 2, y: yb + 15, "text-anchor": "middle" }, t("ela.b.dif", { d: fmt(Math.abs(hi - lo) * 100, 1) })));
+    }
+    const r = aq / ap, k = Math.abs(r - 1) < 0.005 ? "igual" : r > 1 ? "mas" : "menos";
+    box.append(svg, el("p", { class: "small", style: "margin:4px 0 0" }, rich("ela.b." + k, { r: fmt(r, 2), e: fmt(Math.abs(c.e), 2) })));
+  }
   function elaPintar(conMandos = true) {
     if (conMandos) elaMandos();
     const c = elaCalc(); elaF = elaGrafico();
     const lg = $("ela-leyenda"); lg.replaceChildren(el("span", {}, el("i", { style: "border-top-color:var(--ink)" }), t("ela.ley.d")), el("span", {}, el("i", { class: "dash", style: "border-top-color:var(--muted)" }), t("ela.ley.it1")), el("span", {}, el("i", { class: "box", style: "background:var(--accent-soft);border:1px solid var(--accent)" }), t("ela.ley.it2")));
+    if (ela.antesD && (ela.antesD.a !== ela.a || ela.antesD.b !== ela.b)) lg.append(el("span", {}, el("i", { class: "dash", style: "border-top-color:var(--muted)" }), t("ela.ley.antes")));
+    elaBarras(c);
     pregunta($("ela-pred"), t("ela.pred.h"), t("ela.pred.q", { p1: f1(ela.p1), p2: f1(ela.p2) }), [["sube", t("od.pred.sube")], ["baja", t("od.pred.baja")], ["igual", t("od.pred.igual")]], ela, c.va, () => elaPintar(false));
     const box = $("ela-sol"); box.replaceChildren();
     const ol = el("ol", { class: "od-pasos" }), li = (k, v) => ol.append(el("li", {}, rich(k, v)));
@@ -4620,10 +4709,14 @@ window.OBS = (() => {
     m.append(el("h3", { text: t("iv.ej") }), el("p", { class: "small", style: "margin:0", text: t("iv.ej." + iv.tipo) }));
   }
   let ivF = null, ivDrag = null;
+  // 10/12/2026: los puntos que tienen que verse siempre (el resto puede salirse del gráfico)
+  function ivPuntos(r, n) { const P = [[r.Q0, r.P0 * 1.25]]; if (r.pc != null) P.push([r.q, r.pc * 1.1], [r.q, (r.pv || 0) * 1.1]); if (iv.tipo === "max" || iv.tipo === "min") P.push([Math.max(r.qd || 0, Math.min(r.qs || 0, iv.a * 1.6)), n * 1.1]); if (iv.modo === "real") P.push([r.K, r.Pr * 1.3]); return P; }
+  function fxPuntos(r) { if (fx.modo === "perfecta") return [r.m, r.o, r.x].map(z => [z.q, z.p * 1.25]); return [[r.q, r.p * 1.3], ...r.cs.map(k => [0, k.ct * 1.15])]; }
   function ivGrafico() {
     const svg = $("iv-svg"), r = ivCalc(), { a, b, c, d } = iv, n = iv.nivel[iv.tipo];
     const yM = nice(Math.max(a / b, r.P0 * 1.6, (r.pc || 0) * 1.2, iv.tipo === "min" ? n * 1.15 : 0) * 1.02), xM = nice(Math.max(a, iv.modo === "real" ? r.K : 0, iv.tipo === "min" && iv.modo === "perfecta" ? Math.min(c + d * n, a * 1.6) : 0) * 1.1);
-    const F = frame(svg, { w: 560, h: 420, xMax: xM, yMax: yM, xTicks: ticks(xM), yTicks: ticks(yM), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
+    const E = escalaEstable(svg.id, { xMax: xM, yMax: yM }, svg.id === "iv-svg" ? ivPuntos(r, n) : fxPuntos(r));
+    const F = frame(svg, { w: 560, h: 420, xMax: E.xMax, yMax: E.yMax, xTicks: ticks(E.xMax), yTicks: ticks(E.yMax), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
     const fd = q => (a - q) / b; curve(F, fd, 0, a, "c-ink", 60); endLabel(F, fd, 0, a, "D", 0);
     const H = (p, st, cls = "") => F.plot.append(sv("line", { class: cls, x1: F.sx(0), x2: F.sx(F.o.xMax), y1: F.sy(p), y2: F.sy(p), style: st }));
     const dot = (q, p, st, rr = 5.5) => F.top.append(sv("circle", { cx: F.sx(q), cy: F.sy(p), r: rr, style: st }));
@@ -4691,7 +4784,7 @@ window.OBS = (() => {
     box.append(el("div", {}, el("h3", { class: "od-figcap", text: t("iv.sol.h") }), ol), col2);
     $("iv-formulas").innerHTML = t("iv.form");
   }
-  document.querySelectorAll(".iv-modo").forEach(b => b.addEventListener("click", () => { iv.modo = b.dataset.modo; iv.hecho = false; iv.resp = null; ivPintar(); }));
+  document.querySelectorAll(".iv-modo").forEach(b => b.addEventListener("click", () => { iv.modo = b.dataset.modo; iv.hecho = false; iv.resp = null; delete EJES["iv-svg"]; ivPintar(); }));
   document.querySelectorAll(".iv-tipo button").forEach(b => b.addEventListener("click", () => { iv.tipo = b.dataset.tipo; iv.hecho = false; iv.resp = null; ivPintar(); }));
   OBS.onLang(() => { elaPintar(); ivPintar(); });
 
@@ -4802,7 +4895,8 @@ window.OBS = (() => {
   function fxGrafico() {
     const svg = $("fx-svg"), r = fxCalc(), { a, b, c, d, e } = fx;
     const yM = nice(Math.max(a / b, fx.modo === "real" ? r.p * 1.3 : 0) * 1.02), xM = nice(a * 1.1);
-    const F = frame(svg, { w: 560, h: 420, xMax: xM, yMax: yM, xTicks: ticks(xM), yTicks: ticks(yM), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
+    const E = escalaEstable(svg.id, { xMax: xM, yMax: yM }, svg.id === "iv-svg" ? ivPuntos(r, n) : fxPuntos(r));
+    const F = frame(svg, { w: 560, h: 420, xMax: E.xMax, yMax: E.yMax, xTicks: ticks(E.xMax), yTicks: ticks(E.yMax), xLabel: () => t("od.ax.q"), yLabel: () => t("od.ax.p") });
     const fd = q => (a - q) / b; curve(F, fd, 0, a, "c-ink", 60); endLabel(F, fd, 0, a, "D", 0);
     const dot = (q, p, st, rr = 5.5) => F.top.append(sv("circle", { cx: F.sx(q), cy: F.sy(p), r: rr, style: st }));
     const txt = (x, y, s, st = "", anc = "start") => F.top.append(sv("text", { class: "od-t m", x, y, "text-anchor": anc, style: st }, s));
@@ -4859,7 +4953,7 @@ window.OBS = (() => {
       el("div", {}, el("p", { class: "notice", text: t("fx.comp") }), el("p", { class: "small", style: "font-style:italic", text: t(fx.modo === "perfecta" ? "fx.pregunta.p" : "fx.pregunta.r") })));
     $("fx-formulas").innerHTML = t("fx.form");
   }
-  document.querySelectorAll(".fx-modo").forEach(bt => bt.addEventListener("click", () => { fx.modo = bt.dataset.modo; fx.hecho = false; fx.resp = null; fx.resp = null; fxPintar(); }));
+  document.querySelectorAll(".fx-modo").forEach(bt => bt.addEventListener("click", () => { fx.modo = bt.dataset.modo; fx.hecho = false; fx.resp = null; delete EJES["fx-svg"]; fxPintar(); }));
   OBS.onLang(() => fxPintar());
 
   // =====================================================================
@@ -5434,6 +5528,7 @@ window.OBS = (() => {
   dmConcl();
   odPintar();   // 1 · El mercado (06/12/2026)
   elaPintar(); ivPintar(); fxPintar();   // 2, 3 y 4 · Elasticidad, El Estado interviene y Fallos de mercado (06/12/2026)
+  botonEjes("od-svg", "od", () => odPintar(false)); botonEjes("ela-svg", "ela", () => elaPintar(false)); botonEjes("iv-svg", "iv-svg", () => ivPintar(false)); botonEjes("fx-svg", "fx-svg", () => fxPintar(false));   // 10/12/2026
   // Lo que ya no se ve (competencia perfecta y real por separado, los dos mercados, los talleres): fuera del panel docente también
   ["w-params", "w-esc"].forEach(id => { const x = $(id); if (x) (x.closest("details") || x).hidden = true; });
   show(location.hash.slice(1).split("?")[0]);
@@ -5460,6 +5555,9 @@ window.OBS = (() => {
   new MutationObserver(avisa).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   if (location.hash.slice(1).split("?")[0] === "empresa") window.meCargar();
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna de trabajo (máx. 920px) con cuatro herramientas en pestañas; calculadora a dos columnas (cifras y fórmulas | gráficos). Curvas: azul = CMg, ocre = CT y CMe, verde = CVMe, grafito = IT, IMg y precio */
 :root {
@@ -2022,9 +2022,8 @@ window.OBS = (() => {
       { code: "A4", es: "La frontera de posibilidades de producción.", va: "La frontera de possibilitats de producció." },
       { code: "A6", es: "La función de producción: costes, ingresos y beneficios.", va: "La funció de producció: costos, ingressos i beneficis." },
       { code: "A10", es: "El análisis marginal.", va: "L'anàlisi marginal." },
-      { code: "A14", es: "La eficiencia. Productividad.", va: "L'eficiència. Productivitat." },
-      { code: "B3", es: "El análisis coste-beneficio.", va: "L'anàlisi cost-benefici." }
-    ],
+      { code: "A14", es: "La eficiencia. Productividad.", va: "L'eficiència. Productivitat." }
+      ],
     criterios: [
       { code: "1.2", es: "Comprender el problema de la escasez identificando los motivos y comparando, de manera justificada, diferentes estrategias económicas de resolución del mismo.", va: "Comprendre el problema de l'escassetat identificant els motius i comparant, de manera justificada, diferents estratègies econòmiques de resolució d'este." },
       { code: "1.3", es: "Conocer los procesos que intervienen en la toma de las decisiones económicas de manera individual y colectiva, analizando el impacto que tienen en la sociedad.", va: "Conéixer els processos que intervenen en la presa de les decisions econòmiques de manera individual i col·lectiva, analitzant l'impacte que tenen en la societat." },
@@ -2157,9 +2156,9 @@ window.OBS = (() => {
     while (i < s.length) {
       const ch = s[i];
       if (/\s/.test(ch)) { i++; continue; }
-      if (/[0-9.,]/.test(ch)) {
+      if (/[0-9.]/.test(ch)) {
         const st = i; let txt = "";
-        while (i < s.length && /[0-9.,]/.test(s[i])) txt += s[i++];
+        while (i < s.length && /[0-9.]/.test(s[i])) txt += s[i++];
         const norm = txt.replace(",", ".");
         if (!/^(\d+(\.\d*)?|\.\d+)$/.test(norm)) err("e.num", { p: st + 1 });
         toks.push({ t: "num", v: parseFloat(norm), pos: st }); continue;
@@ -3472,6 +3471,9 @@ window.OBS = (() => {
   resetClass();
   show(location.hash.slice(1).split("?")[0]);
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

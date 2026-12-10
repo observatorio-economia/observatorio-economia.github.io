@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna de trabajo (máx. 880px) con tres vistas en pestañas; línea gráfica del Observatorio: papel blanco, grafito y azul tinta */
 :root {
@@ -675,8 +675,8 @@ body.obs-proj .tr-caja { display: none; }
   </section>
 
             <footer>
-    <span data-i18n="f.ine">Dato de referencia: INE, Encuesta de Empleo del Tiempo 2009-2010, «Distribución de actividades en un día promedio por sexo», documento de trabajo del INE (2014), tabla 1 (población de 10 años o más). Es la última edición publicada que se ha podido consultar.</span>
-    <span data-i18n-html="f.esf">La encuesta B se inspira en la actividad «Mis usos del tiempo» de Economistas sin Fronteras.</span>
+    <span data-i18n="f.ine">Las cifras de la tabla son inventadas para el aula: cámbialas y mira qué sale.</span>
+    <span data-i18n-html="f.esf" data-poda>La encuesta B se inspira en la actividad «Mis usos del tiempo» de Economistas sin Fronteras.</span>
   </footer>
 </div>
 
@@ -1281,7 +1281,7 @@ window.OBS = (() => {
     "tabs.aria": "Secciones", "pick.aria": "Elige la encuesta",
     "h.eyebrow": "Observatorio · SA 2 · El comportamiento humano en la actividad económica",
     "h.title": "¿Se puede decidir bien cuando nadie sabe lo que va a pasar?",
-    "h.lede": "Herramientas de la situación de aprendizaje 2. <strong>Encuestas:</strong> qué decidió vuestra familia en 2020 y cuánto tiempo dedica cada persona a los cuidados y al hogar; sin nombres, ingresos ni datos de salud (el código no lleva vuestro nombre). <strong>Matriz:</strong> qué pasa en la estantería cuando todos esperan lo mismo.",
+    "h.lede": "Coste-beneficio: qué se pierde y qué se evita cerrando los institutos un día de alerta roja, y lo que no cabe en la cuenta.",
     "tab.contestar": "Contestar", "tab.introducir": "Introducir códigos", "tab.resultados": "Resultados", "tab.matriz": "Matriz",
     "pick.A.k": "ENCUESTA A · UNA POR HOGAR", "pick.A.t": "Decisiones de la familia en 2020", "pick.A.d": "Nueve preguntas sobre lo que hicisteis en casa cuando empezó la pandemia. Si en 2020 vivíais en otro país, contestad sobre lo que hicisteis allí.",
     "pick.B.k": "ENCUESTA B · UNA FILA POR PERSONA", "pick.B.t": "Horas de cuidados y de hogar", "pick.B.d": "Cuánto tiempo dedicó ayer cada persona de casa a los cuidados, al hogar y al trabajo pagado.",
@@ -1335,14 +1335,14 @@ window.OBS = (() => {
     "m.payoff.help": "Lo que le pasa a un hogar según lo que haga y lo que hagan los demás. Si creo que los demás comprarán de más, me conviene comprar de más; si todos pensamos igual, la estantería se vacía aunque se fabrique lo de siempre.",
     "m.col1": "Los demás compran lo normal", "m.col2": "Los demás compran de más", "m.row1": "Yo compro lo normal", "m.row2": "Yo compro de más",
     "m.c11": "Hay para todos y gasto lo justo.", "m.c12": "Llego tarde y me quedo sin papel.", "m.c21": "Tengo de sobra, pero he gastado más y me ocupa la despensa.", "m.c22": "Algo consigo, pero la estantería se vacía y otros se quedan sin nada.",
-    "f.ine": "Dato de referencia: INE, Encuesta de Empleo del Tiempo 2009-2010, «Distribución de actividades en un día promedio por sexo», documento de trabajo del INE (2014), tabla 1 (población de 10 años o más). Es la última edición publicada que se ha podido consultar.",
+    "f.ine": "Las cifras de la tabla son inventadas para el aula: cámbialas y mira qué sale.",
     "f.esf": "La encuesta B se inspira en la actividad <a href=\"https://ecosfron.org/repositorio-materiales-ies/mis-usos-del-tiempo/\" target=\"_blank\" rel=\"noopener\">«Mis usos del tiempo»</a> de Economistas sin Fronteras."
   };
   const VA = {
     "tabs.aria": "Seccions", "pick.aria": "Tria l'enquesta",
     "h.eyebrow": "Observatori · SA 2 · El comportament humà en l'activitat econòmica",
     "h.title": "Es pot decidir bé quan ningú sap què passarà?",
-    "h.lede": "Ferramentes de la situació d'aprenentatge 2. <strong>Enquestes:</strong> què va decidir la vostra família en 2020 i quant de temps dedica cada persona a les cures i a la llar; sense noms, ingressos ni dades de salut (el codi no porta el vostre nom). <strong>Matriu:</strong> què passa en el prestatge quan tots esperen el mateix.",
+    "h.lede": "Cost-benefici: què es perd i què s'evita tancant els instituts un dia d'alerta roja, i el que no cap en el compte.",
     "tab.contestar": "Contestar", "tab.introducir": "Introduir codis", "tab.resultados": "Resultats", "tab.matriz": "Matriu",
     "pick.A.k": "ENQUESTA A · UNA PER LLAR", "pick.A.t": "Decisions de la família en 2020", "pick.A.d": "Nou preguntes sobre el que vau fer a casa quan va començar la pandèmia. Si el 2020 vivíeu en un altre país, contesteu sobre el que vau fer allà.",
     "pick.B.k": "ENQUESTA B · UNA FILA PER PERSONA", "pick.B.t": "Hores de cures i de llar", "pick.B.d": "Quant de temps va dedicar ahir cada persona de casa a les cures, a la llar i al treball pagat.",
@@ -1396,7 +1396,7 @@ window.OBS = (() => {
     "m.payoff.help": "El que li passa a una llar segons el que faça i el que facen els altres. Si crec que els altres compraran de més, em convé comprar de més; si tots pensem igual, el prestatge es buida encara que es fabrique el mateix de sempre.",
     "m.col1": "Els altres compren el normal", "m.col2": "Els altres compren de més", "m.row1": "Jo compre el normal", "m.row2": "Jo compre de més",
     "m.c11": "N'hi ha per a tots i gaste el just.", "m.c12": "Arribe tard i em quede sense paper.", "m.c21": "En tinc de sobra, però he gastat més i m'ocupa el rebost.", "m.c22": "Alguna cosa aconseguisc, però el prestatge es buida i altres es queden sense res.",
-    "f.ine": "Dada de referència: INE, Encuesta de Empleo del Tiempo 2009-2010, «Distribución de actividades en un día promedio por sexo», document de treball de l'INE (2014), taula 1 (població de 10 anys o més). És l'última edició publicada que s'ha pogut consultar.",
+    "f.ine": "Les xifres de la taula són inventades per a l'aula: canvia-les i mira què ix.",
     "f.esf": "L'enquesta B s'inspira en l'activitat <a href=\"https://ecosfron.org/repositorio-materiales-ies/mis-usos-del-tiempo/\" target=\"_blank\" rel=\"noopener\">«Mis usos del tiempo»</a> d'Economistas sin Fronteras."
   };
   // Preguntas y opciones como claves de traducción
@@ -1409,22 +1409,13 @@ window.OBS = (() => {
 
   const FICHA = {
     sesiones: {
-      es: "Encuestas: se presentan en S2 y las familias contestan en casa (plazo recomendado, S5); el docente introduce los códigos y los resultados se trabajan en S7, el laboratorio de datos. Matriz: S4, el juego de la estantería con Plickers. Decidir con números (coste de oportunidad y costes irrecuperables): S3. Coste-beneficio: S9.",
-      va: "Enquestes: es presenten en S2 i les famílies contesten a casa (termini recomanat, S5); el docent introduïx els codis i els resultats es treballen en S7, el laboratori de dades. Matriu: S4, el joc del prestatge amb Plickers. Decidir amb números (cost d'oportunitat i costos irrecuperables): S3. Cost-benefici: S9."
+      es: "Coste-beneficio: S9.",
+      va: "Cost-benefici: S9."
     },
     saberes: [
-      { code: "A7", es: "El proceso de toma de decisiones económicas. La racionalidad.", va: "El procés de presa de decisions econòmiques. La racionalitat." },
-      { code: "A8", es: "El coste de oportunidad.", va: "El cost d'oportunitat." },
-      { code: "A9", es: "Los costes irrecuperables.", va: "Els costos irrecuperables." },
-      { code: "A10", es: "El análisis marginal.", va: "L'anàlisi marginal." },
-      { code: "A11", es: "Los incentivos y las expectativas.", va: "Els incentius i les expectatives." },
-      { code: "A12", es: "Teoría de juegos.", va: "Teoria de jocs." },
-      { code: "A23", es: "Economía del comportamiento. Desviaciones de la racionalidad económica.", va: "Economia del comportament. Desviacions de la racionalitat econòmica." },
       { code: "B3", es: "El análisis coste-beneficio.", va: "L'anàlisi cost-benefici." }
     ],
     criterios: [
-      { code: "1.2", es: "Comprender el problema de la escasez identificando los motivos y comparando, de manera justificada, diferentes estrategias económicas de resolución del mismo.", va: "Comprendre el problema de l'escassetat identificant els motius i comparant, de manera justificada, diferents estratègies econòmiques de resolució d'este." },
-      { code: "1.3", es: "Conocer los procesos que intervienen en la toma de las decisiones económicas de manera individual y colectiva, analizando el impacto que tienen en la sociedad.", va: "Conéixer els processos que intervenen en la presa de les decisions econòmiques de manera individual i col·lectiva, analitzant l'impacte que tenen en la societat." },
       { code: "6.1", es: "Plantear soluciones socioeconómicas que respondan a necesidades individuales y colectivas investigando y explorando la realidad económica teniendo en cuenta diversos factores y aplicando las herramientas propias del ámbito de la economía.", va: "Plantejar solucions socioeconòmiques que responguen a necessitats individuals i col·lectives, investigant i explorant la realitat econòmica, tenint en compte diversos factors i aplicant les ferramentes pròpies de l'àmbit de l'economia." }
     ],
     uso: {
@@ -2260,6 +2251,9 @@ window.OBS = (() => {
     startGroups();
   })();
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna (máx. 1040px) con dos pestañas: calculadora de inflación (controles, cifras, dos gráficos) y mi cesta de la compra (deslizadores por grupo, cifras, barras por grupo). Datos reales del INE incrustados en un bloque JSON común con la página «Base de datos». */
 :root {
@@ -530,8 +530,8 @@ body.obs-proj .obs-serie { font-size: 15px; }
   </section>
 
               <footer>
-    <span data-i18n-html="ft.src">Datos: INE, Índice de Precios de Consumo, base 2021: medias anuales por grupos (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50934" target="_blank" rel="noopener">tabla 50934</a>), ponderaciones (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50946" target="_blank" rel="noopener">tabla 50946</a>) y tasas desde 1961 (<a href="https://www.ine.es/jaxiT3/Tabla.htm?t=50911" target="_blank" rel="noopener">tabla 50911</a>). Consulta: 29 de octubre de 2026.</span>
-    <span data-i18n="ft.note">Antes de 2002 la serie se reconstruye con las tasas publicadas (redondeadas a un decimal): puede haber diferencias de una o dos décimas. Para años anteriores al euro, las pesetas se pasan a euros al cambio fijo de 166,386 pesetas.</span>
+    <span data-i18n-html="ft.src">Las cifras de los ejemplos son inventadas para el aula.</span>
+    <span data-i18n="ft.note" data-poda>Antes de 2002 la serie se reconstruye con las tasas publicadas (redondeadas a un decimal): puede haber diferencias de una o dos décimas. Para años anteriores al euro, las pesetas se pasan a euros al cambio fijo de 166,386 pesetas.</span>
     <span id="ft-base"></span>
   </footer>
 </div>
@@ -1233,7 +1233,7 @@ window.OBS = (() => {
       "pal.ind": "Índice (2021 = 100)", "pal.ind.d": "Un número que compara con 2021: 118 quiere decir que lo que costaba 100 € en 2021 cuesta ahora 118 €.",
       "b.table": "Ver la tabla", "b.th.g": "Grupo", "b.th.w": "En tu compra", "b.th.r": "Subida", "b.th.end": "Costaría", "b.total": "Total",
       "b.ax": "% de subida", "b.general": "IPC general",
-      "ft.src": "Datos: INE, Índice de Precios de Consumo, base 2021: medias anuales por grupos (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50934\" target=\"_blank\" rel=\"noopener\">tabla 50934</a>), ponderaciones (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50946\" target=\"_blank\" rel=\"noopener\">tabla 50946</a>) y tasas desde 1961 (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50911\" target=\"_blank\" rel=\"noopener\">tabla 50911</a>). Consulta: 29 de octubre de 2026.",
+      "ft.src": "Las cifras de los ejemplos son inventadas para el aula.",
       "ft.note": "Antes de 2002 la serie se reconstruye con las tasas publicadas (redondeadas a un decimal): puede haber diferencias de una o dos décimas. Para años anteriores al euro, las pesetas se pasan a euros al cambio fijo de 166,386 pesetas.",
       "f.ses": "Por definir", "f.uso": "Calculadora: el poder de compra del dinero entre dos años y la inflación de cada año (la crisis del petróleo de 1973 y la estanflación). Mi cesta: índices, ponderaciones y por qué cada familia tiene su propia inflación."
     },
@@ -1274,7 +1274,7 @@ window.OBS = (() => {
       "pal.ind": "Índex (2021 = 100)", "pal.ind.d": "Un número que compara amb 2021: 118 vol dir que el que costava 100 € el 2021 costa ara 118 €.",
       "b.table": "Veure la taula", "b.th.g": "Grup", "b.th.w": "En la teua compra", "b.th.r": "Pujada", "b.th.end": "Costaria", "b.total": "Total",
       "b.ax": "% de pujada", "b.general": "IPC general",
-      "ft.src": "Dades: INE, Índex de Preus de Consum, base 2021: mitjanes anuals per grups (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50934\" target=\"_blank\" rel=\"noopener\">taula 50934</a>), ponderacions (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50946\" target=\"_blank\" rel=\"noopener\">taula 50946</a>) i taxes des de 1961 (<a href=\"https://www.ine.es/jaxiT3/Tabla.htm?t=50911\" target=\"_blank\" rel=\"noopener\">taula 50911</a>). Consulta: 29 d'octubre de 2026.",
+      "ft.src": "Les xifres dels exemples són inventades per a l'aula.",
       "ft.note": "Abans de 2002 la sèrie es reconstruïx amb les taxes publicades (arredonides a un decimal): hi pot haver diferències d'una o dues dècimes. Per a anys anteriors a l'euro, les pessetes es passen a euros al canvi fix de 166,386 pessetes.",
       "f.ses": "Per definir", "f.uso": "Calculadora: el poder de compra dels diners entre dos anys i la inflació de cada any (la crisi del petroli de 1973 i l'estagflació). La meua cistella: índexs, ponderacions i per què cada família té la seua pròpia inflació."
     }
@@ -1283,18 +1283,12 @@ window.OBS = (() => {
   const FICHA = {
     sesiones: { es: "Por definir", va: "Per definir" },
     saberes: [
-      { code: "A18", es: "Dinero y transacciones. Funciones del dinero y formas de dinero.", va: "Diners i transaccions. Funcions dels diners i formes de diners." },
       { code: "A20", es: "El papel de los bancos en la economía.", va: "El paper dels bancs en l'economia." },
       { code: "C16", es: "El dinero. Tipología del dinero y su proceso de creación.", va: "Els diners. Tipologia dels diners i el seu procés de creació." },
-      { code: "D9", es: "La política monetaria y la estabilidad de precios.", va: "La política monetària i l'estabilitat de preus." },
-      { code: "D10", es: "Funcionamiento del mercado monetario.", va: "Funcionament del mercat monetari." },
-      { code: "D11", es: "La inflación: teorías explicativas.", va: "La inflació: teories explicatives." },
-      { code: "D12", es: "Efecto de las políticas monetarias sobre la inflación, el crecimiento y el bienestar.", va: "Efecte de les polítiques monetàries sobre la inflació, el creixement i el benestar." }
-    ],
+      { code: "D11", es: "La inflación: teorías explicativas.", va: "La inflació: teories explicatives." }
+      ],
     criterios: [
-      { code: "1.1", es: "Comprender la realidad económica actual, analizando la repercusión de las decisiones adoptadas en el ámbito económico, valorando los procesos de integración económica y estableciendo comparaciones sobre las soluciones alternativas que ofrecen los distintos sistemas.", va: "Comprendre la realitat econòmica actual, analitzant la repercussió de les decisions adoptades en l'àmbit econòmic, valorant els processos d'integració econòmica i establint comparacions sobre les solucions alternatives que oferixen els diferents sistemes." },
       { code: "4.1", es: "Conocer y comprender el funcionamiento del sistema financiero valorando sus efectos sobre la economía real y analizando los elementos que intervienen en las decisiones financieras relacionadas con la inversión, el ahorro, los productos financieros y la búsqueda de fuentes de financiación.", va: "Conéixer i comprendre el funcionament del sistema financer valorant els seus efectes sobre l'economia real i analitzant els elements que intervenen en les decisions financeres relacionades amb la inversió, l'estalvi, els productes financers i la busca de fonts de finançament." },
-      { code: "4.2 ◐", es: "Planificar y gestionar con responsabilidad y progresiva autonomía las finanzas personales y adoptar decisiones fundamentadas a partir del conocimiento y comprensión del sistema financiero y de los elementos que intervienen en las decisiones financieras, valorando los efectos que estas pueden provocar en la economía real.", va: "Planificar i gestionar amb responsabilitat i progressiva autonomia les finances personals i adoptar decisions fonamentades a partir del coneixement i comprensió del sistema financer i dels elements que intervenen en les decisions financeres, valorant els efectes que estes poden provocar en l'economia real." },
       { code: "4.3", es: "Adquirir conocimientos financieros a partir del análisis del sistema financiero, su funcionamiento y los efectos que se derivan de las decisiones adoptadas en él y estableciendo conexiones entre estos aprendizajes y las decisiones financieras personales que afectan a la vida cotidiana.", va: "Adquirir coneixements financers a partir de l'anàlisi del sistema financer, el seu funcionament i els efectes que es deriven de les decisions adoptades en este i establint connexions entre estos aprenentatges i les decisions financeres personals que afecten la vida quotidiana." }
     ],
     uso: { es: "¿De dónde sale el dinero de un préstamo?: el balance de un banco, el préstamo que crea el depósito y dos explicaciones (multiplicador y dinero endógeno). Tres explicaciones de una subida de precios: demanda, costes y conflicto por el reparto, y quién gana y quién pierde.", va: "D'on ixen els diners d'un préstec?: el balanç d'un banc, el préstec que crea el depòsit i dues explicacions (multiplicador i diners endògens). Tres explicacions d'una pujada de preus: demanda, costos i conflicte pel repartiment, i qui guanya i qui perd." }
@@ -1768,6 +1762,9 @@ window.FIN = (() => {
   ids.forEach(i => $(i).addEventListener("input", pinta));
   OBS.onLang(pinta); pinta();
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->

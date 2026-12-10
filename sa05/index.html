@@ -18,7 +18,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important}</style>
+<style id="poda-css">/* Poda del 09/12/2026 (criterio de Jordi): lo marcado con data-poda no se ve */ [data-poda]{display:none!important} .poda-sola{display:none!important} .poda-sola ~ section.view, .poda-sola ~ section{padding-top:22px}</style>
 <style>
 /* Layout: una columna de trabajo (máx. 960px) con dos pestañas: la pizarra de sistemas (lienzo editable a todo el ancho) y el simulador de emisiones. Azul = producción, ocre = daños y temperatura, grafito = CO₂ acumulado */
 :root {
@@ -506,7 +506,7 @@ body.obs-proj .ad-casos button { font-size: 18px; } body.obs-proj .ad-cifra stro
   <section class="view" id="view-agregada" role="tabpanel" aria-labelledby="tab-agregada" hidden>
     <section class="block">
       <div class="prose">
-        <span class="eyebrow" data-i18n="ad.eyebrow">Oferta y demanda agregadas</span>
+        <span class="eyebrow" data-i18n="ad.eyebrow" data-poda>Oferta y demanda agregadas</span>
         <h2 data-i18n="ad.h2">¿De qué depende lo que se produce?</h2>
         <p data-i18n-html="ad.p"></p>
       </div>
@@ -701,8 +701,8 @@ body.obs-proj .ad-casos button { font-size: 18px; } body.obs-proj .ad-cifra stro
   </section>
 
               <footer>
-    <span data-i18n="f.1"></span>
-    <span data-i18n-html="f.2">Inspirado en Donella Meadows, <em>Pensar en sistemas</em> (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio.</span>
+    <span data-i18n="f.1">Modelo didáctico con cifras de aula, no una previsión. Modelo del manual: la tradición neoclásica y su síntesis con Keynes (Solow, 1956; manuales de Blanchard y Mankiw). Modelo alternativo: la demanda manda también a largo plazo y el reparto entre salarios y beneficios cambia lo que se gasta (Kalecki).</span>
+    <span data-i18n-html="f.2" data-poda>Inspirado en Donella Meadows, <em>Pensar en sistemas</em> (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio.</span>
   </footer>
 </div>
 
@@ -1888,7 +1888,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
       "x.k2": "Experimento 2", "x.q2": "Un 2 % de la producción en renovables desde 2030.", "x.a2": "¿Crece menos la producción al principio? ¿Y en 2100? ¿Qué le pasa al CO₂ acumulado cuando bajan las emisiones?",
       "x.k3": "Experimento 3", "x.q3": "La misma transición, pero empezando en 2055.", "x.a3": "Compara los daños acumulados con el experimento 2. ¿Quién paga el retraso?",
       "x.load": "Cargar el experimento",
-      "f.1": "Modelo didáctico, no una previsión. Producción: crece con el beneficio reinvertido y la destruyen en parte los daños. Emisiones = producción × emisiones por unidad, que bajan con la inversión en renovables. CO₂ acumulado: suben con las emisiones y bajan muy despacio por la absorción natural. Temperatura: se acerca con retraso al nivel que corresponde al CO₂ (3 °C por cada vez que se duplica). Daños: crecen con el cuadrado de la temperatura; en los años de riada, más.",
+      "f.1": "Modelo didáctico con cifras de aula, no una previsión. Modelo del manual: la tradición neoclásica y su síntesis con Keynes (Solow, 1956; manuales de Blanchard y Mankiw). Modelo alternativo: la demanda manda también a largo plazo y el reparto entre salarios y beneficios cambia lo que se gasta (Kalecki).",
       "f.2": "Inspirado en Donella Meadows, <em>Pensar en sistemas</em> (Capitán Swing, 2022), que llama «reservas» a las existencias y distingue bucles reforzadores y compensadores. La pizarra toma la idea de los diagramas de bucles que se dibujan y se ponen en marcha; su código es propio."
     },
     va: {
@@ -1952,7 +1952,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
       "x.k2": "Experiment 2", "x.q2": "Un 2 % de la producció en renovables des de 2030.", "x.a2": "Creix menys la producció al principi? I en 2100? Què li passa al CO₂ acumulat quan baixen les emissions?",
       "x.k3": "Experiment 3", "x.q3": "La mateixa transició, però començant en 2055.", "x.a3": "Compara els danys acumulats amb l'experiment 2. Qui paga el retard?",
       "x.load": "Carregar l'experiment",
-      "f.1": "Model didàctic, no una previsió. Producció: creix amb el benefici reinvertit i la destruïxen en part els danys. Emissions = producció × emissions per unitat, que baixen amb la inversió en renovables. CO₂ acumulat: puja amb les emissions i baixa molt a poc a poc per l'absorció natural. Temperatura: s'acosta amb retard al nivell que correspon al CO₂ (3 °C cada vegada que es duplica). Danys: creixen amb el quadrat de la temperatura; en els anys de riuada, més.",
+      "f.1": "Model didàctic amb xifres d'aula, no una previsió. Model del manual: la tradició neoclàssica i la seua síntesi amb Keynes (Solow, 1956; manuals de Blanchard i Mankiw). Model alternatiu: la demanda mana també a llarg termini i el repartiment entre salaris i beneficis canvia el que es gasta (Kalecki).",
       "f.2": "Inspirat en Donella Meadows, <em>Pensar en sistemas</em> (Capitán Swing, 2022), que anomena «reserves» les existències i distingix bucles reforçadors i compensadors. La pissarra pren la idea dels diagrames de bucles que es dibuixen i es posen en marxa; el seu codi és propi."
     }
   });
@@ -1961,14 +1961,12 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   const ficha = {
     sesiones: { es: "Por definir: fase de herramientas o de aplicación de la SA 5.", va: "Per definir: fase de ferramentes o d'aplicació de la SA 5." },
     saberes: [
-      { code: "E6", es: "La economía ecológica y la economía circular.", va: "L'economia ecològica i l'economia circular." },
-      { code: "E14", es: "Teorías sobre el decrecimiento económico.", va: "Teories sobre el decreixement econòmic." }
+      { code: "C2", es: "La demanda agregada, la oferta agregada y su funcionamiento.", va: "La demanda agregada, l'oferta agregada i el seu funcionament." },
+      { code: "C3", es: "Crecimiento económico y desarrollo.", va: "Creixement econòmic i desenvolupament." },
+      { code: "C4", es: "Los factores del crecimiento.", va: "Els factors del creixement." }
     ],
     criterios: [
-      { code: "5.1", es: "Proponer iniciativas que fomenten la equidad, la justicia y la sostenibilidad a partir de la identificación de los retos y desafíos que plantea la economía actual, analizando, con sentido crítico, el impacto que provocan la globalización, la nueva economía y la revolución digital en el bienestar económico y social de los ciudadanos y ciudadanas.",
-        va: "Proposar iniciatives que fomenten l'equitat, la justícia i la sostenibilitat a partir de la identificació dels reptes i desafiaments que planteja l'economia actual, analitzant, amb sentit crític, l'impacte que provoquen la globalització, la nova economia i la revolució digital en el benestar econòmic i social dels ciutadans i ciutadanes." },
-      { code: "5.2", es: "Comprender los retos económicos actuales analizando, de forma crítica y constructiva, el entorno, identificando aquellos elementos que condicionan y transforman la economía y fomentando iniciativas que respondan a las necesidades que plantean estos retos.",
-        va: "Comprendre els reptes econòmics actuals, analitzant l'entorn de manera crítica i constructiva, identificant aquells elements que condicionen i transformen l'economia, i fomentant iniciatives que responguen a les necessitats que plantegen estos reptes." }
+      { code: "3.1", es: "Conocer cómo se produce el desarrollo económico y el bienestar social valorando, con sentido crítico, el papel de los distintos agentes económicos que intervienen en el flujo circular de la renta.", va: "Conéixer com es produïx el desenrotllament econòmic i el benestar social, valorant, amb sentit crític, el paper dels diferents agents econòmics que intervenen en el flux circular de la renda." }
     ],
     uso: { es: "Oferta y demanda agregadas: de qué depende lo que se produce y de dónde sale el crecimiento, con el modelo del manual y el de la demanda con reparto.",
       va: "Oferta i demanda agregades: de què depén el que es produïx i d'on ix el creixement, amb el model del manual i el de la demanda amb repartiment." }
@@ -2500,6 +2498,9 @@ OBS.apply();
   window.adPintar = pinta;
   pinta();
 })();
+</script>
+<script id="poda-js">/* 09/12/2026: si tras la poda una barra de pestañas se queda con una sola, no se enseña */
+(function () { function f() { document.querySelectorAll('[role="tablist"]').forEach(function (n) { var v = Array.prototype.filter.call(n.querySelectorAll('[role="tab"]'), function (b) { return !b.hidden && !b.hasAttribute("data-poda"); }); n.classList.toggle("poda-sola", v.length < 2); }); } if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", f); else f(); window.addEventListener("hashchange", function () { setTimeout(f, 0); }); setTimeout(f, 300); })();
 </script>
 
 <!-- Añadido por actualizar.sh: línea gráfica de la web, la última para que mande -->
