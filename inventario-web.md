@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-12-10 19:04
-- Commit de partida: `03c931c`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 17
+- Generado: 2026-12-10 19:50
+- Commit de partida: `5b49f58`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 3
 
 ## Interruptores de la web
 
