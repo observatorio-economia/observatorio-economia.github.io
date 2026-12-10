@@ -2,9 +2,9 @@
 
 > Generado por `actualizar.sh` (scripts/actualizar.py): **no se edita a mano**. Lo que se ve en la web, leído de los archivos.
 
-- Generado: 2026-12-10 19:50
-- Commit de partida: `5b49f58`
-- Cambios sin confirmar en el repositorio (sin contar este archivo): 3
+- Generado: 2026-12-10 20:59
+- Commit de partida: `ac47498`
+- Cambios sin confirmar en el repositorio (sin contar este archivo): 4
 
 ## Interruptores de la web
 
@@ -17,11 +17,12 @@
 ### sa01 · SA 1 · ¿Qué es la economía?
 
 - Web: `sa01/herramientas/index.html`
-- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-10 18:16, 248 KB)
+- Vault: `SA01-que-es-la-economia/material/observatorio-sa1.html` (2026-12-10 20:09, 257 KB)
 - Copia: ✓ copiada
 - En el menú: estado `proto`, oculta: no
 - Pestañas:
-  - **La subasta del grano → Mercado**
+  - **La subasta del grano → Subasta**
+  - **La subasta del grano → Resultados**
     - Las tres rondas
     - Para unir las piezas
   - **El flujo de la renta → Pizarra**

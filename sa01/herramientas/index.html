@@ -560,61 +560,97 @@ body.obs-proj table { font-size: 17px; }
 body.obs-proj .tr-caja { display: none; }
 @media print { .tr-acc, .tr-nota { display: none; } }
 
-/* ===== Subasta del grano (10/12/2026). Colores de los actores: familia rojo, granja ocre, etanol verde, fondo grafito */
-#view-subasta-mercado { display: flex; flex-direction: column; gap: 22px; }
-#view-subasta-mercado[hidden] { display: none; }
-.sb-rondas { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-.sb-rondas button { font: 600 15px var(--font-body); padding: 10px 8px; border: 2px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; display: flex; flex-direction: column; gap: 2px; align-items: center; }
-.sb-rondas button b { font-family: var(--font-display); font-size: 24px; line-height: 1; }
-.sb-rondas button span { font-size: 13px; color: var(--muted); font-weight: 500; }
-.sb-rondas button[aria-pressed="true"] { border-color: var(--ink); background: var(--paper); }
-.sb-precio { display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; border: 2px solid var(--ink); padding: 14px 18px; }
-.sb-p-cifra { display: flex; flex-direction: column; }
-.sb-p-k { font-family: var(--font-mono); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.sb-p-v { font-family: var(--font-display); font-weight: 700; font-size: clamp(44px, 9vw, 76px); line-height: 1; font-variant-numeric: tabular-nums; }
-.sb-p-v small { font-size: .38em; font-weight: 600; color: var(--muted); margin-left: 6px; }
-.sb-p-v.sb-sube { animation: sbSube .45s ease-out; }
-@keyframes sbSube { from { transform: translateY(10px); color: var(--bad); } to { transform: none; } }
+/* ===== Subasta del grano (10/12/2026; rehecha para que quepa en una pantalla). Actores: familia rojo, granja ocre, etanol verde, fondo grafito */
+#view-subasta-mercado:not([hidden]) { display: flex; flex-direction: column; gap: 12px; }
+.sb-top { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; }
+.sb-rondas { display: inline-flex; border: 2px solid var(--ink); }
+.sb-rondas button { font: 700 18px var(--font-display); padding: 6px 14px; border: 0; background: var(--bg); color: var(--ink); cursor: pointer; }
+.sb-rondas button + button { border-left: 1px solid var(--rule); }
+.sb-rondas button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.sb-historia { margin: 0; font-size: 15px; flex: 1 1 320px; }
+.sb-historia b { font-weight: 600; }
+.sb-guia { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; counter-reset: sbg; }
+.sb-guia li { counter-increment: sbg; font-size: 14px; padding: 6px 10px; border: 1px solid var(--rule); color: var(--muted); }
+.sb-guia li::before { content: counter(sbg) ". "; font-weight: 700; }
+.sb-guia li.sb-ahora { border: 2px solid var(--ink); color: var(--ink); font-weight: 600; background: var(--paper); }
+.sb-guia li.sb-fin { grid-column: 1 / -1; border: 2px solid var(--ok); color: var(--ok); font-weight: 600; }
+.sb-guia li.sb-fin::before { content: ""; }
+.sb-main { display: grid; grid-template-columns: 230px minmax(0, 1fr); gap: 16px; align-items: start; }
+@media (max-width: 760px) { .sb-main { grid-template-columns: minmax(0, 1fr); } .sb-guia { grid-template-columns: minmax(0, 1fr); } }
+.sb-precio { border: 2px solid var(--ink); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+.sb-p-k { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.sb-p-v { font-family: var(--font-display); font-weight: 700; font-size: 64px; line-height: .95; font-variant-numeric: tabular-nums; }
+.sb-p-v small { font-size: 18px; font-weight: 600; color: var(--muted); margin-left: 6px; }
+.sb-p-v.sb-sube { animation: sbSube .5s ease-out; }
+@keyframes sbSube { from { transform: translateY(12px); color: var(--bad); } to { transform: none; } }
 @media (prefers-reduced-motion: reduce) { .sb-p-v.sb-sube { animation: none; } }
-.sb-p-bot { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.sb-balanza { display: flex; flex-direction: column; gap: 6px; }
-.sb-bal-t { font-size: 17px; font-weight: 600; }
-.sb-bal-t.sb-exceso { color: var(--bad); }
-.sb-bal-t.sb-ok { color: var(--ok); }
-.sb-bar { position: relative; height: 16px; background: var(--paper); border: 1px solid var(--rule); }
-.sb-bar i { position: absolute; inset: 0 auto 0 0; background: var(--ink); transition: width .3s; }
-.sb-bar i.sb-exceso { background: var(--bad); }
-.sb-bar em { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--ink); }
-.sb-sacos { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
-.sb-saco { aspect-ratio: 1; display: grid; place-items: center; color: var(--ref); max-width: 72px; justify-self: center; width: 100%; }
-.sb-saco svg { width: 100%; height: 100%; }
-.sb-actores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-@media (max-width: 820px) { .sb-actores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-.sb-actor { border: 2px solid var(--rule); border-top: 6px solid var(--c); padding: 12px; display: flex; flex-direction: column; gap: 8px; }
-.sb-actor.sb-fuera { opacity: .38; }
-.sb-actor svg.sb-ilu { width: 100%; max-width: 120px; height: auto; align-self: center; }
-.sb-actor h3 { font-size: 19px; }
-.sb-actor .sb-para { font-size: 14px; color: var(--muted); min-height: 2.6em; }
-.sb-dato { display: flex; justify-content: space-between; font-size: 14px; border-top: 1px solid var(--rule); padding-top: 6px; }
+.sb-precio .btn { width: 100%; }
+.sb-subir { font-size: 16px; padding: 12px; }
+.sb-motivo { margin: 0; font-size: 13px; color: var(--muted); min-height: 1.2em; }
+.sb-docbtn { display: flex; gap: 6px; }
+.sb-venedor { border-top: 2px solid var(--ink); padding-top: 8px; display: flex; flex-direction: column; gap: 3px; font-size: 13px; }
+.sb-venedor h3 { font-size: 15px; display: flex; align-items: center; gap: 6px; }
+.sb-venedor h3 svg { width: 22px; height: 22px; color: var(--muted); }
+.sb-venedor .sb-v { display: flex; justify-content: space-between; gap: 6px; font-variant-numeric: tabular-nums; }
+.sb-venedor .sb-ben { font-size: 15px; font-weight: 700; border-top: 1px solid var(--rule); padding-top: 3px; }
+.sb-venedor .sb-ben b { color: var(--ok); }
+.sb-venedor .sb-ben.sb-neg b { color: var(--bad); }
+.sb-venedor .sb-ben b.sb-sube { animation: sbSube .5s ease-out; }
+body.obs-proj .sb-venedor { font-size: 16px; }
+.sb-docbtn .btn { width: auto; flex: 1; }
+.sb-escala ol { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 2px; max-height: 150px; overflow: auto; }
+.sb-escala li { display: grid; grid-template-columns: 42px minmax(0, 1fr) 26px; gap: 6px; align-items: center; font-size: 13px; font-variant-numeric: tabular-nums; }
+.sb-escala li b { text-align: right; }
+.sb-escala li i { height: 8px; background: var(--ref); }
+.sb-escala li i.sb-exceso { background: var(--bad); }
+.sb-escala li.sb-act { font-weight: 700; }
+.sb-filas { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 4px 10px; align-items: center; }
+.sb-filas > span { font-size: 14px; font-weight: 600; }
+.sb-fila { position: relative; display: grid; grid-template-columns: repeat(18, minmax(0, 1fr)); gap: 3px; height: 36px; }
+.sb-fila::after { content: ""; position: absolute; top: -4px; bottom: -4px; left: calc(10 / 18 * 100% - 1px); width: 2px; background: var(--ink); }
+.sb-fila .sb-fuera-zona { grid-column: 11 / 19; grid-row: 1; background: repeating-linear-gradient(135deg, transparent 0 6px, color-mix(in srgb, var(--bad) 14%, transparent) 6px 9px); }
+.sb-s { grid-row: 1; display: grid; place-items: center; color: var(--ref); min-width: 0; }
+.sb-s svg { width: 100%; height: 100%; max-height: 36px; }
+.sb-s.sb-hueco svg path:first-child { fill: none; stroke: currentColor; stroke-width: 2.6; stroke-dasharray: 4 2; }
+.sb-s.sb-x { outline: 2px dashed var(--bad); outline-offset: -1px; }
+.sb-anys { max-width: 620px; }
+.sb-fila.sb-fila10 { grid-template-columns: repeat(10, minmax(0, 1fr)); height: 44px; }
+.sb-fila.sb-fila10::after { display: none; }
+.sb-s.sb-pend { opacity: .3; }
+.sb-filas .sb-nota { grid-column: 2; font-size: 14px; margin: 0; }
+.sb-nota.sb-exceso { color: var(--bad); font-weight: 600; }
+.sb-nota.sb-ok { color: var(--ok); font-weight: 600; }
+.sb-actores { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-top: 10px; }
+@media (max-width: 980px) { .sb-actores { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.sb-actor { border: 2px solid var(--rule); border-top: 6px solid var(--c); padding: 8px 10px; display: flex; flex-direction: column; gap: 6px; position: relative; }
+.sb-actor.sb-fuera { opacity: .35; }
+.sb-cab { display: grid; grid-template-columns: 52px minmax(0, 1fr); gap: 8px; align-items: center; }
+.sb-cab svg { width: 52px; height: auto; }
+.sb-actor h3 { font-size: 16px; line-height: 1.15; }
+.sb-actor .sb-para { font-size: 12.5px; color: var(--muted); margin: 0; }
+.sb-nou { position: absolute; top: -14px; right: 8px; background: var(--c); color: var(--bg); font: 700 12px var(--font-mono); letter-spacing: .06em; padding: 2px 8px; text-transform: uppercase; }
+.sb-dato { display: flex; justify-content: space-between; font-size: 13px; border-top: 1px solid var(--rule); padding-top: 4px; }
 .sb-dato b { font-variant-numeric: tabular-nums; }
-.sb-step { display: grid; grid-template-columns: 40px minmax(0, 1fr) 40px; align-items: center; gap: 6px; }
-.sb-step button { height: 40px; font: 700 20px var(--font-body); border: 1px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; }
-.sb-step button:disabled { opacity: .3; cursor: not-allowed; }
-.sb-step output { text-align: center; font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1; }
-.sb-step output small { display: block; font: 500 12px var(--font-body); color: var(--muted); }
-.sb-aviso { font-size: 13px; color: var(--bad); min-height: 1.3em; }
-.sb-gana { font-weight: 600; font-size: 15px; }
+.sb-num { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 3px; }
+.sb-num button { height: 34px; padding: 0; font: 700 16px var(--font-body); border: 1px solid var(--rule); background: var(--bg); color: var(--ink); cursor: pointer; }
+.sb-num button[aria-pressed="true"] { background: var(--c); border-color: var(--c); color: var(--bg); }
+.sb-num button:disabled { opacity: .25; cursor: not-allowed; text-decoration: line-through; }
+.sb-pide { font-size: 13px; display: flex; justify-content: space-between; }
+.sb-pide b { font-size: 15px; }
+.sb-pide.sb-falta b { color: var(--bad); }
+.sb-aviso { font-size: 12.5px; color: var(--bad); margin: 0; min-height: 1.2em; }
+.sb-gana { font-weight: 600; font-size: 15px; margin: 0; }
 .sb-gana.sb-nada { color: var(--bad); }
 .sb-pq { margin: 0; padding-left: 1.4em; display: flex; flex-direction: column; gap: 6px; }
-#sb-hist, #sb-reg { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
+#sb-hist, #sb-reg table { border-collapse: collapse; font-size: 14px; font-variant-numeric: tabular-nums; }
 #sb-hist th, #sb-hist td, #sb-reg th, #sb-reg td { border-bottom: 1px solid var(--rule); padding: 6px 10px; text-align: right; }
-#sb-hist th:first-child, #sb-hist td:first-child, #sb-reg th:first-child, #sb-reg td:first-child { text-align: left; }
+#sb-hist th:first-child, #sb-hist td:first-child, #sb-reg th:first-child, #sb-reg td:first-child, #sb-hist td.sb-abierta { text-align: left; }
+#sb-hist td.sb-abierta { color: var(--muted); }
 #sb-hist td.sb-nada { color: var(--bad); font-weight: 600; }
-body.obs-proj .sb-actor .sb-para { font-size: 18px; }
-body.obs-proj .sb-dato { font-size: 18px; }
-body.obs-proj .sb-bal-t { font-size: 24px; }
-body.obs-proj .sb-p-bot .btn { font-size: 18px; padding: 12px 20px; }
-body.obs-proj #sb-hist { font-size: 19px; }
+#sb-reg h4 { margin: 12px 0 4px; font-size: 14px; }
+body.obs-proj .sb-historia, body.obs-proj .sb-guia li { font-size: 18px; }
+body.obs-proj .sb-actor .sb-para, body.obs-proj .sb-dato, body.obs-proj .sb-pide { font-size: 16px; }
+body.obs-proj .sb-p-v { font-size: 80px; }
 
 </style>
 
@@ -638,44 +674,55 @@ body.obs-proj #sb-hist { font-size: 19px; }
 
   <!-- ===================== SUBASTA DEL GRANO (10/12/2026, sustituye al juego del arroz) ===================== -->
   <section class="view" id="view-subasta-mercado" role="tabpanel" hidden>
-    <div class="sb-rondas" id="sb-rondas" role="group"></div>
-    <div class="notice" id="sb-historia" aria-live="polite"></div>
+    <div class="sb-top">
+      <div class="sb-rondas" id="sb-rondas" role="group"></div>
+      <p class="sb-historia" id="sb-historia" aria-live="polite"></p>
+    </div>
+    <ol class="sb-guia" id="sb-guia" aria-live="polite"></ol>
 
-    <div class="sb-precio">
-      <div class="sb-p-cifra"><span class="sb-p-k" data-i18n="sb.precio">Precio por saco</span><span class="sb-p-v" id="sb-p" aria-live="polite"></span></div>
-      <div class="sb-p-bot">
-        <button type="button" class="btn quiet small" id="sb-menos" data-i18n="sb.menos">− 1</button>
-        <button type="button" class="btn ghost" id="sb-mas1" data-i18n="sb.mas1">+ 1</button>
-        <button type="button" class="btn" id="sb-mas5" data-i18n="sb.mas5">Sube el precio (+5)</button>
-        <button type="button" class="btn ghost" id="sb-cerrar" data-i18n="sb.cerrar">Cierra el mercado</button>
+    <div class="sb-main">
+      <div class="sb-precio">
+        <span class="sb-p-k" data-i18n="sb.precio">Precio por saco</span>
+        <span class="sb-p-v" id="sb-p" aria-live="polite"></span>
+        <button type="button" class="btn sb-subir" id="sb-mas5" data-i18n="sb.mas5">Sube el precio</button>
+        <button type="button" class="btn ghost sb-cerrar" id="sb-cerrar" data-i18n="sb.cerrar">Cierra el mercado</button>
+        <p class="sb-motivo" id="sb-motivo"></p>
+        <div class="sb-venedor" id="sb-venedor" aria-live="polite"></div>
+        <div class="sb-docbtn" data-obs-docente>
+          <button type="button" class="btn quiet small" id="sb-menos" data-i18n="sb.menos">Deshacer</button>
+          <button type="button" class="btn quiet small" id="sb-mas1" data-i18n="sb.mas1">+1</button>
+        </div>
+        <div class="sb-escala">
+          <span class="sb-p-k" data-i18n="sb.escala">Cómo ha subido el precio</span>
+          <ol id="sb-escala"></ol>
+        </div>
+      </div>
+      <div class="sb-der">
+        <div class="sb-filas" id="sb-filas" aria-live="polite"></div>
+        <div class="sb-actores" id="sb-actores"></div>
       </div>
     </div>
+  </section>
 
-    <div class="sb-balanza" id="sb-balanza" aria-live="polite"></div>
-    <div class="sb-sacos" id="sb-sacos" aria-hidden="true"></div>
-
-    <div class="sb-actores" id="sb-actores"></div>
-
+  <section class="view" id="view-subasta-resultados" role="tabpanel" hidden>
     <div class="block">
       <div class="prose"><h2 data-i18n="sb.hist.h">Las tres rondas</h2></div>
+      <div class="sb-filas sb-anys" id="sb-anys"></div>
       <div class="scroll"><table id="sb-hist"></table></div>
       <p class="small" id="sb-hist-nota"></p>
     </div>
-
     <div class="block">
       <div class="prose">
         <h2 data-i18n="sb.pq.h">Para unir las piezas</h2>
-        <p class="small" data-i18n="sb.pq.p">En el grupo base, cada uno explica su actor: para qué quería el grano, cuánto ha conseguido y por qué. Después, juntos:</p>
+        <p class="small" data-i18n="sb.pq.p">Los mismos 10 sacos, año tras año. Entre todos:</p>
       </div>
       <ol class="sb-pq" id="sb-pq"></ol>
     </div>
-
     <details class="ayuda" data-obs-docente>
       <summary data-i18n="sb.reg.h">Lo que pedía cada equipo a cada precio</summary>
       <p class="small" data-i18n="sb.reg.p">Se guarda solo. No hace falta enseñarlo ahora: servirá cuando se introduzca la demanda.</p>
-      <div class="scroll"><table id="sb-reg"></table></div>
+      <div id="sb-reg"></div>
     </details>
-
     <div class="actions" data-obs-docente>
       <button type="button" class="btn ghost small" id="sb-ejemplo" data-i18n="sb.ejemplo">Ejemplo: jugar la ronda sola</button>
       <button type="button" class="btn quiet small" id="sb-borrar-r" data-i18n="sb.borrarR">Borrar esta ronda</button>
@@ -1971,10 +2018,10 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
 // PIZARRA-ENGINE:END
 </script>
 <script>
-/* SUBASTA DEL GRANO (10/12/2026) · SA 1, sesión 3. Sustituye al juego del arroz.
-   Reloj ascendente: hay 10 sacos en las tres rondas; el docente sube el precio y cada equipo dice cuántos sacos pide.
-   Nadie puede pedir más de lo que paga su presupuesto ni más de lo que pedía a un precio más bajo.
-   Cuando lo pedido ya no pasa de 10, el mercado se cierra y cada equipo se lleva lo que pedía.
+/* SUBASTA DEL GRANO (10/12/2026, rehecha el mismo día para que se entienda sin explicación) · SA 1, sesión 3.
+   Reloj ascendente: hay 10 sacos en las tres rondas. Cada equipo dice cuántos sacos quiere al precio de la pantalla;
+   si piden más de 10, el docente sube el precio. Nadie puede pedir más de lo que paga su presupuesto
+   ni más de lo que pedía a un precio más bajo. Cuando lo pedido cabe en los 10 sacos, se cierra el mercado.
    Presupuestos y cantidades son inventados (modelo de clase), no datos reales. */
 (() => {
   "use strict";
@@ -1993,7 +2040,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
     get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch { return null; } },
     set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
   };
-  const SACOS = 10, P0 = 5;
+  const SACOS = 10, P0 = 5, COLS = 18, COSTE = 30;   // coste de cosechar los 10 sacos (inventado), igual los tres años
   const YEARS = [2006, 2007, 2008];
   const ACT = [
     { id: "fam", desde: 0, quiere: 3, pres: 30, c: "var(--bad)" },
@@ -2005,90 +2052,98 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
 
   OBS.register({
     es: {
-      "tool.subasta": "La subasta del grano",
+      "tool.subasta": "La subasta del grano", "tab.resultados": "Resultados",
       "subasta.h1": "La subasta del grano",
-      "subasta.lede": "2006-2008: el mismo grano, cada año más compradores. Cada equipo hace de un actor y dice cuántos sacos quiere a cada precio. Tú subes el precio hasta que lo que piden cabe en los 10 sacos.",
-      "fi.subasta.ses": "Sesión 3 (etapa 1). Puzle: los grupos de expertos son los equipos de la subasta; después, grupos base de cuatro.",
-      "fi.subasta.uso": "15 minutos de subasta (tres rondas) y 13 de puzle. Presupuestos inventados para el modelo de clase. No se nombra todavía la escasez relativa ni la demanda.",
-      "sb.precio": "Precio por saco", "sb.mon": "monedas",
-      "sb.menos": "− 1", "sb.mas1": "+ 1", "sb.mas5": "Sube el precio (+5)", "sb.cerrar": "Cierra el mercado",
-      "sb.ronda": "Ronda {n}",
-      "sb.h0": "Cosecha normal. Compran la familia y la granja.",
-      "sb.h1": "Llega una planta de etanol: quiere el grano para hacer combustible para coches, y tiene subvención.",
-      "sb.h2": "Llega un fondo de inversión: no come ni da de comer; compra para revender más caro.",
-      "sb.hsacos": "Hay {n} sacos, los mismos que el año anterior.",
-      "sb.piden": "Piden {q} sacos · hay {n}",
-      "sb.exceso": "Piden más de lo que hay: el precio tiene que subir.",
-      "sb.cabe": "Lo que piden ya cabe en los {n} sacos: se puede cerrar el mercado.",
-      "sb.cerrado": "Mercado cerrado a {p} monedas el saco.",
-      "sb.sobran": "Se quedan {n} sacos sin vender.",
+      "subasta.lede": "2006-2008: el mismo grano, cada año más compradores. Cada equipo hace de un actor y dice cuántos sacos quiere a cada precio.",
+      "fi.subasta.ses": "Sesión 3 (etapa 1). Los grupos de expertos del puzle son los equipos de la subasta.",
+      "fi.subasta.uso": "Unos 15 minutos de subasta (tres rondas). Presupuestos inventados para el modelo de clase. No se nombra todavía la escasez relativa ni la demanda.",
+      "sb.precio": "Precio por saco", "sb.mon": "monedas", "sb.anterior": "Empieza al precio del año pasado: {p} monedas.",
+      "sb.vend": "Los que venden (muchos agricultores)", "sb.vcoste": "Cosechar los 10 sacos cuesta", "sb.vsiahora": "Si se venden ahora {v} × {p}", "sb.vha": "Se han vendido {v} × {p}", "sb.vben": "Beneficio", "sb.hist.ing": "Ingresos de los que venden", "sb.hist.ben": "Beneficio de los que venden", "sb.hist.nota2": "Cosechar los 10 sacos costaba lo mismo los tres años: {c} monedas.", "sb.escala": "Cómo ha subido el precio",
+      "sb.mas5": "Sube el precio (+5)", "sb.cerrar": "Cierra el mercado", "sb.menos": "Deshacer", "sb.mas1": "+1",
+      "sb.g1": "Cada equipo dice cuántos sacos quiere a este precio.",
+      "sb.g2": "Si piden más sacos de los que hay, no hay para todos: el precio sube hasta que alguien renuncia.",
+      "sb.g3": "Cuando ya caben en los 10 sacos, cierra el mercado.",
+      "sb.gfin": "Mercado cerrado a {p} monedas el saco. Pasa a la ronda siguiente o mira «Resultados».",
+      "sb.mfalta": "Faltan equipos por decir su cifra.",
+      "sb.mcabe": "Ya caben: no hace falta subir más.",
+      "sb.h0": "<b>Cosecha normal.</b> Compran la familia y la granja. Hay 10 sacos.",
+      "sb.h1": "<b>Llega una planta de etanol</b>, con subvención. Hay 10 sacos, los mismos que el año anterior.",
+      "sb.h2": "<b>Llega un fondo de inversión</b>, que apuesta a que el precio subirá. Hay 10 sacos, los mismos que el año anterior.",
+      "sb.hay": "Hay", "sb.piden": "Piden",
+      "sb.nexceso": "Piden {q} sacos y hay {n}: faltan {f}.",
+      "sb.ncabe": "Piden {q} sacos y hay {n}: caben.",
+      "sb.nfalta": "Piden {q} sacos (falta algún equipo).",
+      "sb.cerrado": "Cada saco, del color de quien se lo lleva.", "sb.sobran": "Quedan {n} sin vender.",
       "sb.fam": "Familia de Haití", "sb.gra": "Granja de ganado", "sb.eta": "Planta de etanol", "sb.fon": "Fondo de inversión",
-      "sb.fam.p": "Lo quiere para comer.", "sb.gra.p": "Lo quiere para pienso de los animales.",
-      "sb.eta.p": "Lo quiere para hacer combustible.", "sb.fon.p": "No lo usa: lo compra para revenderlo.",
-      "sb.pres": "Presupuesto", "sb.quiere": "Quiere", "sb.necesita": "Necesita",
-      "sb.pide": "pide", "sb.paga": "Pagaría {x} monedas",
-      "sb.noarriba": "Con este precio solo le llega para {n}.",
-      "sb.nomas": "No puede pedir más que a un precio más bajo.",
+      "sb.fam.p": "Lo quiere para comer.", "sb.gra.p": "Para pienso de los animales.",
+      "sb.eta.p": "Para hacer combustible.", "sb.fon.p": "Apuesta a que subirá: compra para revender.",
+      "sb.pres": "Presupuesto", "sb.quiere": "Quiere", "sb.necesita": "Necesita", "sb.nuevo": "Nuevo",
+      "sb.pide": "Pide", "sb.paga": "{x} monedas",
+      "sb.noarriba": "Con {p} monedas solo le llega para {n}.",
+      "sb.nomas": "Antes pedía {n}: no puede pedir más.",
       "sb.llega": "Aún no ha llegado.",
       "sb.lleva": "Se lleva {q} sacos y paga {x}.", "sb.lleva1": "Se lleva 1 saco y paga {x}.",
       "sb.lleva.fam": "Se lleva {q} de los 3 sacos que necesita.",
-      "sb.hist.ronda": "Ronda", "sb.hist.precio": "Precio de cierre", "sb.hist.sobra": "Sin vender", "sb.hist.abierta": "abierta",
+      "sb.hist.ronda": "Ronda", "sb.hist.precio": "Precio de cierre", "sb.hist.sobra": "Sin vender", "sb.hist.abierta": "sin cerrar",
       "sb.hist.nota": "En las tres rondas había 10 sacos.",
-      "sb.hist.h": "Las tres rondas",
-      "sb.pq.h": "Para unir las piezas",
-      "sb.pq.p": "En el grupo base, cada uno explica su actor: para qué quería el grano, cuánto ha conseguido y por qué. Después, juntos:",
-      "sb.q1": "¿Había grano? ¿Cuánto?",
-      "sb.q2": "¿Para qué lo quería cada actor? ¿Todos lo querían para comer?",
-      "sb.q3": "¿Quién se lo ha llevado en la ronda 3? ¿Por qué él y no la familia?",
-      "sb.q4": "¿Qué ha cambiado de una ronda a otra: el grano o los compradores?",
-      "sb.q5": "¿Alguien ha decidido que la familia se quedara sin grano?",
+      "sb.q1": "¿Había grano? ¿El mismo cada año?",
+      "sb.q2": "¿Quién lo necesitaba más? ¿Quién se ha llevado más?",
+      "sb.q3": "¿Qué ha cambiado de una ronda a otra: el grano o los compradores?",
+      "sb.q4": "Nadie ha dicho «la familia no». ¿Qué la ha dejado fuera?",
+      "sb.q5": "Para ampliar: si la familia tuviera 300 monedas, ¿quién se quedaría fuera?",
+      "sb.borrarR": "Borrar esta ronda", "sb.borrar": "Borrar la subasta", "sb.ejemplo": "Ejemplo: jugar la ronda sola",
+      "sb.seguro": "¿Seguro? Pulsa otra vez", "sb.ronda": "Ronda {n}",
+      "sb.hist.h": "Las tres rondas", "sb.pq.h": "Para unir las piezas",
+      "sb.pq.p": "Los mismos 10 sacos, año tras año. Entre todos:",
       "sb.reg.h": "Lo que pedía cada equipo a cada precio",
-      "sb.reg.p": "Se guarda solo. No hace falta enseñarlo ahora: servirá cuando se introduzca la demanda.",
-      "sb.ejemplo": "Ejemplo: jugar la ronda sola", "sb.borrarR": "Borrar esta ronda", "sb.borrar": "Borrar la subasta",
-      "sb.seguro": "¿Seguro? Pulsa otra vez"
+      "sb.reg.p": "Se guarda solo. No hace falta enseñarlo ahora: servirá cuando se introduzca la demanda."
     },
     va: {
-      "tool.subasta": "La subhasta del gra",
+      "tool.subasta": "La subhasta del gra", "tab.resultados": "Resultats",
       "subasta.h1": "La subhasta del gra",
-      "subasta.lede": "2006-2008: el mateix gra, cada any més compradors. Cada equip fa d'un actor i diu quants sacs vol a cada preu. Tu puges el preu fins que el que demanen cap en els 10 sacs.",
-      "fi.subasta.ses": "Sessió 3 (etapa 1). Puzle: els grups d'experts són els equips de la subhasta; després, grups base de quatre.",
-      "fi.subasta.uso": "15 minuts de subhasta (tres rondes) i 13 de puzle. Pressupostos inventats per al model de classe. Encara no s'anomena l'escassetat relativa ni la demanda.",
-      "sb.precio": "Preu per sac", "sb.mon": "monedes",
-      "sb.menos": "− 1", "sb.mas1": "+ 1", "sb.mas5": "Puja el preu (+5)", "sb.cerrar": "Tanca el mercat",
-      "sb.ronda": "Ronda {n}",
-      "sb.h0": "Collita normal. Compren la família i la granja.",
-      "sb.h1": "Arriba una planta d'etanol: vol el gra per a fer combustible per als cotxes, i té subvenció.",
-      "sb.h2": "Arriba un fons d'inversió: no menja ni dona de menjar; compra per a revendre més car.",
-      "sb.hsacos": "Hi ha {n} sacs, els mateixos que l'any anterior.",
-      "sb.piden": "Demanen {q} sacs · n'hi ha {n}",
-      "sb.exceso": "Demanen més del que hi ha: el preu ha de pujar.",
-      "sb.cabe": "El que demanen ja cap en els {n} sacs: es pot tancar el mercat.",
-      "sb.cerrado": "Mercat tancat a {p} monedes el sac.",
-      "sb.sobran": "Es queden {n} sacs sense vendre.",
+      "subasta.lede": "2006-2008: el mateix gra, cada any més compradors. Cada equip fa d'un actor i diu quants sacs vol a cada preu.",
+      "fi.subasta.ses": "Sessió 3 (etapa 1). Els grups d'experts del puzle són els equips de la subhasta.",
+      "fi.subasta.uso": "Uns 15 minuts de subhasta (tres rondes). Pressupostos inventats per al model de classe. Encara no s'anomena l'escassetat relativa ni la demanda.",
+      "sb.precio": "Preu per sac", "sb.mon": "monedes", "sb.anterior": "Comença al preu de l'any passat: {p} monedes.",
+      "sb.vend": "Els que venen (molts pagesos)", "sb.vcoste": "Collir els 10 sacs costa", "sb.vsiahora": "Si es venen ara {v} × {p}", "sb.vha": "S'han venut {v} × {p}", "sb.vben": "Benefici", "sb.hist.ing": "Ingressos dels que venen", "sb.hist.ben": "Benefici dels que venen", "sb.hist.nota2": "Collir els 10 sacs costava el mateix els tres anys: {c} monedes.", "sb.escala": "Com ha pujat el preu",
+      "sb.mas5": "Puja el preu (+5)", "sb.cerrar": "Tanca el mercat", "sb.menos": "Desfés", "sb.mas1": "+1",
+      "sb.g1": "Cada equip diu quants sacs vol a aquest preu.",
+      "sb.g2": "Si demanen més sacs dels que hi ha, no n'hi ha per a tots: el preu puja fins que algú renuncia.",
+      "sb.g3": "Quan ja caben en els 10 sacs, tanca el mercat.",
+      "sb.gfin": "Mercat tancat a {p} monedes el sac. Passa a la ronda següent o mira «Resultats».",
+      "sb.mfalta": "Falten equips per dir la seua xifra.",
+      "sb.mcabe": "Ja caben: no cal pujar més.",
+      "sb.h0": "<b>Collita normal.</b> Compren la família i la granja. Hi ha 10 sacs.",
+      "sb.h1": "<b>Arriba una planta d'etanol</b>, amb subvenció. Hi ha 10 sacs, els mateixos que l'any anterior.",
+      "sb.h2": "<b>Arriba un fons d'inversió</b>, que aposta que el preu pujarà. Hi ha 10 sacs, els mateixos que l'any anterior.",
+      "sb.hay": "N'hi ha", "sb.piden": "Demanen",
+      "sb.nexceso": "Demanen {q} sacs i n'hi ha {n}: en falten {f}.",
+      "sb.ncabe": "Demanen {q} sacs i n'hi ha {n}: caben.",
+      "sb.nfalta": "Demanen {q} sacs (falta algun equip).",
+      "sb.cerrado": "Cada sac, del color de qui se l'emporta.", "sb.sobran": "En queden {n} sense vendre.",
       "sb.fam": "Família d'Haití", "sb.gra": "Granja de bestiar", "sb.eta": "Planta d'etanol", "sb.fon": "Fons d'inversió",
-      "sb.fam.p": "El vol per a menjar.", "sb.gra.p": "El vol per a pinso dels animals.",
-      "sb.eta.p": "El vol per a fer combustible.", "sb.fon.p": "No el fa servir: el compra per a revendre'l.",
-      "sb.pres": "Pressupost", "sb.quiere": "Vol", "sb.necesita": "Necessita",
-      "sb.pide": "demana", "sb.paga": "Pagaria {x} monedes",
-      "sb.noarriba": "Amb aquest preu només li arriba per a {n}.",
-      "sb.nomas": "No pot demanar més que a un preu més baix.",
+      "sb.fam.p": "El vol per a menjar.", "sb.gra.p": "Per a pinso dels animals.",
+      "sb.eta.p": "Per a fer combustible.", "sb.fon.p": "Aposta que pujarà: compra per a revendre.",
+      "sb.pres": "Pressupost", "sb.quiere": "Vol", "sb.necesita": "Necessita", "sb.nuevo": "Nou",
+      "sb.pide": "Demana", "sb.paga": "{x} monedes",
+      "sb.noarriba": "Amb {p} monedes només li arriba per a {n}.",
+      "sb.nomas": "Abans en demanava {n}: no en pot demanar més.",
       "sb.llega": "Encara no ha arribat.",
       "sb.lleva": "S'emporta {q} sacs i paga {x}.", "sb.lleva1": "S'emporta 1 sac i paga {x}.",
       "sb.lleva.fam": "S'emporta {q} dels 3 sacs que necessita.",
-      "sb.hist.ronda": "Ronda", "sb.hist.precio": "Preu de tancament", "sb.hist.sobra": "Sense vendre", "sb.hist.abierta": "oberta",
+      "sb.hist.ronda": "Ronda", "sb.hist.precio": "Preu de tancament", "sb.hist.sobra": "Sense vendre", "sb.hist.abierta": "sense tancar",
       "sb.hist.nota": "En les tres rondes hi havia 10 sacs.",
-      "sb.hist.h": "Les tres rondes",
-      "sb.pq.h": "Per a unir les peces",
-      "sb.pq.p": "En el grup base, cadascú explica el seu actor: per a què volia el gra, quant n'ha aconseguit i per què. Després, junts:",
-      "sb.q1": "Hi havia gra? Quant?",
-      "sb.q2": "Per a què el volia cada actor? Tots el volien per a menjar?",
-      "sb.q3": "Qui se l'ha endut a la ronda 3? Per què ell i no la família?",
-      "sb.q4": "Què ha canviat d'una ronda a l'altra: el gra o els compradors?",
-      "sb.q5": "Ha decidit algú que la família es quedara sense gra?",
+      "sb.hist.h": "Les tres rondes", "sb.pq.h": "Per a unir les peces",
+      "sb.pq.p": "Els mateixos 10 sacs, any rere any. Entre tots:",
+      "sb.q1": "Hi havia gra? El mateix cada any?",
+      "sb.q2": "Qui el necessitava més? Qui se n'ha endut més?",
+      "sb.q3": "Què ha canviat d'una ronda a l'altra: el gra o els compradors?",
+      "sb.q4": "Ningú ha dit «la família no». Què l'ha deixada fora?",
+      "sb.q5": "Per a ampliar: si la família tinguera 300 monedes, qui es quedaria fora?",
       "sb.reg.h": "El que demanava cada equip a cada preu",
       "sb.reg.p": "Es guarda sol. No cal ensenyar-ho ara: servirà quan s'introduïsca la demanda.",
-      "sb.ejemplo": "Exemple: jugar la ronda sola", "sb.borrarR": "Esborrar aquesta ronda", "sb.borrar": "Esborrar la subhasta",
-      "sb.seguro": "Segur? Prem una altra vegada"
+      "sb.borrarR": "Esborrar aquesta ronda", "sb.borrar": "Esborrar la subhasta", "sb.ejemplo": "Exemple: jugar la ronda sola",
+      "sb.seguro": "Segur? Prem una altra vegada", "sb.ronda": "Ronda {n}"
     }
   });
 
@@ -2104,126 +2159,171 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
 
   // ---------- estado ----------
   const nueva = r => {
-    const q = {}; for (const a of activos(r)) q[a.id] = Math.min(a.quiere, Math.floor(a.pres / P0));
-    return { p: P0, q, tope: { ...q }, pila: [], cerrado: false, aviso: {} };
+    const q = {}, tope = {}; for (const a of activos(r)) { q[a.id] = null; tope[a.id] = a.quiere; }
+    return { p: P0, q, tope, pila: [], cerrado: false };
   };
-  let S = store.get("sa1-subasta");
+  let S = store.get("sa1-subasta2");
   if (!S || !Array.isArray(S.rondas) || S.rondas.length !== 3) S = { r: 0, rondas: [0, 1, 2].map(nueva) };
-  const save = () => store.set("sa1-subasta", S);
+  const save = () => store.set("sa1-subasta2", S);
+  // cada ronda empieza al precio de cierre de la anterior (si aún no se ha tocado)
+  const pInicio = r => r > 0 && S.rondas[r - 1].cerrado ? S.rondas[r - 1].p : P0;
+  const intacta = st => !st.cerrado && !st.pila.length && Object.values(st.q).every(v => v == null);
+  const preparar = () => { const st = S.rondas[S.r]; if (intacta(st)) st.p = pInicio(S.r); };
   const R = () => S.rondas[S.r];
-  const total = st => Object.values(st.q).reduce((s, v) => s + v, 0);
-  const techo = (a, st) => Math.min(a.quiere, Math.floor(a.pres / st.p), st.tope[a.id]);
+  const total = st => Object.values(st.q).reduce((s, v) => s + (v || 0), 0);
+  const faltan = st => Object.values(st.q).some(v => v == null);
+  const porPres = (a, st) => Math.floor(a.pres / st.p);
+  const techo = (a, st) => Math.min(a.quiere, porPres(a, st), st.tope[a.id]);
 
   function subir(paso) {
-    const st = R(); if (st.cerrado || total(st) <= SACOS) return;
+    const st = R(); if (st.cerrado || faltan(st) || total(st) <= SACOS) return;
     st.pila.push({ p: st.p, q: { ...st.q }, tope: { ...st.tope } });
-    st.tope = { ...st.q }; st.p += paso; st.aviso = {};
-    for (const a of activos(S.r)) {
-      const cap = techo(a, st);
-      if (st.q[a.id] > cap) { st.q[a.id] = cap; st.aviso[a.id] = "pres"; }
-    }
+    st.tope = { ...st.q }; st.p += paso;
+    for (const a of activos(S.r)) st.q[a.id] = Math.min(st.q[a.id], techo(a, st));
     save(); pintar(true);
   }
-  function bajar() {
-    const st = R(); if (st.cerrado || !st.pila.length) return;
-    Object.assign(st, st.pila.pop()); st.aviso = {}; save(); pintar();
+  function deshacer() {
+    const st = R();
+    if (st.cerrado) st.cerrado = false;
+    else if (st.pila.length) Object.assign(st, st.pila.pop());
+    save(); pintar();
   }
-  function cerrar() { const st = R(); if (total(st) > SACOS) return; st.cerrado = true; save(); pintar(); }
-  function pedir(id, d) {
+  function cerrar() { const st = R(); if (faltan(st) || total(st) > SACOS) return; st.cerrado = true; save(); pintar(); }
+  function pedir(id, v) {
     const st = R(); if (st.cerrado) return;
-    const a = ACT.find(x => x.id === id), v = st.q[id] + d;
-    if (v < 0 || v > techo(a, st)) return;
-    st.q[id] = v; st.aviso[id] = null; save(); pintar();
+    const a = ACT.find(x => x.id === id); if (v > techo(a, st)) return;
+    st.q[id] = v; save(); pintar();
   }
   function ejemplo() {   // cada equipo pide todo lo que puede pagar
-    S.rondas[S.r] = nueva(S.r);
+    S.rondas[S.r] = nueva(S.r); preparar();
+    const st = R(); for (const a of activos(S.r)) st.q[a.id] = techo(a, st);
     let guard = 0;
     while (total(R()) > SACOS && guard++ < 200) subir(5);
     cerrar();
   }
 
   // ---------- pintar ----------
+  const saco = (color, extra, id) => { const s = el("div", { class: "sb-s" + (extra || "") + (id === "fon" ? " sb-hueco" : "") }); s.append(svgFrom(SACO)); if (color) s.style.color = color; return s; };
   let ultimoP = null;
   function pintar(animar) {
-    const st = R(), tot = total(st), L = OBS.lang();
+    const st = R(), tot = total(st), falta = faltan(st), exceso = tot > SACOS;
     $("sb-rondas").replaceChildren(...YEARS.map((y, i) => {
-      const b = el("button", { type: "button", "aria-pressed": String(i === S.r) }, el("b", { text: String(y) }), el("span", { text: T("sb.ronda", { n: i + 1 }) }));
-      b.addEventListener("click", () => { S.r = i; save(); pintar(); }); return b;
+      const b = el("button", { type: "button", "aria-pressed": String(i === S.r), "aria-label": T("sb.ronda", { n: i + 1 }) + " · " + y, text: String(y) });
+      b.addEventListener("click", () => { S.r = i; preparar(); save(); pintar(); }); return b;
     }));
-    $("sb-historia").replaceChildren(el("strong", { text: T("sb.h" + S.r) }), el("span", { text: T("sb.hsacos", { n: SACOS }) }));
+    $("sb-historia").innerHTML = T("sb.h" + S.r) + (S.r > 0 && S.rondas[S.r - 1].cerrado ? " " + T("sb.anterior", { p: S.rondas[S.r - 1].p }) : "");
+
+    // guía de tres pasos (se ilumina el que toca)
+    if (st.cerrado) $("sb-guia").replaceChildren(el("li", { class: "sb-fin", text: T("sb.gfin", { p: st.p }) }));
+    else {
+      const paso = falta ? 1 : exceso ? 2 : 3;
+      $("sb-guia").replaceChildren(...[1, 2, 3].map(n => el("li", { class: n === paso ? "sb-ahora" : "", text: T("sb.g" + n) })));
+    }
+
+    // precio y botones
     const pv = $("sb-p");
     pv.replaceChildren(String(st.p), el("small", { text: T("sb.mon") }));
     if (animar && ultimoP != null && st.p > ultimoP) { pv.classList.remove("sb-sube"); void pv.offsetWidth; pv.classList.add("sb-sube"); }
     ultimoP = st.p;
-    const exceso = tot > SACOS;
-    $("sb-mas5").disabled = $("sb-mas1").disabled = st.cerrado || !exceso;
-    $("sb-menos").disabled = st.cerrado || !st.pila.length;
-    $("sb-cerrar").disabled = st.cerrado || exceso;
+    $("sb-mas5").hidden = st.cerrado || (!falta && !exceso);
+    $("sb-mas5").disabled = falta;
+    $("sb-mas1").disabled = st.cerrado || falta || !exceso;
+    $("sb-cerrar").hidden = st.cerrado || falta || exceso;
+    $("sb-menos").disabled = !st.cerrado && !st.pila.length;
+    $("sb-motivo").textContent = st.cerrado ? "" : falta ? T("sb.mfalta") : !exceso ? T("sb.mcabe") : "";
+    // el vendedor: el mismo coste cada año; lo que cambia es el precio
+    const vend = Math.min(tot, SACOS), ing = vend * st.p, ben = ing - COSTE;
+    const benB = el("b", { text: ben + " " + T("sb.mon") });
+    if (animar) benB.classList.add("sb-sube");
+    const tienda = svgFrom('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l2-5h14l2 5M4 9h16v11H4zM9 20v-6h6v6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>');
+    $("sb-venedor").replaceChildren(el("h3", {}, tienda, T("sb.vend")),
+      el("div", { class: "sb-v" }, el("span", { text: T("sb.vcoste") }), el("b", { text: COSTE })),
+      el("div", { class: "sb-v" }, el("span", { text: T(st.cerrado ? "sb.vha" : "sb.vsiahora", { v: vend, p: st.p }) }), el("b", { text: ing })),
+      el("div", { class: "sb-v sb-ben" + (ben < 0 ? " sb-neg" : "") }, el("span", { text: T("sb.vben") }), benB));
 
-    const msg = st.cerrado ? T("sb.cerrado", { p: st.p }) + (tot < SACOS ? " " + T("sb.sobran", { n: SACOS - tot }) : "")
-      : exceso ? T("sb.exceso") : T("sb.cabe", { n: SACOS });
-    const escala = Math.max(SACOS, tot) * 1.15;
-    const bar = el("div", { class: "sb-bar" }, el("i", { class: exceso ? "sb-exceso" : "", style: "width:" + (tot / escala * 100) + "%" }), el("em", { style: "left:" + (SACOS / escala * 100) + "%" }));
-    $("sb-balanza").replaceChildren(
-      el("div", { class: "sb-bal-t " + (exceso ? "sb-exceso" : "sb-ok"), text: T("sb.piden", { q: tot, n: SACOS }) }), bar,
-      el("p", { class: "small", text: msg }));
-
-    // sacos: al cerrar, cada uno con el color de quien se lo lleva
-    const dueños = []; if (st.cerrado) for (const a of activos(S.r)) for (let k = 0; k < st.q[a.id]; k++) dueños.push(a);
-    $("sb-sacos").replaceChildren(...Array.from({ length: SACOS }, (_, k) => {
-      const s = el("div", { class: "sb-saco" }); s.append(svgFrom(SACO));
-      if (dueños[k]) s.style.color = dueños[k].c; return s;
+    // escala del precio: cada precio con lo que se pedía
+    const pasos = [...st.pila, { p: st.p, q: st.q }];
+    $("sb-escala").replaceChildren(...pasos.map((x, i) => {
+      const t = total(x), act = i === pasos.length - 1;
+      return el("li", { class: act ? "sb-act" : "" }, el("span", { text: x.p }),
+        el("i", { class: t > SACOS ? "sb-exceso" : "", style: "width:" + Math.min(100, t / COLS * 100) + "%" }),
+        el("b", { text: act && faltan(x) ? "?" : String(t) }));
     }));
 
+    // dos filas: los sacos que hay y los que piden
+    const hay = [];
+    if (st.cerrado) { for (const a of activos(S.r)) for (let k = 0; k < st.q[a.id]; k++) hay.push(saco(a.c, "", a.id)); }
+    while (hay.length < SACOS) hay.push(saco(null));
+    hay.forEach((h, k) => { h.style.gridColumn = String(k + 1); });
+    const piden = [];
+    for (const a of activos(S.r)) for (let k = 0; k < (st.q[a.id] || 0); k++) { const sk = saco(a.c, piden.length >= SACOS ? " sb-x" : "", a.id); sk.style.gridColumn = String(piden.length + 1); piden.push(sk); }
+    const filaPiden = el("div", { class: "sb-fila" }, exceso ? el("div", { class: "sb-fuera-zona" }) : null, piden);
+    const nota = st.cerrado ? T("sb.cerrado") + (tot < SACOS ? " " + T("sb.sobran", { n: SACOS - tot }) : "")
+      : falta ? T("sb.nfalta", { q: tot }) : exceso ? T("sb.nexceso", { q: tot, n: SACOS, f: tot - SACOS }) : T("sb.ncabe", { q: tot, n: SACOS });
+    $("sb-filas").replaceChildren(
+      el("span", { text: T("sb.hay") }), el("div", { class: "sb-fila" }, hay),
+      el("span", { text: T("sb.piden") }), filaPiden,
+      el("p", { class: "sb-nota " + (st.cerrado ? "" : falta ? "" : exceso ? "sb-exceso" : "sb-ok"), text: nota }));
+
+    // tarjetas de los actores
     $("sb-actores").replaceChildren(...ACT.map(a => {
       const dentro = a.desde <= S.r, card = el("div", { class: "sb-actor" + (dentro ? "" : " sb-fuera"), style: "--c:" + a.c });
+      if (dentro && a.desde === S.r && S.r > 0) card.append(el("span", { class: "sb-nou", text: T("sb.nuevo") }));
       const ilu = svgFrom(SVGS[a.id]); ilu.style.color = a.c;
-      card.append(ilu, el("h3", { text: T("sb." + a.id) }), el("p", { class: "sb-para", text: T("sb." + a.id + ".p") }),
+      card.append(el("div", { class: "sb-cab" }, ilu, el("div", {}, el("h3", { text: T("sb." + a.id) }), el("p", { class: "sb-para", text: T("sb." + a.id + ".p") }))),
         el("div", { class: "sb-dato" }, el("span", { text: T("sb.pres") }), el("b", { text: a.pres + " " + T("sb.mon") })),
         el("div", { class: "sb-dato" }, el("span", { text: T(a.id === "fam" ? "sb.necesita" : "sb.quiere") }), el("b", { text: a.quiere })));
-      if (!dentro) { card.append(el("p", { class: "small", text: T("sb.llega") })); return card; }
-      const q = st.q[a.id], cap = techo(a, st);
+      if (!dentro) { card.append(el("p", { class: "sb-para", text: T("sb.llega") })); return card; }
+      const q = st.q[a.id];
       if (st.cerrado) {
-        const nada = a.id === "fam" && q < a.quiere;
-        card.append(el("p", { class: "sb-gana" + (q === 0 || nada ? " sb-nada" : ""), text: a.id === "fam" ? T("sb.lleva.fam", { q }) : T(q === 1 ? "sb.lleva1" : "sb.lleva", { q, x: q * st.p }) }));
+        const mal = q === 0 || (a.id === "fam" && q < a.quiere);
+        card.append(el("p", { class: "sb-gana" + (mal ? " sb-nada" : ""), text: a.id === "fam" ? T("sb.lleva.fam", { q }) : T(q === 1 ? "sb.lleva1" : "sb.lleva", { q, x: q * st.p }) }));
         return card;
       }
-      const menos = el("button", { type: "button", "aria-label": "−" }, "−"), mas = el("button", { type: "button", "aria-label": "+" }, "+");
-      menos.disabled = q <= 0; mas.disabled = q >= cap;
-      menos.addEventListener("click", () => pedir(a.id, -1)); mas.addEventListener("click", () => pedir(a.id, 1));
-      card.append(el("div", { class: "sb-step" }, menos, el("output", {}, String(q), el("small", { text: T("sb.pide") })), mas),
-        el("p", { class: "small", text: T("sb.paga", { x: q * st.p }) }));
-      const maxPres = Math.floor(a.pres / st.p);
-      const av = st.aviso[a.id] === "pres" || maxPres < Math.min(a.quiere, st.tope[a.id]) ? T("sb.noarriba", { n: maxPres })
-        : q >= cap && st.tope[a.id] < a.quiere && st.pila.length ? T("sb.nomas") : "";
+      const cap = techo(a, st), nums = el("div", { class: "sb-num", role: "group", "aria-label": T("sb.pide") + " · " + T("sb." + a.id) });
+      nums.style.gridTemplateColumns = "repeat(" + (a.quiere + 1) + ", minmax(0, 1fr))";
+      for (let n = 0; n <= a.quiere; n++) {
+        const b = el("button", { type: "button", "aria-pressed": String(q === n), text: String(n) });
+        b.disabled = n > cap; b.addEventListener("click", () => pedir(a.id, n)); nums.append(b);
+      }
+      card.append(el("div", { class: "sb-pide" + (q == null ? " sb-falta" : "") }, el("span", {}, T("sb.pide") + " ", el("b", { text: q == null ? "?" : String(q) })), el("span", { text: q == null ? "" : T("sb.paga", { x: q * st.p }) })), nums);
+      const pp = porPres(a, st);
+      const av = pp < a.quiere && pp <= st.tope[a.id] ? T("sb.noarriba", { p: st.p, n: pp })
+        : st.pila.length && st.tope[a.id] < a.quiere ? T("sb.nomas", { n: st.tope[a.id] }) : "";
       card.append(el("p", { class: "sb-aviso", text: av }));
       return card;
     }));
 
-    // historial
-    const head = el("tr", {}, el("th", { text: T("sb.hist.ronda") }), el("th", { text: T("sb.hist.precio") }), ...ACT.map(a => el("th", { text: T("sb." + a.id) })), el("th", { text: T("sb.hist.sobra") }));
-    const filas = S.rondas.map((x, i) => {
-      if (!x.cerrado) return el("tr", {}, el("td", { text: YEARS[i] }), el("td", { text: T("sb.hist.abierta"), colspan: ACT.length + 2 }));
-      return el("tr", {}, el("td", { text: YEARS[i] }), el("td", { text: x.p }),
+    // resultados
+    const head = el("tr", {}, el("th", { text: T("sb.hist.ronda") }), el("th", { text: T("sb.hist.precio") }), ...ACT.map(a => el("th", { text: T("sb." + a.id) })), el("th", { text: T("sb.hist.sobra") }), el("th", { text: T("sb.hist.ing") }), el("th", { text: T("sb.hist.ben") }));
+    const filas = S.rondas.map((x, i) => !x.cerrado
+      ? el("tr", {}, el("td", { text: YEARS[i] }), el("td", { class: "sb-abierta", text: T("sb.hist.abierta"), colspan: ACT.length + 4 }))
+      : el("tr", {}, el("td", { text: YEARS[i] }), el("td", { text: x.p }),
         ...ACT.map(a => a.desde > i ? el("td", { text: "—" }) : el("td", { class: a.id === "fam" && x.q.fam < a.quiere ? "sb-nada" : "", text: x.q[a.id] })),
-        el("td", { text: SACOS - total(x) }));
-    });
+        el("td", { text: SACOS - total(x) }), el("td", { text: Math.min(total(x), SACOS) * x.p }), el("td", { text: Math.min(total(x), SACOS) * x.p - COSTE })));
+    $("sb-anys").replaceChildren(...S.rondas.map((x, i) => {
+      const fila = [];
+      if (x.cerrado) for (const a of activos(i)) for (let k = 0; k < x.q[a.id]; k++) fila.push(saco(a.c, "", a.id));
+      while (fila.length < SACOS) fila.push(saco(null, x.cerrado ? "" : " sb-pend"));
+      fila.forEach((h, k) => { h.style.gridColumn = String(k + 1); });
+      return [el("span", { text: String(YEARS[i]) }), el("div", { class: "sb-fila sb-fila10" }, fila)];
+    }).flat());
     $("sb-hist").replaceChildren(el("thead", {}, head), el("tbody", {}, filas));
-    $("sb-hist-nota").textContent = T("sb.hist.nota");
+    $("sb-hist-nota").textContent = T("sb.hist.nota") + " " + T("sb.hist.nota2", { c: COSTE });
     $("sb-pq").replaceChildren(...[1, 2, 3, 4, 5].map(n => el("li", { text: T("sb.q" + n) })));
-
-    // registro (para la demanda, más adelante)
-    const pasos = [...st.pila, { p: st.p, q: st.q }];
-    $("sb-reg").replaceChildren(
-      el("thead", {}, el("tr", {}, el("th", { text: T("sb.precio") }), ...activos(S.r).map(a => el("th", { text: T("sb." + a.id) })), el("th", { text: "Σ" }))),
-      el("tbody", {}, pasos.map(x => el("tr", {}, el("td", { text: x.p }), ...activos(S.r).map(a => el("td", { text: x.q[a.id] })), el("td", { text: total(x) })))));
+    $("sb-reg").replaceChildren(...S.rondas.map((x, i) => {
+      const ps = [...x.pila, { p: x.p, q: x.q }], acts = activos(i);
+      return [el("h4", { text: YEARS[i] }), el("table", {},
+        el("thead", {}, el("tr", {}, el("th", { text: T("sb.precio") }), ...acts.map(a => el("th", { text: T("sb." + a.id) })), el("th", { text: "Σ" }))),
+        el("tbody", {}, ps.map(y => el("tr", {}, el("td", { text: y.p }), ...acts.map(a => el("td", { text: y.q[a.id] == null ? "?" : y.q[a.id] })), el("td", { text: total(y) })))))];
+    }).flat());
   }
 
   const dosPasos = (b, fn) => {
-    let armado = null; const txt = () => b.textContent;
+    let armado = null;
     b.addEventListener("click", () => {
       if (armado) { clearTimeout(armado.t); b.textContent = armado.txt; armado = null; fn(); return; }
-      armado = { txt: txt(), t: setTimeout(() => { b.textContent = armado.txt; armado = null; }, 3000) };
+      armado = { txt: b.textContent, t: setTimeout(() => { b.textContent = armado.txt; armado = null; }, 3000) };
       b.textContent = T("sb.seguro");
     });
   };
@@ -2231,16 +2331,16 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
     if (!$("view-subasta-mercado")) return;
     $("sb-mas5").addEventListener("click", () => subir(5));
     $("sb-mas1").addEventListener("click", () => subir(1));
-    $("sb-menos").addEventListener("click", bajar);
+    $("sb-menos").addEventListener("click", deshacer);
     $("sb-cerrar").addEventListener("click", cerrar);
     $("sb-ejemplo").addEventListener("click", ejemplo);
-    dosPasos($("sb-borrar-r"), () => { S.rondas[S.r] = nueva(S.r); save(); pintar(); });
+    dosPasos($("sb-borrar-r"), () => { S.rondas[S.r] = nueva(S.r); preparar(); save(); pintar(); });
     dosPasos($("sb-borrar"), () => { S = { r: 0, rondas: [0, 1, 2].map(nueva) }; save(); pintar(); });
     OBS.onLang(() => pintar());
     pintar();
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", montar); else montar();
-  window.SA1_SUBASTA = { get estado() { return S; }, ejemplo, subir, cerrar };
+  window.SA1_SUBASTA = { get estado() { return S; }, ejemplo, subir, cerrar, pedir };
 })();
 </script>
 <script>
@@ -2279,7 +2379,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
       "arroz.lede": "Bengala, 1943: ¿faltó comida? En «Mercado» se escriben las pujas de cada equipo y la herramienta reparte, cobra y proyecta quién come. Más abajo, en «Lo que espera la clase», tres preguntas rápidas con Plickers. El arroz, las tarjetas y las pujas siguen en papel.",
       "flujo.h1": "El flujo de la renta",
       "flujo.lede": "Cómo circulan el dinero, los bienes y el trabajo entre las empresas y las familias. En la pizarra se dibuja el circuito y, con «Jugar», se pone a dar vueltas.",
-      "tab.mercado": "Mercado", "tab.votar": "Votaciones", "tab.pizarra": "Pizarra",
+      "tab.mercado": "Subasta", "tab.votar": "Votaciones", "tab.pizarra": "Pizarra",
       "round.prev": "Ronda anterior", "round.next": "Ronda siguiente", "round.of": "Ronda {n} de 3", "round.go": "Ir a la ronda {n}",
       "round.k1": "Ronda 1", "round.k2": "Ronda 2", "round.k3": "Ronda 3",
       "round.t1": "1942", "round.t2": "Primavera de 1943", "round.t3": "Verano de 1943",
@@ -2348,7 +2448,7 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
       "arroz.lede": "Bengala, 1943: va faltar menjar? En «Mercat» s'escriuen les pujes de cada equip i la ferramenta reparteix, cobra i projecta qui menja. Més avall, en «El que espera la classe», tres preguntes ràpides amb Plickers. L'arròs, les targetes i les pujes continuen en paper.",
       "flujo.h1": "El flux de la renda",
       "flujo.lede": "Com circulen els diners, els béns i el treball entre les empreses i les famílies. En la pissarra es dibuixa el circuit i, amb «Jugar», es posa a donar voltes.",
-      "tab.mercado": "Mercat", "tab.votar": "Votacions", "tab.pizarra": "Pissarra",
+      "tab.mercado": "Subhasta", "tab.votar": "Votacions", "tab.pizarra": "Pissarra",
       "round.prev": "Ronda anterior", "round.next": "Ronda següent", "round.of": "Ronda {n} de 3", "round.go": "Anar a la ronda {n}",
       "round.k1": "Ronda 1", "round.k2": "Ronda 2", "round.k3": "Ronda 3",
       "round.t1": "1942", "round.t2": "Primavera de 1943", "round.t3": "Estiu de 1943",
@@ -2465,8 +2565,8 @@ body.obs-proj .pz .pz-elabel { font-size: 16px; }
   // =====================================================================
   // NAVEGACIÓN: herramienta (desplegable) → pestañas
   // =====================================================================
-  const TOOLS = { subasta: ["mercado"], flujo: ["pizarra"], frases: ["clasificar"] };   // 09/12/2026: votaciones dentro de «Mercado»; sistemas, retirada   // sistemas y frases: 06/12/2026
-  const TABKEY = { mercado: "tab.mercado", votar: "tab.votar", pizarra: "tab.pizarra", preguntas: "tab.preguntas", clasificar: "tab.clasificar" };
+  const TOOLS = { subasta: ["mercado", "resultados"], flujo: ["pizarra"], frases: ["clasificar"] };   // 09/12/2026: votaciones dentro de «Mercado»; sistemas, retirada   // sistemas y frases: 06/12/2026
+  const TABKEY = { resultados: "tab.resultados", mercado: "tab.mercado", votar: "tab.votar", pizarra: "tab.pizarra", preguntas: "tab.preguntas", clasificar: "tab.clasificar" };
   const ALLVIEWS = Object.entries(TOOLS).flatMap(([t, vs]) => vs.map(v => t + "-" + v));
   let tool = "subasta", tab = "mercado";
   const lastTab = store.get("sa1-lasttab") || { arroz: "mercado", flujo: "pizarra" };

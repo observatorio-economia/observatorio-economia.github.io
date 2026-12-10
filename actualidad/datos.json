@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T18:50:35.529500+00:00",
+ "generado": "2026-12-10T19:59:34.049887+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -33,7 +33,7 @@
      "fecha": "2026-12-10T09:35:38+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:30.650858+00:00"
+   "leido": "2026-12-10T19:59:27.831606+00:00"
   },
   {
    "nombre": "Cinco Días",
@@ -65,12 +65,17 @@
      "fecha": "2026-12-10T10:10:15+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:31.121472+00:00"
+   "leido": "2026-12-10T19:59:28.586522+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
+    {
+     "titulo": "Técnicas Reunidas vuelve al IBEX 35 en sustitución de Acciona Energías Renovables",
+     "enlace": "https://www.elespanol.com/invertia/empresas/energia/20261210/tecnicas-reunidas-vuelve-ibex-sustitucion-acciona-energias-renovables/1003744490236_0.html",
+     "fecha": "2026-12-10T19:21:31+00:00"
+    },
     {
      "titulo": "La justicia autoriza la venta de Inside al fondo Strong para garantizar su continuidad",
      "enlace": "https://www.elespanol.com/invertia/empresas/distribucion/20261210/justicia-autoriza-venta-inside-fondo-strong-garantizar-continuidad/1003744490007_0.html",
@@ -90,14 +95,9 @@
      "titulo": "Endesa exige a REE \"claridad y seguridad\" para iniciar la operación de la interconexión Península-Ceuta",
      "enlace": "https://www.elespanol.com/invertia/empresas/energia/20261210/endesa-exige-ree-claridad-seguridad-iniciar-operacion-interconexion-peninsula-ceuta/1003744489765_0.html",
      "fecha": "2026-12-10T14:58:55+00:00"
-    },
-    {
-     "titulo": "Criteria Caixa invierte en 50 pymes alcanzando la mitad del objetivo establecido en su Plan Estratégico 2030",
-     "enlace": "https://www.elespanol.com/invertia/empresas/20261210/criteria-caixa-invierte-pymes-alcanzando-mitad-objetivo-establecido-plan-estrategico/1003744489275_0.html",
-     "fecha": "2026-12-10T11:44:25+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:31.844420+00:00"
+   "leido": "2026-12-10T19:59:29.210374+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,12 +114,17 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:32.677577+00:00"
+   "leido": "2026-12-10T19:59:30.575522+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "La presión fiscal en España crece tres veces más que la de la OCDE y se sitúa en el 37,6%",
+     "enlace": "https://elpais.com/economia/2026-12-10/la-presion-fiscal-en-espana-crece-tres-veces-mas-que-la-de-la-ocde-y-se-situa-en-el-376.html",
+     "fecha": "2026-12-10T12:36:12+00:00"
+    },
     {
      "titulo": "El gasóleo encadena su décima semana de bajada de precio, pero sigue por encima de la gasolina",
      "enlace": "https://elpais.com/economia/2026-12-10/el-gasoleo-encadena-su-decima-semana-de-bajada-de-precio-pero-sigue-por-encima-de-la-gasolina.html",
@@ -139,19 +144,19 @@
      "titulo": "Adif audita todo el corredor de alta velocidad Madrid-Andalucía antes de su reapertura",
      "enlace": "https://elpais.com/economia/2026-12-10/adif-audita-todo-el-corredor-de-alta-velocidad-madrid-andalucia-antes-de-su-reapertura.html",
      "fecha": "2026-12-10T04:45:00+00:00"
-    },
-    {
-     "titulo": "Más hondureños que ecuatorianos y más peruanos que chinos: las nuevas migraciones moldean el perfil de los trabajadores extranjeros",
-     "enlace": "https://elpais.com/economia/2026-12-10/mas-hondurenos-que-ecuatorianos-y-mas-peruanos-que-chinos-las-nuevas-migraciones-moldean-el-perfil-de-los-trabajadores-extranjeros.html",
-     "fecha": "2026-12-10T04:45:00+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:33.516582+00:00"
+   "leido": "2026-12-10T19:59:31.233763+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Jensen Huang promete reforzar el control de los chips y se disculpa ante el Congreso de EEUU: \"Cometí un grave error personal\"",
+     "enlace": "https://www.eldiario.es/economia/jensen-huang-promete-reforzar-control-chips-disculpa-congreso-eeuu-cometi-grave-error-personal_1_13728612.html",
+     "fecha": "2026-12-10T19:09:25+00:00"
+    },
     {
      "titulo": "La dueña de Cortefiel y Springfield compra el 65% de la marca cordobesa Silbon",
      "enlace": "https://www.eldiario.es/economia/duena-cortefiel-springfield-compra-65-marca-cordobesa-silbon_1_13728271.html",
@@ -171,14 +176,9 @@
      "titulo": "La nueva socimi Trajano II proyecta 2.500 viviendas de alquiler asequible en España con financiación del ICO",
      "enlace": "https://www.eldiario.es/economia/nueva-socimi-trajano-ii-proyecta-2-500-viviendas-alquiler-asequible-espana-financiacion-ico_1_13726690.html",
      "fecha": "2026-12-10T10:55:33+00:00"
-    },
-    {
-     "titulo": "Ryanair avisa de una subida de precios de sus billetes de avión y deja en el aire su vuelta a los aeropuertos pequeños",
-     "enlace": "https://www.eldiario.es/economia/ryanair-avisa-subida-precios-billetes-avion-deja-aire-vuelta-aeropuertos-pequenos_1_13726557.html",
-     "fecha": "2026-12-10T10:36:02+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:34.051549+00:00"
+   "leido": "2026-12-10T19:59:31.884940+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
@@ -210,7 +210,7 @@
      "fecha": "2026-12-10T12:38:55+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:34.558455+00:00"
+   "leido": "2026-12-10T19:59:32.569143+00:00"
   },
   {
    "nombre": "ABC · Economía",
@@ -242,7 +242,7 @@
      "fecha": "2026-12-10T16:04:00+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:35.066783+00:00"
+   "leido": "2026-12-10T19:59:33.452381+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
@@ -274,7 +274,7 @@
      "fecha": "2026-12-10T16:33:58+00:00"
     }
    ],
-   "leido": "2026-12-10T18:50:35.529452+00:00"
+   "leido": "2026-12-10T19:59:34.049844+00:00"
   }
  ]
 }
