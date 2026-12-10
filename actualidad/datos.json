@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-10T19:59:34.049887+00:00",
+ "generado": "2026-12-10T22:04:14.645056+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -7,6 +7,11 @@
    "nombre": "Expansión",
    "salmon": true,
    "items": [
+    {
+     "titulo": "El Gremi d’Hotels reelegirá en enero a Jordi Clos como presidente",
+     "enlace": "https://www.expansion.com/catalunya/2026/12/10/gremi-d-hotels-reelegira-enero-jordi-clos-presidente.html",
+     "fecha": "2026-12-10T21:41:28+00:00"
+    },
     {
      "titulo": "Los vestidos más caros jamás subastados antes del récord de Diana de Gales",
      "enlace": "https://www.expansion.com/sociedad/album/2026/12/10/vestidos-caros-jamas-subastados-record-diana-gales.html",
@@ -26,14 +31,9 @@
      "titulo": "Se pueden cobrar a la vez la pensión de jubilación y la de viudedad, pero con este límite según confirma la Seguridad Social",
      "enlace": "https://www.expansion.com/economia/2026/12/10/cobrar-vez-pension-jubilacion-viudedad-limite-confirma-seguridad-social.html",
      "fecha": "2026-12-10T09:51:58+00:00"
-    },
-    {
-     "titulo": "El plan de la UE para reducir dependencias",
-     "enlace": "https://www.expansion.com/opinion/2026/12/10/plan-ue-reducir-dependencias.html",
-     "fecha": "2026-12-10T09:35:38+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:27.831606+00:00"
+   "leido": "2026-12-10T22:04:10.934828+00:00"
   },
   {
    "nombre": "Cinco Días",
@@ -65,7 +65,7 @@
      "fecha": "2026-12-10T10:10:15+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:28.586522+00:00"
+   "leido": "2026-12-10T22:04:12.051413+00:00"
   },
   {
    "nombre": "Invertia · El Español",
@@ -97,7 +97,7 @@
      "fecha": "2026-12-10T14:58:55+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:29.210374+00:00"
+   "leido": "2026-12-10T22:04:12.588817+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,7 +114,7 @@
      "fecha": "2026-12-01T16:59:01+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:30.575522+00:00"
+   "leido": "2026-12-10T22:04:13.017176+00:00"
   },
   {
    "nombre": "El País · Economía",
@@ -146,12 +146,27 @@
      "fecha": "2026-12-10T04:45:00+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:31.233763+00:00"
+   "leido": "2026-12-10T22:04:13.178778+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Un asesor de Ayuso que cobra 84.703 euros anuales dirige un centro de una universidad privada",
+     "enlace": "https://www.eldiario.es/economia/asesor-ayuso-cobra-84-703-euros-anuales-dirige-centro-universidad-privada_1_13716315.html",
+     "fecha": "2026-12-10T21:40:26+00:00"
+    },
+    {
+     "titulo": "Los 10.000 millones en ayudas para la compra de vivienda, congelados y pendientes del cambio de Gobierno",
+     "enlace": "https://www.eldiario.es/economia/10-000-millones-ayudas-compra-vivienda-congelados-pendientes-cambio-gobierno_1_13725055.html",
+     "fecha": "2026-12-10T21:40:22+00:00"
+    },
+    {
+     "titulo": "Sánchez libra a Feijóo de los 'hombres de negro' y sella el penúltimo pago del rescate a la banca de Rajoy",
+     "enlace": "https://www.eldiario.es/economia/sanchez-libra-feijoo-hombres-negro-sella-penultimo-pago-rescate-banca-rajoy_1_13728280.html",
+     "fecha": "2026-12-10T21:40:21+00:00"
+    },
     {
      "titulo": "Jensen Huang promete reforzar el control de los chips y se disculpa ante el Congreso de EEUU: \"Cometí un grave error personal\"",
      "enlace": "https://www.eldiario.es/economia/jensen-huang-promete-reforzar-control-chips-disculpa-congreso-eeuu-cometi-grave-error-personal_1_13728612.html",
@@ -161,24 +176,9 @@
      "titulo": "La dueña de Cortefiel y Springfield compra el 65% de la marca cordobesa Silbon",
      "enlace": "https://www.eldiario.es/economia/duena-cortefiel-springfield-compra-65-marca-cordobesa-silbon_1_13728271.html",
      "fecha": "2026-12-10T16:52:02+00:00"
-    },
-    {
-     "titulo": "Dario Amodei, CEO de Anthropic, elegido persona del año por la revista Time",
-     "enlace": "https://www.eldiario.es/economia/dario-amodei-ceo-anthropic-elegido-persona-ano-revista-time_1_13728177.html",
-     "fecha": "2026-12-10T16:49:55+00:00"
-    },
-    {
-     "titulo": "Un informe del sector enfría la promesa de Feijóo de construir un millón de viviendas",
-     "enlace": "https://www.eldiario.es/economia/informe-sector-enfria-promesa-feijoo-construir-millon-viviendas_1_13727012.html",
-     "fecha": "2026-12-10T12:44:03+00:00"
-    },
-    {
-     "titulo": "La nueva socimi Trajano II proyecta 2.500 viviendas de alquiler asequible en España con financiación del ICO",
-     "enlace": "https://www.eldiario.es/economia/nueva-socimi-trajano-ii-proyecta-2-500-viviendas-alquiler-asequible-espana-financiacion-ico_1_13726690.html",
-     "fecha": "2026-12-10T10:55:33+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:31.884940+00:00"
+   "leido": "2026-12-10T22:04:13.556954+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
@@ -210,12 +210,17 @@
      "fecha": "2026-12-10T12:38:55+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:32.569143+00:00"
+   "leido": "2026-12-10T22:04:13.954808+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "Esperanza Aguirre: «Feijóo debe deflactar el IRPF el primer día, y bajar Patrimonio, Donaciones y Sucesiones, el primer año»",
+     "enlace": "https://www.abc.es/economia/esperanza-aguirre-feijoo-debe-deflactar-irpf-primer-20261210165320-nt.html",
+     "fecha": "2026-12-10T20:11:15+00:00"
+    },
     {
      "titulo": "Sánchez deja la presión fiscal en España en un máximo histórico del 37,6%",
      "enlace": "https://www.abc.es/economia/sanchez-deja-presion-fiscal-espana-maximo-historico-20261210125921-nt.html",
@@ -232,17 +237,12 @@
      "fecha": "2026-12-10T17:09:30+00:00"
     },
     {
-     "titulo": "Esperanza Aguirre: «Feijóo debe deflactar el IRPF el primer día, y bajar Patrimonio, Donaciones y Sucesiones, el primer año»",
-     "enlace": "https://www.abc.es/economia/esperanza-aguirre-feijoo-debe-deflactar-irpf-primer-20261210165320-nt.html",
-     "fecha": "2026-12-10T16:41:06+00:00"
-    },
-    {
      "titulo": "La UE pacta la creación del euro digital que estará operativo en 2029",
      "enlace": "https://www.abc.es/economia/ue-cierra-marco-legal-euro-digital-operativo-20261210095207-nt.html",
      "fecha": "2026-12-10T16:04:00+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:33.452381+00:00"
+   "leido": "2026-12-10T22:04:14.381206+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
@@ -274,7 +274,7 @@
      "fecha": "2026-12-10T16:33:58+00:00"
     }
    ],
-   "leido": "2026-12-10T19:59:34.049844+00:00"
+   "leido": "2026-12-10T22:04:14.645035+00:00"
   }
  ]
 }
