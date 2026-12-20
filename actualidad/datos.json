@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-19T11:35:59.619690+00:00",
+ "generado": "2026-12-20T11:44:24.595871+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -7,6 +7,16 @@
    "nombre": "Expansión",
    "salmon": true,
    "items": [
+    {
+     "titulo": "La nueva fórmula para calcular la pensión de jubilación permitirá descartar los dos peores años de cotización",
+     "enlace": "https://www.expansion.com/economia/2026/12/20/nueva-formula-calcular-pension-jubilacion-permitira-descartar-dos-peores-anos-cotizacion.html",
+     "fecha": "2026-12-20T07:16:38+00:00"
+    },
+    {
+     "titulo": "Víctor Arpa, abogado laboralista, sobre cuánto se cobra por un accidente laboral en 2026: \"Cada operación se valora entre 500 y 2.000 euros\"",
+     "enlace": "https://www.expansion.com/expansion-empleo/2026/12/20/victor-arpa-abogado-laboralista-sobre-cuanto-cobra-accidente-laboral-2026-operacion-valora-500-2-000-euros.html",
+     "fecha": "2026-12-20T07:09:25+00:00"
+    },
     {
      "titulo": "La empresa cierra sin pagar las nóminas ni la indemnización: el Estatuto de los Trabajadores obliga al Fogasa a pagarlas, con estos límites",
      "enlace": "https://www.expansion.com/expansion-empleo/2026/12/19/empresa-cierra-pagar-nominas-indemnizacion-estatuto-trabajadores-obliga-fogasa-pagarlas-limites.html",
@@ -21,83 +31,73 @@
      "titulo": "Los economistas piden reducir el peso del IRPF como puntal para sostener el gasto público",
      "enlace": "https://www.expansion.com/economia/2026/12/18/economistas-piden-reducir-peso-irpf-puntal-sostener-gasto-publico.html",
      "fecha": "2026-12-18T22:28:44+00:00"
-    },
-    {
-     "titulo": "El próximo fin de semana, gratis con EXPANSIÓN, Los pronósticos para 2027 de grandes gurús globales",
-     "enlace": "https://www.expansion.com/economia/2026/12/18/proximo-semana-gratis-expansion-pronosticos-2027-grandes-gurus-globales.html",
-     "fecha": "2026-12-18T21:31:55+00:00"
-    },
-    {
-     "titulo": "Foment reclama a Feijóo que reforme la financiación y arregle Rodalies",
-     "enlace": "https://www.expansion.com/catalunya/2026/12/18/foment-reclama-feijoo-reforme-financiacion-arregle-rodalies.html",
-     "fecha": "2026-12-18T15:11:09+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:54.481970+00:00"
+   "leido": "2026-12-20T11:44:21.588058+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
     {
-     "titulo": "Última hora de la actualidad política, en directo",
-     "enlace": "https://elpais.com/espana/2026-12-19/ultima-hora-de-la-actualidad-politica-en-directo.html",
-     "fecha": "2026-12-19T08:15:01+00:00"
+     "titulo": "Cómo prevenir estafas bancarias y qué hacer si ya le han robado dinero de la cuenta",
+     "enlace": "https://elpais.com/economia/2026-12-20/como-prevenir-estafas-bancarias-y-que-hacer-si-ya-le-han-robado-dinero-de-la-cuenta.html",
+     "fecha": "2026-12-20T04:30:01+00:00"
     },
     {
-     "titulo": "El alquiler se come más del 40% de nueve de cada diez salarios de convenio",
-     "enlace": "https://elpais.com/economia/vivienda/2026-12-19/el-alquiler-se-come-mas-del-40-de-nueve-de-cada-diez-salarios-de-convenio.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
+     "enlace": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
+     "fecha": "2026-12-20T04:30:01+00:00"
     },
     {
-     "titulo": "La nueva congelación de la cuota de los autónomos aleja las mejoras en su pensión",
-     "enlace": "https://elpais.com/economia/2026-12-19/la-nueva-congelacion-de-la-cuota-de-los-autonomos-aleja-las-mejoras-en-su-pension.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "La inteligencia artificial, del despegue a los ciberataques",
+     "enlace": "https://elpais.com/economia/negocios/2026-12-20/la-inteligencia-artificial-del-despegue-a-los-ciberataques.html",
+     "fecha": "2026-12-20T04:30:00+00:00"
     },
     {
-     "titulo": "El Gobierno agrupará los blindajes económicos pendientes en un decreto ley de “medidas urgentes” el próximo lunes",
-     "enlace": "https://elpais.com/economia/2026-12-19/el-gobierno-agrupara-los-blindajes-economicos-pendientes-en-un-decreto-ley-de-medidas-urgentes-el-proximo-lunes.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Necesitamos un contrato social para acabar con el hambre infantil",
+     "enlace": "https://elpais.com/economia/negocios/2026-12-20/necesitamos-un-contrato-social-para-acabar-con-el-hambre-infantil.html",
+     "fecha": "2026-12-20T04:30:00+00:00"
     },
     {
-     "titulo": "Victorias de la regulación europea",
-     "enlace": "https://elpais.com/economia/2026-12-19/victorias-de-la-regulacion-europea.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Con este crecimiento no pagamos el futuro",
+     "enlace": "https://elpais.com/economia/negocios/2026-12-20/con-este-crecimiento-no-pagamos-el-futuro.html",
+     "fecha": "2026-12-20T04:30:00+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:55.846808+00:00"
+   "leido": "2026-12-20T11:44:22.481892+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
     {
-     "titulo": "Oughourlian acelera su salida de Indra: reduce participación al 1,79% pero se refuerza aún más en Prisa",
-     "enlace": "https://www.elespanol.com/invertia/observatorios/digital/20261219/oughourlian-acelera-salida-indra-reduce-participacion-refuerza-prisa/1003744500845_0.html",
-     "fecha": "2026-12-19T10:51:02+00:00"
+     "titulo": "El consumo no remonta por Navidad: el gasto de las familias lleva cuatro semanas cayendo y se deja ya un 3% anual",
+     "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261220/consumo-no-remonta-navidad-gasto-familias-lleva-semanas-cayendo-deja-anual/1003744499989_0.html",
+     "fecha": "2026-12-20T04:00:00+00:00"
     },
     {
-     "titulo": "El Banco de España aflora una factura oculta de 3.300M que los últimos decretos sociales de Sánchez dejan a Feijóo",
-     "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261219/banco-espana-aflora-factura-oculta-ultimos-decretos-sanchez-dejan-feijoo/1003744500434_0.html",
-     "fecha": "2026-12-19T04:00:00+00:00"
+     "titulo": "Telefónica apuesta por su nueva división de defensa y seguridad como pilar del crecimiento en Europa",
+     "enlace": "https://www.elespanol.com/invertia/empresas/tecnologia/20261220/telefonica-apuesta-nueva-division-defensa-seguridad-pilar-crecimiento-europa/1003744500426_0.html",
+     "fecha": "2026-12-20T04:00:00+00:00"
     },
     {
-     "titulo": "Tras Renfe, ¿cuál será la próxima víctima de un 'hackeo'? \"Se han abierto brechas de seguridad importantes\"",
-     "enlace": "https://www.elespanol.com/invertia/empresas/20261219/renfe-proxima-victima-hackeo-abierto-brechas-seguridad-importantes/1003744499977_0.html",
-     "fecha": "2026-12-19T04:00:00+00:00"
+     "titulo": "La despensa que no duerme: así se cocina la Navidad de madrugada en Mercamadrid",
+     "enlace": "https://www.elespanol.com/invertia/empresas/distribucion/20261220/despensa-no-duerme-cocina-navidad-madrugada-mercamadrid/1003744499157_0.html",
+     "fecha": "2026-12-20T04:00:00+00:00"
     },
     {
-     "titulo": "Siete de cada diez personas que buscan vivienda no logran comprar por los precios o la falta de oferta",
-     "enlace": "https://www.elespanol.com/invertia/observatorios/vivienda/20261219/personas-buscan-vivienda-no-logran-comprar-precios-falta-oferta/1003744499809_0.html",
-     "fecha": "2026-12-19T04:00:00+00:00"
+     "titulo": "La vivienda en alquiler supera a los hoteles y se posiciona como el activo inmobiliario de mayor valor en España",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/vivienda/20261220/vivienda-alquiler-supera-hoteles-posiciona-activo-inmobiliario-mayor-valor-espana/1003744499891_0.html",
+     "fecha": "2026-12-20T04:00:00+00:00"
     },
     {
-     "titulo": "ING se da hasta 2029 para valorar si eleva su participación en Singular y aspira a una cuota del 10% en empresas",
-     "enlace": "https://www.elespanol.com/invertia/empresas/banca/20261219/ing-da-valorar-eleva-participacion-singular-aspira-cuota-empresas/1003744500475_0.html",
-     "fecha": "2026-12-19T04:00:00+00:00"
+     "titulo": "¿Cuánto nos va a costar la cena de Navidad? La cesta de la compra toca techo y las familias pagarán este año un 70% más que en 2015",
+     "enlace": "https://www.elespanol.com/invertia/economia/20261220/va-costar-cena-navidad-cesta-compra-toca-techo-familias-pagaran-ano/1003744500479_0.html",
+     "fecha": "2026-12-20T04:00:00+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:56.206184+00:00"
+   "leido": "2026-12-20T11:44:22.923026+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -114,44 +114,54 @@
      "fecha": "2026-12-14T06:03:43+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:56.383101+00:00"
+   "leido": "2026-12-20T11:44:23.191478+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "El Gobierno agrupará los blindajes económicos pendientes en un decreto ley de “medidas urgentes” el próximo lunes",
-     "enlace": "https://elpais.com/economia/2026-12-19/el-gobierno-agrupara-los-blindajes-economicos-pendientes-en-un-decreto-ley-de-medidas-urgentes-el-proximo-lunes.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Elizabeth Holmes, un personaje de película en Silicon Valley",
+     "enlace": "https://cincodias.elpais.com/opinion/2026-12-20/elizabeth-holmes-un-personaje-de-pelicula-en-silicon-valley.html",
+     "fecha": "2026-12-20T04:40:00+00:00"
     },
     {
-     "titulo": "La nueva congelación de la cuota de los autónomos aleja las mejoras en su pensión",
-     "enlace": "https://elpais.com/economia/2026-12-19/la-nueva-congelacion-de-la-cuota-de-los-autonomos-aleja-las-mejoras-en-su-pension.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Las claves: el freno del mercado inmobiliario en octubre es otra señal del cambio de ritmo",
+     "enlace": "https://cincodias.elpais.com/opinion/2026-12-20/las-claves-el-freno-del-mercado-inmobiliario-en-octubre-es-otra-senal-del-cambio-de-ritmo.html",
+     "fecha": "2026-12-20T04:40:00+00:00"
     },
     {
-     "titulo": "El alquiler se come más del 40% de nueve de cada diez salarios de convenio",
-     "enlace": "https://elpais.com/economia/vivienda/2026-12-19/el-alquiler-se-come-mas-del-40-de-nueve-de-cada-diez-salarios-de-convenio.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Los robos masivos de datos, la materia prima para una industria de estafas cada vez más grande y sofisticada",
+     "enlace": "https://elpais.com/economia/2026-12-20/los-robos-masivos-de-datos-la-materia-prima-para-una-industria-de-estafas-cada-vez-mas-grande-y-sofisticada.html",
+     "fecha": "2026-12-20T04:30:01+00:00"
     },
     {
-     "titulo": "Victorias de la regulación europea",
-     "enlace": "https://elpais.com/economia/2026-12-19/victorias-de-la-regulacion-europea.html",
-     "fecha": "2026-12-19T04:45:01+00:00"
+     "titulo": "Cómo prevenir estafas bancarias y qué hacer si ya le han robado dinero de la cuenta",
+     "enlace": "https://elpais.com/economia/2026-12-20/como-prevenir-estafas-bancarias-y-que-hacer-si-ya-le-han-robado-dinero-de-la-cuenta.html",
+     "fecha": "2026-12-20T04:30:01+00:00"
     },
     {
-     "titulo": "Abascal tiende una trampa a Feijóo en Europa. El PP no puede caer en ella",
-     "enlace": "https://cincodias.elpais.com/opinion/2026-12-19/abascal-tiende-una-trampa-a-feijoo-en-europa-el-pp-no-puede-caer-en-ella.html",
-     "fecha": "2026-12-19T04:40:00+00:00"
+     "titulo": "Los creadores de los nuevos billetes del euro: “Esperamos que el nuevo euro transmita espíritu de unión”",
+     "enlace": "https://elpais.com/economia/2026-12-20/los-creadores-de-los-nuevos-billetes-del-euro-pertenecemos-a-la-primera-generacion-que-ha-crecido-sin-fronteras-esperamos-transmitir-este-espiritu.html",
+     "fecha": "2026-12-20T04:30:01+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:58.301994+00:00"
+   "leido": "2026-12-20T11:44:23.265785+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
    "salmon": false,
    "items": [
+    {
+     "titulo": "David, desahuciado el mismo día que Maricarmen, sigue en lucha contra Morgan Stanley",
+     "enlace": "https://www.eldiario.es/economia/david-desahuciado-dia-maricarmen-sigue-lucha-morgan-stanley_1_13734712.html",
+     "fecha": "2026-12-19T20:41:45+00:00"
+    },
+    {
+     "titulo": "El gigante de la paquetería GLS denuncia un ciberataque que ha extraído teléfonos, direcciones y nombres de destinarios de envíos",
+     "enlace": "https://www.eldiario.es/economia/gls-denuncia-ciberataque-extraido-direcciones-numeros-telefono-nombres-destinatarios-envios_1_13748384.html",
+     "fecha": "2026-12-19T12:03:53+00:00"
+    },
     {
      "titulo": "Europa mantiene su conexión con las energías verdes para corregir su déficit competitivo con EEUU y China",
      "enlace": "https://www.eldiario.es/economia/europa-mantiene-conexion-energias-verdes-corregir-deficit-competitivo-eeuu-china_129_13745623.html",
@@ -166,51 +176,41 @@
      "titulo": "Renfe sufre un ciberataque y confirma el robo de datos personales de sus clientes",
      "enlace": "https://www.eldiario.es/economia/renfe-sufre-ciberataque-roban-datos-personales-clientes_1_13747644.html",
      "fecha": "2026-12-18T17:50:46+00:00"
-    },
-    {
-     "titulo": "Amancio Ortega ultima la compra de un 10% de la dueña de los oleoductos españoles a CVC",
-     "enlace": "https://www.eldiario.es/economia/amancio-ortega-ultima-compra-10-duena-oleoductos-espanoles-cvc_1_13747464.html",
-     "fecha": "2026-12-18T16:48:28+00:00"
-    },
-    {
-     "titulo": "Konecta quiere echar a 300 trabajadores que atendían llamadas de la Agencia Tributaria sin pagar sus despidos",
-     "enlace": "https://www.eldiario.es/economia/konecta-quiere-echar-300-trabajadores-atendian-llamadas-agencia-tributaria-pagar-despidos_1_13747121.html",
-     "fecha": "2026-12-18T15:31:22+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:58.462364+00:00"
+   "leido": "2026-12-20T11:44:23.500754+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "El Consejo de Estado invoca la nulidad de pleno derecho para rechazar la solución de Pedro Sánchez al IVA de RTVE",
-     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/19/6b26379a21efa022398b4580.html",
-     "fecha": "2026-12-19T09:06:53+00:00"
+     "titulo": "De regalar Mini Coopers por un euro a reaparecer como setas: la nueva edad dorada de las agencias inmobiliarias tras su travesía por el desierto",
+     "enlace": "https://www.elmundo.es/economia/vivienda/2026/12/20/6b1bd21ffc6c83c60f8b4575.html",
+     "fecha": "2026-12-20T11:40:33+00:00"
     },
     {
-     "titulo": "La 'trampa' de comprar sin tocar dinero físico: cómo los pagos digitales reducen tu percepción del gasto",
-     "enlace": "https://www.elmundo.es/economia/2026/12/19/6b253bf6e85eceeb018b457b.html",
-     "fecha": "2026-12-19T01:32:40+00:00"
+     "titulo": "El inversor regresa a la 'trinchera' europea mientras sostiene un paragüas: así ven los analistas los mercados en 2027",
+     "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/20/6b227fe221efa0a9368b4589.html",
+     "fecha": "2026-12-20T11:39:29+00:00"
     },
     {
-     "titulo": "La Navidad se cocina menos en casa: los platos preparados ganan terreno en la mesa más cara desde 2018",
-     "enlace": "https://www.elmundo.es/economia/2026/12/19/6b255ee4e9cf4ade3b8b45c5.html",
-     "fecha": "2026-12-19T01:32:15+00:00"
+     "titulo": "Hacienda recuerda que los premios de la Lotería de Navidad de hasta 40.000 euros están exentos de tributación",
+     "enlace": "https://www.elmundo.es/economia/dinero-inversion/2026/12/20/6b27b7d9fc6c83f8578b45a3.html",
+     "fecha": "2026-12-20T11:14:47+00:00"
     },
     {
-     "titulo": "Mercadona se distancia de sus rivales con una subida salarial mientras las grandes superficies plantean recortes",
-     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/19/6b257e1ae4d4d85d408b45a7.html",
-     "fecha": "2026-12-19T01:07:34+00:00"
+     "titulo": "Frente a los robotaxis, los taxistas londinenses se aferran a su \"conocimiento\" de la ciudad",
+     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/20/6b27a26be9cf4a8b4e8b4598.html",
+     "fecha": "2026-12-20T09:55:50+00:00"
     },
     {
-     "titulo": "España no está preparada para el frío: 13 millones de viviendas antiguas y hasta 10.800 euros para aislar un piso",
-     "enlace": "https://www.elmundo.es/economia/2026/12/19/6b254b88fdddffc8328b4577.html",
-     "fecha": "2026-12-18T23:06:18+00:00"
+     "titulo": "La nueva vida del 'rey del mar' fuera del Atlántico",
+     "enlace": "https://www.elmundo.es/economia/macroeconomia/2026/12/20/6b26ca81e4d4d8c2208b4575.html",
+     "fecha": "2026-12-20T08:16:23+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:58.986740+00:00"
+   "leido": "2026-12-20T11:44:23.986371+00:00"
   },
   {
    "nombre": "ABC · Economía",
@@ -249,32 +249,32 @@
    "salmon": false,
    "items": [
     {
-     "titulo": "Comunitat Valenciana | Elena Bastidas asume su nueva etapa como consellera \"con humildad, ilusión y compromiso\"",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/elena-bastidas-asume-su-nueva-etapa-como-consellera-con-humildad-ilusion-y-compromiso",
-     "fecha": "2026-12-19T11:14:48+00:00"
+     "titulo": "Comunitat Valenciana | Los cuatro nuevos Centros de Atención Urgente realizan más de 2.500 atenciones en cinco días",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/los-cuatro-nuevos-centros-de-atencion-urgente-realizan-mas-de-2500-atenciones-en-cinco-dias",
+     "fecha": "2026-12-20T11:39:39+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | La Conselleria de Industria concede ayudas a pymes para internacionalización por 15 millones de euros",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/la-conselleria-de-industria-concede-ayudas-a-pymes-para-internacionalizacion-por-15-millones-de-euros",
-     "fecha": "2026-12-19T11:10:14+00:00"
+     "titulo": "Comunitat Valenciana | El PSPV pide que se hagan públicas las listas de espera sanitarias \"sin manipulaciones\"",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/el-pspv-pide-que-se-hagan-publicas-las-listas-de-espera-sanitarias-sin-manipulaciones",
+     "fecha": "2026-12-20T11:14:00+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | La respuesta social desplegada tras la Dana movilizó 5 millones de euros y llegó a 78 municipios",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/la-respuesta-social-desplegada-tras-la-dana-movilizo-5-millones-de-euros-y-llego-a-78-municipios",
-     "fecha": "2026-12-19T10:06:31+00:00"
+     "titulo": "Música y ópera | Jimena Amarillo pasea y se enamora por 'La Llanura'",
+     "enlace": "https://valenciaplaza.com/musica-opera-valencia-comunitat-valenciana/jimena-amarillo-pasea-y-se-enamora-por-la-llanura",
+     "fecha": "2026-12-20T10:53:06+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | Les Corts despiden los plenos del año con nuevos diputados y una nueva ley, la forestal",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/les-corts-despiden-los-plenos-del-ano-con-nuevos-diputados-y-una-nueva-ley-la-forestal",
-     "fecha": "2026-12-19T09:47:02+00:00"
+     "titulo": "Plaza Innovación | La Politècnica de València suma una nueva empresa energética a su ecosistema emprendedor",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/plaza-innovacion/la-politecnica-de-valencia-suma-una-nueva-empresa-energetica-a-su-ecosistema-emprendedor",
+     "fecha": "2026-12-20T09:49:35+00:00"
     },
     {
-     "titulo": "Más cultura | El Centre del Carme se prepara para las fechas navideñas con teatro, danza y talleres",
-     "enlace": "https://valenciaplaza.com/noticas-cultura-valencia-comunitat-valenciana/el-centre-del-carme-se-prepara-para-las-fechas-navidenas-con-teatro-danza-y-talleres",
-     "fecha": "2026-12-19T09:13:37+00:00"
+     "titulo": "Comunitat Valenciana | Del putxero al turrón: así celebra la Comunitat Valenciana la Nochebuena y la Navidad",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/del-putxero-al-turron-asi-celebra-la-comunitat-valenciana-la-nochebuena-y-la-navidad",
+     "fecha": "2026-12-20T09:40:36+00:00"
     }
    ],
-   "leido": "2026-12-19T11:35:59.619682+00:00"
+   "leido": "2026-12-20T11:44:24.595851+00:00"
   }
  ]
 }
