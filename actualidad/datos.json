@@ -1,5 +1,5 @@
 {
- "generado": "2026-12-24T13:23:26.495567+00:00",
+ "generado": "2026-12-25T13:11:55.874993+00:00",
  "comentadas": [],
  "carrusel": [],
  "titulares": [
@@ -7,6 +7,21 @@
    "nombre": "Expansión",
    "salmon": true,
    "items": [
+    {
+     "titulo": "El negocio de las tarjetas regalo en Navidad o por qué a las tiendas les interesa vender saldo",
+     "enlace": "https://www.expansion.com/economia/2026/12/25/negocio-tarjetas-regalo-navidad-tiendas-les-interesa-vender-saldo.html",
+     "fecha": "2026-12-25T09:37:22+00:00"
+    },
+    {
+     "titulo": "David Jiménez, abogado experto en herencias: \"La Seguridad Social reparte la pensión de viudedad entre la viuda y la exmujer\"",
+     "enlace": "https://www.expansion.com/economia/2026/12/25/david-jimenez-abogado-experto-herencias-seguridad-social-reparte-pension-viudedad-viuda-exmujer.html",
+     "fecha": "2026-12-25T08:31:32+00:00"
+    },
+    {
+     "titulo": "El Rey alerta de la pérdida de poder adquisitivo y la crisis de vivienda",
+     "enlace": "https://www.expansion.com/economia/2026/12/24/rey-alerta-perdida-adquisitivo-crisis-vivienda.html",
+     "fecha": "2026-12-24T20:11:56+00:00"
+    },
     {
      "titulo": "El BOE publica los reales decretos para subir las pensiones y prorrogar el impuesto a la banca",
      "enlace": "https://www.expansion.com/economia/2026/12/24/boe-publica-reales-decretos-subir-pensiones-prorrogar-impuesto-banca.html",
@@ -16,88 +31,73 @@
      "titulo": "La Seguridad Social paga una ayuda a la familia para los gastos del entierro: así es el auxilio por defunción y quién puede pedirlo",
      "enlace": "https://www.expansion.com/economia/2026/12/24/seguridad-social-paga-ayuda-familia-gastos-entierro-asi-auxilio-defuncion-pedirlo.html",
      "fecha": "2026-12-24T08:31:45+00:00"
-    },
-    {
-     "titulo": "Pollard promete estabilidad y continuidad al frente de la ONU durante su mandato interino",
-     "enlace": "https://www.expansion.com/economia/2026/12/24/pollard-promete-estabilidad-continuidad-frente-onu-durante-mandato-interino.html",
-     "fecha": "2026-12-24T00:43:05+00:00"
-    },
-    {
-     "titulo": "Hachazo a los sueldos altos: más de 1.100 euros extra en cotizaciones para pagar pensiones",
-     "enlace": "https://www.expansion.com/economia/2026/12/24/hachazo-sueldos-altos-1-100-euros-extra-cotizaciones-pagar-pensiones.html",
-     "fecha": "2026-12-24T00:39:16+00:00"
-    },
-    {
-     "titulo": "La recaudación fiscal crece un 8,7% hasta noviembre y supera los 257.000 millones",
-     "enlace": "https://www.expansion.com/economia/2026/12/24/recaudacion-fiscal-crece-8-7-noviembre-supera-257-000-millones.html",
-     "fecha": "2026-12-24T00:39:03+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:22.574356+00:00"
+   "leido": "2026-12-25T13:11:51.833138+00:00"
   },
   {
    "nombre": "Cinco Días",
    "salmon": true,
    "items": [
     {
-     "titulo": "El BOE activa los últimos decretos de protección social",
-     "enlace": "https://elpais.com/economia/2026-12-24/el-boe-activa-los-ultimos-decretos-de-proteccion-social.html",
-     "fecha": "2026-12-24T11:02:59+00:00"
+     "titulo": "Ikea se suma a la oleada de ciberataques que golpea a las grandes empresas españolas",
+     "enlace": "https://elpais.com/economia/2026-12-25/ikea-se-suma-a-la-oleada-de-ciberataques-que-golpea-a-las-grandes-empresas-espanolas.html",
+     "fecha": "2026-12-25T11:05:43+00:00"
     },
     {
-     "titulo": "Endesa se suma a la lista de empresas ciberatacadas este diciembre",
-     "enlace": "https://elpais.com/economia/2026-12-24/endesa-se-suma-a-la-lista-de-empresas-ciberatacadas-este-diciembre.html",
-     "fecha": "2026-12-24T10:37:50+00:00"
+     "titulo": "La primera huelga nacional del reparto a domicilio llama a parar a 27.000 asalariados",
+     "enlace": "https://elpais.com/economia/2026-12-25/la-primera-huelga-nacional-del-reparto-a-domicilio-llama-a-parar-a-27000-asalariados.html",
+     "fecha": "2026-12-25T04:45:01+00:00"
     },
     {
-     "titulo": "El precio de la gasolina y del diésel siguen su tendencia a la baja en plena temporada de fiestas",
-     "enlace": "https://elpais.com/economia/2026-12-24/el-precio-de-la-gasolina-y-del-diesel-siguen-su-tendencia-a-la-baja-en-plena-temporada-de-fiestas.html",
-     "fecha": "2026-12-24T10:09:40+00:00"
+     "titulo": "Las comunidades que aplican los topes al alquiler buscan vías para blindar la medida",
+     "enlace": "https://elpais.com/economia/vivienda/2026-12-25/las-comunidades-que-aplican-los-topes-al-alquiler-buscan-vias-para-blindar-la-medida.html",
+     "fecha": "2026-12-25T04:45:01+00:00"
     },
     {
-     "titulo": "Hacienda espera recaudar unos 160.000 millones por IRPF, casi el doble que cuando Sánchez llegó al Gobierno",
-     "enlace": "https://elpais.com/economia/2026-12-24/hacienda-espera-recaudar-unos-160000-millones-por-irpf-casi-el-doble-que-cuando-sanchez-llego-al-gobierno.html",
-     "fecha": "2026-12-24T04:45:01+00:00"
+     "titulo": "El mundo no cierra en Navidad (y eso tiene consecuencias en las empresas)",
+     "enlace": "https://elpais.com/economia/negocios/2026-12-25/el-mundo-no-cierra-en-navidad-y-eso-tiene-consecuencias-en-las-empresas.html",
+     "fecha": "2026-12-25T04:30:00+00:00"
     },
     {
-     "titulo": "Una mesa de Navidad más cara y con menos platos: “Los sueldos no alcanzan”",
-     "enlace": "https://elpais.com/economia/2026-12-24/una-mesa-de-navidad-mas-cara-y-con-menos-platos-los-sueldos-no-alcanzan.html",
-     "fecha": "2026-12-24T04:45:01+00:00"
+     "titulo": "Así ha sido el mensaje de Navidad del Rey Felipe VI",
+     "enlace": "https://elpais.com/espana/2026-12-24/el-mensaje-de-navidad-del-rey-felipe-vi.html",
+     "fecha": "2026-12-24T20:34:34+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:23.124568+00:00"
+   "leido": "2026-12-25T13:11:53.155287+00:00"
   },
   {
    "nombre": "Invertia · El Español",
    "salmon": true,
    "items": [
     {
-     "titulo": "La DGT amplía los plazos de todos los trámites tras el reciente ciberataque que sufrió",
-     "enlace": "https://www.elespanol.com/invertia/observatorios/movilidad/20261224/dgt-amplia-plazos-tramites-reciente-ciberataque-sufrio/1003744506892_0.html",
-     "fecha": "2026-12-24T12:22:49+00:00"
+     "titulo": "Las Siete Magníficas ya no son rentables en bolsa: sólo Apple, Amazon y Meta cerrarán 2026 en verde y Nvidia se deja un 27%",
+     "enlace": "https://www.elespanol.com/invertia/mercados/20261224/magnificas-no-rentables-bolsa-solo-apple-amazon-meta-cerraran-verde-nvidia-deja/1003744505379_0.html",
+     "fecha": "2026-12-24T19:53:00+00:00"
     },
     {
-     "titulo": "Un proveedor de Endesa sufre un incidente de seguridad que compromete datos personales de sus clientes",
-     "enlace": "https://www.elespanol.com/invertia/empresas/energia/20261224/endesa-sufre-incidente-seguridad-compromete-datos-personales-clientes/1003744506539_0.html",
-     "fecha": "2026-12-24T09:25:32+00:00"
+     "titulo": "La inflación de 2026 vino para quedarse: los precios altos hipotecan el poder adquisitivo",
+     "enlace": "https://www.elespanol.com/invertia/economia/macroeconomia/20261224/inflacion-vino-quedarse-precios-altos-hipotecan-poder-adquisitivo/1003744497980_0.html",
+     "fecha": "2026-12-24T19:53:00+00:00"
     },
     {
-     "titulo": "Solaria busca salir de su dinámica bajista si supera la resistencia decreciente en 14,90 euros con filtro",
-     "enlace": "https://www.elespanol.com/invertia/mercados/20261224/solaria-busca-salir-dinamica-bajista-supera-resistencia-decreciente-euros-filtro/1003744506498_0.html",
-     "fecha": "2026-12-24T09:24:54+00:00"
+     "titulo": "Las empresas concentran cerca del 50% de las compras de vivienda en dos zonas de alto poder adquisitivo de Madrid",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/vivienda/20261224/empresas-concentran-cerca-compras-vivienda-zonas-alto-poder-adquisitivo-madrid/1003744505794_0.html",
+     "fecha": "2026-12-24T19:53:00+00:00"
     },
     {
-     "titulo": "El Ibex 35 salda la semana de Nochebuena con pleno de positivos y una subida del 2,8% que le impulsa hasta los 19.500",
-     "enlace": "https://www.elespanol.com/invertia/mercados/20261224/ibex-toca-puntos-busca-firmar-sexta-sesion-consecutiva-alza-puertas-navidad/1003744506426_0.html",
-     "fecha": "2026-12-24T08:13:50+00:00"
+     "titulo": "Radiografía de cómo viajan los españoles: turismo nacional, por ocio y con un gasto de 68 euros al día",
+     "enlace": "https://www.elespanol.com/invertia/empresas/turismo/20261224/radiografia-viajan-espanoles-turismo-nacional-ocio-gasto-euros-dia/1003744502107_0.html",
+     "fecha": "2026-12-24T19:53:00+00:00"
     },
     {
-     "titulo": "Los niveles clave para invertir en el Ibex 35 según el análisis técnico de Eduardo Bolinches",
-     "enlace": "https://www.elespanol.com/invertia/empresas/niveles-clave-invertir-ibex-analisis-tecnico-eduardo-bolinches/1003744506413_0.html",
-     "fecha": "2026-12-24T07:19:21+00:00"
+     "titulo": "Tres accidentes y 116 muertos: 2026, el año que descarriló la alta velocidad y se llevó por delante a Óscar Puente",
+     "enlace": "https://www.elespanol.com/invertia/observatorios/movilidad/20261224/accidentes-muertos-ano-descarrilo-alta-velocidad-llevo-delante-oscar-puente/1003744497917_0.html",
+     "fecha": "2026-12-24T19:53:00+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:23.521915+00:00"
+   "leido": "2026-12-25T13:11:53.792304+00:00"
   },
   {
    "nombre": "The Conversation · Economía",
@@ -109,39 +109,39 @@
      "fecha": "2026-12-16T12:21:00+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:24.048821+00:00"
+   "leido": "2026-12-25T13:11:54.043808+00:00"
   },
   {
    "nombre": "El País · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "El BOE activa los últimos decretos de protección social",
-     "enlace": "https://elpais.com/economia/2026-12-24/el-boe-activa-los-ultimos-decretos-de-proteccion-social.html",
-     "fecha": "2026-12-24T11:02:59+00:00"
+     "titulo": "Ikea se suma a la oleada de ciberataques que golpea a las grandes empresas españolas",
+     "enlace": "https://elpais.com/economia/2026-12-25/ikea-se-suma-a-la-oleada-de-ciberataques-que-golpea-a-las-grandes-empresas-espanolas.html",
+     "fecha": "2026-12-25T11:05:43+00:00"
     },
     {
-     "titulo": "Aprender haciendo, aprender ayudando",
-     "enlace": "https://elpais.com/economia/formacion/2026-12-24/aprender-haciendo-aprender-ayudando.html",
-     "fecha": "2026-12-24T06:30:00+00:00"
+     "titulo": "El fundador de Konecta toma de nuevo el control tras una quita total de la deuda de 1.150 millones",
+     "enlace": "https://cincodias.elpais.com/companias/2026-12-25/el-fundador-de-konecta-toma-de-nuevo-el-control-tras-una-quita-total-de-la-deuda-de-1150-millones.html",
+     "fecha": "2026-12-25T10:17:37+00:00"
     },
     {
-     "titulo": "Hacienda espera recaudar unos 160.000 millones por IRPF, casi el doble que cuando Sánchez llegó al Gobierno",
-     "enlace": "https://elpais.com/economia/2026-12-24/hacienda-espera-recaudar-unos-160000-millones-por-irpf-casi-el-doble-que-cuando-sanchez-llego-al-gobierno.html",
-     "fecha": "2026-12-24T04:45:01+00:00"
+     "titulo": "Las comunidades que aplican los topes al alquiler buscan vías para blindar la medida",
+     "enlace": "https://elpais.com/economia/vivienda/2026-12-25/las-comunidades-que-aplican-los-topes-al-alquiler-buscan-vias-para-blindar-la-medida.html",
+     "fecha": "2026-12-25T04:45:01+00:00"
     },
     {
-     "titulo": "Una mesa de Navidad más cara y con menos platos: “Los sueldos no alcanzan”",
-     "enlace": "https://elpais.com/economia/2026-12-24/una-mesa-de-navidad-mas-cara-y-con-menos-platos-los-sueldos-no-alcanzan.html",
-     "fecha": "2026-12-24T04:45:01+00:00"
+     "titulo": "Las ‘telecos’ se convierten en bazares de dispositivos para buscar ingresos extra",
+     "enlace": "https://cincodias.elpais.com/companias/2026-12-25/las-telecos-se-convierten-en-bazares-de-dispositivos-para-buscar-ingresos-extra.html",
+     "fecha": "2026-12-25T04:45:01+00:00"
     },
     {
-     "titulo": "Balance monetario 2026: entre la euforia tecnológica y la cautela de los bancos centrales",
-     "enlace": "https://cincodias.elpais.com/opinion/2026-12-24/balance-monetario-2026-entre-la-euforia-tecnologica-y-la-cautela-de-los-bancos-centrales.html",
-     "fecha": "2026-12-24T04:40:00+00:00"
+     "titulo": "La primera huelga nacional del reparto a domicilio llama a parar a 27.000 asalariados",
+     "enlace": "https://elpais.com/economia/2026-12-25/la-primera-huelga-nacional-del-reparto-a-domicilio-llama-a-parar-a-27000-asalariados.html",
+     "fecha": "2026-12-25T04:45:01+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:24.125048+00:00"
+   "leido": "2026-12-25T13:11:54.092786+00:00"
   },
   {
    "nombre": "elDiario.es · Economía",
@@ -173,103 +173,103 @@
      "fecha": "2026-12-23T15:49:23+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:24.867371+00:00"
+   "leido": "2026-12-25T13:11:54.465812+00:00"
   },
   {
    "nombre": "El Mundo · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "CGT denuncia el despido de un maquinista por expresar su miedo tras el accidente de tren de Adamuz",
-     "enlace": "https://www.elmundo.es/economia/2026/12/24/6b2d0a01e9cf4a75798b457f.html",
-     "fecha": "2026-12-24T12:03:16+00:00"
+     "titulo": "Ikea informa de un incidente de ciberseguridad que expone los nombres y correos electrónicos de sus clientes",
+     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2e3e3cfc6c83dc128b45af.html",
+     "fecha": "2026-12-25T09:58:27+00:00"
     },
     {
-     "titulo": "Italia obligará a pagar los sueldos en cuentas individuales para garantizar la autonomía de las mujeres",
-     "enlace": "https://www.elmundo.es/economia/2026/12/24/6b2d018ce85ece9b0d8b458c.html",
-     "fecha": "2026-12-24T11:27:09+00:00"
+     "titulo": "Siete 'startups' españolas que no dependen de la IA para dejar huella",
+     "enlace": "https://www.elmundo.es/economia/2026/12/25/6b2babe621efa0856b8b458a.html",
+     "fecha": "2026-12-25T08:43:28+00:00"
     },
     {
-     "titulo": "Endesa denuncia un ciberataque a un proveedor que compromete datos personales y números de teléfonos de sus clientes",
-     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/24/6b2cfd2f21efa038468b45a8.html",
-     "fecha": "2026-12-24T11:14:42+00:00"
+     "titulo": "Trinidad: para regalos y caprichos",
+     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2577ebe85ececb798b457c.html",
+     "fecha": "2026-12-25T08:43:27+00:00"
     },
     {
-     "titulo": "Adiós a cambiar de móvil porque falla la batería: la nueva norma de la UE que entra en vigor en febrero de 2027",
-     "enlace": "https://www.elmundo.es/economia/2026/12/24/6b2bbb6c21efa07b6e8b457d.html",
-     "fecha": "2026-12-24T08:02:53+00:00"
+     "titulo": "El año en el que la IA nos condenará a reinventarnos todos los días",
+     "enlace": "https://www.elmundo.es/economia/empresas/2026/12/25/6b2c087fe9cf4a09318b4570.html",
+     "fecha": "2026-12-25T08:43:26+00:00"
     },
     {
-     "titulo": "China confirma la prórroga de seis meses de la tregua comercial con Estados Unidos",
-     "enlace": "https://www.elmundo.es/economia/macroeconomia/2026/12/24/6b2cb955e4d4d8093b8b4573.html",
-     "fecha": "2026-12-24T06:19:05+00:00"
+     "titulo": "Qué hacer con la paga extra de Navidad para que siga generando dinero en 2027",
+     "enlace": "https://www.elmundo.es/economia/ahorro-y-consumo/2026/12/25/6b2937fb21efa0da5d8b4583.html",
+     "fecha": "2026-12-25T06:27:58+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:25.706619+00:00"
+   "leido": "2026-12-25T13:11:54.919094+00:00"
   },
   {
    "nombre": "ABC · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Endesa reporta un ciberataque que compromete datos personales de clientes",
-     "enlace": "https://www.abc.es/economia/endesa-reporta-ciberataque-compromete-datos-personales-clientes-20261224125037-nt.html",
-     "fecha": "2026-12-24T11:50:38+00:00"
+     "titulo": "Ikea sufre un ciberataque que expone los nombres y correos electrónicos de sus clientes",
+     "enlace": "https://www.abc.es/economia/ikea-sufre-incidente-ciberseguridad-expone-nombres-correos-20261225112011-nt.html",
+     "fecha": "2026-12-25T10:35:14+00:00"
     },
     {
-     "titulo": "El pico de consumo energético se adelanta en Nochebuena: cómo evitar que se note en la factura",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/pico-consumo-energetico-adelanta-nochebuena-precio-sube-20261224010802-nt.html",
-     "fecha": "2026-12-24T11:26:19+00:00"
+     "titulo": "¿Se puede cobrar el Ingreso Mínimo Vital compartiendo piso? Requisitos y cuantías de la Seguridad Social",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/puede-cobrar-ingreso-minimo-vital-compartiendo-piso-20261225015059-nt.html",
+     "fecha": "2026-12-25T07:02:51+00:00"
     },
     {
-     "titulo": "Cuando el Gordo de la Lotería de Navidad no se cobra: 20.000 millones de euros en premios se quedan sin dueño",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/gordo-loteria-navidad-cobra-20000-millones-euros-20261221021956-nt.html",
-     "fecha": "2026-12-24T11:25:32+00:00"
+     "titulo": "¿Vas a viajar al extranjero cobrando el paro? El SEPE avisa del límite de días y el trámite obligatorio para no perderlo",
+     "enlace": "https://www.abc.es/economia/cuentas-corrientes/vas-viajar-extranjero-cobrando-paro-sepe-avisa-20261225015047-nt.html",
+     "fecha": "2026-12-25T07:02:07+00:00"
     },
     {
-     "titulo": "¿Puedo encontrarme mi cuenta sin dinero? La duda que se propaga tras la avalancha de ciberataques",
-     "enlace": "https://www.abc.es/economia/cuentas-corrientes/puedo-encontrarme-cuenta-dinero-duda-propaga-tras-20261224010725-nt.html",
-     "fecha": "2026-12-24T09:54:26+00:00"
+     "titulo": "Alfonso Muñoz, funcionario de la Seguridad Social: «Hay interés en sembrar dudas sobre la capacidad del sistema público de pensiones y en impulsar alternativas privadas»",
+     "enlace": "https://www.abc.es/economia/alfonso-munoz-funcionario-seguridad-social-interes-sembrar-20261225050000-nt.html",
+     "fecha": "2026-12-25T04:00:07+00:00"
     },
     {
-     "titulo": "David Jiménez, experto en herencias, sobre el asesoramiento con IA: «Antes que preguntar a ChatGPT, lo que hay que hacer es cambiar el enfoque y que nos pregunte a nosotros»",
-     "enlace": "https://www.abc.es/economia/david-jimenez-experto-herencias-sobre-asesoramiento-ia-20261224050000-nt.html",
-     "fecha": "2026-12-24T04:00:10+00:00"
+     "titulo": "Del marisco al turrón: las comidas de Navidad se disparan casi un 9% en el último año",
+     "enlace": "https://www.abc.es/economia/marisco-turron-comidas-navidad-disparan-ultimo-ano-20261225013611-nt.html",
+     "fecha": "2026-12-25T01:03:04+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:25.973484+00:00"
+   "leido": "2026-12-25T13:11:54.958286+00:00"
   },
   {
    "nombre": "Valencia Plaza · Economía",
    "salmon": false,
    "items": [
     {
-     "titulo": "Música y ópera | Roser trae su homenaje a Raffaella Carrà a València: \"Era una transgresora alucinante\"",
-     "enlace": "https://valenciaplaza.com/musica-opera-valencia-comunitat-valenciana/roser-trae-su-homenaje-a-raffaella-carra-a-valencia-era-una-transgresora-alucinante",
-     "fecha": "2026-12-24T13:09:40+00:00"
+     "titulo": "Cine | De 'You Can See Everything' de Fielder a 'Sucederá esta noche' de Moretti: los estrenos de cine por Navidad",
+     "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/de-you-can-see-everything-de-fielder-a-sucedera-esta-noche-de-moretti-los-estrenos-de-cine-por-navidad",
+     "fecha": "2026-12-25T10:28:48+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | Los 'tardeos' ganan presencia en Navidad entre los valencianos un año más, según el sector del ocio",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/los-tardeos-ganan-presencia-en-navidad-entre-los-valencianos-un-ano-mas-segun-el-sector-del-ocio",
-     "fecha": "2026-12-24T12:18:57+00:00"
+     "titulo": "Comunitat Valenciana | Seis nuevos municipios turísticos valencianos reconocidos por singulares, excelentes y relevantes",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/seis-nuevos-municipios-turisticos-valencianos-reconocidos-por-singulares-excelentes-y-relevantes",
+     "fecha": "2026-12-25T10:27:52+00:00"
     },
     {
-     "titulo": "Comunitat Valenciana | Las víctimas de la Dana bajan a 233 tras estimar un recurso la Audiencia de Valencia",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/las-victimas-de-la-dana-bajan-a-233-tras-estimar-un-recurso-la-audiencia-de-valencia",
-     "fecha": "2026-12-24T10:29:54+00:00"
+     "titulo": "Comunitat Valenciana | Cinco meses para las nuevas citas con las urnas en la Comunitat, con los partidos activados desde el 29N",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/cinco-meses-para-las-nuevas-citas-con-las-urnas-en-la-comunitat-con-los-partidos-activados-desde-el-29n",
+     "fecha": "2026-12-25T09:40:03+00:00"
     },
     {
-     "titulo": "Fotogalerías | Las imágenes del Demo Day de Nealis Tech en Las Naves",
-     "enlace": "https://valenciaplaza.com/galerias/las-imagenes-del-demo-day-de-nealis-tech-en-las-naves",
-     "fecha": "2026-12-24T09:36:57+00:00"
+     "titulo": "Comunitat Valenciana | El fiscal pide incluir como víctima de la Dana a un fallecido por una parada cardíaca",
+     "enlace": "https://valenciaplaza.com/valenciaplaza/comunitat-valenciana1/el-fiscal-pide-incluir-como-victima-de-la-dana-a-un-fallecido-por-una-parada-cardiaca",
+     "fecha": "2026-12-25T09:34:11+00:00"
     },
     {
-     "titulo": "Tierra de empresas | Valencia probará nuevas tecnologías para mejorar los servicios urbanos y reforzar la seguridad de sus infraestructuras",
-     "enlace": "https://valenciaplaza.com/valenciaplaza/tierra-de-empresas/valencia-probara-nuevas-tecnologias-para-mejorar-los-servicios-urbanos-y-reforzar-la-seguridad-de-sus-infraestructuras-2026-12-24",
-     "fecha": "2026-12-24T09:36:52+00:00"
+     "titulo": "Cine | 57 años, el ejemplo de Clint Eastwood y un superbombón",
+     "enlace": "https://valenciaplaza.com/cine-audiovisual-valencia-comunitat-valenciana/57-anos-el-ejemplo-de-clint-eastwood-y-un-superbombon",
+     "fecha": "2026-12-25T05:00:05+00:00"
     }
    ],
-   "leido": "2026-12-24T13:23:26.495546+00:00"
+   "leido": "2026-12-25T13:11:55.874973+00:00"
   }
  ]
 }
