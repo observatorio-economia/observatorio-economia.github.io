@@ -3,7 +3,7 @@
 body:not(.pagina) #pag,body.pagina #obert,body.pagina #oikos,body.pagina #sit,body.obert #pag{display:none}
 /* capçalera: la portada de la situació, amb la foto de la crisi davall de la teulada */
 .cap{max-width:var(--c);margin:0 auto;padding:clamp(24px,3.4vw,48px) var(--vora) 0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
-.cap h1{font-size:clamp(46px,6vw,92px);line-height:.95;display:flex;gap:.28em;align-items:baseline}.cap h1 span{color:var(--roig)}
+.cap h1{font-size:clamp(46px,6vw,92px);line-height:.95;display:flex;gap:.28em;align-items:baseline}.cap h1 span{color:var(--roig);flex:none}
 .cap .foto{clip-path:polygon(0 14%,50% 0,100% 14%,100% 100%,0 100%)}
 .crisi{color:var(--gris)}.cap .crisi{margin:14px 0 20px;font-size:18px}
 .pre{font:clamp(20px,1.9vw,26px)/1.38 var(--llig);max-width:32ch;text-wrap:pretty}
@@ -82,3 +82,7 @@ summary{cursor:pointer;font-weight:600;padding:8px 0}
 @media(max-width:1100px){.targ ol{grid-template-columns:1fr 1fr}}@media(max-width:760px){.dosc{grid-template-columns:minmax(0,1fr)}.targ ol{grid-template-columns:1fr}.graf text{font-size:20px}.graf .anyx{font-size:19px}.graf .col:nth-child(even) .anyx{display:none}}
 .cap.ambg{align-items:start}.cap.ambg .graf{padding-top:6px}.lacrisi.sol .dosc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 @media(max-width:760px){.lacrisi.sol .dosc{grid-template-columns:minmax(0,1fr)}}
+
+.graf .segona{fill:var(--roig)}.graf .col:hover .segona,.graf .col:focus .segona{fill:#8F2A1D}.graf .col:hover .segona~.puja{fill:var(--tinta)}
+.graf .lleg{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:center;margin-top:8px;color:var(--tinta)}.lleg i{width:14px;height:14px;background:var(--tinta)}.lleg i.segona{background:var(--roig);margin-left:12px}
+.cis.jocs td{text-align:center}.cis.jocs th{text-align:left}
