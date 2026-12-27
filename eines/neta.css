@@ -4,3 +4,15 @@
 #du-mercat,.cl-modo,#de-supuesto,.od-sup-atr{display:none!important}
 body{padding-top:8px}
 .neta-meu{outline:none!important}
+/* Retoc comú d'estil: les mateixes lletres i els mateixos colors que la pàgina principal. Només canvia valors comuns
+   (lletra, tinta, fons, ratlles); no toca cap regla pròpia de cada ferramenta ni la seua lògica. Per a desfer-ho, esborrar d'ací avall. */
+@font-face{font-family:"Archivo";src:url(../lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Estret";src:url(../lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:78%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../lletres/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../lletres/source-serif-4-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+:root{
+ --font-display:"Archivo Estret","Arial Narrow","Helvetica Neue",Arial,sans-serif;
+ --font-label:"Archivo","Helvetica Neue",Arial,sans-serif;--font-body:"Archivo","Helvetica Neue",Arial,sans-serif;
+ --font-read:"Source Serif 4",Georgia,"Times New Roman",serif}
+/* les ferramentes es veuen sempre en clar dins de la pàgina (data-theme="light") */
+:root:not([data-theme="dark"]){--bg:#fff;--paper:#fff;--ink:#27221D;--band:#27221D;--muted:#6B6157;--rule:#DDD2BD;--grid:#F1E6CF;--accent:#C8412F;--accent-soft:#F6E1DC}

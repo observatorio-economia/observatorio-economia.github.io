@@ -1,0 +1,84 @@
+/* pàgina d'una situació */
+#pag{--c:calc(var(--ample) + 2*var(--vora))}
+body:not(.pagina) #pag,body.pagina #obert,body.pagina #oikos,body.pagina #sit,body.obert #pag{display:none}
+/* capçalera: la portada de la situació, amb la foto de la crisi davall de la teulada */
+.cap{max-width:var(--c);margin:0 auto;padding:clamp(24px,3.4vw,48px) var(--vora) 0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cap h1{font-size:clamp(46px,6vw,92px);line-height:.95;display:flex;gap:.28em;align-items:baseline}.cap h1 span{color:var(--roig)}
+.cap .foto{clip-path:polygon(0 14%,50% 0,100% 14%,100% 100%,0 100%)}
+.crisi{color:var(--gris)}.cap .crisi{margin:14px 0 20px;font-size:18px}
+.pre{font:clamp(20px,1.9vw,26px)/1.38 var(--llig);max-width:32ch;text-wrap:pretty}
+.cosp{max-width:var(--c);margin:0 auto;padding:0 var(--vora) 56px}
+.cosp>section{padding:clamp(34px,4vw,56px) 0}
+#pag h2{font-size:clamp(30px,3vw,42px);color:var(--fosc)}
+.bloc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:6px clamp(20px,3vw,48px);padding:22px 0 14px;border-top:1px solid var(--ratlla)}
+.cosp>section>h2+.bloc{margin-top:26px;border-top:2px solid var(--tinta)}
+.bloc h3{font-size:24px;padding-top:12px;line-height:1.12}
+.bloc a{display:grid;grid-template-columns:118px minmax(0,1fr) 16px;gap:2px 16px;align-items:start;padding:12px 12px 12px 0;text-decoration:none;position:relative}
+.bloc a::after{content:"";width:9px;height:9px;margin-top:8px;border:solid var(--gris);border-width:2px 2px 0 0;transform:rotate(45deg)}
+.bloc a:hover::after{border-color:var(--roig)}.bloc a[target]::after{visibility:hidden}
+.bloc li+li{border-top:1px solid var(--ratlla)}
+.tipus{color:var(--gris);font-size:14px;line-height:1.75}.tipus.k-f,.tipus.k-e{color:var(--roig);font-weight:600}
+.bloc b{font-weight:600;font-size:18px;line-height:1.35}.bloc a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}
+.bloc small{display:block;font-size:15px;line-height:1.45;color:var(--gris);max-width:62ch;margin-top:2px}.ext{color:var(--gris);font-weight:400}
+.nov{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* les paraules: banda manila, de vora a vora */
+.parau{background:var(--cel);box-shadow:0 0 0 100vmax var(--cel);clip-path:inset(0 -100vmax)}
+#pag dl{columns:3;column-gap:clamp(24px,3.4vw,52px);margin:26px 0 0}#pag dl div{break-inside:avoid;padding:0 0 18px}
+dt{font:700 19px/1.2 var(--tit);color:var(--tinta)}dd{margin:3px 0 0;font:16px/1.5 var(--llig)}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:0;margin-top:clamp(34px,4vw,56px)}
+.dos>section{padding:clamp(24px,3vw,40px);display:flex;flex-direction:column;align-items:flex-start}
+.dos p{font:18px/1.5 var(--llig);margin:12px 0 22px;max-width:40ch}.dos .bot{margin:0}
+.dos>section:first-child{background:var(--oik);color:#fff;padding-bottom:0;--focus:#fff}
+.dos>section:first-child::after{content:"";align-self:stretch;aspect-ratio:1600/387;margin:auto calc(-1*clamp(24px,3vw,40px)) 0;background:url(fotos/vilanova-b.jpg) 50% 100%/cover}.dos>section:first-child .bot{margin-bottom:clamp(24px,3vw,40px)}
+#pag .dos>section:first-child h2{color:#fff}.dos>section:first-child .bot{background:#fff;color:var(--oik);border-color:#fff}.dos>section:first-child .bot:hover{background:var(--oikc);border-color:var(--oikc);color:var(--tinta)}
+.dos>section:last-child{border:2px solid var(--fosc);border-left:0}
+button.bot{font-size:16px}
+/* exemple resolt i preguntes */
+.full{max-width:calc(760px + 2*var(--vora));margin:0 auto;padding:26px var(--vora) 56px}.full h1{font-size:clamp(36px,4.6vw,58px);margin:16px 0 22px;color:var(--fosc)}
+.full p{font:18px/1.6 var(--llig);margin:0 0 14px}.full h2{margin:38px 0 12px}.puja{font-weight:600;text-decoration:none;color:var(--fosc)}.puja:hover{color:var(--roig)}
+.cis{width:100%;border-collapse:collapse;margin:20px 0 28px;font-variant-numeric:tabular-nums}.cis th,.cis td{padding:10px 10px;text-align:right;border-bottom:1px solid var(--ratlla)}
+.cis th:first-child{text-align:left;padding-left:0}.cis thead th{border-bottom:2px solid var(--tinta);font-size:15px;font-weight:600;color:var(--gris)}.cis tbody th{font-weight:600}
+.passos{counter-reset:p}.passos li{counter-increment:p;padding:0 0 14px 58px;position:relative}.passos li::before{content:counter(p);position:absolute;left:0;top:-6px;font:800 46px/1 var(--tit);color:var(--roig)}
+.passos h3{font-size:25px;margin-bottom:8px}.full p.cmp{background:var(--cel);padding:11px 16px;font:17px/1.5 var(--rot);font-variant-numeric:tabular-nums;border-left:3px solid var(--fosc)}
+.full .nota{font-size:16px;color:var(--gris)}
+.tu{margin-top:48px;padding:6px clamp(16px,3vw,32px) 24px;background:var(--cel)}.tu form{margin:0 0 20px}
+.tu label{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:4px 16px;align-items:center;padding:9px 0}.tu input{font:inherit;font-size:18px;text-align:right;padding:10px 12px;border:1.5px solid var(--gris);border-radius:0;background:#fff;width:100%;font-variant-numeric:tabular-nums}
+.tu input:focus-visible{outline-offset:0;border-color:var(--tinta)}
+output{grid-column:1/-1;font-size:15px;font-weight:500}output:empty{display:none}output.be{color:#17603A}output.mal{color:#A12B19}
+output.be::before{content:"✓ "}output.mal::before{content:"→ "}.tu .bot{margin-top:12px}
+summary{cursor:pointer;font-weight:600;padding:8px 0}
+.preg{counter-reset:q}.preg>li{counter-increment:q;padding:28px 0 28px 58px;border-top:1px solid var(--ratlla);position:relative}
+.preg>li::before{content:counter(q);position:absolute;left:0;top:22px;font:800 40px/1 var(--tit);color:var(--roig)}
+#pag .preg h2{font:600 20px/1.4 var(--rot);letter-spacing:0;margin:0 0 16px;text-wrap:pretty;color:var(--tinta)}
+.preg [role=group]{display:grid;gap:8px}.preg button{text-align:left;padding:13px 16px;border:1.5px solid var(--gris);background:var(--paper);color:var(--tinta);font-size:17px}
+.preg button:not(:disabled):hover{border-color:var(--fosc);background:var(--cel)}.preg button:disabled{cursor:default;border-color:var(--ratlla);color:var(--gris)}
+.preg button.bona{border:2px solid #17603A;background:#E6F1EA;color:var(--tinta);font-weight:600}.preg button.bona::after{content:" ✓";color:#17603A}
+.preg button.dolenta{border:2px solid #A12B19;color:var(--tinta);text-decoration:line-through}
+.full .exp{margin:16px 0 0;font-size:17px}.exp:empty{display:none}.exp:focus{outline:none}
+.fi{border-top:2px solid var(--tinta);padding-top:8px}.fi li a{display:inline-block;padding:6px 0;font-weight:600}.fi .bot{margin-top:18px}
+@media(max-width:1100px){#pag dl{columns:2}}
+@media(max-width:760px){.cap,.bloc,.dos,.dosc{grid-template-columns:minmax(0,1fr)}.cap .teulada{order:-1}#pag dl{columns:1}
+.bloc a{grid-template-columns:minmax(0,1fr) 16px;gap:0 12px}.bloc .tipus{grid-column:1/-1}.bloc a::after{grid-row:2;grid-column:2}.bloc h3{padding-top:4px}
+.dos>section:last-child{border:2px solid var(--fosc);border-top:0}
+.cis th,.cis td{padding:8px 5px;font-size:15px}.passos li{padding-left:40px}.passos li::before{font-size:36px;top:-3px}.preg>li{padding-left:0;padding-top:20px}.preg>li::before{position:static;display:block;margin-bottom:6px;font-size:32px}}
+
+/* la crisi: gràfic i pregunta */
+.dosc{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,5fr);gap:clamp(24px,4vw,60px);margin-top:24px;align-items:start}
+.dosc p{font:18px/1.55 var(--llig)}.dosc h3{font-size:24px;margin:24px 0 6px}
+.graf{margin:0}.graf figcaption b{display:block;font-size:18px}.graf figcaption span{color:var(--gris);font-size:15px}
+.graf svg{display:block;width:100%;height:auto;margin-top:10px;font-family:var(--rot)}.graf text{text-anchor:middle;font-size:15px;fill:var(--tinta);font-variant-numeric:tabular-nums}.graf .anyx{font-size:14px;fill:var(--gris)}
+.graf .puja{fill:var(--tinta)}.graf .baixa{fill:#A89A86}.graf line{stroke:var(--tinta);stroke-width:1.5}.graf .amagat{opacity:0}.graf .vist{font-weight:600}
+.graf .col:hover .amagat,.graf .col:focus .amagat{opacity:1}.graf .col:hover .puja,.graf .col:focus .puja,.graf .col:hover .baixa,.graf .col:focus .baixa{fill:var(--roig)}.graf .col:focus{outline:none}
+.graf details{font-size:15px;margin-top:8px}.graf .cis{max-width:300px;margin:4px 0 12px}.graf .cis td,.graf .cis th{padding:5px 0}
+.dosc p.font{font:14px/1.5 var(--rot);color:var(--gris);max-width:70ch}
+/* els textos */
+.targ>p{font:18px/1.5 var(--llig);max-width:60ch;margin:12px 0 0}.targ ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px clamp(18px,2vw,32px);margin:26px 0}
+.targ li{border-top:4px solid var(--roig);padding-top:12px}.targ li b{display:block;font-size:15px;font-weight:500;color:var(--gris);line-height:1.35}.targ li span{display:block;font:700 23px/1.12 var(--tit);margin-top:6px}
+.textos .intro{font-size:21px}.index{margin:22px 0 10px;border-top:2px solid var(--tinta)}.index button{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--ratlla);padding:11px 0;color:var(--gris)}.index b{color:var(--tinta);font-weight:600;margin-right:.5em}.index button:hover b{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:2px}
+.textos article{padding-top:34px;scroll-margin-top:60px}.textos article:focus{outline:none}.textos article h2{font-size:clamp(28px,3vw,38px);margin:0 0 6px}.textos .qui{font:16px/1.45 var(--rot);color:var(--gris);margin-bottom:18px}.textos .qui b{color:var(--tinta)}
+.textos article>p:not(.qui){font-size:19px}.pensa{background:var(--cel);padding:16px 20px 16px 42px;list-style:decimal;margin:22px 0 0;font:18px/1.5 var(--llig)}.pensa li{padding:4px 0}
+.arg{border-top:2px solid var(--tinta);margin-top:48px}.arg h2{margin-top:22px!important}blockquote{margin:18px 0;padding-left:20px;border-left:4px solid var(--roig);font:italic 18px/1.6 var(--llig)}
+.cis tr.eq>*{background:var(--cel);font-weight:600}.cis tr.eq th{padding-left:10px}
+@media(max-width:1100px){.targ ol{grid-template-columns:1fr 1fr}}@media(max-width:760px){.dosc{grid-template-columns:minmax(0,1fr)}.targ ol{grid-template-columns:1fr}.graf text{font-size:20px}.graf .anyx{font-size:19px}.graf .col:nth-child(even) .anyx{display:none}}
+.cap.ambg{align-items:start}.cap.ambg .graf{padding-top:6px}.lacrisi.sol .dosc{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media(max-width:760px){.lacrisi.sol .dosc{grid-template-columns:minmax(0,1fr)}}

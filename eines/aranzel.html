@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ca-valencia"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Un aranzel, pas a pas</title>
+<style>
+@font-face{font-family:"Archivo";src:url(../lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Estret";src:url(../lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:78%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(../lletres/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+:root{color-scheme:light;--tinta:#27221D;--fosc:#27221D;--gris:#6B6157;--ratlla:#DDD2BD;--cel:#F1E6CF;--roig:#C8412F;--dem:#2B62A8;--fab:#2F9E78;--est:#C98A1B;
+--tit:"Archivo Estret","Arial Narrow",Arial,sans-serif;--rot:"Archivo","Helvetica Neue",Arial,sans-serif;--llig:"Source Serif 4",Georgia,serif}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#fff;color:var(--tinta);font:16px/1.5 var(--rot)}body.proj{zoom:1.2}
+h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}h1,h2,h3{font-family:var(--tit);line-height:1.08;text-wrap:balance}
+main{max-width:1240px;margin:0 auto;padding:26px clamp(16px,3.4vw,48px) 60px}
+h1{font-size:clamp(32px,3.6vw,46px);color:var(--fosc)}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+#passos{display:flex;flex-wrap:wrap;gap:0 24px;margin:18px 0 24px;border-bottom:1px solid var(--ratlla)}
+#passos button{border:0;background:none;padding:10px 0 8px;margin-bottom:-1px;border-bottom:3px solid transparent;color:var(--gris);font-size:15px;text-align:left}
+#passos button b{color:var(--roig);margin-right:.4em}#passos button:hover{color:var(--tinta)}#passos [aria-current]{color:var(--tinta);font-weight:600;border-color:var(--roig)}
+.cos{display:grid;grid-template-columns:minmax(0,11fr) minmax(0,8fr);gap:clamp(20px,3.4vw,52px);align-items:start}
+#g svg{display:block;width:100%;height:auto;font-family:var(--rot)}
+#t h2{font-size:clamp(25px,2.4vw,32px);margin-bottom:12px}#t p,.baix p{font:18px/1.55 var(--llig);margin-bottom:12px}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-variant-numeric:tabular-nums}th,td{padding:8px 0 8px 10px;border-bottom:1px solid var(--ratlla);text-align:right;font-weight:400}th:first-child{text-align:left;padding-left:0}thead th{color:var(--gris);font-size:15px}td b{font-weight:600}
+.m{display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-1px}
+.nav{display:flex;gap:10px;margin-top:20px}.bot{padding:12px 20px;font-weight:600;border:2px solid var(--fosc);background:var(--fosc);color:#fff}.bot.clar{background:#fff;color:var(--fosc)}.bot:hover{background:var(--tinta);color:#fff}
+.ran{display:block;margin:4px 0 8px;font-weight:600}.ran input{display:block;width:100%;margin:12px 0 0;accent-color:var(--fosc);height:28px}
+.baix{border-top:2px solid var(--tinta);margin-top:44px;padding-top:24px;display:grid;grid-template-columns:minmax(0,4fr) minmax(0,9fr);gap:12px clamp(20px,3.4vw,52px)}.baix h2{font-size:clamp(25px,2.4vw,32px);color:var(--fosc)}
+.baix>div{max-width:720px}.baix li{padding:0 0 14px;font:17px/1.55 var(--llig)}.baix li b{font:600 17px/1.5 var(--rot);display:block}
+label.c{display:grid;grid-template-columns:minmax(0,1fr) 130px;gap:3px 16px;align-items:center;padding:7px 0}label.c input{font:inherit;font-size:18px;text-align:right;padding:8px 12px;border:1px solid var(--gris);width:100%}
+output{grid-column:1/-1;font-size:15px}output:empty{display:none}.be{color:#1D6B3F}.mal{color:#A8321F}
+details{margin-top:14px}summary{cursor:pointer;font-weight:600;padding:6px 0}form .bot{margin-top:12px}
+.fonts{font-size:14px;color:var(--gris);margin-top:34px;border-top:1px solid var(--ratlla);padding-top:14px}.fonts a{color:inherit}.fonts p{margin-bottom:6px;max-width:100ch}
+@media(max-width:860px){.cos,.baix{grid-template-columns:minmax(0,1fr)}#passos{gap:0 4px}#passos button:not([aria-current]) span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#passos button b{margin-right:.35em}#passos button:not([aria-current]){padding-inline:8px}}
+</style></head><body>
+<main><section class="view" id="view-aranzel"><h1 data-t="h"></h1><nav id="passos"></nav><div class="cos"><div id="g"></div><div id="t" tabindex="-1"></div></div>
+<div class="baix"><h2 data-t="tuh"></h2><div id="tu"></div></div><div class="baix"><h2 data-t="noh"></h2><div id="no"></div></div><div class="fonts" id="fonts"></div></section></main>
+<script>
+/* País menut que importa. Demanda: Q = 1000 − P. Oferta: Q = P. Quantitats en milers, preus en euros. Preu de fora: 300 €. */
+const PW=300,D=p=>1000-p,S=p=>p;
+const compte=t=>{const p=PW+t,c=D(p),f=S(p);return{p,c,f,m:c-f,est:t*(c-f)/1e3,fab:(S(PW)+f)/2*t/1e3,fam:-(D(PW)+c)/2*t/1e3,perd:t*t/1e3}};
+const T={va:{h:"Un aranzel, pas a pas",passos:["Sense comerç","S'obri al comerç","L'Estat posa un aranzel","Qui hi guanya i qui hi perd","Canvia l'aranzel"],seg:"Pas següent",ant:"Anterior",
+ dem:"Demanda del país",of:"Oferta del país",ex:"Preu d'una rentadora (€)",eq:"Milers de rentadores a l'any",imp:"importa",pf:"Preu de fora",pa:"Amb l'aranzel",
+ sense:"Sense aranzel",amb:"Amb aranzel",preu:"Preu",compren:"Compren les famílies",fan:"Fan les fàbriques del país",importen:"S'importen",rec:"L'Estat recapta",
+ fam:"Famílies que compren",fab:"Fàbriques del país",est:"Estat",perd:"Es perd",any:"Milions d'euros l'any",mil:"M€",a:"Aranzel per cada rentadora: ",
+ t:[`<p>Un país fabrica rentadores i no en compra cap de fora.</p><p>El preu és <b>500 €</b>. A eixe preu, les fàbriques en volen vendre tantes com les famílies en volen comprar: 500.000 a l'any.</p>`,
+ `<p>Fora, una rentadora costa <b>300 €</b>. El país és menut, i el que compra no canvia eixe preu.</p><p>Dins, el preu baixa també a 300 €. Les famílies en compren 700.000 i les fàbriques del país només en fan 300.000. Les 400.000 que falten s'importen.</p>`,
+ `<p>L'Estat cobra <b>100 €</b> per cada rentadora que entra. Els paga l'empresa que la importa, en la duana del seu propi país, i els afig al preu: 300 + 100 = 400 €.</p><p>Les fàbriques del país també poden vendre a 400 €, perquè les de fora ja no són més barates.</p>`,
+ `<p>Les famílies paguen més i compren menys. Una part del que perden se l'emporten les fàbriques, que venen més i més car. Una altra part se l'emporta l'Estat: 100 € per cada una de les 200.000 rentadores que entren.</p>`,
+ `<p>Mou l'aranzel i compara amb el comerç lliure.</p>`],
+ r4:"Les famílies perden 65 milions i entre les fàbriques i l'Estat en guanyen 55. Els <b>10 milions</b> que falten no els guanya ningú: són els dos triangles ratllats.",
+ com:"D'on ixen els dos triangles",comt:"El de l'esquerra: el país fa 100.000 rentadores que li costen més que comprar-les fora. El de la dreta: les famílies deixen de comprar-ne 100.000. Cada triangle val 100 € × 100.000 ÷ 2 = 5 milions.",
+ zero:"Sense aranzel, el preu és el de fora.",max:"Amb 200 € ja no entra cap rentadora. L'Estat no recapta res i el preu torna a ser el de quan no hi havia comerç.",
+ tuh:"Ara tu",tup:"El mateix país posa un aranzel de 50 € per rentadora. A 350 €, les famílies en compren 650.000 i les fàbriques del país en fan 350.000.",tul:["Preu d'una rentadora importada, sense aranzel (€)","Preu amb l'aranzel (€)","Rentadores que s'importen","El que recapta l'Estat (€)"],
+ no:["És el preu de fora, abans de passar la duana.","Suma l'aranzel al preu de fora.","Resta el que fan les fàbriques del que compren les famílies.","Multiplica l'aranzel per les rentadores que s'importen, no per totes les que es compren."],be:"Bé.",buit:"Falta esta xifra.",comp:"Comprovar",sol:"Veure la solució",solt:"Preu de fora: 300 €. Amb l'aranzel: 300 + 50 = 350 €.<br>S'importen 650.000 − 350.000 = 300.000 rentadores.<br>L'Estat recapta 50 × 300.000 = 15.000.000 €.",
+ noh:"El que el gràfic no compta",nol:[["Els llocs de treball","El 2018 els Estats Units van posar un aranzel a les rentadores. Es van crear uns 1.800 llocs de treball. Les rentadores van pujar un 12 %, i això va costar a qui comprava uns 1.500 milions de dòlars l'any."],["Els països grans","Si qui compra és un país molt gran, els venedors de fora poden abaixar el preu per a no perdre'l, i aleshores paguen una part de l'aranzel. Amb els aranzels dels Estats Units de 2025 va passar poc: els de fora en van pagar al voltant d'un 4 %."],["El temps","El preu de la botiga no puja tot de colp. Set mesos després dels aranzels de 2025, les botigues dels Estats Units n'havien passat al preu una quarta part. Mentrestant, la major part de la resta la pagaven les empreses del país."],["La resposta dels altres","Si els altres països responen amb un altre aranzel, les empreses que venen fora perden vendes."],["Altres motius","Un govern pot voler protegir una indústria que comença, o no dependre d'altres països en productes necessaris. Això no ix en el gràfic i s'ha de valorar a banda."]],
+ f:"<p>Les xifres del país són inventades. El model és el d'un país menut que importa, amb competència i un aranzel fix per unitat: K. H. Jordan, <a href='https://ecampusontario.pressbooks.pub/internationaltradefinancepart1/chapter/ch04-2/' target='_blank' rel='noopener'>International Trade and Finance</a>, apartat 4.2 (2024). Altres motius: capítol 6 del mateix llibre.</p><p>Rentadores de 2018: Flaaen, Hortaçsu i Tintelnot, <a href='https://www.aeaweb.org/research/washing-machines-2018-tariffs-effect' target='_blank' rel='noopener'>American Economic Review</a> (2020). Qui paga els aranzels de 2025: Hinz i altres, <a href='https://www.kielinstitut.de/publications/americas-own-goal-who-pays-the-tariffs-19398/' target='_blank' rel='noopener'>Institut de Kiel</a> (2026). Preus de botiga: Cavallo, Llamas i Vázquez, <a href='https://www.pricinglab.org/files/TrackingTariffs_Cavallo_Llamas_Vazquez.pdf' target='_blank' rel='noopener'>Tracking the Short-Run Price Impact of U.S. Tariffs</a> (2026).</p>"},
+es:{h:"Un arancel, paso a paso",passos:["Sin comercio","Se abre al comercio","El Estado pone un arancel","Quién gana y quién pierde","Cambia el arancel"],seg:"Paso siguiente",ant:"Anterior",
+ dem:"Demanda del país",of:"Oferta del país",ex:"Precio de una lavadora (€)",eq:"Miles de lavadoras al año",imp:"importa",pf:"Precio de fuera",pa:"Con el arancel",
+ sense:"Sin arancel",amb:"Con arancel",preu:"Precio",compren:"Compran las familias",fan:"Hacen las fábricas del país",importen:"Se importan",rec:"El Estado recauda",
+ fam:"Familias que compran",fab:"Fábricas del país",est:"Estado",perd:"Se pierde",any:"Millones de euros al año",mil:"M€",a:"Arancel por cada lavadora: ",
+ t:[`<p>Un país fabrica lavadoras y no compra ninguna de fuera.</p><p>El precio es <b>500 €</b>. A ese precio, las fábricas quieren vender tantas como las familias quieren comprar: 500.000 al año.</p>`,
+ `<p>Fuera, una lavadora cuesta <b>300 €</b>. El país es pequeño, y lo que compra no cambia ese precio.</p><p>Dentro, el precio baja también a 300 €. Las familias compran 700.000 y las fábricas del país solo hacen 300.000. Las 400.000 que faltan se importan.</p>`,
+ `<p>El Estado cobra <b>100 €</b> por cada lavadora que entra. Los paga la empresa que la importa, en la aduana de su propio país, y los añade al precio: 300 + 100 = 400 €.</p><p>Las fábricas del país también pueden vender a 400 €, porque las de fuera ya no son más baratas.</p>`,
+ `<p>Las familias pagan más y compran menos. Una parte de lo que pierden se la llevan las fábricas, que venden más y más caro. Otra parte se la lleva el Estado: 100 € por cada una de las 200.000 lavadoras que entran.</p>`,
+ `<p>Mueve el arancel y compara con el comercio libre.</p>`],
+ r4:"Las familias pierden 65 millones y entre las fábricas y el Estado ganan 55. Los <b>10 millones</b> que faltan no los gana nadie: son los dos triángulos rayados.",
+ com:"De dónde salen los dos triángulos",comt:"El de la izquierda: el país hace 100.000 lavadoras que le cuestan más que comprarlas fuera. El de la derecha: las familias dejan de comprar 100.000. Cada triángulo vale 100 € × 100.000 ÷ 2 = 5 millones.",
+ zero:"Sin arancel, el precio es el de fuera.",max:"Con 200 € ya no entra ninguna lavadora. El Estado no recauda nada y el precio vuelve a ser el de cuando no había comercio.",
+ tuh:"Ahora tú",tup:"El mismo país pone un arancel de 50 € por lavadora. A 350 €, las familias compran 650.000 y las fábricas del país hacen 350.000.",tul:["Precio de una lavadora importada, sin arancel (€)","Precio con el arancel (€)","Lavadoras que se importan","Lo que recauda el Estado (€)"],
+ no:["Es el precio de fuera, antes de pasar la aduana.","Suma el arancel al precio de fuera.","Resta lo que hacen las fábricas de lo que compran las familias.","Multiplica el arancel por las lavadoras que se importan, no por todas las que se compran."],be:"Bien.",buit:"Falta esta cifra.",comp:"Comprobar",sol:"Ver la solución",solt:"Precio de fuera: 300 €. Con el arancel: 300 + 50 = 350 €.<br>Se importan 650.000 − 350.000 = 300.000 lavadoras.<br>El Estado recauda 50 × 300.000 = 15.000.000 €.",
+ noh:"Lo que el gráfico no cuenta",nol:[["Los puestos de trabajo","En 2018 Estados Unidos puso un arancel a las lavadoras. Se crearon unos 1.800 puestos de trabajo. Las lavadoras subieron un 12 %, y eso costó a quien compraba unos 1.500 millones de dólares al año."],["Los países grandes","Si quien compra es un país muy grande, los vendedores de fuera pueden bajar el precio para no perderlo, y entonces pagan una parte del arancel. Con los aranceles de Estados Unidos de 2025 pasó poco: los de fuera pagaron alrededor de un 4 %."],["El tiempo","El precio de la tienda no sube todo de golpe. Siete meses después de los aranceles de 2025, las tiendas de Estados Unidos habían pasado al precio una cuarta parte. Mientras tanto, la mayor parte del resto la pagaban las empresas del país."],["La respuesta de los demás","Si los otros países responden con otro arancel, las empresas que venden fuera pierden ventas."],["Otros motivos","Un gobierno puede querer proteger una industria que empieza, o no depender de otros países en productos necesarios. Eso no sale en el gráfico y hay que valorarlo aparte."]],
+ f:""}};
+T.es.f=T.va.f.replace("Les xifres del país són inventades. El model és el d'un país menut que importa, amb competència i un aranzel fix per unitat","Las cifras del país son inventadas. El modelo es el de un país pequeño que importa, con competencia y un arancel fijo por unidad").replace("apartat","apartado").replace("Altres motius: capítol 6 del mateix llibre","Otros motivos: capítulo 6 del mismo libro").replace("Rentadores de","Lavadoras de").replace("Hortaçsu i","Hortaçsu y").replace("Qui paga els aranzels","Quién paga los aranceles").replace("Hinz i altres","Hinz y otros").replace("Institut de","Instituto de").replace("Preus de botiga","Precios de tienda").replace("Llamas i","Llamas y");
+let L="va",pas=0,ar=100,tu=["","","",""];const $=s=>document.querySelector(s),t=()=>T[L];
+const n=x=>Math.round(x).toString().replace(/\B(?=(\d{3})+$)/g,"."),mq=x=>x?n(x*1000):"0",sg=x=>(x>0?"+":x<0?"−":"")+(Math.round(Math.abs(x)*10)/10).toString().replace(".",",");
+function grafic(){
+ const W=Math.max(300,$("#g").clientWidth),petit=W<480,H=Math.round(Math.min(540,W*(petit?1.12:.8))),f=petit?13:15,ml=46,mb=54,mt=34,mr=14,x=q=>ml+q/900*(W-ml-mr),y=p=>H-mb-p/600*(H-mb-mt);
+ const a=pas<2?0:pas===4?ar:100,c=compte(a),b=compte(0),k=t();let s="";
+ const txt=(X,Y,q,o="")=>`<text x="${X}" y="${Y}" font-size="${f}" fill="#27221D" ${o}>${q}</text>`,hal='paint-order="stroke" stroke="#fff" stroke-width="5" stroke-linejoin="round"',lin=(x1,y1,x2,y2,o)=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" ${o}/>`,pol=(p,o)=>`<polygon points="${p.map(([q,z])=>x(q)+","+y(z)).join(" ")}" ${o}/>`;
+ for(let p=0;p<=600;p+=100)s+=lin(x(0),y(p),x(900),y(p),`stroke="${p?"#F1E6CF":"#6B6157"}"`)+txt(ml-8,y(p)+5,p,'text-anchor="end" style="fill:#6B6157"');
+ s+=txt(4,18,k.ex)+txt(x(900),H-6,k.eq,'text-anchor="end"');
+ if(pas>=3&&a){s+=pol([[0,PW],[0,c.p],[c.f,c.p],[b.f,PW]],'fill="#2F9E78" fill-opacity=".5"')+(c.m>0?pol([[c.f,PW],[c.f,c.p],[c.c,c.p],[c.c,PW]],'fill="#C98A1B" fill-opacity=".5"'):"")+pol([[b.f,PW],[c.f,c.p],[c.f,PW]],'fill="url(#r)"')+pol([[c.c,PW],[c.c,c.p],[b.c,PW]],'fill="url(#r)"')}
+ s+=lin(x(400),y(600),x(900),y(100),'stroke="#2B62A8" stroke-width="3"')+lin(x(0),y(0),x(600),y(600),'stroke="#C8412F" stroke-width="3"');
+ s+=txt(x(388),y(572),k.dem,`text-anchor="end" ${hal}`)+txt(x(110),y(88),k.of,hal);
+ const punt=(q,p)=>`<circle cx="${x(q)}" cy="${y(p)}" r="5.5" fill="#27221D" stroke="#fff" stroke-width="2"/>`,baixa=(q,p,l,an)=>lin(x(q),y(p),x(q),y(0),'stroke="#6B6157" stroke-dasharray="4 4"')+txt(x(q),y(0)+20,l,`text-anchor="${an||"middle"}" font-weight="600"`);
+ if(!pas)s+=lin(x(0),y(500),x(500),y(500),'stroke="#6B6157" stroke-dasharray="4 4"')+baixa(500,500,"500")+punt(500,500)+txt(x(500),y(500)-14,"500 €",`text-anchor="middle" font-weight="600" ${hal}`);
+ else{
+  s+=lin(x(0),y(PW),x(900),y(PW),`stroke="#27221D" stroke-width="2" ${a?'stroke-dasharray="7 5"':""}`)+txt(x(0)+7,y(PW)+(a?19:-9),`${k.pf}: 300 €`,`font-weight="600" ${hal}`);
+  if(a)s+=lin(x(0),y(c.p),x(900),y(c.p),'stroke="#27221D" stroke-width="2"')+txt(x(0)+7,y(c.p)-9,`${k.pa}: ${c.p} €`,`font-weight="600" ${hal}`);
+  if(c.m>0){s+=baixa(c.f,c.p,n(c.f),c.m<70?"end":"")+baixa(c.c,c.p,n(c.c),c.m<70?"start":"")+punt(c.f,c.p)+punt(c.c,c.p);
+   const Y=y(petit?190:170),mid=(x(c.f)+x(c.c))/2;s+=lin(x(c.f)+3,Y,x(c.c)-3,Y,'stroke="#27221D" stroke-width="2"')+lin(x(c.f)+3,Y-5,x(c.f)+3,Y+5,'stroke="#27221D" stroke-width="2"')+lin(x(c.c)-3,Y-5,x(c.c)-3,Y+5,'stroke="#27221D" stroke-width="2"')+txt(mid,Y+20,k.imp,`text-anchor="middle" ${hal}`)+txt(mid,Y+20+f+3,n(c.m),`text-anchor="middle" font-weight="600" ${hal}`)}
+  else s+=baixa(500,500,"500")+punt(500,500);
+  if(pas===3){s+=txt(x(170),y(350)+5,petit?"+35":k.fab.split(" ")[0]+" +35",'text-anchor="middle" font-weight="600"')+txt(x(500),y(350)+5,petit?"+20":k.est+" +20",'text-anchor="middle" font-weight="600"')}
+ }
+ $("#g").innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${k.passos[pas]}. ${k.preu}: ${pas?c.p:500} €"><defs><pattern id="r" width="7" height="7" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="7" height="7" fill="#fff" fill-opacity=".6"/><rect width="3" height="7" fill="#6B6157"/></pattern></defs>${s}</svg>`;
+}
+function taules(){
+ const k=t(),a=pas===4?ar:100,b=compte(0),c=compte(a),fil=(l,x,y)=>`<tr><th scope="row">${l}</th><td>${x}</td><td><b>${y}</b></td></tr>`,m=(e,l,v)=>`<tr><th scope="row"><span class="m" style="background:${e}"></span>${l}</th><td><b>${v}</b></td></tr>`;
+ const q=`<table><thead><tr><td></td><th>${k.sense}</th><th>${k.amb}</th></tr></thead><tbody>${fil(k.preu,"300 €",c.p+" €")+fil(k.compren,mq(b.c),mq(c.c))+fil(k.fan,mq(b.f),mq(c.f))+fil(k.importen,mq(b.m),mq(c.m))}</tbody></table>`;
+ const g=`<table><thead><tr><th>${k.any}</th><td></td></tr></thead><tbody>${m("transparent;border:1px solid #6B6157",k.fam,sg(c.fam))+m("#97CEBB",k.fab,sg(c.fab))+m("#E4C48D",k.est,sg(c.est))+m("repeating-linear-gradient(45deg,#6B6157 0 2px,#fff 2px 5px)",k.perd,sg(-c.perd))}</tbody></table>`;
+ return pas===2?q:pas===3?g+`<p>${k.r4}</p><details><summary>${k.com}</summary><p>${k.comt}</p></details>`:pas===4?q+g+`<p>${a===0?k.zero:a===200?k.max:""}</p>`:"";
+}
+function text(){
+ const k=t();$("#t").innerHTML=`<h2>${k.passos[pas]}</h2>${k.t[pas]}${pas===4?`<label class="ran"><span id="ra"></span><input type="range" min="0" max="200" step="10" value="${ar}"></label>`:""}<div id="ta">${taules()}</div><div class="nav">${pas?`<button class="bot clar" data-v="-1">${k.ant}</button>`:""}${pas<4?`<button class="bot" data-v="1">${k.seg}</button>`:""}</div>`;
+ const r=$(".ran input");if(r){const e=()=>$("#ra").textContent=k.a+ar+" €";e();r.oninput=()=>{ar=+r.value;e();$("#ta").innerHTML=taules();grafic()}}
+ document.querySelectorAll("[data-v]").forEach(b=>b.onclick=()=>va(pas+ +b.dataset.v));
+}
+function va(i){pas=i;nav();text();grafic();const h=$("#t");h.style.outline="none";h.focus({preventScroll:true});if(innerWidth<=860)scrollTo({top:$("#passos").offsetTop-6})}
+function nav(){$("#passos").innerHTML=t().passos.map((p,i)=>`<button type="button"${i===pas?' aria-current="step"':""}><b>${i+1}</b><span>${p}</span></button>`).join("");document.querySelectorAll("#passos button").forEach((b,i)=>b.onclick=()=>va(i))}
+function baix(){const k=t();
+ $("#tu").innerHTML=`<p>${k.tup}</p><form>${k.tul.map((l,i)=>`<label class="c"><span>${l}</span><input inputmode="numeric" autocomplete="off"><output></output></label>`).join("")}<button class="bot">${k.comp}</button></form><details><summary>${k.sol}</summary><p>${k.solt}</p></details>`;
+ const ins=[...document.querySelectorAll("#tu input")];ins.forEach((e,i)=>{e.value=tu[i];e.oninput=()=>{tu[i]=e.value;const o=e.nextElementSibling;o.textContent="";o.className=""}});
+ $("#tu form").onsubmit=e=>{e.preventDefault();ins.forEach((e,i)=>{const o=e.nextElementSibling,v=e.value.replace(/[.\s€]/g,"").replace(",","."),r=v===""||isNaN(v)?0:+v===[300,350,300000,15000000][i]?1:2;o.textContent=[k.buit,k.be,k.no[i]][r];o.className=r===1?"be":"mal"})};
+ $("#no").innerHTML=`<ul>${k.nol.map(([a,b])=>`<li><b>${a}</b>${b}</li>`).join("")}</ul>`;$("#fonts").innerHTML=k.f;}
+function tot(){document.documentElement.lang=L==="va"?"ca-valencia":"es";document.title=t().h;document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t()[e.dataset.t]);$("#passos").setAttribute("aria-label",t().h);nav();text();baix();grafic()}
+function aplica(d){if(!d)return;if(d.lang&&T[d.lang])L=d.lang;document.body.classList.toggle("proj",!!d.proj);tot()}
+addEventListener("message",e=>{if(e.source===parent&&e.data&&e.data.neta)aplica(e.data)});let am=0;new ResizeObserver(()=>{const w=$("#g").clientWidth;if(w!==am){am=w;grafic()}}).observe($("#g"));
+let ini={lang:"va"};try{ini=JSON.parse(name)}catch{}aplica(ini);
+</script></body></html>

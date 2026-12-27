@@ -5,78 +5,105 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Observatori de crisis econòmiques</title>
 <meta name="description" content="Oikos i ferramentes per a les deu situacions d'aprenentatge d'Economia de 1r de Batxillerat.">
-<meta name="claude:search" content="Web de classe d'Economia de 1r de Batxillerat: entrada al simulador Oikos i menú de les deu situacions d'aprenentatge, cada una amb el seu encàrrec i les seues ferramentes interactives (oferta i demanda, elasticitat, costos, deute, IPC, préstecs, EPA, comerç).">
+<meta name="claude:search" content="Web de classe d'Economia de 1r de Batxillerat: les deu situacions d'aprenentatge, cada una amb les seues ferramentes, i entrada al simulador Oikos interactives (oferta i demanda, elasticitat, costos, deute, IPC, préstecs, EPA, comerç).">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/icono/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/icono/apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&family=Jost:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,600&display=swap">
+<link rel="preload" href="lletres/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--fons:#FAFAF8;--paper:#fff;--tinta:#1F2224;--gris:#5F6361;--ratlla:#DCDCD8;--roig:#C8412F;
---tit:"Jost","Futura","Century Gothic",Arial,sans-serif;--rot:"Commissioner","Helvetica Neue",Arial,sans-serif;--llig:"Literata",Georgia,serif}
+/* Lletres del lloc (no depenen de Google Fonts). Archivo: rètols i interfície; «Archivo Estret» és el mateix fitxer, fixat en estret, per als títols. Source Serif 4: per a llegir. IBM Plex Mono: només els anys. */
+@font-face{font-family:"Archivo";src:url(lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo Estret";src:url(lletres/archivo-latin-wdth-normal.woff2) format("woff2");font-weight:100 900;font-stretch:78%;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(lletres/source-serif-4-latin-wght-normal.woff2) format("woff2");font-weight:200 900;font-display:swap}
+@font-face{font-family:"Source Serif 4";src:url(lletres/source-serif-4-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Plex Mono";src:url(lletres/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
+/* Estil G, el dels llibres de l'alumnat: paper blanc, grafit, un sol roig i manila només en les caixes. El verd i el poble són només d'Oikos. */
+:root{color-scheme:light;--fons:#fff;--paper:#fff;--tinta:#27221D;--fosc:#27221D;--gris:#6B6157;--ratlla:#DDD2BD;--cel:#F1E6CF;--oik:#0E3B3B;--oikc:#BFD3E0;--roig:#C8412F;--focus:#C8412F;
+--tit:"Archivo Estret","Arial Narrow","Helvetica Neue",Arial,sans-serif;--rot:"Archivo","Helvetica Neue",Arial,sans-serif;--llig:"Source Serif 4",Georgia,serif;
+--vora:clamp(16px,3.4vw,48px);--ample:1320px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-html{scroll-padding-top:76px}
+html{scroll-padding-top:84px}
 body{margin:0;background:var(--fons);color:var(--tinta);font:16px/1.5 var(--rot)}
-h1,h2,h3,p,ol,ul{margin:0;padding:0}ol,ul{list-style:none}
-h1,h2,h3{font-family:var(--tit);font-weight:600;letter-spacing:-.01em;line-height:1.1;text-wrap:balance}
-a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+h1,h2,h3,h4,p,ol,ul,dl,dd{margin:0;padding:0}ol,ul{list-style:none}
+h1,h2,h3{font-family:var(--tit);font-weight:700;letter-spacing:-.005em;line-height:1.04;text-wrap:balance}
+a{color:inherit}button{font:inherit;color:inherit;cursor:pointer}img{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
 .salta{position:absolute;left:-999px}.salta:focus{left:12px;top:12px;background:#fff;padding:10px;z-index:30}
 /* barra */
-#barra{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ratlla);display:flex;align-items:center;gap:8px 22px;padding:10px clamp(16px,3vw,40px);min-height:60px}
-#marca{font:600 21px/1.15 var(--tit);text-decoration:none}
+#barra{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--ratlla);display:flex;align-items:center;gap:8px 24px;padding:8px var(--vora);min-height:60px}
+#marca{font:700 20px/1.15 var(--tit);text-decoration:none;color:var(--fosc)}
 #num{display:flex;gap:2px;margin-left:auto}
-#num a{display:grid;place-items:center;width:36px;height:40px;font-weight:600;text-decoration:none;border-bottom:3px solid transparent}
-#num a:hover{border-color:var(--roig)}
-.dreta{display:flex;gap:6px}
-.dreta button{white-space:nowrap;min-height:40px;padding:0 12px;border:1px solid var(--ratlla);background:none;font-size:15px}
-.dreta button:hover{border-color:var(--tinta)}
-.dreta button[aria-pressed=true]{background:var(--tinta);color:#fff;border-color:var(--tinta)}
-/* Oikos */
-#oikos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--tinta);color:#fff}
-#oikos img{width:100%;height:100%;min-height:380px;max-height:520px;object-fit:cover;display:block}
-#oikos>div{padding:clamp(28px,4vw,60px) clamp(16px,3vw,40px);align-self:center}
-#oikos h1{font-size:clamp(52px,7vw,92px);line-height:.95}
-#oikos p{font:18px/1.55 var(--llig);margin:18px 0 28px;max-width:38ch}
-.bot{display:inline-block;padding:13px 20px;font-weight:600;text-decoration:none;margin:0 8px 10px 0;border:2px solid var(--roig);background:var(--roig);color:#fff}
-.bot.clar{background:none;border-color:#ffffff99}.bot:hover{text-decoration:underline;text-underline-offset:4px}
+#num a{display:grid;place-items:center;width:36px;height:40px;font:600 16px/1 var(--rot);font-variant-numeric:tabular-nums;text-decoration:none;color:var(--gris);border-bottom:3px solid transparent}
+#num a:hover{color:var(--tinta);border-color:var(--ratlla)}#num a[aria-current]{color:var(--tinta);border-color:var(--roig)}
+.dreta{display:flex;gap:0}
+.dreta button{white-space:nowrap;min-height:40px;padding:0 13px;border:1px solid var(--ratlla);background:none;font-size:15px;font-weight:500}
+.dreta button+button{margin-left:-1px}#proj{margin-right:10px}
+.dreta button:hover{border-color:var(--tinta);position:relative}
+.dreta button[aria-pressed=true]{background:var(--fosc);color:#fff;border-color:var(--fosc);position:relative}
+/* entrada: el mosaic de crisis de la portada dels llibres, amb la teulada i la barra roja */
+#obert{max-width:calc(var(--ample) + 2*var(--vora));margin:0 auto;padding:clamp(28px,4vw,56px) var(--vora) 0;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(28px,5vw,80px);align-items:center}
+#obert h1{font-size:clamp(50px,7.2vw,112px);line-height:.92;letter-spacing:-.015em}
+#obert p{font:italic clamp(20px,1.9vw,27px)/1.4 var(--llig);margin-top:26px;max-width:24em}
+.teulada{border-bottom:10px solid var(--roig);padding-bottom:9px}.teulada img{width:100%;height:auto;clip-path:polygon(0 14%,50% 0,100% 14%,100% 100%,0 100%)}
+/* Oikos: l'únic lloc on ix el poble */
+#oikos{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);background:var(--oik);color:#fff;margin-top:clamp(48px,6vw,88px);--focus:#fff}
+#oikos img{width:100%;height:100%;min-height:380px;max-height:520px;object-fit:cover;object-position:50% 100%}
+#oikos>div{align-self:center;padding:clamp(30px,4vw,56px) clamp(20px,3vw,48px) clamp(24px,3vw,46px) max(var(--vora),calc((100vw - var(--ample))/2))}
+#oikos h2{font-size:clamp(52px,6vw,88px);line-height:.9}
+#oikos p{font:18px/1.5 var(--llig);margin:16px 0 24px;max-width:30em}
+#oikos .bot{background:#fff;color:var(--oik);border-color:#fff}#oikos .bot.clar{background:none;color:#fff}#oikos .bot:hover{background:var(--oikc);border-color:var(--oikc);color:var(--oik)}
+.bot{display:inline-block;padding:13px 22px;font:600 16px/1.3 var(--rot);text-decoration:none;margin:0 10px 10px 0;border:2px solid var(--fosc);background:var(--fosc);color:#fff}
+.bot.clar{background:#fff;color:var(--fosc)}
+.bot:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
 /* situacions */
-#sit{max-width:1360px;margin:0 auto;padding:clamp(36px,5vw,68px) clamp(16px,3vw,40px) 30px}
-#sit>h2{font-size:clamp(28px,3.4vw,42px)}
-.trim{font-size:19px;font-weight:600;font-family:var(--tit);color:var(--gris);margin:44px 0 0;padding-bottom:10px;border-bottom:3px solid var(--tinta)}
-.sa{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,5fr) minmax(0,5fr);gap:14px clamp(18px,2.6vw,40px);padding:26px 0;border-bottom:1px solid var(--ratlla)}
-.sa>img{width:100%;aspect-ratio:3/2;object-fit:cover;display:block}
-.sa h3{font-size:clamp(23px,2.2vw,30px);display:flex;gap:.45em}.sa h3 span{color:var(--roig);font-variant-numeric:tabular-nums}
-.sa .crisi{color:var(--gris);margin:5px 0 14px}
-.enc{display:block;text-decoration:none;font-family:var(--llig);line-height:1.45}
-.enc b{display:block;font:600 16px/1.4 var(--rot)}.enc:hover b{text-decoration:underline;text-underline-offset:4px}
-.sa h4{margin:0 0 4px;font:600 15px/1.4 var(--rot);color:var(--gris)}
-.fer a{display:block;padding:9px 0;font-weight:600;text-decoration:none;border-top:1px solid var(--ratlla)}
-.fer a small{display:block;font-weight:400;font-size:15px;color:var(--gris);line-height:1.4}
-.fer a:hover{color:var(--roig)}
-footer{max-width:1360px;margin:0 auto;padding:24px clamp(16px,3vw,40px) 48px;color:var(--gris);font-size:14px}
+#sit{max-width:calc(var(--ample) + 2*var(--vora));margin:0 auto;padding:clamp(40px,5vw,72px) var(--vora) 24px}
+#sit>h2{font-size:clamp(34px,4vw,54px);color:var(--fosc)}
+.trim{font:600 16px/1.3 var(--rot);color:var(--gris);margin:clamp(34px,4vw,56px) 0 22px;padding-top:12px;border-top:2px solid var(--tinta)}
+.fila{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,56px) clamp(24px,3vw,44px)}
+.fila.n3{grid-template-columns:repeat(3,minmax(0,1fr))}.fila.n4{grid-template-columns:repeat(4,minmax(0,1fr));column-gap:clamp(18px,2vw,30px)}
+.foto{display:block;position:relative;overflow:hidden;background:var(--cel);aspect-ratio:3/2}
+.foto img{width:100%;height:100%;object-fit:cover}
+.any{position:absolute;left:0;bottom:0;background:var(--tinta);color:#FAF5EB;font:500 16px/1 "Plex Mono",ui-monospace,monospace;padding:9px 12px 10px}
+.sola .any{inset:0;display:grid;place-items:center;background:var(--cel);color:var(--tinta);font:700 clamp(72px,9vw,120px)/1 var(--tit)}
+.sa h3{display:grid;grid-template-columns:auto minmax(0,1fr);gap:.4em;align-items:baseline;font-size:clamp(26px,2.4vw,34px);margin-top:16px}
+.fila .sa h3{font-size:clamp(23px,1.9vw,27px)}
+.sa h3 span{color:var(--roig);font-variant-numeric:tabular-nums}
+.sa h3 b{font-weight:inherit}.sa h3 a{text-decoration:none}.sa h3 a::after{content:"";display:inline-block;width:.42em;height:.42em;margin-left:.35em;border:solid var(--roig);border-width:.11em .11em 0 0;transform:rotate(45deg) translateY(-.08em)}
+.sa h3 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sa .crisi{color:var(--gris);margin:4px 0 12px}
+.sa .pre{font:16.5px/1.45 var(--llig);max-width:34em;text-wrap:pretty}
+.enllacos{margin-top:12px;font-size:15px;line-height:1.7}.enllacos h4,.enllacos ul{display:inline}
+.enllacos h4{font:inherit;color:var(--gris);margin-right:.5em}
+.enllacos li{display:inline}.enllacos li+li::before{content:"·";margin:0 .5em;color:var(--gris)}
+.enllacos a,.enc{font-weight:600;text-decoration:underline;text-decoration-color:var(--ratlla);text-decoration-thickness:2px;text-underline-offset:4px;padding:3px 0}
+.enllacos a:hover,.enc:hover{text-decoration-color:var(--roig)}
+.enc{display:inline-block;margin-top:10px;font-size:15px}
+footer details{margin-top:8px;max-width:90ch}footer{max-width:calc(var(--ample) + 2*var(--vora));margin:40px auto 0;padding:22px var(--vora) 44px;color:var(--gris);font-size:14px;border-top:1px solid var(--ratlla)}
 /* ferramenta oberta */
 body.obert{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 body.obert #inici,body.obert #marca,body.obert #num{display:none}
-body:not(.obert) #eina,body:not(.obert) .sols{display:none}
-#torna{font-weight:600;text-decoration:none;white-space:nowrap;padding:8px 0}#torna:hover{color:var(--roig)}
-#germans{display:flex;gap:4px 20px;flex-wrap:wrap;margin-right:auto}
-#germans a{padding:8px 0 5px;text-decoration:none;border-bottom:3px solid transparent;font-size:15px}
-#germans a:hover{border-color:var(--ratlla)}#germans a[aria-current]{border-color:var(--roig);font-weight:600}
+body:not(.obert) #eina,body:not(.obert) .sols{display:none!important}
+#torna{font-weight:600;text-decoration:none;white-space:nowrap;padding:8px 0;color:var(--fosc)}#torna:hover{color:var(--roig)}
+#germans{display:flex;gap:4px 22px;flex-wrap:wrap;margin-right:auto}
+#germans a{padding:8px 0 5px;text-decoration:none;border-bottom:3px solid transparent;font-size:15px;color:var(--gris)}
+#germans a:hover{border-color:var(--ratlla);color:var(--tinta)}#germans a[aria-current]{border-color:var(--roig);font-weight:600;color:var(--tinta)}
 #eina{flex:1;width:100%;border:0;background:var(--fons)}
-#avis{padding:8px clamp(16px,3vw,40px);background:#F7E3DF;font-size:15px}
-@media(max-width:1000px){.sa{grid-template-columns:minmax(0,2fr) minmax(0,5fr)}.sa .fer{grid-column:2}}
+#avis{padding:8px var(--vora);background:#F6E1DC;font-size:15px}
+@media(max-width:1000px){.fila.n4,.fila.n3{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){
- #barra{flex-wrap:wrap;padding-block:8px}#num{order:3;width:100%;margin:0;justify-content:space-between}#num a{width:auto;flex:1}.dreta{margin-left:auto}
- #marca{font-size:18px;flex:1}html{scroll-padding-top:116px}
- #oikos{grid-template-columns:minmax(0,1fr)}#oikos img{order:-1;min-height:0;height:230px}
- .sa{grid-template-columns:minmax(0,1fr)}.sa .fer{grid-column:1}.sa>img{aspect-ratio:2/1}
+ #barra{flex-wrap:wrap;padding-block:8px;gap:4px 12px}#num{order:3;width:100%;margin:0;justify-content:space-between}#num a{width:auto;flex:1}.dreta{margin-left:auto}
+ #marca{font-size:17px;flex:1}html{scroll-padding-top:120px}
+ #obert{grid-template-columns:minmax(0,1fr);gap:26px}#oikos{grid-template-columns:minmax(0,1fr)}#oikos img{order:-1;min-height:0;height:auto;aspect-ratio:900/693}
+ .fila,.fila.n3,.fila.n4{grid-template-columns:minmax(0,1fr)}
  #germans{order:3;width:100%;flex-wrap:nowrap;overflow-x:auto}#germans a{white-space:nowrap;flex:none}
  .dreta button{padding:0 9px;font-size:14px}#torna{white-space:normal;flex:1;line-height:1.25}
  #proj{display:none!important}
 }
-@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+@media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}
+ .sa .foto img{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.sa a.foto:hover img{transform:scale(1.03)}
+ .bot,.enllacos a,.enc,#num a{transition:background-color .15s,border-color .15s,color .15s,text-decoration-color .15s}}
 </style>
+<link rel="stylesheet" href="pagines.css">
 </head>
 <body>
 <a class="salta" href="#situacions" data-t="salta"></a>
@@ -88,16 +115,19 @@ body:not(.obert) #eina,body:not(.obert) .sols{display:none}
  <div class="dreta"><button type="button" id="proj" class="sols" aria-pressed="false" data-t="proj"></button><button type="button" data-l="va" lang="ca">Valencià</button><button type="button" data-l="es" lang="es">Castellano</button></div>
 </header>
 <main id="inici">
- <section id="oikos"><div><h1>Oikos</h1><p data-t="oikos"></p><a class="bot" id="ob1" data-t="obri"></a><a class="bot clar" id="ob2" data-t="deu"></a></div><img src="fotos/vilanova.jpg" alt="Vilanova"></section>
+ <article id="pag"></article>
+ <section id="obert"><div><h1 data-t="marca"></h1><p data-t="frase"></p></div><div class="teulada"><img src="crisis/mosaic.jpg" width="1500" height="1083" fetchpriority="high" data-alt="mosaic" alt=""></div></section>
  <section id="sit"><h2 id="situacions" tabindex="-1" data-t="sit"></h2><div id="llista"></div></section>
- <footer><span data-t="peu"></span></footer>
+ <section id="oikos"><div><h2>Oikos</h2><p data-t="oikos"></p><a class="bot" id="ob1" data-t="obri"></a><a class="bot clar" id="ob2" data-t="deu"></a></div><picture><source media="(max-width:760px)" srcset="fotos/vilanova-m.jpg" width="900" height="693"><img src="fotos/vilanova.jpg" alt="Vilanova" width="2400" height="1100" loading="lazy"></picture></section>
+ <footer><span data-t="peu"></span><details><summary data-t="cred"></summary><p id="cred"></p></details></footer>
 </main>
 <p id="avis" hidden>Esta herramienta solo está en valenciano.</p>
+<script src="pagines.js"></script>
 <script>
 const OIKOS="oikos/nou/";
 const T={
-va:{marca:"Observatori de crisis econòmiques",salta:"Anar a les situacions",oikos:"Vilanova és un poble amb les seues cases, les seues empreses i el seu ajuntament. Canvieu una cosa i mireu què passa en tot el poble.",obri:"Obrir Oikos",deu:"Els deu encàrrecs",sit:"Les deu situacions d'aprenentatge",fer:"Ferramentes",enc:"Encàrrec a Oikos: ",proj:"Mode projector",germans:"Ferramentes de la situació",torna:"← Inici",trim:["Primer trimestre","Segon trimestre","Tercer trimestre"],peu:"Economia, 1r de Batxillerat. Jordi Vila Garrido, 2026. Llicència CC BY-SA 4.0."},
-es:{marca:"Observatorio de crisis económicas",salta:"Ir a las situaciones",oikos:"Vilanova es un pueblo con sus casas, sus empresas y su ayuntamiento. Cambiad una cosa y mirad qué pasa en todo el pueblo.",obri:"Abrir Oikos",deu:"Los diez encargos",sit:"Las diez situaciones de aprendizaje",fer:"Herramientas",enc:"Encargo en Oikos: ",proj:"Modo proyector",germans:"Herramientas de la situación",torna:"← Inicio",trim:["Primer trimestre","Segundo trimestre","Tercer trimestre"],peu:"Economía, 1.º de Bachillerato. Jordi Vila Garrido, 2026. Licencia CC BY-SA 4.0."}};
+va:{marca:"Observatori de crisis econòmiques",frase:"Les connexions de l'economia sempre hi són. En una crisi, es veuen més clares.",cred:"Crèdits de les fotos",mosaic:"Nou fotografies de crisis econòmiques, de 1929 a 2025",salta:"Anar a les situacions",oikos:"Vilanova és un poble amb les seues cases, les seues empreses i el seu ajuntament. Canvieu una cosa i mireu què passa en tot el poble.",obri:"Obrir Oikos",deu:"Els deu encàrrecs",sit:"Les deu situacions d'aprenentatge",fer:"Ferramentes",enc:"Encàrrec a Oikos: ",proj:"Mode projector",germans:"Ferramentes de la situació",torna:"← Inici",trim:["Primer trimestre","Segon trimestre","Tercer trimestre"],peu:"Economia, 1r de Batxillerat. Jordi Vila Garrido, 2026. Llicència CC BY-SA 4.0."},
+es:{marca:"Observatorio de crisis económicas",frase:"Las conexiones de la economía siempre están ahí. En una crisis, se ven más claras.",cred:"Créditos de las fotos",mosaic:"Nueve fotografías de crisis económicas, de 1929 a 2025",salta:"Ir a las situaciones",oikos:"Vilanova es un pueblo con sus casas, sus empresas y su ayuntamiento. Cambiad una cosa y mirad qué pasa en todo el pueblo.",obri:"Abrir Oikos",deu:"Los diez encargos",sit:"Las diez situaciones de aprendizaje",fer:"Herramientas",enc:"Encargo en Oikos: ",proj:"Modo proyector",germans:"Herramientas de la situación",torna:"← Inicio",trim:["Primer trimestre","Segundo trimestre","Tercer trimestre"],peu:"Economía, 1.º de Bachillerato. Jordi Vila Garrido, 2026. Licencia CC BY-SA 4.0."}};
 /* cada situació: títol, crisi, encàrrec, pregunta · ferramentes: [nom en l'adreça, fitxer#vista, va, què s'hi fa, es, què se hace] */
 const SA=[
 {va:["Què és l'economia?","Crisi alimentària de 2007-2008","El menjar puja","Amb els mateixos diners, ajudem tothom o només qui menys té?"],es:["¿Qué es la economía?","Crisis alimentaria de 2007-2008","La comida sube","Con el mismo dinero, ¿ayudamos a todos o solo a quien menos tiene?"],f:[
@@ -134,7 +164,13 @@ const SA=[
  ["epa","treball.html#tz","Ocupats, aturats i inactius","Com es calculen les taxes de l'EPA","Ocupados, parados e inactivos","Cómo se calculan las tasas de la EPA"],
  ["bretxa-salarial","treball.html#bs","La bretxa salarial","D'on ix la diferència entre dones i homes","La brecha salarial","De dónde sale la diferencia entre mujeres y hombres"]]},
 {va:["Comerç internacional","Guerra aranzelària de 2025-2026","Un aranzel contra la fàbrica","Davant d'un aranzel, es respon o es pacta?"],es:["Comercio internacional","Guerra arancelaria de 2025-2026","Un arancel contra la fábrica","Ante un arancel, ¿se responde o se pacta?"],f:[
- ["avantatge-comparatiu","comerc.html#ricardo","Guanyen els dos?","L'avantatge comparatiu, amb dos països","¿Ganan los dos?","La ventaja comparativa, con dos países"]]}];
+ ["avantatge-comparatiu","comerc.html#ricardo","Guanyen els dos?","L'avantatge comparatiu, amb dos països","¿Ganan los dos?","La ventaja comparativa, con dos países"],
+ ["aranzel","aranzel.html","Un aranzel, pas a pas","Qui el paga i què passa amb el preu i les vendes","Un arancel, paso a paso","Quién lo paga y qué pasa con el precio y las ventas"]]}];
+/* any de cada crisi i foto (crisis/N.jpg). Sense foto, el requadre porta l'any en gran. */
+const ANY=["2008","2009",["Hui","Hoy"],"2022",["Hui","Hoy"],"2020","2022","2008","2022","2025"],AMB=new Set([1,2,4,8,10]);
+const anyde=n=>Array.isArray(ANY[n-1])?ANY[n-1][L==="va"?0:1]:ANY[n-1];
+const foto=n=>(AMB.has(n)?`<img src="crisis/${n}.jpg" alt="" loading="lazy" width="1200" height="800">`:"")+`<span class="any">${anyde(n)}</span>`,sola=n=>AMB.has(n)?"foto":"foto sola";
+const CREDITS=[["Haití","USAID","","https://commons.wikimedia.org/wiki/File:Crowded_Market_(5765449555).jpg"],["Janesville","Cliff","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Janesville_GM_Assembly_Plant_exterior_(3549913273).jpg"],["Mukran","Josef Streichholz","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Mukran_Port_Nordstream2_Roehren_01.jpg"],["Foreclosure","respres","CC BY 2.0","https://commons.wikimedia.org/wiki/File:Sign_of_the_Times-Foreclosure.jpg"],["Algesires","Melenn14","CC0","https://commons.wikimedia.org/wiki/File:Port_of_Algeciras_2023_and_BF_CARODA_ship.jpg"],["Sagunt","Diego Delso","CC BY-SA 4.0","https://commons.wikimedia.org/wiki/File:Alto_Horno,_Puerto_de_Sagunto,_Espa%C3%B1a,_2015-01-04,_DD_91.JPG"],["Syntagma","Ggia","CC BY-SA 3.0","https://commons.wikimedia.org/wiki/File:20110630_Indignados_Syntagma_general_mass_Athens_Greece.jpg"],["Chicago","NARA","","https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg"],["1973","Rob Mieremet / Anefo","CC0","https://commons.wikimedia.org/wiki/File:Autoloze_zondag_(1973).jpg"]];
 const $=s=>document.querySelector(s),mem={get(k){try{return localStorage.getItem(k)}catch{return null}},set(k,v){try{localStorage.setItem(k,v)}catch{}}};
 let L=mem.get("obs-lang")==="es"?"es":"va",proj=false,oberta=null;
 const fora=/^https?:/.test(OIKOS)?' target="_blank" rel="noopener"':"";
@@ -145,14 +181,19 @@ function pinta(){
  document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t[e.dataset.t]);
  document.querySelectorAll("[data-a]").forEach(e=>e.setAttribute("aria-label",t[e.dataset.a]));
  document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.l===L));
+ document.querySelectorAll("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);
+ $("#cred").innerHTML=CREDITS.map(([a,b,c,u])=>`${u?`<a href="${u}" target="_blank" rel="noopener">${a}</a>`:a}: ${b}${c?", "+c:""}`).join(" · ")+(L==="va"?". Totes, de Wikimedia Commons i passades a gris; les CC BY-SA mantenen la mateixa llicència.":". Todas, de Wikimedia Commons y pasadas a gris; las CC BY-SA mantienen la misma licencia.");
  $("#num").innerHTML=SA.map((s,i)=>`<a href="#sa${i+1}" title="${s[L][0]}" aria-label="${i+1}. ${s[L][0]}">${i+1}</a>`).join("");
- $("#llista").innerHTML=SA.map((s,i)=>{const[a,c,e,p]=s[L],k={0:0,4:1,7:2}[i];
-  return(k!==undefined?`<p class="trim">${t.trim[k]}</p>`:"")+`<article class="sa" id="sa${i+1}"><img src="fotos/sa${i+1}.jpg" alt="" loading="lazy"><div><h3><span>${i+1}</span>${a}</h3><p class="crisi">${c}</p><a class="enc" href="${OIKOS}#sa${i+1}"${fora}><b>${t.enc}${e.replace(/^./,x=>x.toLowerCase())}</b>${p}</a></div><div class="fer"><h4>${t.fer}</h4>${s.f.map(f=>{const n=noms(f);return`<a href="#${f[0]}">${n[0]}<small>${n[1]}</small></a>`}).join("")}</div></article>`}).join("");
+ $("#llista").innerHTML=[[0,4],[4,7],[7,10]].map(([de,a],k)=>`<p class="trim">${t.trim[k]}</p><div class="fila n${a-de}">`+SA.slice(de,a).map((s,j)=>{const n=de+j+1,[tit,c,e,p]=s[L],pg=PAG[n],im=foto(n);
+  return`<article class="sa" id="sa${n}">${pg?`<a class="${sola(n)}" href="#sa${n}" tabindex="-1" aria-hidden="true">${im}</a>`:`<div class="${sola(n)}">${im}</div>`}<h3><span>${n}</span>${pg?`<a href="#sa${n}">${tit}</a>`:`<b>${tit}</b>`}</h3><p class="crisi">${c}</p><p class="pre">${p}</p><div class="enllacos"><h4>${t.fer}</h4><ul>${s.f.map(f=>`<li><a href="#${f[0]}" title="${noms(f)[1]}">${noms(f)[0]}</a></li>`).join("")}</ul></div></article>`}).join("")+"</div>").join("");
  barra();
 }
+const situ=()=>{const m=/^#sa(\d+)(?:\/([a-z]+))?$/.exec(location.hash);return m&&PAG[m[1]]?[+m[1],m[2]||""]:null};
 function barra(){
+ const pg=situ();
  const o=oberta&&tool(oberta),t=T[L];
- document.title=(o?noms(o.f)[0]+" · ":"")+t.marca;
+ document.title=(o?noms(o.f)[0]+" · ":pg?SA[pg[0]-1][L][0]+" · ":"")+t.marca;
+ document.querySelectorAll('#num a').forEach((x,i)=>pg&&pg[0]===i+1?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));if(pg&&!o)pagina(...pg);
  $("#avis").hidden=!(o&&L==="es"&&o.f[0]==="flux-circular");
  if(!o)return;
  $("#torna").href="#sa"+(o.i+1);$("#torna").textContent="← "+(o.i+1)+". "+SA[o.i][L][0];
@@ -167,7 +208,8 @@ function ruta(){
  if(o&&(abans!==h||!vell)){vell&&vell.remove();const f=document.createElement("iframe");f.id="eina";f.name=JSON.stringify(estat());f.title=noms(o.f)[0];f.src="eines/"+o.f[1];document.body.append(f)}
  if(!o&&vell)vell.remove();
  barra();
- if(!o){const d=h&&document.getElementById(h);if(d&&h!=="inici")d.scrollIntoView({behavior:abans?"instant":"auto"});else if(abans||h==="inici")scrollTo(0,0)}
+ const pg=situ();document.body.classList.toggle("pagina",!!pg&&!o);
+ if(pg)scrollTo({top:0,behavior:"instant"});else if(!o){const d=h&&document.getElementById(h);if(d&&h!=="inici")d.scrollIntoView({behavior:abans?"instant":"auto"});else scrollTo(0,0)}
 }
 const avisa=()=>{const f=$("#eina");f&&f.contentWindow.postMessage(estat(),"*")};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;mem.set("obs-lang",L);pinta();avisa()});
