@@ -530,17 +530,20 @@ function obri() {
 let rellotge = 0;
 const avisa = (va, es) => { $("avis").textContent = L === "es" ? es : va; $("avis").hidden = false; clearTimeout(rellotge); rellotge = setTimeout(() => { $("avis").hidden = true; }, 7000); };
 // Una partida o un full que es descarrega des del joc: el visor de claude.ai només deixa oferir fitxers des d'ací
-async function baixa({ nombre, texto, tipo }) {
+async function baixa({ nombre, texto, tipo }, full) {
   const fitxer = new Blob([texto], { type: tipo || "application/json" });
   if (window.claude?.use) {
     try { const d = await window.claude.use("downloads"); if (!d) throw 0; await d.save({ filename: nombre, data: fitxer }); }
-    catch { avisa("No s'ha pogut descarregar el fitxer. La simulació continua guardada en este navegador si li has posat nom.", "No se ha podido descargar el archivo. La simulación sigue guardada en este navegador si le has puesto nombre."); }
+    catch { full ? avisa("No s'ha descarregat el full. Els gràfics continuen guardats en esta pestanya.", "No se ha descargado la hoja. Los gráficos siguen guardados en esta pestaña.") : avisa("No s'ha pogut descarregar el fitxer. La simulació continua guardada en este navegador si li has posat nom.", "No se ha podido descargar el archivo. La simulación sigue guardada en este navegador si le has puesto nombre."); }
     return;
   }
   const a = el("a"); a.href = URL.createObjectURL(fitxer); a.download = nombre; document.body.append(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 1500);
 }
 addEventListener("message", e => {
-  if (!joc || e.source !== joc.contentWindow || !e.data) return;
+  if (!e.data) return;
+  // la pàgina d'una SA només pot demanar una cosa: que s'oferisca el full amb l'informe i els gràfics
+  if (marc && e.source === marc.contentWindow) { if (e.data.oikos === "baixa" && typeof e.data.texto === "string") baixa(e.data, true); return; }
+  if (!joc || e.source !== joc.contentWindow) return;
   if (e.data.oikos === "reptes") location.hash = "#reptes";
   if (e.data.oikos === "llengua" && /^(va|es)$/.test(e.data.l)) { L = e.data.l; joc.name = "oikos-" + L; pinta(); }
   if (e.data.oikos === "baixa" && typeof e.data.texto === "string") baixa(e.data);
