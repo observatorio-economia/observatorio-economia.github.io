@@ -1,0 +1,6 @@
+/* Web neta: cada ferramenta es veu a soles, dins de la pàgina principal. */
+.obs-menu,.obs-pie,.obs-skip,#obs-bar,.obs-docente,header.top,nav.tabs,.neta-fora,.tr-caja,.prose>.eyebrow,
+.od-modo,#ad-modo,.ad-comun,.od-comun,#od-pred,#ela-pred,#iv-pred,#fx-pred,#ef-pred,#de-pred,#pe-pred,#tz-pred,#bs-pred,#view-ricardo .obs-sub,
+#du-mercat,.cl-modo,#de-supuesto,.od-sup-atr{display:none!important}
+body{padding-top:8px}
+.neta-meu{outline:none!important}

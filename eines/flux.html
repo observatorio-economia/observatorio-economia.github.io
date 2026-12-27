@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="ca-valencia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El flux circular de la renda · Observatori</title>
+<meta name="claude:search" content="Pissarra interactiva en valencià per a construir el flux circular de la renda. L'alumnat tria peces d'un menú (famílies, empreses, l'Estat i les fletxes de diners i de béns, serveis i factors), les col·loca en el diagrama clàssic, les comprova, hi posa xifres i el fa girar pas a pas veient com la despesa es converteix en rendes. Inclou els mercats de béns i serveis i de factors de producció, un mode projector per a la pissarra digital i un botó per a desar el dibuix com a imatge. Mentre gira, l'alumne pot canviar la despesa o els impostos i veure com respon el flux, o seguir una quantitat triada al llarg de tota la volta.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* «El flux circular de la renda» (v5, especificació de Fable del 12/12/2026). Blau = diners (contínua); ocre = béns, serveis i factors (discontínua). */
+:root {
+  --bg: #ffffff; --paper: #f6f7f9; --ink: #23262b; --muted: #5d636c; --rule: #d9dde3;
+  --accent: #2f4f8a; --accent-soft: #edf1f8; --ref: #a9afb8; --ok: #2d6a4f; --bad: #b3261e; --s2: #b35c1e;
+  --c-despesa: #d9821a; --c-rendes: #2e7d5b; --c-real: #5b80ad; --c-estat: #6b4fa0; --c-fam: #1f4e8a; --c-emp: #c0392b; --c-est: #3d4450; --c-mkt: #f3efe4;
+  --font-display: "Archivo Narrow", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) { --c-mkt: #2a2822; --c-real: #7fa2cc; --c-despesa: #e8963a; --c-rendes: #4fae84; --c-estat: #9a82cf; --bg: #15171a; --paper: #1c1f23; --ink: #e6e8eb; --muted: #9ba2ac; --rule: #30353c;
+    --accent: #93acdb; --accent-soft: #1f2836; --ref: #5d646e; --ok: #7cc4a0; --bad: #ef8a7e; --s2: #e08a4a; color-scheme: dark; }
+}
+:root[data-theme="dark"] { --c-mkt: #2a2822; --c-real: #7fa2cc; --c-despesa: #e8963a; --c-rendes: #4fae84; --c-estat: #9a82cf; --bg: #15171a; --paper: #1c1f23; --ink: #e6e8eb; --muted: #9ba2ac; --rule: #30353c;
+  --accent: #93acdb; --accent-soft: #1f2836; --ref: #5d646e; --ok: #7cc4a0; --bad: #ef8a7e; --s2: #e08a4a; color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+[hidden] { display: none !important; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 16px; line-height: 1.45;
+  margin: 0; padding: 0 max(14px, env(safe-area-inset-left, 0px)) 24px; overflow-x: clip; }
+.wrap { max-width: 1240px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+header.top { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; padding: 12px 0 10px; border-bottom: 2px solid var(--ink); }
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.05; margin: 0; }
+.sels { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin-left: auto; }
+.seg { display: inline-flex; border: 1.5px solid var(--ink); border-radius: 6px; overflow: hidden; }
+.seg button { font: 500 14px var(--font-body); border: 0; background: var(--bg); color: var(--ink); padding: 7px 11px; cursor: pointer; min-height: 38px; }
+.seg button + button { border-left: 1px solid var(--rule); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.lbl { font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin-right: 4px; }
+label.chk { display: inline-flex; gap: 7px; align-items: center; font-size: 14px; cursor: pointer; }
+button:focus-visible, input:focus-visible, [tabindex]:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+.main { display: grid; grid-template-columns: minmax(170px, 20%) minmax(0, 1fr); gap: 12px; align-items: start; }
+@media (max-width: 760px) { .main { grid-template-columns: minmax(0, 1fr); } }
+.menu { border: 2px solid var(--ink); border-radius: 6px; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.menu h2 { font: 500 11px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); margin: 4px 0 0; }
+.grp { display: flex; flex-direction: column; gap: 6px; }
+@media (max-width: 760px) { .grp { flex-direction: row; flex-wrap: wrap; } }
+.mi { font: 600 15px var(--font-body); text-align: left; padding: 7px 10px; border-radius: 5px; border: 2px solid var(--ink); background: var(--bg); color: var(--ink); cursor: pointer; min-height: 42px; display: flex; align-items: center; gap: 8px; }
+.mi.m, .mi.r { border-color: var(--c); color: var(--c); }
+.mi.r { border-style: dashed; }
+.mi[aria-pressed="true"] { background: currentColor; }
+.mi[aria-pressed="true"] span { color: var(--bg); }
+.mi[aria-pressed="true"] svg { color: var(--bg); }
+.mi:disabled { opacity: .35; cursor: default; }
+.mi svg { flex: none; }
+
+.boardw { display: flex; flex-direction: column; gap: 8px; }
+.board { position: relative; border: 1px solid var(--rule); border-radius: 6px; background: var(--paper); }
+.board svg { display: block; width: 100%; height: auto; max-height: 64vh; user-select: none; -webkit-user-select: none; }
+.pop { position: absolute; transform: translate(-50%, 8px); background: var(--bg); border: 2px solid var(--ink); border-radius: 6px; padding: 8px; display: flex; gap: 6px; flex-wrap: wrap; align-items: center; box-shadow: 0 4px 14px rgba(0,0,0,.15); z-index: 2; max-width: 92%; }
+.pop input { font: 18px var(--font-mono); width: 6em; padding: 5px 7px; border: 1px solid var(--ink); border-radius: 4px; background: var(--bg); color: var(--ink); }
+.btn { font: 600 15px var(--font-body); padding: 8px 14px; border-radius: 5px; border: 1.5px solid var(--accent); background: var(--accent); color: var(--bg); cursor: pointer; min-height: 42px; }
+.btn.ghost { background: transparent; color: var(--accent); }
+.btn.quiet { border-color: var(--rule); background: transparent; color: var(--muted); font-weight: 500; }
+.btn.danger { border-color: var(--bad); background: transparent; color: var(--bad); }
+.btn.sm { min-height: 36px; padding: 5px 10px; font-size: 14px; }
+.btn:disabled { opacity: .4; cursor: not-allowed; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.grow { flex: 1; }
+.msg { font-size: 20px; line-height: 1.35; min-height: 2.7em; padding: 8px 12px; border-left: 4px solid var(--accent); background: var(--accent-soft); }
+.msg.ok { border-left-color: var(--ok); }
+.msg.bad { border-left-color: var(--bad); }
+.pas { font: 600 18px var(--font-body); color: var(--accent); }
+.boardw.proj { position: fixed; inset: 0; z-index: 50; background: var(--bg); padding: 14px 18px; overflow: auto; }
+.boardw.proj .board svg { max-height: 76vh; }
+.boardw.proj .msg { font-size: 26px; }
+.boardw.proj .pas, .boardw.proj .volta { font-size: 24px; }
+.follow { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; padding: 8px 12px; border: 2px solid var(--accent); border-radius: 6px; }
+.follow select, .follow input:not([type=checkbox]) { font: 16px var(--font-body); padding: 6px 8px; border: 1px solid var(--ink); border-radius: 4px; background: var(--bg); color: var(--ink); min-height: 40px; }
+.follow input[type=checkbox] { width: 22px; height: 22px; accent-color: var(--accent); }
+.follow input:not([type=checkbox]) { width: 5em; font-family: var(--font-mono); }
+.agent .stat { font: 600 14px var(--font-body); fill: #fff; text-anchor: middle; dominant-baseline: central; pointer-events: none; opacity: .95; }
+.arr.hot .pill rect { stroke: var(--c-despesa); stroke-width: 4; fill: #fff3df; }
+.arr.hot .pill text { fill: #8a4b00; }
+select.btn.sel { appearance: auto; padding-right: 8px; width: auto; flex: none; }
+.follow select:disabled, .follow input:disabled { opacity: .45; }
+.volta { font: 700 20px var(--font-display); color: var(--muted); }
+
+svg text { font-family: var(--font-body); fill: var(--ink); }
+.agent rect { fill: var(--c, var(--bg)); stroke: var(--c, var(--ink)); stroke-width: 3; }
+.agent text { fill: #fff; }
+.agent { cursor: pointer; }
+.agent.src rect { stroke: var(--ink); stroke-width: 6; }
+.agent.ghost rect { fill: none !important; stroke: var(--ref) !important; stroke-dasharray: 6 6; stroke-width: 2; }
+.agent.ghost text { fill: var(--ref); }
+.agent text { font-family: var(--font-display); font-weight: 700; font-size: 26px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.arr .line { fill: none; stroke-width: 3.5; }
+.arr .line { stroke: var(--c); }
+.arr.r .line { stroke-dasharray: 11 7; }
+.arr.bad .line { stroke: var(--bad); }
+.arr .hit { fill: none; stroke: transparent; stroke-width: 26; cursor: pointer; pointer-events: stroke; }
+.pill rect { fill: var(--bg); stroke-width: 2; }
+.pill text { font-size: 18px; font-weight: 600; text-anchor: middle; dominant-baseline: central; }
+.arr .pill rect { stroke: var(--c); } .arr .pill text { fill: var(--c); }
+.arr.bad .pill rect { stroke: var(--bad); } .arr.bad .pill text { fill: var(--bad); }
+.arr .pill { cursor: pointer; }
+.arr.on .pill rect { stroke-width: 4; }
+.slot .line { fill: none; stroke: var(--ref); stroke-width: 3; stroke-dasharray: 3 8; stroke-linecap: round; }
+.slot .pill rect { fill: var(--paper); stroke: var(--ref); stroke-dasharray: 4 4; }
+.slot .pill text { fill: var(--muted); }
+.desc { font-size: 15px; font-weight: 600; fill: var(--c); text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.mkt { font: 700 17px var(--font-display); fill: var(--ink); text-anchor: middle; letter-spacing: .01em; }
+.mktbox { fill: var(--c-mkt); stroke: var(--ink); stroke-width: 2; stroke-dasharray: 2 0; opacity: .9; }
+.tok rect { fill: var(--c); }
+.tok text { font: 600 20px var(--font-body); fill: #fff; text-anchor: middle; dominant-baseline: central; }
+:root[data-theme="dark"] .tok text, :root:not([data-theme="light"]) .tok text { fill: #fff; }
+footer { font-size: 13px; color: var(--muted); border-top: 1px solid var(--rule); padding-top: 8px; }
+details.tries { border: 1px solid var(--rule); border-radius: 6px; padding: 8px 12px; }
+details.tries summary { cursor: pointer; font-family: var(--font-display); font-weight: 600; font-size: 18px; }
+details.tries ol { margin: 8px 0 0; padding-left: 1.3em; display: flex; flex-direction: column; gap: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <h1>El flux circular de la renda</h1>
+    <div class="sels">
+      <span><span class="lbl">Model</span><span class="seg" id="s-model"><button type="button" data-v="fe" aria-pressed="true">Famílies i empreses</button><button type="button" data-v="est" aria-pressed="false">Amb l'Estat</button></span></span>
+      <label class="chk"><input type="checkbox" id="guide" checked> Amb guia</label>
+    </div>
+  </header>
+
+  <div class="main">
+    <aside class="menu" aria-label="Menú">
+      <h2>Agents</h2>
+      <div class="grp" id="m-ag"></div>
+      <h2>Diners</h2>
+      <div class="grp" id="m-m"></div>
+      <h2>Béns, serveis i factors de producció</h2>
+      <div class="grp" id="m-r"></div>
+    </aside>
+    <div class="boardw" id="boardw">
+      <div class="board" id="board">
+        <svg id="svg" viewBox="0 0 1000 600" role="application" aria-label="Pissarra del flux circular de la renda"></svg>
+        <div class="pop" id="pop" hidden></div>
+      </div>
+      <div class="actions">
+        <button class="btn" id="b-check" type="button">Comprova</button>
+        <button class="btn ghost" id="b-play" type="button">Fes-lo girar</button>
+        <button class="btn ghost" id="b-step" type="button">Pas següent</button>
+        <button class="btn quiet" id="b-undo" type="button">Desfés</button>
+        <select class="btn quiet sel" id="b-new" aria-label="Comença de nou"><option value="">Comença de nou…</option><option value="buida">Pissarra buida</option><option value="fet">Diagrama fet</option><option value="xifres">Diagrama fet amb xifres</option></select>
+        <span class="grow"></span>
+        <span class="pas" id="pas" aria-live="polite"></span>
+        <span class="volta" id="volta"></span>
+        <button class="btn quiet" id="b-png" type="button" hidden>Desa la imatge</button>
+        <button class="btn quiet" id="b-full" type="button" aria-pressed="false">Mode projector</button>
+      </div>
+      <div class="follow" id="follow">
+        <label class="chk"><input type="checkbox" id="f-on"> <b>Segueix una quantitat</b></label>
+        <label class="chk">Què?
+          <select id="f-what"><option value="despesa">Els diners que gasta una família</option><option value="rendes">Un salari o una altra renda</option></select></label>
+        <label class="chk">Quantitat <input id="f-q" inputmode="numeric" value="10" autocomplete="off"> €</label>
+      </div>
+      <p class="msg" id="msg" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <details class="tries">
+    <summary>Preguntes per al full</summary>
+    <ol id="q"></ol>
+  </details>
+  <footer>Ferramenta de classe de l'Observatori. Model simplificat: les xifres són inventades. Diners en fletxa contínua; béns, serveis i factors de producció en fletxa discontínua. El dibuix es guarda en aquest navegador.</footer>
+</div>
+
+<script>
+{
+"use strict";
+const $ = id => document.getElementById(id);
+const NS = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const el = (tag, attrs, parent, text) => {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+};
+const sleep = ms => new Promise(r => setTimeout(r, reduce ? 0 : ms));
+
+/* ---------------- Dades ---------------- */
+const AG = {
+  fam: { name: "Famílies", x: 150, y: 300, w: 200, h: 120, art: "les famílies", plural: true },
+  emp: { name: "Empreses", x: 850, y: 300, w: 200, h: 120, art: "les empreses", plural: true },
+  est: { name: "Estat", x: 500, y: 300, w: 140, h: 80, art: "l'Estat", plural: false }
+};
+const P = {
+  despesa: { name: "Despesa", k: "m", ok: [["fam", "emp"]], tip: "Són els diners que les famílies paguen a les empreses pel que compren.", desc: "les famílies compren" },
+  rendes:  { name: "Rendes", k: "m", ok: [["emp", "fam"]], tip: "Salaris, lloguers, interessos i beneficis: les empreses els paguen a les famílies.", desc: "salaris, lloguers, interessos, beneficis" },
+  impostos:{ name: "Impostos", k: "m", ok: [["fam", "est"], ["emp", "est"]], tip: "Els paguen les famílies i les empreses a l'Estat.", est: true },
+  dpub:    { name: "Despesa pública", k: "m", ok: [["est", "emp"]], tip: "Són els diners amb què l'Estat compra béns i serveis a les empreses.", est: true },
+  transf:  { name: "Transferències", k: "m", ok: [["est", "fam"]], tip: "Pensions, beques i prestacions: l'Estat les paga a les famílies.", est: true },
+  bens:    { name: "Béns i serveis", k: "r", ok: [["emp", "fam"]], tip: "Els produeixen les empreses i els reben les famílies." },
+  factors: { name: "Factors de producció", k: "r", ok: [["fam", "emp"]], tip: "Treball, terra i capital: les famílies en són propietàries i les empreses els fan servir.", desc: "treball, terra, capital" }
+};
+const COL = { despesa: "var(--c-despesa)", rendes: "var(--c-rendes)", impostos: "var(--c-estat)", dpub: "var(--c-estat)", transf: "var(--c-estat)", bens: "var(--c-real)", factors: "var(--c-real)" };
+const ORDER_M = ["despesa", "rendes", "impostos", "dpub", "transf"], ORDER_R = ["bens", "factors"];
+const BASIC = [["despesa", "fam", "emp"], ["bens", "emp", "fam"], ["rendes", "emp", "fam"], ["factors", "fam", "emp"]];
+const REQ_EST = [["impostos", "fam", "est"], ["dpub", "est", "emp"]];
+// Carrils (arcs) entre famílies i empreses: x als dos costats, dalt/baix, altura de l'etiqueta
+// Les quatre fletxes bàsiques passen per dins dels dos mercats (rectangles de dalt i de baix)
+const LANES = {
+  bens:    { fx: 105, ex: 895, top: true, t: 82 },
+  despesa: { fx: 175, ex: 825, top: true, t: 140 },
+  rendes:  { fx: 175, ex: 825, top: false, t: 456 },
+  factors: { fx: 105, ex: 895, top: false, t: 512 }
+};
+const MKT = { top: { x: 330, y: 56, w: 340, h: 122, name: "Mercat de béns i serveis", ty: 42 }, bot: { x: 330, y: 424, w: 340, h: 130, name: "Mercat de factors de producció", ty: 574 } };
+const EXAMPLE = {
+  fe: [["despesa", "fam", "emp", 100], ["bens", "emp", "fam", 100], ["rendes", "emp", "fam", 100], ["factors", "fam", "emp", 100]],
+  est: [["despesa", "fam", "emp", 90], ["bens", "emp", "fam", 90], ["rendes", "emp", "fam", 100], ["factors", "fam", "emp", 100],
+        ["impostos", "fam", "est", 20], ["impostos", "emp", "est", 10], ["dpub", "est", "emp", 20], ["transf", "est", "fam", 10]]
+};
+
+/* ---------------- Estat de la pissarra ---------------- */
+const KEY = "obs-flux-v5";
+let S = { model: "fe", guide: true, follow: false, fw: "despesa", fq: "10", agents: [], arrows: [], next: 1 };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && Array.isArray(s.arrows)) S = Object.assign(S, s); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} };
+const undo = [];
+const snap = () => { undo.push(JSON.stringify(S)); if (undo.length > 60) undo.shift(); };
+let tool = null, src = null, selected = null, checked = false, result = null;
+let stepIdx = 0, volta = 0;
+
+/* ---------------- SVG ---------------- */
+const svg = $("svg");
+const defs = el("defs", {}, svg);
+[["ab", "var(--bad)"], ...Object.keys(P).map(k => ["mk-" + k, COL[k]])].forEach(([id, c]) => {
+  const m = el("marker", { id, viewBox: "0 0 10 10", refX: 7, refY: 5, markerWidth: 5, markerHeight: 5, orient: "auto" }, defs);
+  el("path", { d: "M0,0 L10,5 L0,10 z", fill: c }, m);
+});
+const gMkt = el("g", {}, svg), gSlot = el("g", {}, svg), gArr = el("g", {}, svg), gAg = el("g", {}, svg), gTok = el("g", {}, svg);
+
+const has = a => S.agents.includes(a);
+const pairKey = a => [a.from, a.to].sort().join("-");
+function route(a) {
+  // Torna { d, lx, ly }
+  if (pairKey(a) === "emp-fam") {
+    let L = LANES[a.k];
+    if (!L) { // peça que no va entre famílies i empreses: carril d'error
+      const errs = S.arrows.filter(x => pairKey(x) === "emp-fam" && !LANES[x.k]);
+      L = { fx: 235, ex: 765, top: true, t: 205 - errs.indexOf(a) * 34, err: true };
+    }
+    const yE = L.top ? 234 : 366;
+    const A = a.from === "fam" ? L.fx : L.ex, B = a.from === "fam" ? L.ex : L.fx;
+    if (L.err) { const c = (8 * L.t - 2 * yE) / 6; return { d: `M${A},${yE} C${A},${c} ${B},${c} ${B},${yE}`, lx: 500, ly: L.t }; }
+    const mA = a.from === "fam" ? MKT.top.x : MKT.top.x + MKT.top.w, mB = a.from === "fam" ? MKT.top.x + MKT.top.w : MKT.top.x;
+    return { d: `M${A},${yE} Q${A},${L.t} ${mA},${L.t} L${mB},${L.t} Q${B},${L.t} ${B},${yE}`, lx: 500, ly: L.t };
+  }
+  // Amb l'Estat: rectes; el que entra a l'Estat per y = 280 i el que n'ix per y = 320
+  const left = a.from === "fam" || a.to === "fam";
+  const enter = a.to === "est";
+  const same = S.arrows.filter(x => pairKey(x) === pairKey(a) && (x.to === "est") === enter);
+  const k = same.indexOf(a);
+  const y = enter ? 280 - k * 34 : 320 + k * 34;
+  const x1 = left ? 256 : 576, x2 = left ? 424 : 744;
+  const fromLeft = left ? a.from === "fam" : a.from === "est";
+  return { d: fromLeft ? `M${x1},${y} L${x2},${y}` : `M${x2},${y} L${x1},${y}`, lx: (x1 + x2) / 2, ly: y };
+}
+function pill(g, x, y, txt, small) {
+  const w = Math.max(44, txt.length * (small ? 7.2 : 9.6) + (small ? 18 : 26));
+  const p = el("g", { class: "pill", transform: `translate(${x},${y})` }, g);
+  el("rect", { x: -w / 2, y: -16, width: w, height: 32, rx: 16 }, p);
+  el("text", { style: small ? "font-size:14px" : "" }, p, txt);
+  return p;
+}
+const arrLabel = a => P[a.k].name + (S.follow && running ? "" : (a.v !== "" && a.v != null ? " · " + a.v : "") + (a.next != null ? " → " + a.next : ""));
+function render() {
+  gMkt.innerHTML = ""; gSlot.innerHTML = ""; gArr.innerHTML = ""; gAg.innerHTML = "";
+  // Agents (fantasmes on poden anar)
+  const wanted = S.model === "est" ? ["fam", "est", "emp"] : ["fam", "emp"];
+  wanted.forEach(id => {
+    const A = AG[id], on = has(id);
+    const g = el("g", { class: "agent" + (on ? "" : " ghost") + (src === id ? " src" : ""), style: `--c:var(--c-${id})`, transform: `translate(${A.x},${A.y})`, tabindex: on ? 0 : -1, role: "button", "aria-label": A.name }, gAg);
+    el("rect", { x: -A.w / 2, y: -A.h / 2, width: A.w, height: A.h, rx: 12 }, g);
+    const stt = on && running && live() && stats[id];
+    el("text", stt ? { y: -12 } : {}, g, on ? A.name : "");
+    if (stt) el("text", { class: "stat", y: A.h / 2 - (id === "est" ? 16 : 24) }, g, `rep ${stt.rep} · paga ${stt.paga}`);
+    if (on) {
+      g.addEventListener("click", () => tapAgent(id));
+      g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapAgent(id); } });
+    }
+  });
+  // Carrils pendents (guia, o després de comprovar)
+  const showSlots = S.guide || checked;
+  if (showSlots) missingReq().forEach(([k, f, t]) => {
+    if (!has(f) || !has(t)) return;
+    const R = route({ k, from: f, to: t });
+    const g = el("g", { class: "slot" }, gSlot);
+    el("path", { class: "line", d: R.d }, g);
+    pill(g, R.lx, R.ly, "?");
+  });
+  // Fletxes
+  const bad = result ? result.bad : new Set();
+  S.arrows.forEach(a => {
+    if (!has(a.from) || !has(a.to)) return;
+    const R = route(a), isBad = checked && bad.has(a.id), K = P[a.k];
+    const isHot = running && (a.next != null || (hot[a.k] === volta && (a.k !== "impostos" || a.from === "fam")));
+    const g = el("g", { class: `arr ${K.k}${isBad ? " bad" : ""}${selected === a.id ? " on" : ""}${isHot ? " hot" : ""}`, tabindex: 0, role: "button",
+      "aria-label": `${K.name}, de ${AG[a.from].name} a ${AG[a.to].name}`, style: `--c:${COL[a.k]}` }, gArr);
+    el("path", { class: "line", d: R.d, "marker-end": `url(#${isBad ? "ab" : "mk-" + a.k})` }, g);
+    el("path", { class: "hit", d: R.d }, g);
+    pill(g, R.lx, R.ly, arrLabel(a), pairKey(a) !== "emp-fam");
+    if (K.desc && LANES[a.k] && pairKey(a) === "emp-fam" && !isBad) el("text", { class: "desc", x: R.lx, y: R.ly + 28 }, g, K.desc);
+    a._r = R;
+    g.addEventListener("click", e => { e.stopPropagation(); openPop(a); });
+    g.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openPop(a); } });
+  });
+  // Els dos mercats, sempre que hi haja famílies i empreses
+  if (has("fam") && has("emp")) for (const k in MKT) {
+    const M = MKT[k];
+    el("rect", { class: "mktbox", x: M.x, y: M.y, width: M.w, height: M.h, rx: 10 }, gMkt);
+    el("text", { class: "mkt", x: M.x + M.w / 2, y: M.ty }, gMkt, M.name);
+  }
+  // Menú
+  for (const id in AG) { menu["a-" + id].hidden = id === "est" && S.model !== "est"; menu["a-" + id].disabled = has(id); }
+  ORDER_M.concat(ORDER_R).forEach(k => { menu[k].hidden = P[k].est && S.model !== "est"; menu[k].setAttribute("aria-pressed", tool === k); });
+  $("b-undo").disabled = !undo.length || (running && !paused);
+}
+
+/* ---------------- Menú ---------------- */
+const menu = {};
+const sw = k => `<svg width="26" height="10" viewBox="0 0 26 10" aria-hidden="true"><line x1="0" y1="5" x2="19" y2="5" stroke="currentColor" stroke-width="2.6"${k === "r" ? ' stroke-dasharray="5 3"' : ""}/><path d="M17,1 L26,5 L17,9 z" fill="currentColor"/></svg>`;
+for (const id in AG) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "mi"; b.innerHTML = `<span>${AG[id].name}</span>`;
+  b.addEventListener("click", () => { if (has(id) || drawGuard()) return; snap(); S.agents.push(id); changed(); say(`Has posat ${AG[id].art}.` + (tool ? "" : " Ara tria una fletxa.")); });
+  menu["a-" + id] = b; $("m-ag").appendChild(b);
+}
+[[ORDER_M, "m-m"], [ORDER_R, "m-r"]].forEach(([list, host]) => list.forEach(k => {
+  const b = document.createElement("button"); b.type = "button"; b.className = "mi " + P[k].k; b.style.setProperty("--c", COL[k]); b.setAttribute("aria-pressed", "false");
+  b.innerHTML = sw(P[k].k) + `<span>${P[k].name}</span>`;
+  b.addEventListener("click", () => { if (drawGuard()) return; tool = tool === k ? null : k; src = null; closePop(); render(); say(tool ? `Toca qui dona «${P[k].name}».` : ""); });
+  menu[k] = b; $(host).appendChild(b);
+}));
+function tapAgent(id) {
+  if (drawGuard()) return;
+  if (!tool) { say("Tria primer una fletxa del menú."); return; }
+  if (!src) { src = id; render(); say(`Ara toca qui rep «${P[tool].name}».`); return; }
+  if (src === id) { src = null; render(); say(`Toca qui dona «${P[tool].name}».`); return; }
+  snap();
+  S.arrows.push({ id: S.next++, k: tool, from: src, to: id, v: "" });
+  const k = tool; src = null; tool = null;
+  changed(); say(`Has posat «${P[k].name}». Tria una altra fletxa o prem «Comprova».`);
+}
+function changed() { checked = false; result = null; stepIdx = 0; volta = 0; L = null; hot = {}; hist = []; stats = {}; $("volta").textContent = ""; $("pas").textContent = ""; save(); render(); }
+
+/* ---------------- Finestreta d'una fletxa ---------------- */
+function openPop(a) {
+  if (running) { livePop(a); return; }
+  selected = a.id; render();
+  const pop = $("pop"), r = svg.getBoundingClientRect(), b = $("board").getBoundingClientRect();
+  const x = a._r.lx * r.width / 1000 + (r.left - b.left), y = a._r.ly * r.height / 600 + (r.top - b.top) + 14;
+  const num = true ? `<label class="chk">Xifra <input id="pv" inputmode="numeric" value="${a.v ?? ""}" autocomplete="off"></label>` : "";
+  pop.innerHTML = `${num}<button class="btn quiet sm" id="pr" type="button">Canvia el sentit</button><button class="btn danger sm" id="pd" type="button">Esborra</button><button class="btn quiet sm" id="pc" type="button" aria-label="Tanca">✕</button>`;
+  pop.style.left = x + "px"; pop.style.top = Math.min(y, b.height - 70) + "px"; pop.hidden = false;
+  if (num) {
+    const inp = $("pv"); inp.focus(); inp.select();
+    let first = true;
+    inp.addEventListener("input", () => { if (first) { snap(); first = false; } a.v = inp.value.replace(/\D/g, ""); inp.value = a.v; checked = false; result = null; save(); render(); });
+    inp.addEventListener("keydown", e => { if (e.key === "Enter") closePop(); });
+  }
+  $("pr").onclick = () => { snap(); [a.from, a.to] = [a.to, a.from]; closePop(); changed(); };
+  $("pd").onclick = () => { snap(); S.arrows = S.arrows.filter(x => x.id !== a.id); closePop(); changed(); };
+  $("pc").onclick = closePop;
+}
+function closePop() { $("pop").hidden = true; selected = null; render(); }
+// Mentre gira: només es poden canviar la despesa i els impostos de les famílies
+function livePop(a) {
+  if (S.follow || !numsOn()) { say(paused ? "Per a canviar el dibuix, prem «Comença de nou» o fes un canvi des del menú." : "Per a canviar el dibuix, primer prem «Pausa».", ""); if (!paused) return; stopRun(); openPop(a); return; }
+  const edit = a.k === "despesa" || (a.k === "impostos" && a.from === "fam");
+  if (!edit) { say("Aquesta xifra no es canvia a mà mentre gira: depén del que rep qui la paga. Prova amb «Despesa»" + (L && L.E ? " o amb «Impostos» de les famílies." : "."), ""); return; }
+  selected = a.id; render();
+  const pop = $("pop"), r = svg.getBoundingClientRect(), b = $("board").getBoundingClientRect();
+  const x = a._r.lx * r.width / 1000 + (r.left - b.left), y = a._r.ly * r.height / 600 + (r.top - b.top) + 14;
+  pop.innerHTML = `<label class="chk">Nova xifra <input id="pv" inputmode="numeric" value="${a.next ?? a.v}" autocomplete="off"></label><button class="btn sm" id="pok" type="button">D'acord</button><button class="btn quiet sm" id="pc" type="button" aria-label="Tanca">✕</button>`;
+  pop.style.left = x + "px"; pop.style.top = Math.min(y, b.height - 70) + "px"; pop.hidden = false;
+  const inp = $("pv"); inp.focus(); inp.select();
+  inp.addEventListener("input", () => { inp.value = inp.value.replace(/\D/g, ""); });
+  const ok = () => {
+    const v = n(inp.value); if (v == null) return;
+    const old = n(a.v);
+    if (a.k === "despesa") {
+      const max = L.recFam - L.Tf;
+      if (v > max) { say(`Les famílies no poden gastar ${v} si només en tenen ${max} per a gastar. Escriu ${max} o menys.`, "bad"); return; }
+      say(v === old ? "La despesa es queda igual." : `Quan les rendes arriben a les famílies, en gastaran ${v} i no ${old}. Què creus que passarà amb les rendes?`, "");
+    } else {
+      if (v > L.recFam) { say(`Les famílies no poden pagar ${v} d'impostos si només reben ${L.recFam}.`, "bad"); return; }
+      say(v === old ? "Els impostos es queden igual." : `Les famílies pagaran ${v} d'impostos i no ${old}. Què creus que passarà amb la despesa, amb la despesa pública i amb les rendes?`, "");
+    }
+    if (v === old) delete a.next; else a.next = String(v);
+    closePop();
+  };
+  inp.addEventListener("keydown", e => { if (e.key === "Enter") ok(); });
+  $("pok").onclick = ok; $("pc").onclick = closePop;
+}
+svg.addEventListener("click", e => { if (e.target === svg) { closePop(); } });
+
+/* ---------------- Comprovació ---------------- */
+const exists = (k, f, t) => S.arrows.some(a => a.k === k && a.from === f && a.to === t);
+function missingReq() {
+  const req = BASIC.concat(S.model === "est" && has("est") ? REQ_EST : []);
+  return req.filter(r => !exists(...r));
+}
+const n = v => { const x = parseInt(v, 10); return isNaN(x) ? null : x; };
+function evaluate() {
+  const msgs = [], bad = new Set(), guide = S.guide;
+  const need = S.model === "est" ? ["fam", "emp", "est"] : ["fam", "emp"];
+  need.filter(a => !has(a)).forEach(a => msgs.push(`Falta posar ${AG[a].art}.`));
+  S.arrows.forEach(a => {
+    if (!P[a.k].ok.some(([f, t]) => f === a.from && t === a.to)) {
+      bad.add(a.id);
+      msgs.push(`«${P[a.k].name}» no va de ${AG[a.from].art} a ${AG[a.to].art}.` + (guide ? " " + P[a.k].tip : ""));
+    }
+  });
+  const seen = {};
+  S.arrows.forEach(a => { const k = a.k + a.from + a.to; if (seen[k]) { bad.add(a.id); msgs.push(`Hi ha dues fletxes «${P[a.k].name}» iguals: esborra'n una.`); } seen[k] = 1; });
+  const miss = BASIC.filter(r => !exists(...r)).length;
+  if (has("fam") && has("emp") && miss) msgs.push(`Falten ${miss} fletxes. Cada pagament té alguna cosa que va en sentit contrari.`);
+  if (S.model === "est" && has("est")) {
+    if (!S.arrows.some(a => a.k === "impostos" && a.to === "est" && !bad.has(a.id))) msgs.push("L'Estat no rep diners: d'on els obté?");
+    if (!S.arrows.some(a => a.from === "est" && P[a.k].k === "m" && !bad.has(a.id))) msgs.push("L'Estat no gasta res: què fa amb els impostos?");
+    else if (!exists("dpub", "est", "emp")) msgs.push("Falta la despesa pública: amb quins diners compra l'Estat a les empreses?");
+  }
+  const built = msgs.length === 0;
+  let nums = null;
+  if (built && S.arrows.some(a => n(a.v) != null)) {
+    const noV = S.arrows.find(a => n(a.v) == null);
+    if (noV) nums = [`Falta la xifra de «${P[noV.k].name}».`];
+    else {
+      nums = [];
+      S.agents.forEach(id => {
+        const rin = S.arrows.filter(a => P[a.k].k === "m" && a.to === id).reduce((s, a) => s + n(a.v), 0);
+        const rout = S.arrows.filter(a => P[a.k].k === "m" && a.from === id).reduce((s, a) => s + n(a.v), 0);
+        if (rin !== rout) nums.push(`${AG[id].name}: ${AG[id].plural ? "reben" : "rep"} ${rin} i ${AG[id].plural ? "paguen" : "paga"} ${rout}. No quadra.`);
+      });
+      [["bens", "despesa"], ["factors", "rendes"]].forEach(([r, m]) => {
+        const R = S.arrows.find(a => a.k === r), M = S.arrows.find(a => a.k === m);
+        if (n(R.v) !== n(M.v)) nums.push(`«${P[r].name}» ha de valdre el mateix que «${P[m].name}»: s'intercanvien per un valor equivalent.`);
+      });
+    }
+  }
+  return { msgs, bad, built, nums, ok: built && (!nums || !nums.length) };
+}
+function check() {
+  closePop();
+  result = evaluate(); checked = true; render();
+  if (!result.built) {
+    const m = result.msgs;
+    say(m.slice(0, 3).join(" ") + (m.length > 3 ? ` I ${m.length - 3} més.` : ""), "bad");
+  } else if (result.nums && result.nums.length) {
+    say(result.nums.slice(0, 3).join(" ") + (result.nums.length > 3 ? ` I ${result.nums.length - 3} més.` : ""), "bad");
+  } else if (!numsOn()) say("El flux està ben construït. Fes-lo girar o toca cada fletxa per a posar-li una xifra.", "ok");
+  else say("Les xifres quadren: cada agent paga tant com rep. Fes-lo girar.", "ok");
+  return result.ok;
+}
+$("b-check").addEventListener("click", check);
+function say(t, cls) { $("msg").textContent = t; $("msg").className = "msg" + (cls ? " " + cls : ""); }
+
+/* ---------------- Dinàmica ---------------- */
+const TRAM = 6000, PAUSA = 1500;
+const findA = (k, f, t) => S.arrows.find(a => a.k === k && (!f || a.from === f) && (!t || a.to === t));
+const val = (k, f, t) => { const a = findA(k, f, t); return a ? n(a.v) : null; };
+let RUN = null, running = false, paused = false, stepMode = false;
+let L = null, hot = {}, hist = [], stats = {}, TOK = {};
+const numsOn = () => S.arrows.length > 0 && S.arrows.every(a => n(a.v) != null);
+const live = () => numsOn() && !S.follow;
+async function wait(ms) {
+  const me = RUN; let t = 0;
+  while (t < ms && me && !me.dead) { await new Promise(r => setTimeout(r, 50)); if (!paused) t += 50; }
+}
+function tokenAt(x, y, kind, label, piece) {
+  const g = el("g", { class: "tok", style: `--c:${COL[piece]}` }, gTok);
+  const r = el("rect", { class: kind, y: -20, height: 40, rx: kind === "m" ? 20 : 4 }, g);
+  const t = el("text", {}, g, "");
+  const T = { g, r, t, x, y,
+    at(nx, ny) { T.x = nx; T.y = ny; g.setAttribute("transform", `translate(${nx},${ny})`); },
+    set(l, pc) { if (pc) g.style.setProperty("--c", COL[pc]); t.textContent = l; const w = Math.max(150, l.length * 11 + 30); r.setAttribute("x", -w / 2); r.setAttribute("width", w); } };
+  T.at(x, y); T.set(label);
+  return T;
+}
+const ease = k => k < .5 ? 2 * k * k : 1 - ((-2 * k + 2) ** 2) / 2;
+// Animació que es pot pausar: el temps només corre quan no està en pausa
+function anim(dur, frame) {
+  const me = RUN;
+  if (!me || me.dead) return Promise.resolve();
+  return new Promise(res => {
+    let t = 0, last = null;
+    const f = ts => {
+      if (me.dead) return res();
+      if (last != null && !paused) t += ts - last; last = ts;
+      const k = reduce ? 1 : Math.min(1, t / dur);
+      frame(ease(k));
+      if (k < 1) requestAnimationFrame(f); else res();
+    };
+    requestAnimationFrame(f);
+  });
+}
+function glide(T, x, y, dur = 700) { const x0 = T.x, y0 = T.y; return anim(dur, e => T.at(x0 + (x - x0) * e, y0 + (y - y0) * e)); }
+// La fitxa va fins a l'inici de la fletxa i la recorre; després es queda on arriba
+async function along(T, a) {
+  if (!T || !a || !a._r) return;
+  const p = el("path", { d: a._r.d, fill: "none" }, gTok), len = p.getTotalLength(), s0 = p.getPointAtLength(0);
+  gTok.insertBefore(p, gTok.firstChild);
+  await glide(T, s0.x, s0.y, 700);
+  await anim(TRAM, e => { const pt = p.getPointAtLength(len * e); T.at(pt.x, pt.y); });
+  p.remove();
+}
+function spawn(T, label, piece) { return tokenAt(T.x, T.y, "m", label, piece); }
+async function merge(src, dst) { if (!src || !dst) return; await glide(src, dst.x, dst.y, 800); src.g.remove(); }
+const boxPos = id => [AG[id].x, AG[id].y + (id === "est" ? 0 : 38)];
+
+/* Amb xifres: cada agent paga el que rep, i el canvi avança amb la fitxa */
+function initL() {
+  const E = S.model === "est";
+  L = { E, D: val("despesa"), R: val("rendes"), Tf: E ? val("impostos", "fam") || 0 : 0, Te: E ? val("impostos", "emp") || 0 : 0, G: E ? val("dpub") || 0 : 0, Tr: E ? val("transf") || 0 : 0, changed: false, stable: false };
+  L.recFam = L.R + L.Tr;
+  stats = { fam: { rep: L.R + L.Tr, paga: L.D + L.Tf }, emp: { rep: L.D + L.G, paga: L.R + L.Te } };
+  if (E) stats.est = { rep: L.Tf + L.Te, paga: L.G + L.Tr };
+}
+const setV = (k, f, v) => { const a = findA(k, f); if (a) a.v = String(v); };
+function famPaysLive() {
+  const E = L.E, aD = findA("despesa"), aT = E ? findA("impostos", "fam") : null, D0 = L.D, T0 = L.Tf;
+  let txt;
+  if (aT && aT.next != null) { L.Tf = Math.min(n(aT.next), L.recFam); delete aT.next; hot.impostos = volta; }
+  let D = L.recFam - L.Tf;
+  if (aD.next != null) { D = Math.min(n(aD.next), D); delete aD.next; hot.despesa = volta; }
+  L.D = Math.max(0, D);
+  setV("despesa", null, L.D); setV("bens", null, L.D); if (aT) aT.v = String(L.Tf);
+  stats.fam.paga = L.D + L.Tf;
+  if (L.Tf !== T0) { const d = L.Tf - T0; txt = `Les famílies paguen ${Math.abs(d)} ${d > 0 ? "més" : "menys"} d'impostos i gasten ${Math.abs(L.D - D0)} ${L.D < D0 ? "menys" : "més"}: ${L.D} de despesa i ${L.Tf} d'impostos.`; L.changed = true; L.stable = false; L.kind = "tax"; }
+  else if (L.D !== D0) { txt = `Les famílies reben ${L.recFam}${E ? ` (amb les transferències) i paguen ${L.Tf} d'impostos` : ""}. Gasten ${L.D}, no ${D0}. Les empreses venen ${L.D < D0 ? "menys" : "més"}: només reben ${L.D}.`; L.changed = true; L.stable = false; L.kind = "desp"; }
+  else txt = `Els diners ixen de les famílies com a despesa: ${L.D}. A canvi reben béns i serveis que valen ${L.D}.` + (E ? ` Una part, ${L.Tf}, se separa i va a l'Estat com a impostos.` : "");
+  if (volta === 0 && !L.changed) txt += E ? " Mentre gira, pots tocar «Despesa» o «Impostos» de les famílies i canviar-ne la xifra." : " Mentre gira, pots tocar «Despesa» i canviar-ne la xifra.";
+  render(); return txt;
+}
+function estLive() {
+  const G0 = L.G;
+  L.G = Math.max(0, L.Tf + L.Te - L.Tr); setV("dpub", null, L.G); if (L.G !== G0) hot.dpub = volta;
+  stats.est.paga = L.G + L.Tr; render();
+  return L.G !== G0 ? `L'Estat ha rebut ${L.Tf + L.Te} d'impostos i ho torna tot al circuit: ${L.G} de despesa pública${L.Tr ? ` i ${L.Tr} de transferències` : ""}. ${L.G > G0 ? `Gasta ${L.G - G0} més.` : `Gasta ${G0 - L.G} menys.`}`
+    : `Els impostos que ha rebut l'Estat (${L.Tf + L.Te}) tornen al circuit: ${L.G} de despesa pública a les empreses${L.Tr ? ` i ${L.Tr} de transferències a les famílies` : ""}.`;
+}
+function empLive() {
+  const E = L.E, rep = L.D + L.G, R0 = L.R;
+  L.Te = Math.min(L.Te, rep); L.R = Math.max(0, rep - L.Te);
+  stats.emp.rep = rep; render();
+  return L.R !== R0 ? `Les empreses han rebut ${rep} i només poden pagar ${L.R} de rendes${E && L.Te ? ` (i ${L.Te} d'impostos)` : ""}. Ningú ha decidit ${L.R < R0 ? "baixar-les" : "apujar-les"}.`
+    : E && L.changed ? `A les empreses arriben ${L.D} de les famílies i ${L.G} de l'Estat: ${rep}, com abans. Les rendes no canvien.`
+    : `Dins de les empreses, la despesa${E ? " i la despesa pública" : ""} que han rebut (${rep}) es convertix en rendes${E && L.Te ? " i impostos" : ""}.`;
+}
+function empPaysLive() {
+  const aR = findA("rendes"), R0 = n(aR.v), te = L.E ? findA("impostos", "emp") : null;
+  setV("rendes", null, L.R); setV("factors", null, L.R); if (te) te.v = String(L.Te);
+  if (L.R !== R0) hot.rendes = volta;
+  stats.emp.paga = L.R + L.Te; render();
+  return `Els mateixos diners ixen de les empreses com a rendes: ${L.R} per a qui ha posat treball, terra o capital.` + (te ? ` Una part, ${L.Te}, se separa i va a l'Estat com a impostos.` : "");
+}
+function lastLive() {
+  const prev = hist.length ? hist[hist.length - 1] : L.R;
+  L.recFam = L.R + L.Tr; stats.fam.rep = L.recFam; render();
+  if (L.R !== prev) return [`Les rendes han passat de ${prev} a ${L.R}.` + (L.R < prev ? " El que una família deixa de gastar és el que una empresa deixa de rebre." : ""), L.R < prev ? "bad" : ""];
+  if (L.changed && !L.stable) { L.stable = true; return [L.kind === "tax" ? "Les rendes no han canviat: el que l'Estat recapta de més, ho torna a gastar en les empreses." : `El flux s'ha estabilitzat en ${L.R}: les famílies gasten tot el que reben.`, ""]; }
+  return [`Les rendes arriben a les famílies${L.Tr ? " (amb les transferències)" : ""} i tornen a ser despesa. La renda d'uns és la despesa d'altres.`, ""];
+}
+const fmt = x => String(Math.round(x * 10) / 10).replace(".", ",");
+function followQ() { const x = parseFloat(String($("f-q").value).replace(",", ".")); return isNaN(x) || x <= 0 ? 10 : Math.min(x, 100000); }
+
+/* Una volta. Les fitxes no desapareixen: la mateixa fitxa de diners fa tot el circuit */
+function lapSteps() {
+  const E = S.model === "est", mode = S.follow ? "f" : numsOn() ? "l" : "n";
+  if (mode === "l" && !L) initL();
+  const K = TOK; // fitxes d'aquesta execució (si es para, les velles ja no es toquen)
+  const eur = mode === "f" ? " €" : "";
+  const lb = (nm, v) => v == null ? nm : `${nm} ${fmt(v)}${eur}`;
+  const lr = (nm, v) => v == null ? nm : `${nm} · ${fmt(v)}${eur}`;
+  const e = x => `${fmt(x)} €`;
+  let V;
+  if (mode === "l") V = L;
+  else if (mode === "f") {
+    const Q = followQ(), R0 = val("rendes"), Tf0 = val("impostos", "fam");
+    const ratio = E ? (R0 && Tf0 != null ? Tf0 / R0 : 0.2) : 0, T = Math.round(Q * ratio * 10) / 10;
+    V = { Q, D: Math.round((Q - T) * 10) / 10, Tf: T, Te: 0, G: T, Tr: 0, R: Q };
+  } else V = { D: null, Tf: null, Te: null, G: null, Tr: null, R: null };
+  const useTe = E && mode !== "f" && !!findA("impostos", "emp"), useTr = E && mode !== "f" && !!findA("transf");
+  const fromEmp = mode === "f" && $("f-what").value === "rendes";
+  if (!K.m) {
+    K.m = fromEmp ? tokenAt(...boxPos("emp"), "m", lb("rendes", V.R), "rendes") : tokenAt(...boxPos("fam"), "m", lb("despesa", V.D), "despesa");
+    K.r = fromEmp ? tokenAt(...boxPos("fam"), "r", lr("factors de producció", V.R), "factors") : tokenAt(AG.emp.x, AG.emp.y - 30, "r", lr("béns i serveis", V.D), "bens");
+    if (useTe) K.e = tokenAt(...boxPos("est"), "m", lb("impostos", V.Te), "impostos");
+  }
+  const s1 = { run: async () => {
+    say(mode === "l" ? famPaysLive()
+      : mode === "f" ? (E ? `Una família gasta ${e(V.D)} i paga ${e(V.Tf)} d'impostos. A canvi del que gasta s'emporta béns i serveis que valen ${e(V.D)}.` : `Una família gasta ${e(V.Q)} en una botiga. A canvi s'emporta béns i serveis que valen ${e(V.Q)}.`)
+      : "Els diners ixen de les famílies com a despesa. A canvi, les famílies reben béns i serveis del mateix valor." + (E ? " Una part dels diners se separa i va a l'Estat com a impostos." : ""), "");
+    const M = K.m; M.set(lb("despesa", V.D), "despesa"); K.r.set(lr("béns i serveis", V.D), "bens");
+    const jobs = [along(M, findA("despesa")), along(K.r, findA("bens"))];
+    if (E) {
+      const tx = spawn(M, lb("impostos", V.Tf), "impostos");
+      jobs.push(along(tx, findA("impostos", "fam")).then(async () => {
+        if (K.e) { await merge(tx, K.e); K.e.set(lb("impostos", V.Tf == null ? null : V.Tf + (useTe ? V.Te : 0)), "impostos"); } else K.e = tx;
+      }));
+    }
+    await Promise.all(jobs);
+    if (E && mode === "l" && stats.est && RUN && !RUN.dead) { stats.est.rep = V.Tf + V.Te; render(); }
+  } };
+  const s2 = { run: async () => {
+    say(mode === "l" ? estLive() : mode === "f" ? `L'Estat no es queda els ${e(V.Tf)}: els gasta comprant béns i serveis a les empreses (despesa pública).`
+      : "L'Estat no es queda els impostos: els torna al circuit com a despesa pública" + (useTr ? " i transferències." : "."), "");
+    const t = K.e; if (!t) return;
+    await wait(PAUSA / 2); t.set(lb("despesa pública", V.G), "dpub"); await wait(PAUSA / 2);
+    const jobs = [along(t, findA("dpub"))];
+    if (useTr) { K.t = spawn(t, lb("transferències", V.Tr), "transf"); jobs.push(along(K.t, findA("transf"))); }
+    await Promise.all(jobs);
+  } };
+  const s3 = { run: async () => {
+    say(mode === "l" ? empLive()
+      : mode === "f" ? (E ? `A l'empresa arriben ${e(V.D)} de les famílies i ${e(V.G)} de l'Estat: ${e(V.Q)} en total. Amb ells paga salaris, lloguers, interessos i beneficis.` : `A l'empresa, aquests ${e(V.Q)} no es queden quiets: amb ells paga salaris, lloguers, interessos i beneficis.`)
+      : "Dins de les empreses, els diners que han rebut es convertixen en rendes: salaris, lloguers, interessos i beneficis.", "");
+    const M = K.m;
+    if (E && K.e) { await merge(K.e, M); K.e = null; M.set(lb("reben", V.D == null ? null : V.D + V.G), "despesa"); await wait(PAUSA / 2); }
+    K.r.set(lr("factors de producció", V.R), "factors");
+    await wait(PAUSA / 2); M.set(lb("rendes", V.R == null ? null : V.R + (useTe ? V.Te : 0)), "rendes"); await wait(PAUSA / 2);
+  } };
+  const s4 = { run: async () => {
+    say(mode === "l" ? empPaysLive() : mode === "f" ? `Els ${e(V.Q)} arriben a les famílies com a rendes, perquè han posat treball, terra o capital.`
+      : "Els mateixos diners ixen de les empreses com a rendes, per a qui ha posat treball, terra o capital." + (useTe ? " Una part se separa i va a l'Estat com a impostos." : ""), "");
+    const M = K.m, jobs = [];
+    if (useTe) { const te = spawn(M, lb("impostos", V.Te), "impostos"); jobs.push(along(te, findA("impostos", "emp")).then(() => { K.e = te; })); }
+    M.set(lb("rendes", V.R), "rendes");
+    jobs.push(along(M, findA("rendes")), along(K.r, findA("factors")));
+    await Promise.all(jobs);
+  } };
+  const s5 = { run: async () => {
+    let txt, cls = "";
+    if (mode === "l") [txt, cls] = lastLive();
+    else txt = mode === "f" ? (E ? `Amb aquestes rendes, les famílies tornen a pagar: ${e(V.D)} de despesa i ${e(V.Tf)} d'impostos.` : "Amb aquestes rendes, les famílies tornen a comprar.")
+      : "Les rendes arriben a les famílies" + (useTr ? ", s'hi ajunten les transferències," : "") + " i tornen a ser despesa. La renda d'uns és la despesa d'altres.";
+    say(txt, cls);
+    const M = K.m;
+    if (K.t) { await merge(K.t, M); K.t = null; M.set(lb("reben", V.R == null ? null : V.R + V.Tr), "rendes"); await wait(PAUSA / 2); }
+    K.r.set(lr("béns i serveis", V.D), "bens");
+    await wait(PAUSA / 2);
+    M.set(lb("despesa", mode === "l" ? Math.max(0, V.recFam - V.Tf) : V.D), "despesa");
+    await wait(PAUSA / 2);
+  } };
+  const list = fromEmp ? [s4, s5, s1, ...(E ? [s2] : []), s3] : [s1, ...(E ? [s2] : []), s3, s4, s5];
+  list[list.length - 1] = Object.assign({}, list[list.length - 1], { last: true });
+  return list;
+}
+function showVolta() {
+  $("volta").textContent = volta ? `Volta ${volta}` + (hist.length > 1 && !S.follow ? ` · Rendes: ${hist.slice(-5).join(" · ")}` : "") : "";
+}
+async function runner() {
+  const me = RUN = { dead: false };
+  running = true; stepIdx = 0; TOK = {}; gTok.innerHTML = ""; updCtl();
+  let st = null;
+  while (!me.dead) {
+    if (!st || stepIdx === 0) {
+      st = lapSteps();
+      if (stepIdx >= st.length) stepIdx = 0;
+      if (volta === 0 && stepIdx === 0 && L && !hist.length) { hist = [L.R]; L.R0 = L.R; }
+    }
+    const s = st[stepIdx];
+    $("pas").textContent = `Pas ${stepIdx + 1} de ${st.length}`;
+    if (s.msg) say(s.msg, "");
+    await s.run();
+    if (me.dead) break;
+    if (s.last) {
+      volta++;
+      if (live() && L) hist.push(L.R);
+      if (S.follow) say(`Els ${fmt(followQ())} € han fet una volta sencera: han passat de despesa a rendes i de rendes a despesa. No s'han perdut: han canviat de nom i de mans.`, "ok");
+      showVolta(); render();
+    }
+    stepIdx = (stepIdx + 1) % st.length;
+    if (stepMode) { stepMode = false; paused = true; updCtl(); }
+    await wait(400);
+    while (paused && !me.dead) await new Promise(r => setTimeout(r, 80));
+  }
+}
+function stopRun() {
+  if (RUN) RUN.dead = true;
+  RUN = null; running = false; paused = false; stepMode = false;
+  gTok.innerHTML = ""; TOK = {}; updCtl();
+}
+function updCtl() {
+  $("b-play").textContent = !running ? "Fes-lo girar" : paused ? "Continua" : "Pausa";
+  $("b-step").hidden = running && !paused;
+  $("b-check").disabled = running;
+  $("b-undo").disabled = !undo.length || (running && !paused);
+}
+// Canviar el dibuix: mentre gira, no; en pausa, s'atura la dinàmica i es pot canviar
+function drawGuard() {
+  if (!running) return false;
+  if (!paused) { say("Per a canviar el dibuix, primer prem «Pausa».", "bad"); return true; }
+  stopRun(); return false;
+}
+function readyRun() {
+  const r = check();
+  if (!r) { say("Primer cal que el flux estiga ben construït" + (S.arrows.some(a => n(a.v) != null) ? " i que les xifres quadren" : "") + ". Revisa el que està en roig.", "bad"); return false; }
+  return true;
+}
+$("b-play").addEventListener("click", () => {
+  if (!running) { if (!readyRun()) return; closePop(); tool = null; src = null; paused = false; runner(); return; }
+  paused = !paused; updCtl();
+  if (paused) say("En pausa. Prem «Continua» o «Pas següent». En pausa també pots canviar el dibuix.", "");
+});
+$("b-step").addEventListener("click", () => {
+  if (!running) { if (!readyRun()) return; closePop(); tool = null; src = null; stepMode = true; paused = false; runner(); return; }
+  if (paused) { stepMode = true; paused = false; updCtl(); }
+});
+function loadExample(noNums) {
+  snap();
+  S.agents = S.model === "est" ? ["fam", "emp", "est"] : ["fam", "emp"];
+  S.arrows = EXAMPLE[S.model].map(([k, f, t, v]) => ({ id: S.next++, k, from: f, to: t, v: noNums ? "" : String(v) }));
+  changed();
+}
+
+/* ---------------- Botons generals i selectors ---------------- */
+$("b-undo").addEventListener("click", () => { if (!undo.length || drawGuard()) return; S = Object.assign(S, JSON.parse(undo.pop())); closePop(); syncSel(); changed(); say("Desfet."); });
+$("b-new").addEventListener("change", () => {
+  const v = $("b-new").value; $("b-new").value = "";
+  if (!v) return;
+  if (running) stopRun();
+  tool = null; src = null; closePop();
+  if (v === "buida") { snap(); S.agents = []; S.arrows = []; changed(); say("La pissarra és buida. Comença posant les famílies i les empreses des del menú."); }
+  else { loadExample(v === "fet"); say(v === "fet" ? "El diagrama ja està fet. Fes-lo girar, o toca cada fletxa per a posar-li una xifra." : "El diagrama té xifres que quadren. Fes-lo girar i, mentre gira, toca «Despesa» per a canviar-la."); }
+});
+function seg(id, keyName, after) {
+  $(id).querySelectorAll("button").forEach(b => b.addEventListener("click", () => {
+    if (S[keyName] === b.dataset.v || drawGuard()) return;
+    snap(); S[keyName] = b.dataset.v; after && after(); syncSel(); closePop(); changed(); intro();
+  }));
+}
+seg("s-model", "model", () => { if (S.model === "fe") { S.agents = S.agents.filter(a => a !== "est"); S.arrows = S.arrows.filter(a => a.from !== "est" && a.to !== "est"); } });
+$("guide").addEventListener("change", () => { S.guide = $("guide").checked; save(); render(); });
+function syncFollow() { $("f-what").disabled = $("f-q").disabled = !S.follow; }
+$("f-on").addEventListener("change", () => {
+  S.follow = $("f-on").checked; syncFollow(); save(); render();
+  if (running) say(S.follow ? "A partir de la volta següent seguiràs una sola quantitat." : "A partir de la volta següent tornen a girar totes les fletxes.");
+  else if (S.follow) say("Tria què vols seguir i quants euros, i prem «Fes-lo girar» o «Pas següent».");
+});
+["f-what", "f-q"].forEach(id => $(id).addEventListener("change", () => {
+  S.fw = $("f-what").value; S.fq = $("f-q").value; save();
+  if (running) say("El canvi es veurà a partir de la volta següent.");
+}));
+function syncSel() {
+  $("s-model").querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", b.dataset.v === S.model));
+  $("guide").checked = S.guide;
+  $("f-on").checked = !!S.follow; if (S.fw) $("f-what").value = S.fw; if (S.fq) $("f-q").value = S.fq; syncFollow();
+}
+const QS = ["Construeix el flux amb famílies i empreses. Quines fletxes són de diners i quines no? Per què van en sentits contraris?",
+  "Qui és propietari dels factors de producció? Qui produeix els béns i serveis?",
+  "Posa 100 a la despesa. Quines xifres han de tindre les altres fletxes perquè tot quadre? Per què els béns i serveis valen el mateix que la despesa?",
+  "Abans de canviar res, escriu què creus que passarà si les famílies gasten menys. Després fes-lo girar i, mentre gira, rebaixa la despesa. Què passa amb les rendes? Algú ha decidit baixar-les?",
+  "Marca «Segueix una quantitat» i segueix 10 € de despesa. Quins noms van prenent al llarg de la volta? Qui els té en cada moment?",
+  "Afig l'Estat. Mentre gira, apuja els impostos de les famílies. Què passa amb la despesa, amb la despesa pública i amb les rendes?",
+  "Escriu amb les teues paraules: per què la despesa d'uns és la renda d'altres?"];
+$("q").innerHTML = QS.map(s => `<li>${s}</li>`).join("");
+function intro() {
+  if (!S.agents.length) say("Comença posant les famílies i les empreses des del menú. També pots triar un punt de partida a «Comença de nou».");
+  else if (evaluate().built) say("Fes-lo girar, o toca cada fletxa per a posar-li una xifra.");
+  else say("Tria una fletxa del menú, toca qui la dona i després qui la rep.");
+}
+syncSel(); render(); updCtl(); intro();
+
+/* ---------------- Mode projector ---------------- */
+function setProj(on) {
+  $("boardw").classList.toggle("proj", on);
+  $("b-full").setAttribute("aria-pressed", on);
+  $("b-full").textContent = on ? "Ix del mode projector" : "Mode projector";
+}
+$("b-full").addEventListener("click", () => {
+  const on = !$("boardw").classList.contains("proj");
+  setProj(on);
+  try {
+    if (on && document.documentElement.requestFullscreen) document.documentElement.requestFullscreen().catch(() => {});
+    if (!on && document.fullscreenElement) document.exitFullscreen().catch(() => {});
+  } catch (e) {}
+});
+document.addEventListener("fullscreenchange", () => { if (!document.fullscreenElement) setProj(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("boardw").classList.contains("proj")) setProj(false); });
+
+/* ---------------- Desa la imatge ---------------- */
+const PROPS = ["fill", "stroke", "stroke-width", "stroke-dasharray", "stroke-linecap", "opacity", "font-family", "font-size", "font-weight", "text-anchor", "dominant-baseline", "letter-spacing"];
+function svgImage() {
+  const cl = svg.cloneNode(true), src = svg.querySelectorAll("*"), dst = cl.querySelectorAll("*");
+  src.forEach((o, i) => { const cs = getComputedStyle(o); dst[i].setAttribute("style", PROPS.map(p => `${p}:${cs.getPropertyValue(p)}`).join(";")); });
+  cl.querySelectorAll(".hit, .tok").forEach(x => x.remove());
+  const H = 640, cs = getComputedStyle($("board"));
+  cl.setAttribute("xmlns", NS); cl.setAttribute("viewBox", `0 0 1000 ${H}`); cl.setAttribute("width", 2000); cl.setAttribute("height", H * 2); cl.removeAttribute("style");
+  const bg = document.createElementNS(NS, "rect"); bg.setAttribute("width", 1000); bg.setAttribute("height", H); bg.setAttribute("fill", cs.backgroundColor || "#fff");
+  cl.insertBefore(bg, cl.firstChild);
+  const ink = getComputedStyle(document.body).color;
+  const t = document.createElementNS(NS, "text"); t.setAttribute("x", 500); t.setAttribute("y", 618);
+  t.setAttribute("style", `fill:${ink};font-size:15px;font-family:sans-serif;text-anchor:middle`);
+  t.textContent = "Fletxa contínua: diners. Fletxa discontínua: béns, serveis i factors de producció.";
+  cl.appendChild(t);
+  return new XMLSerializer().serializeToString(cl);
+}
+(async () => {
+  let dl = null;
+  try { dl = window.claude && await window.claude.use("downloads"); } catch (e) {}
+  // Fora de claude.ai (p. ex. a la web de l'Observatori) es descarrega amb un enllaç normal
+  if (!dl && !window.claude) dl = { save: async ({ filename, data }) => { const u = URL.createObjectURL(data), l = document.createElement("a"); l.href = u; l.download = filename; document.body.appendChild(l); l.click(); l.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); return { status: "saved" }; } };
+  if (!dl) return;
+  $("b-png").hidden = false;
+  $("b-png").addEventListener("click", () => {
+    const img = new Image();
+    img.onload = () => {
+      const c = document.createElement("canvas"); c.width = 2000; c.height = 1280;
+      c.getContext("2d").drawImage(img, 0, 0, 2000, 1280);
+      c.toBlob(async b => {
+        try { await dl.save({ filename: "flux-circular.png", data: b }); say("Imatge desada. La pots imprimir o enganxar al portafoli.", "ok"); }
+        catch (e) { if (e && e.code !== "declined") say("No s'ha pogut desar la imatge en aquest navegador.", "bad"); }
+      }, "image/png");
+    };
+    img.onerror = () => say("No s'ha pogut preparar la imatge.", "bad");
+    img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgImage());
+  });
+})();
+}
+</script>
+</body>
+</html>
