@@ -37,6 +37,12 @@ footer{padding-block:28px 48px;font-size:16px;color:var(--muted)}#credits{margin
 th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1px solid var(--rule);font-weight:400}thead th{font-weight:600;border-bottom:2px solid var(--ink)}tbody th{font-weight:600}td ul{margin:0;padding-left:16px}
 #obert{position:fixed;inset:0;display:flex;flex-direction:column;background:#fff;z-index:10}
 #obert iframe{flex:1;width:100%;border:0}#carregant{position:absolute;top:50%;left:0;right:0;text-align:center;color:var(--muted);z-index:-1}
+/* la SA 1 té dos sessions: es trien ací */
+#portada.tria #poblef{height:clamp(96px,15vh,140px)}
+#tria>a:first-child{display:inline-block;padding:14px 0;font-weight:600}#tria h1{font-size:clamp(38px,4.6vw,68px);margin-top:10px}#tria .crisi{margin:10px 0 14px;color:var(--muted)}#tria .q{font:clamp(19px,1.6vw,23px)/1.4 var(--f-tit);max-width:34em}
+#sessions{list-style:none;margin:clamp(20px,2vw,28px) 0 0;padding:0;border-top:2px solid var(--ink)}#sessions a{display:grid;grid-template-columns:54px minmax(0,1fr) 16px;gap:0 24px;align-items:center;padding:22px 0;border-bottom:1px solid var(--rule);text-decoration:none}#sessions a:hover{background:#faf5ea}#sessions a::after{content:"";width:10px;height:10px;border:solid var(--muted);border-width:2px 2px 0 0;transform:rotate(45deg)}
+#sessions .n{font-size:54px;font-stretch:78%;font-weight:800;line-height:1;color:var(--roig);align-self:start}#sessions h2{font-size:32px}#sessions a:hover h2{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px}#sessions small{display:block;margin:4px 0 6px;font-size:16px;color:var(--muted)}#sessions div p{font:19px/1.45 var(--f-tit);max-width:40em}
+@media(max-width:560px){#sessions a{grid-template-columns:36px minmax(0,1fr) 12px;gap:0 12px}#sessions .n{font-size:44px}#sessions h2{font-size:27px}}
 </style>
 </head>
 <body>
@@ -44,6 +50,7 @@ th,td{text-align:left;vertical-align:top;padding:9px 14px 9px 0;border-bottom:1p
 <header><div id="cap"><a href="#menu" data-es="← Menú de Oikos">← Menú d'Oikos</a><div class="llengua" role="group" aria-label="Llengua / Idioma"></div></div>
 <div id="poblef"><img src="fotos/vilanova.jpg" alt=""><span>Vilanova</span></div></header>
 
+<main id="tria" hidden><a href="#reptes" data-es="← Encargos">← Encàrrecs</a><h1></h1><p class="crisi"></p><p class="q"></p><ol id="sessions"></ol></main>
 <main id="reptes-tot">
 <section><div id="capp"><h1 data-es="Los diez encargos de Oikos">Els deu encàrrecs d'Oikos</h1><div><p class="pre" data-es="Vilanova es un pueblo inventado, con sus casas, sus empresas y su ayuntamiento. Aquí probáis qué pasa cuando llega una crisis y se toma una medida.">Vilanova és un poble inventat, amb les seues cases, les seues empreses i el seu ajuntament. Ací proveu què passa quan arriba una crisi i es pren una mesura.</p><p class="intro" data-es="Al Observatorio llega un encargo por cada crisis. En cada pareja de fotos, a la izquierda está la crisis real y a la derecha, el mismo problema en Vilanova. Probad las medidas, mirad qué cambia y escribid qué pensáis. Van en el orden del curso, y lo que pasa en uno no cambia los demás.">A l'Observatori arriba un encàrrec per cada crisi. En cada parell de fotos, a l'esquerra hi ha la crisi real i a la dreta, el mateix problema a Vilanova. Proveu les mesures, mireu què canvia i escriviu què en penseu. Van en l'orde del curs, i el que passa en un no canvia els altres.</p></div></div><ol id="llista"></ol></section>
 <!-- A la web pública, la taula de treball del docent (amb els pendents) no es mostra -->
@@ -61,15 +68,14 @@ const SA = [
   "n": 1,
   "va": {
    "sa": "Què és l'economia?",
-   "tit": "Què es cultiva a l'horta?",
+   "tit": "L'horta de Vilanova perd camps",
    "crisi": "Crisi alimentària de 2007-2008",
-   "pregunta": "Qui ha de decidir què es cultiva, i a què renuncia el poble?",
+   "pregunta": "Per què es produïx cada vegada menys menjar a l'horta, i per quina mesura ha de començar la Generalitat?",
    "text": "Article d'opinió",
    "per": "per a un diari",
    "mesures": [
-    "Que decidisca cada llaurador",
-    "Reservar una part de l'horta",
-    "Pagar a qui canvie de cultiu"
+    "Protegir la terra",
+    "Pagar a qui cultiva"
    ],
    "conceptes": [
     "Escassetat",
@@ -80,15 +86,14 @@ const SA = [
   },
   "es": {
    "sa": "¿Qué es la economía?",
-   "tit": "¿Qué se cultiva en la huerta?",
+   "tit": "La huerta de Vilanova pierde campos",
    "crisi": "Crisis alimentaria de 2007-2008",
-   "pregunta": "¿Quién tiene que decidir qué se cultiva, y a qué renuncia el pueblo?",
+   "pregunta": "¿Por qué se produce cada vez menos comida en la huerta, y por qué medida tiene que empezar la Generalitat?",
    "text": "Artículo de opinión",
    "per": "para un periódico",
    "mesures": [
-    "Que decida cada agricultor",
-    "Reservar una parte de la huerta",
-    "Pagar a quien cambie de cultivo"
+    "Proteger la tierra",
+    "Pagar a quien cultiva"
    ],
    "conceptes": [
     "Escasez",
@@ -493,19 +498,29 @@ function pinta() {
     const r = $("taula").insertRow(), h = el("th", `${n}. ${s.sa}`), p = el("td"), ul = el("ul"); h.scope = "row"; ul.append(...s.pendent.map(t => el("li", t))); p.append(s.pendent.length ? ul : L === "es" ? "Nada" : "Res"); r.append(h, el("td", s.mesures.join(" · ")), el("td", s.conceptes.join(" · ")), el("td", `${s.text} ${s.per}`), p);
   }
 }
+// La SA 1 té dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
+const SESSIONS = { 1: [
+  { va: ["Les ferramentes", "A soles", "Dibuixes la frontera de possibilitats i muntes el flux circular per a entendre dos problemes de l'horta: els camps que es convertixen en cases i els tarongers que s'abandonen."], es: ["Las herramientas", "A solas", "Dibujas la frontera de posibilidades y montas el flujo circular para entender dos problemas de la huerta: los campos que se convierten en casas y los naranjos que se abandonan."] },
+  { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }] };
+function tria(n) {
+  const s = SA.find(x => x.n === n)[L], c = $("tria"); c.querySelector("h1").textContent = s.tit; c.querySelector(".crisi").textContent = `${n}. ${s.sa} · ${s.crisi}`; c.querySelector(".q").textContent = s.pregunta;
+  $("sessions").replaceChildren(...SESSIONS[n].map(({ [L]: [t, com, que] }, i) => { const li = el("li"), a = el("a"), d = el("div"); a.href = `#sa${n}/${i + 1}`; d.append(el("h2", (L === "es" ? "Sesión " : "Sessió ") + (i + 1) + ": " + t.toLowerCase()), el("small", com), el("p", que)); a.append(el("span", i + 1, "n"), d); li.append(a); return li; }));
+}
 let marc = null, joc = null, dalt = 0;
 // Adreces: cap o #menu (el menú d'Oikos i el mode lliure, a pantalla completa), #reptes (els deu encàrrecs) i #sa1…#sa10
 function obri() {
-  const n = +(location.hash.match(/^#sa(\d+)$/) || [])[1], sa = SA.find(x => x.n === n), menu = !sa && location.hash !== "#reptes", era = !$("portada").hidden;
-  if ((sa || menu) && era) dalt = scrollY;
+  const [, m1, m2] = location.hash.match(/^#sa(\d+)(?:\/(\d))?$/) || [], n = +m1, ses = SESSIONS[n]?.[m2 - 1] ? +m2 : 0, tri = !!SESSIONS[n] && !ses, sa = !tri && SA.find(x => x.n === n), menu = !tri && !sa && location.hash !== "#reptes", era = !$("portada").hidden && $("tria").hidden;
+  if ((sa || menu || tri) && era) dalt = scrollY;
   marc?.remove(); marc = null;
   if (sa || (joc && joc.name !== "oikos-" + L)) { joc?.remove(); joc = null; }   // la partida es guarda sola en tancar cada any
   $("portada").hidden = sa || menu; $("obert").hidden = !sa && !menu; $("obert").classList.toggle("menu", menu);
   if (menu) { document.title = "Oikos · Observatori de crisis econòmiques"; if (!joc) { joc = el("iframe"); joc.title = "Oikos"; joc.name = "oikos-" + L; joc.src = "oikos-sencer.html"; $("obert").append(joc); } return; }
+  $("tria").hidden = !tri; $("portada").classList.toggle("tria", tri); $("reptes-tot").hidden = tri; document.title = (tri || sa ? SA.find(x => x.n === n)[L].tit + " · " : "") + "Oikos · Observatori de crisis econòmiques";
+  if (tri) { tria(n); scrollTo(0, 0); return; }
   if (!sa) { if (!era) scrollTo(0, dalt); return; }
-  const nom = `${n}. ${sa[L].sa}`; $("nom").textContent = nom;
+  const nom = `${n}. ${sa[L].sa}` + (ses ? (L === "es" ? " · Sesión " : " · Sessió ") + ses : ""); $("nom").textContent = nom;
   for (const [id, m] of [["ant", n - 1], ["seg", n + 1]]) SA.some(x => x.n === m) ? $(id).href = "#sa" + m : $(id).removeAttribute("href");
-  marc = el("iframe"); marc.title = nom; marc.name = "oikos-" + L; marc.src = n === 3 ? "sa3.html" : "oikos.html#sa" + n; $("obert").append(marc);
+  marc = el("iframe"); marc.title = nom; marc.name = "oikos-" + L; marc.src = ses ? `sa${n}-sessio${ses}.html#sa${n}` : n === 3 ? "sa3.html" : "oikos.html#sa" + n; $("obert").append(marc);
 }
 let rellotge = 0;
 const avisa = (va, es) => { $("avis").textContent = L === "es" ? es : va; $("avis").hidden = false; clearTimeout(rellotge); rellotge = setTimeout(() => { $("avis").hidden = true; }, 7000); };
