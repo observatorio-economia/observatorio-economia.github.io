@@ -210,7 +210,8 @@ function pagina(n,sub){
  el.innerHTML=`<header class="cap${gc?" ambg":""}"><div><h1><span>${n}</span> ${s[0]}</h1><p class="crisi">${s[1]}</p><p class="pre">${C?px(C.t):s[3]}</p></div>${gc?grafic(C.dades):`<div class="teulada"><div class="${sola(n)}">${foto(n)}</div></div>`}</header>
  <div class="cosp">${C?`<section class="lacrisi${gc?" sol":""}"><h2>${t.crisi}</h2><div class="dosc">${gc?"<div>":grafic(C.dades)+"<div>"}<p>${px(C.p)}</p>${gc?"</div><div>":""}<h3>${t.pensa}</h3><p>${px(C.q)}</p><details><summary>${t.resp}</summary><p>${px(C.e)}</p></details></div></div></section>`:""}
  <section><h2>${t.ent}</h2>${P.blocs.map(b=>`<div class="bloc"><h3>${px(b.t)}</h3><ul>${b.r.map(rec).join("")}</ul></div>`).join("")}</section>
+ <section class="franja"><div><h2>${t.prendre}</h2><p><b>${s[2]}.</b> ${s[3]}</p>${entrades(n,"bot")}</div><img src="poble/${n}.jpg" alt="" width="800" height="600"></section>
  ${P.textos?`<section class="targ"><h2>${px(P.textos.h)}</h2><p>${px(P.textos.p)}</p><ol lang="ca">${P.textos.l.map(y=>`<li><b>${y.a}</b><span>${y.t}</span></li>`).join("")}</ol><a class="bot" href="#sa${n}/textos">${t.llegir}</a></section>`:""}
  <section class="parau"><h2>${t.par}</h2><dl>${P.paraules.map(x=>{const[a,b]=px(x);return`<div><dt>${a}</dt><dd>${b}</dd></div>`}).join("")}</dl></section>
- <div class="dos"><section><h2>${t.prendre}</h2><p><b>${s[2]}.</b> ${s[3]}</p><a class="bot" href="${OIKOS}#sa${n}"${fora}>${T[L].obri}</a></section><section><h2>${t.abans}</h2><p>${t.compd}.</p><a class="bot" href="#sa${n}/comprova">${t.comp}</a></section></div></div>`;
+ <section class="prova"><h2>${t.abans}</h2><p>${t.compd}.</p><a class="bot" href="#sa${n}/comprova">${t.comp}</a></section></div>`;
 }

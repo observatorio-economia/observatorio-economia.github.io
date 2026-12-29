@@ -18,7 +18,7 @@
 @font-face{font-family:"Source Serif 4";src:url(lletres/source-serif-4-latin-wght-italic.woff2) format("woff2");font-weight:200 900;font-style:italic;font-display:swap}
 @font-face{font-family:"Plex Mono";src:url(lletres/ibm-plex-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 /* Estil G, el dels llibres de l'alumnat: paper blanc, grafit, un sol roig i manila només en les caixes. El verd i el poble són només d'Oikos. */
-:root{color-scheme:light;--fons:#fff;--paper:#fff;--tinta:#27221D;--fosc:#27221D;--gris:#6B6157;--ratlla:#DDD2BD;--cel:#F1E6CF;--oik:#0E3B3B;--oikc:#BFD3E0;--roig:#C8412F;--focus:#C8412F;
+:root{color-scheme:light;--fons:#fff;--paper:#fff;--tinta:#27221D;--fosc:#27221D;--gris:#6B6157;--ratlla:#DDD2BD;--cel:#F1E6CF;--oik:#C8412F;--oikc:#fff;--roig:#C8412F;--focus:#C8412F;
 --tit:"Archivo Estret","Arial Narrow","Helvetica Neue",Arial,sans-serif;--rot:"Archivo","Helvetica Neue",Arial,sans-serif;--llig:"Source Serif 4",Georgia,serif;
 --vora:clamp(16px,3.4vw,48px);--ample:1320px}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
@@ -104,6 +104,7 @@ body:not(.obert) #eina,body:not(.obert) .sols{display:none!important}
  .bot,.enllacos a,.enc,#num a{transition:background-color .15s,border-color .15s,color .15s,text-decoration-color .15s}}
 </style>
 <link rel="stylesheet" href="pagines.css">
+<link rel="stylesheet" href="comuna.css">
 </head>
 <body>
 <a class="salta" href="#situacions" data-t="salta"></a>
@@ -111,25 +112,81 @@ body:not(.obert) #eina,body:not(.obert) .sols{display:none!important}
  <a id="marca" href="#inici" data-t="marca"></a>
  <a id="torna" class="sols" href="#inici"></a>
  <nav id="germans" class="sols" data-a="germans"></nav>
+ <nav id="apartats" class="noeina" data-a="apart"><a href="#situacions" data-t="sitc"></a><a href="#oikos">Oikos</a></nav>
  <nav id="num" data-a="sit"></nav>
  <div class="dreta"><button type="button" id="proj" class="sols" aria-pressed="false" data-t="proj"></button><button type="button" data-l="va" lang="ca">Valencià</button><button type="button" data-l="es" lang="es">Castellano</button></div>
 </header>
 <main id="inici">
  <article id="pag"></article>
- <section id="obert"><div><h1 data-t="marca"></h1><p data-t="frase"></p></div><div class="teulada"><img src="crisis/mosaic.jpg" width="1500" height="1083" fetchpriority="high" data-alt="mosaic" alt=""></div></section>
- <section id="sit"><h2 id="situacions" tabindex="-1" data-t="sit"></h2><div id="llista"></div></section>
- <section id="oikos"><div><h2>Oikos</h2><p data-t="oikos"></p><a class="bot" id="ob1" data-t="obri"></a><a class="bot clar" id="ob2" data-t="deu"></a></div><picture><source media="(max-width:760px)" srcset="fotos/vilanova-m.jpg" width="900" height="693"><img src="fotos/vilanova.jpg" alt="Vilanova" width="2400" height="1100" loading="lazy"></picture></section>
+ <section id="obert"><div><h1 data-t="marca"></h1><p data-t="frase"></p><div class="portes"><a class="bot" href="#situacions" data-t="sitc"></a><a class="bot oik" href="#oikos">Oikos</a></div></div><div class="teulada"><img src="crisis/mosaic.jpg" width="1500" height="1083" fetchpriority="high" data-alt="mosaic" alt=""></div></section>
+ <div id="prog"></div>
+ <section id="sit"><h1 id="situacions" tabindex="-1" data-t="sit"></h1><p class="com" data-t="com"></p><div id="llista"></div></section>
+ <section id="vila"><div class="vista"><picture><source media="(max-width:760px)" srcset="fotos/vilanova-m.jpg"><img src="fotos/vilanova.jpg" width="2400" height="1100" alt="Vilanova"></picture></div><div class="cos"><header><h1>Oikos</h1><div><p data-t="oikos"></p><p data-t="oikos2"></p><a class="bot oik" id="ob1" data-t="obri"></a></div></header><h2 data-t="deu"></h2><div id="encs"></div></div></section>
  <footer><span data-t="peu"></span><details><summary data-t="cred"></summary><p id="cred"></p></details></footer>
 </main>
 <p id="avis" hidden>Esta herramienta solo está en valenciano.</p>
-<script src="pagines.js"></script>
+<script src="pagines.js?v=2"></script>
 <script src="situacions.js"></script>
 <script src="textos.js"></script>
 <script>
 const OIKOS="oikos/nou/";
 const T={
-va:{marca:"Observatori de crisis econòmiques",frase:"Les connexions de l'economia sempre hi són. En una crisi, es veuen més clares.",cred:"Crèdits de les fotos",mosaic:"Nou fotografies de crisis econòmiques, de 1929 a 2025",salta:"Anar a les situacions",oikos:"Vilanova és un poble amb les seues cases, les seues empreses i el seu ajuntament. Canvieu una cosa i mireu què passa en tot el poble.",obri:"Obrir Oikos",deu:"Els deu encàrrecs",sit:"Les deu situacions d'aprenentatge",fer:"Ferramentes",enc:"Encàrrec a Oikos: ",proj:"Mode projector",germans:"Ferramentes de la situació",torna:"← Inici",trim:["Primer trimestre","Segon trimestre","Tercer trimestre"],peu:"Economia, 1r de Batxillerat. Jordi Vila Garrido, 2026. Llicència CC BY-SA 4.0."},
-es:{marca:"Observatorio de crisis económicas",frase:"Las conexiones de la economía siempre están ahí. En una crisis, se ven más claras.",cred:"Créditos de las fotos",mosaic:"Nueve fotografías de crisis económicas, de 1929 a 2025",salta:"Ir a las situaciones",oikos:"Vilanova es un pueblo con sus casas, sus empresas y su ayuntamiento. Cambiad una cosa y mirad qué pasa en todo el pueblo.",obri:"Abrir Oikos",deu:"Los diez encargos",sit:"Las diez situaciones de aprendizaje",fer:"Herramientas",enc:"Encargo en Oikos: ",proj:"Modo proyector",germans:"Herramientas de la situación",torna:"← Inicio",trim:["Primer trimestre","Segundo trimestre","Tercer trimestre"],peu:"Economía, 1.º de Bachillerato. Jordi Vila Garrido, 2026. Licencia CC BY-SA 4.0."}};
+va:{marca:"Observatori de crisis econòmiques",frase:"Les connexions de l'economia sempre hi són. En una crisi, es veuen més clares.",cred:"Crèdits de les fotos",mosaic:"Nou fotografies de crisis econòmiques, de 1929 a 2025",salta:"Anar a les situacions",oikos:"Vilanova és un poble amb les seues cases, les seues empreses i el seu ajuntament. Canvieu una cosa i mireu què passa en tot el poble.",obri:"Entrar en el mode lliure",deu:"Els deu encàrrecs",apart:"Apartats",sitc:"Situacions d'aprenentatge",com:"Cada situació té la seua crisi, les ferramentes per a practicar i els textos per a argumentar.",lleg:"Textos",tem:"Temari",pend:"Pendent de posar",oikos2:"A l'Observatori arriba un encàrrec per cada crisi. És un poble inventat i un model: dona dades, i la decisió i els arguments els posa cada alumne.",ses:["Sessió 1: les ferramentes","Sessió 2: les mesures"],unes:"Fer l'encàrrec",sit:"Les deu situacions d'aprenentatge",fer:"Ferramentes",enc:"Encàrrec a Oikos: ",proj:"Mode projector",germans:"Ferramentes de la situació",torna:"← Inici",trim:["Primer trimestre","Segon trimestre","Tercer trimestre"],peu:"Economia, 1r de Batxillerat. Jordi Vila Garrido, 2026. Llicència CC BY-SA 4.0."},
+es:{marca:"Observatorio de crisis económicas",frase:"Las conexiones de la economía siempre están ahí. En una crisis, se ven más claras.",cred:"Créditos de las fotos",mosaic:"Nueve fotografías de crisis económicas, de 1929 a 2025",salta:"Ir a las situaciones",oikos:"Vilanova es un pueblo con sus casas, sus empresas y su ayuntamiento. Cambiad una cosa y mirad qué pasa en todo el pueblo.",obri:"Entrar en el modo libre",deu:"Los diez encargos",apart:"Apartados",sitc:"Situaciones de aprendizaje",com:"Cada situación tiene su crisis, las herramientas para practicar y los textos para argumentar.",lleg:"Textos",tem:"Temario",pend:"Pendiente de poner",oikos2:"Al Observatorio llega un encargo por cada crisis. Es un pueblo inventado y un modelo: da datos, y la decisión y los argumentos los pone cada alumno.",ses:["Sesión 1: las herramientas","Sesión 2: las medidas"],unes:"Hacer el encargo",sit:"Las diez situaciones de aprendizaje",fer:"Herramientas",enc:"Encargo en Oikos: ",proj:"Modo proyector",germans:"Herramientas de la situación",torna:"← Inicio",trim:["Primer trimestre","Segundo trimestre","Tercer trimestre"],peu:"Economía, 1.º de Bachillerato. Jordi Vila Garrido, 2026. Licencia CC BY-SA 4.0."}};
+/* La portada resumix la programació (apartats 1.1, 1.3 i 5 del document). Fonts de les frases: portada-oikos/frases-autors.md */
+const PROG={va:{h:"Una crisi deixa a la vista com funciona l'economia",p:"El curs comença amb la pregunta que la reina Isabel II va fer als economistes el 2008: per què ningú se'n va adonar? Cada situació partix d'una crisi real i acaba amb una pregunta oberta, que cada alumne contesta amb dades i arguments.",
+ fr:[["Només aquells que aborden [els fenòmens] amb la clau del concepte estan en condicions de comprendre el món dels profunds nexes que s'oculten darrere de l'aparença externa dels fenòmens […]","Lev Vygotski, <cite>Obras escogidas</cite>, IV, p. 64"],["[El gran economista] ha de ser matemàtic, historiador, estadista i filòsof, en certa mesura.","John Maynard Keynes, obituari d'Alfred Marshall, 1924"]],tr:"Traduccions pròpies.",
+ com:"Com es treballa cada situació",f:[[1,"Lectura","Un text i un gràfic presenten la crisi."],[7,"Taller de conceptes","S'explica, es practica i l'ajuda es va retirant."],[5,"Prendre partit","Oikos, textos d'economistes, debat i un escrit propi."],[1,"Prova","Un cas nou."]],ses:n=>n===1?"1 sessió":n+" sessions",
+ toca:"Toqueu un quadre per a vore què es fa en eixa sessió.",se:"Sessió",me:"Metodologia",ant:"Sessió anterior",seg:"Sessió següent",
+ nota:"És el recorregut habitual. Dins del taller, algunes situacions repartixen les sessions d'una altra manera, i les situacions 1, 5, 7 i 10 en tenen una més.",
+ s:[["Què creiem que ha passat?","La classe llig un text breu i un gràfic sobre la crisi. Després, cada alumne escriu a soles les causes que imagina. No porta nota: servix per a saber d'on partix cada u.","Lectura guiada i coneixements previs","Ritchhart i altres"],
+ ["Un exemple, pas a pas","El docent explica els primers conceptes i resol un cas davant de tots, dient en veu alta per què fa cada pas.","Ensenyament explícit: exemple resolt","Archer i Hughes"],
+ ["Primer junts, després a soles","Es practica el mateix tipus de problema tres vegades: una tots junts, una en parella i una a soles. L'ajuda es va retirant.","Ensenyament explícit: ajuda que es retira","Archer i Hughes"],
+ ["L'explicació fa parades","El docent explica per trams. En cada parada, els equips escriuen els seus dubtes i es resolen abans de continuar.","Aprenentatge cooperatiu: explicació amb parades","Pujolàs i Lago"],
+ ["Llapis al centre","L'equip parla de cada pregunta amb els llapis damunt de la taula. Quan tots ho entenen, cada alumne escriu la seua resposta.","Aprenentatge cooperatiu: llapis al centre","Pujolàs i Lago"],
+ ["Les parts i el tot","S'expliquen els conceptes que formen un sistema: quines parts té, què fa cada una i què passaria si en faltara una.","Aprenentatge basat en el pensament","Swartz i altres"],
+ ["Comparar i buscar causes","Es posen dos casos o dos explicacions de costat: en què s'assemblen, en què no, i quina conclusió se'n trau.","Aprenentatge basat en el pensament","Swartz i altres"],
+ ["El mapa de causes, refet","S'aplica tot a un problema on cal decidir. Al final torna el full del primer dia, i cada alumne refà les causes, ara amb proves.","Aprenentatge basat en el pensament","Swartz i altres"],
+ ["Provar en Oikos","Cada alumne pren una posició provisional. L'equip prova mesures distintes en el mateix poble i anota què canvia amb cada una.","Simulació","Lazonder i Harmsen"],
+ ["Fer els números","Cada alumne calcula i dibuixa què fa la seua mesura, amb les ferramentes del taller. Després, l'equip compara els resultats.","Ensenyament explícit: pràctica a soles","Archer i Hughes"],
+ ["Dos economistes, dos explicacions","Cada parella llig un text i l'explica a l'altra. Després es preparen els arguments, i la resposta a l'objecció més forta.","Explicació entre parelles i esquema de Toulmin","Buchs, Butera i Mugny; Osborne i altres"],
+ ["El debat","Els equips defenen la seua mesura, amb torns i rèpliques. Cada alumne apunta les objeccions que li han fet.","Aprenentatge cooperatiu: debat per equips","Johnson, Johnson i Smith"],
+ ["Escriure la posició pròpia","Cada alumne tria definitivament, i planifica, escriu i revisa el seu text: un article, un informe, un discurs, una carta o un argumentari.","Text model i escriptura per fases","Graham i Perin"],
+ ["Un cas nou","Cada alumne resol per escrit un cas que no ha vist a classe, amb els conceptes de la situació.","Resolució de problemes","Pan i Rickard"]]},
+es:{h:"Una crisis deja a la vista cómo funciona la economía",p:"El curso empieza con la pregunta que la reina Isabel II hizo a los economistas en 2008: ¿por qué nadie se dio cuenta? Cada situación parte de una crisis real y acaba con una pregunta abierta, que cada alumno contesta con datos y argumentos.",
+ fr:[["Tan sólo aquellos que abordan [los fenómenos] con la clave del concepto están en condiciones de comprender el mundo de los profundos nexos que se ocultan tras la apariencia externa de los fenómenos […]","Lev Vygotski, <cite>Obras escogidas</cite>, IV, p. 64"],["[El gran economista] tiene que ser matemático, historiador, estadista y filósofo, en cierta medida.","John Maynard Keynes, obituario de Alfred Marshall, 1924. Traducción propia"]],tr:"",
+ com:"Cómo se trabaja cada situación",f:[[1,"Lectura","Un texto y un gráfico presentan la crisis."],[7,"Taller de conceptos","Se explica, se practica y la ayuda se va retirando."],[5,"Tomar partido","Oikos, textos de economistas, debate y un escrito propio."],[1,"Prueba","Un caso nuevo."]],ses:n=>n===1?"1 sesión":n+" sesiones",
+ toca:"Tocad un cuadro para ver qué se hace en esa sesión.",se:"Sesión",me:"Metodología",ant:"Sesión anterior",seg:"Sesión siguiente",
+ nota:"Es el recorrido habitual. Dentro del taller, algunas situaciones reparten las sesiones de otra manera, y las situaciones 1, 5, 7 y 10 tienen una más.",
+ s:[["¿Qué creemos que ha pasado?","La clase lee un texto breve y un gráfico sobre la crisis. Después, cada alumno escribe a solas las causas que imagina. No lleva nota: sirve para saber de dónde parte cada uno.","Lectura guiada y conocimientos previos","Ritchhart y otros"],
+ ["Un ejemplo, paso a paso","El docente explica los primeros conceptos y resuelve un caso delante de todos, diciendo en voz alta por qué da cada paso.","Enseñanza explícita: ejemplo resuelto","Archer y Hughes"],
+ ["Primero juntos, después a solas","Se practica el mismo tipo de problema tres veces: una todos juntos, una en pareja y una a solas. La ayuda se va retirando.","Enseñanza explícita: ayuda que se retira","Archer y Hughes"],
+ ["La explicación hace paradas","El docente explica por tramos. En cada parada, los equipos escriben sus dudas y se resuelven antes de seguir.","Aprendizaje cooperativo: explicación con paradas","Pujolàs y Lago"],
+ ["Lápices al centro","El equipo habla de cada pregunta con los lápices encima de la mesa. Cuando todos lo entienden, cada alumno escribe su respuesta.","Aprendizaje cooperativo: lápices al centro","Pujolàs y Lago"],
+ ["Las partes y el todo","Se explican los conceptos que forman un sistema: qué partes tiene, qué hace cada una y qué pasaría si faltara una.","Aprendizaje basado en el pensamiento","Swartz y otros"],
+ ["Comparar y buscar causas","Se ponen dos casos o dos explicaciones lado a lado: en qué se parecen, en qué no, y qué conclusión se saca.","Aprendizaje basado en el pensamiento","Swartz y otros"],
+ ["El mapa de causas, rehecho","Se aplica todo a un problema en el que hay que decidir. Al final vuelve la hoja del primer día, y cada alumno rehace las causas, ahora con pruebas.","Aprendizaje basado en el pensamiento","Swartz y otros"],
+ ["Probar en Oikos","Cada alumno toma una posición provisional. El equipo prueba medidas distintas en el mismo pueblo y anota qué cambia con cada una.","Simulación","Lazonder y Harmsen"],
+ ["Hacer los números","Cada alumno calcula y dibuja qué hace su medida, con las herramientas del taller. Después, el equipo compara los resultados.","Enseñanza explícita: práctica a solas","Archer y Hughes"],
+ ["Dos economistas, dos explicaciones","Cada pareja lee un texto y se lo explica a la otra. Después se preparan los argumentos, y la respuesta a la objeción más fuerte.","Explicación entre parejas y esquema de Toulmin","Buchs, Butera y Mugny; Osborne y otros"],
+ ["El debate","Los equipos defienden su medida, con turnos y réplicas. Cada alumno apunta las objeciones que le han hecho.","Aprendizaje cooperativo: debate por equipos","Johnson, Johnson y Smith"],
+ ["Escribir la posición propia","Cada alumno elige definitivamente, y planifica, escribe y revisa su texto: un artículo, un informe, un discurso, una carta o un argumentario.","Texto modelo y escritura por fases","Graham y Perin"],
+ ["Un caso nuevo","Cada alumno resuelve por escrito un caso que no ha visto en clase, con los conceptos de la situación.","Resolución de problemas","Pan y Rickard"]]}};
+/* les sessions: un quadre obert cada vegada. En ordinador l'explicació ix davall de les quatre fases; en mòbil, davall de la seua */
+let ses=0;
+const FASE=[0,1,1,1,1,1,1,1,2,2,2,2,2,3],estret=matchMedia("(max-width:760px)");
+function sessio(k,focus){
+ ses=k;const g=PROG[L],[a,b,c,d]=g.s[k],P=$("#ses");
+ document.querySelectorAll(".q button").forEach((x,i)=>x.setAttribute("aria-pressed",i===k));
+ P.dataset.f=FASE[k];
+ P.innerHTML=`<div><p class="ses">${g.se} ${k+1} · ${g.f[FASE[k]][1]}</p><h3>${a}</h3></div><p class="que">${b}</p><div class="me"><p class="ses">${g.me}</p><p><b>${c}</b><br>${d}</p></div><div class="pas"><button type="button" data-k="${k-1}" aria-label="${g.ant}"${k?"":" disabled"}>‹</button><button type="button" data-k="${k+1}" aria-label="${g.seg}"${k<13?"":" disabled"}>›</button></div>`;
+ estret.matches?document.querySelectorAll(".fases li")[FASE[k]].append(P):$(".fases ol").after(P);
+ P.querySelectorAll("[data-k]").forEach(x=>x.onclick=()=>{const m=+x.dataset.k,d=m>k?1:0;sessio(m);const y=P.querySelectorAll("[data-k]");(y[d].disabled?y[1-d]:y[d]).focus({preventScroll:true})});
+}
+estret.addEventListener("change",()=>sessio(ses));
+const prog=()=>{const g=PROG[L];return`<section class="fil"><h2>${g.h}</h2><p>${g.p}</p></section>
+<section class="cita">${g.fr.map(([a,b],i)=>`<figure><blockquote>«${a}»</blockquote><figcaption>${b}${i&&g.tr?". "+g.tr:""}</figcaption></figure>`).join("")}</section>
+<section class="fases"><h2>${g.com}</h2><p class="com">${g.toca}</p><ol>${g.f.map(([n,a,b],f)=>`<li style="--n:${n}"><div class="q">${g.s.map((x,i)=>FASE[i]===f?`<button type="button" data-s="${i}" aria-label="${g.se} ${i+1}: ${x[0]}">${i+1}</button>`:"").join("")}</div><h3>${a}</h3><p class="ses">${g.ses(n)}</p><p>${b}</p></li>`).join("")}</ol><div id="ses" aria-live="polite"></div><p class="nota">${g.nota}</p></section>`};
 /* cada situació: títol, crisi, encàrrec, pregunta · ferramentes: [nom en l'adreça, fitxer#vista, va, què s'hi fa, es, què se hace] */
 const SA=[
 {va:["Què és l'economia?","Crisi alimentària de 2007-2008","L'horta de Vilanova perd camps","Per què es produïx cada vegada menys menjar a l'horta, i per quina mesura ha de començar la Generalitat?"],es:["¿Qué es la economía?","Crisis alimentaria de 2007-2008","La huerta de Vilanova pierde campos","¿Por qué se produce cada vez menos comida en la huerta, y por qué medida tiene que empezar la Generalitat?"],f:[
@@ -186,15 +243,27 @@ function pinta(){
  document.querySelectorAll("[data-alt]").forEach(e=>e.alt=t[e.dataset.alt]);
  $("#cred").innerHTML=CREDITS.map(([a,b,c,u])=>`${u?`<a href="${u}" target="_blank" rel="noopener">${a}</a>`:a}: ${b}${c?", "+c:""}`).join(" · ")+(L==="va"?". Totes, de Wikimedia Commons i passades a gris; les CC BY-SA mantenen la mateixa llicència.":". Todas, de Wikimedia Commons y pasadas a gris; las CC BY-SA mantienen la misma licencia.");
  $("#num").innerHTML=SA.map((s,i)=>`<a href="#sa${i+1}" title="${s[L][0]}" aria-label="${i+1}. ${s[L][0]}">${i+1}</a>`).join("");
- $("#llista").innerHTML=[[0,4],[4,7],[7,10]].map(([de,a],k)=>`<p class="trim">${t.trim[k]}</p><div class="fila n${a-de}">`+SA.slice(de,a).map((s,j)=>{const n=de+j+1,[tit,c,e,p]=s[L],pg=PAG[n],im=foto(n);
-  return`<article class="sa" id="sa${n}">${pg?`<a class="${sola(n)}" href="#sa${n}" tabindex="-1" aria-hidden="true">${im}</a>`:`<div class="${sola(n)}">${im}</div>`}<h3><span>${n}</span>${pg?`<a href="#sa${n}">${tit}</a>`:`<b>${tit}</b>`}</h3><p class="crisi">${c}</p><p class="pre">${p}</p><div class="enllacos"><h4>${t.fer}</h4><ul>${s.f.map(f=>`<li><a href="#${f[0]}" title="${noms(f)[1]}">${noms(f)[0]}</a></li>`).join("")}</ul></div></article>`}).join("")+"</div>").join("");
+ $("#llista").innerHTML=[[0,4],[4,7],[7,10]].map(([de,a],k)=>`<p class="trim">${t.trim[k]}</p><div class="llista">`+SA.slice(de,a).map((s,j)=>{const n=de+j+1,[tit,c,e,p]=s[L],pg=PAG[n],im=foto(n);
+  const X=pg&&pg.textos;
+  return`<article class="sa" id="sa${n}"><span class="n">${n}</span><a class="${sola(n)}" href="#sa${n}" tabindex="-1" aria-hidden="true">${im}</a>
+   <div class="que"><h2><a href="#sa${n}">${tit}</a></h2><p class="crisi">${c}</p></div>
+   <div class="eines"><h3>${t.fer}</h3><ul>${s.f.map(f=>`<li><a href="#${f[0]}" title="${noms(f)[1]}">${noms(f)[0]}</a></li>`).join("")}</ul></div>
+   <div class="eines"><h3>${t.lleg}</h3>${X?`<ul>${X.l.map(y=>`<li><a href="#sa${n}/textos">${y.a}</a></li>`).join("")}</ul>`:`<p class="pend">${t.pend}</p>`}</div></article>`}).join("")+"</div>").join("");
+ $("#prog").innerHTML=prog();document.querySelectorAll("[data-s]").forEach(b=>b.onclick=()=>sessio(+b.dataset.s));sessio(ses);
+ $("#encs").innerHTML=SA.map((s,i)=>`<article><img src="poble/${i+1}.jpg" alt="" loading="lazy" width="800" height="600"><h3><span>${i+1}</span>${s[L][2]}</h3><p class="crisi"><a href="#sa${i+1}">${s[L][0]}</a></p><p class="pre">${s[L][3]}</p>${entrades(i+1,"bot oik")}</article>`).join("");
  barra();
 }
+/* les situacions que ja tenen Oikos en dos sessions */
+const DOS=new Set([1]);
+const entrades=(n,cl)=>(DOS.has(n)?T[L].ses.map((x,i)=>[`#sa${n}/${i+1}`,x]):[[`#sa${n}`,T[L].unes]]).map(([h,x])=>`<a class="${cl}" href="${OIKOS}${h}"${fora}>${x}</a>`).join("");
+const vista=()=>{const h=location.hash;return h==="#oikos"?"oikos":h==="#situacions"?"sits":"inici"};
 const situ=()=>{const m=/^#sa(\d+)(?:\/([a-z]+))?$/.exec(location.hash);return m&&PAG[m[1]]?[+m[1],m[2]||""]:null};
 function barra(){
  const pg=situ();
  const o=oberta&&tool(oberta),t=T[L];
- document.title=(o?noms(o.f)[0]+" · ":pg?SA[pg[0]-1][L][0]+" · ":"")+t.marca;
+ const v=o||pg?"sits":vista();document.body.dataset.vista=o||pg?"":v;
+ document.querySelectorAll("#apartats a").forEach((x,i)=>v===["sits","oikos"][i]?x.setAttribute("aria-current","page"):x.removeAttribute("aria-current"));
+ document.title=(!o&&!pg&&v==="oikos"?"Oikos · ":!o&&!pg&&v==="sits"?t.sitc+" · ":"")+(o?noms(o.f)[0]+" · ":pg?SA[pg[0]-1][L][0]+" · ":"")+t.marca;
  document.querySelectorAll('#num a').forEach((x,i)=>pg&&pg[0]===i+1?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current'));if(pg&&!o)pagina(...pg);
  $("#avis").hidden=!(o&&L==="es"&&o.f[0]==="flux-circular");
  if(!o)return;
@@ -211,12 +280,12 @@ function ruta(){
  if(!o&&vell)vell.remove();
  barra();
  const pg=situ();document.body.classList.toggle("pagina",!!pg&&!o);
- if(pg)scrollTo({top:0,behavior:"instant"});else if(!o){const d=h&&document.getElementById(h);if(d&&h!=="inici")d.scrollIntoView({behavior:abans?"instant":"auto"});else scrollTo(0,0)}
+ if(pg)scrollTo({top:0,behavior:"instant"});else if(!o)scrollTo({top:0,behavior:"instant"})
 }
 const avisa=()=>{const f=$("#eina");f&&f.contentWindow.postMessage(estat(),"*")};
 document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{L=b.dataset.l;mem.set("obs-lang",L);pinta();avisa()});
 $("#proj").onclick=()=>{proj=!proj;barra();avisa()};
-for(const[id,h]of[["#ob1","#menu"],["#ob2","#reptes"]]){$(id).href=OIKOS+h;if(fora){$(id).target="_blank";$(id).rel="noopener"}}
+for(const[id,h]of[["#ob1","#menu"]]){$(id).href=OIKOS+h;if(fora){$(id).target="_blank";$(id).rel="noopener"}}
 addEventListener("hashchange",ruta);pinta();ruta();
 </script>
 </body>

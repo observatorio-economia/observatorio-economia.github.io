@@ -1,0 +1,47 @@
+/* Estil comú de la web i d'Oikos: una sola família de color. Un sol roig, #C8412F, el de la casa, per a l'Observatori i per a Oikos; la resta, tinta i paper. */
+#barra{padding-block:0;min-height:58px;border-bottom:4px solid var(--roig)}
+#apartats{display:flex;gap:26px;margin-left:auto}#apartats a{display:grid;align-items:center;height:54px;padding-top:4px;border-bottom:4px solid transparent;font:600 17px/1 var(--rot);text-decoration:none}#apartats a:hover,#apartats a[aria-current]{color:var(--roig)}
+body.obert #apartats{display:none}
+#num{display:none;margin:0}body.pagina #num,body[data-vista=sits] #num{display:flex}
+#num a{width:32px;height:54px}#num a[aria-current]{color:var(--roig);border-color:transparent;font-weight:800}
+#barra .dreta button{min-height:36px}
+.bot.oik{background:var(--roig);border-color:var(--roig)}.bot.oik:hover{background:var(--tinta);border-color:var(--tinta)}
+/* una vista cada vegada */
+body:not([data-vista=inici]) #obert,body:not([data-vista=inici]) #prog,body:not([data-vista=sits]) #sit,body:not([data-vista=oikos]) #vila{display:none}
+/* portada */
+.portes{margin-top:30px}
+#prog{--m:max(var(--vora),calc((100vw - var(--ample))/2))}
+#prog section{padding:clamp(36px,4.4vw,64px) var(--m) 0}#prog h2{font-size:clamp(32px,3.7vw,54px)}#prog .com{font:clamp(18px,1.4vw,20px)/1.5 var(--llig);max-width:44em;margin-top:12px}
+.fil{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px clamp(28px,5vw,80px);align-items:start}.fil p{font:clamp(18px,1.5vw,21px)/1.52 var(--llig)}
+#prog .cita{background:var(--oik);color:#fff;margin-top:clamp(36px,4.4vw,64px);padding-block:clamp(30px,3.4vw,50px);display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:28px clamp(28px,5vw,80px)}.cita figure{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}.cita blockquote{margin:0;padding:0;border:0;font:italic clamp(21px,1.9vw,28px)/1.32 var(--llig);text-wrap:pretty}.cita figcaption{font:500 15px/1.4 var(--rot)}
+/* una situació, sessió a sessió: cada quadre és una sessió */
+.fases ol{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:0 6px;margin-top:30px}.fases li{grid-column:span var(--n)}.fases li:first-child,.fases li:last-child{grid-column:span 1}
+.q{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px;margin-bottom:14px}.q button{height:clamp(52px,6vw,88px);background:var(--tinta)}li:nth-child(1) .q button{background:var(--gris)}li:nth-child(3) .q button{background:var(--roig)}li:nth-child(4) .q button{background:var(--gris)}
+.fases ol{grid-template-columns:minmax(0,2.2fr) minmax(0,5.6fr) minmax(0,4.6fr) minmax(0,1.6fr);gap:0 clamp(12px,1.6vw,24px)}.fases li,.fases li:first-child,.fases li:last-child{grid-column:auto}
+.q button{border:0;padding:8px 9px;color:#fff;font:700 19px/1 var(--tit);display:flex;align-items:flex-end;text-align:left}.q button:hover{box-shadow:inset 0 0 0 3px #fff9}.q button[aria-pressed=true]{outline:3px solid var(--tinta);outline-offset:3px;font-size:30px}.q button:focus-visible{outline:3px solid var(--roig);outline-offset:3px}
+#ses{--c:var(--gris);display:grid;grid-template-columns:minmax(0,3.2fr) minmax(0,5fr) minmax(0,3.2fr) auto;gap:14px clamp(20px,2.6vw,40px);align-items:start;margin-top:28px;padding:22px 24px 24px;border-top:8px solid var(--c);background:var(--cel)}#ses[data-f="1"]{--c:var(--tinta)}#ses[data-f="2"]{--c:var(--roig)}
+#ses h3{font-size:clamp(25px,2.3vw,34px)}#ses .ses{color:var(--tinta);margin:0 0 6px}#ses .que{font:18px/1.5 var(--llig)}#ses .me p+p{font-size:16px;line-height:1.45}
+@media(min-width:761px) and (max-width:1180px){#ses{grid-template-columns:minmax(0,2fr) minmax(0,3fr) auto}#ses>div:first-child{grid-column:1;grid-row:1}#ses .que{grid-column:2;grid-row:1/3}#ses .me{grid-column:1;grid-row:2}#ses .pas{grid-column:3;grid-row:1}}
+.pas{display:flex;gap:6px}.pas button{width:44px;height:44px;border:1px solid var(--tinta);background:none;font:400 28px/1 var(--rot);padding:0 0 4px}.pas button:hover{background:var(--tinta);color:#fff}.pas button:disabled{opacity:.3;pointer-events:none}
+.fases .nota{margin-top:14px;font-size:15px;color:var(--gris);max-width:70ch}
+.fases h3{font-size:clamp(23px,2vw,29px)}.ses{font:500 15px/1.4 var(--rot);color:var(--gris);margin:4px 0 8px}.fases li>.ses+p{font:17.5px/1.48 var(--llig);max-width:30em}
+/* apartat 1: situacions d'aprenentatge */
+#sit>h1,#vila h1{font-size:clamp(40px,5vw,72px);line-height:.98}#sit .com{font:clamp(18px,1.5vw,21px)/1.45 var(--llig);max-width:40em;margin-top:14px}#sit .trim{margin:clamp(28px,3vw,42px) 0 0}
+.llista .sa{display:grid;grid-template-columns:48px minmax(0,220px) minmax(0,1.5fr) repeat(2,minmax(0,1fr));gap:0 24px;padding:20px 0;border-bottom:1px solid var(--ratlla);align-items:start}
+.sa .n{font:800 52px/1 var(--tit);color:var(--roig)}.sa .any{font-size:14px;padding:7px 9px 8px}
+.sa h2{font-size:30px}.sa h2 a{text-decoration:none}.sa h2 a:hover{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}.llista .crisi{margin:5px 0 0}
+.sa h3{display:block!important;font:600 15px/1.3 var(--rot)!important;color:var(--gris);margin:4px 0 8px!important}.eines li{margin-bottom:5px;font-size:16px;line-height:1.35}.eines li a{font-weight:600;text-decoration:underline;text-decoration-color:var(--ratlla);text-decoration-thickness:2px;text-underline-offset:4px}.eines li a:hover{text-decoration-color:var(--roig)}.pend{color:var(--gris);font:italic 16px/1.4 var(--llig)}
+/* apartat 2: Oikos */
+.vista img{width:100%;height:clamp(200px,42vh,460px);object-fit:cover;object-position:50% 88%;border-bottom:10px solid var(--oik)}
+#vila .cos{max-width:calc(var(--ample) + 2*var(--vora));margin:0 auto;padding:clamp(26px,3vw,44px) var(--vora) 24px}#vila header{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px clamp(28px,5vw,80px)}#vila h1{font-size:clamp(64px,8vw,120px);line-height:.86}#vila header p{font:clamp(18px,1.5vw,21px)/1.5 var(--llig);margin-bottom:.7em;max-width:36em}#vila header .bot{margin-top:8px}
+#vila h2{font-size:clamp(32px,3.4vw,48px);margin-top:clamp(28px,3vw,44px);padding-top:18px;border-top:2px solid var(--tinta)}
+#encs{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:36px 26px;margin-top:24px}#encs article{display:flex;flex-direction:column;align-items:flex-start}#encs img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-bottom:6px solid var(--oik)}#encs h3{font-size:25px;margin-top:14px}#encs h3 span{color:var(--roig);margin-right:.4em}#encs .crisi{color:var(--gris);margin:4px 0 8px;font-size:15px}#encs .pre{font:17px/1.45 var(--llig);margin-bottom:14px}#encs .bot{padding:10px 16px;font-size:15px;margin:0 0 8px}#encs .bot:first-of-type{margin-top:auto}
+/* pàgina d'una situació: la franja d'Oikos */
+.cosp>.franja{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;padding:0;background:var(--oik);color:#fff;--focus:#fff;margin:clamp(18px,2vw,28px) 0}.franja>div{padding:clamp(24px,3vw,44px);align-self:center}#pag .franja h2{color:#fff}.franja p{font:19px/1.5 var(--llig);margin:12px 0 22px;max-width:34em}.franja .bot{background:#fff;color:var(--oik);border-color:#fff;margin:0 10px 10px 0}.franja img{width:100%;height:100%;max-height:420px;object-fit:cover}
+.prova{border-top:2px solid var(--tinta);margin-top:clamp(34px,4vw,56px)}.prova p{font:18px/1.5 var(--llig);margin:12px 0 20px}
+.franja .bot:hover{background:var(--tinta);border-color:var(--tinta);color:#fff}
+@media(max-width:1150px){#barra{flex-wrap:wrap}#num{order:3;width:100%;justify-content:space-between}#num a{height:38px;flex:1}.llista .sa{grid-template-columns:44px minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:14px 20px}.llista .sa .foto{grid-column:2}.que{grid-column:3/-1}.que+.eines{grid-column:2}}
+@media(max-width:760px){#barra{padding-block:6px 0;gap:0 10px}#marca{font-size:16px;line-height:1.05}#apartats{order:2;width:100%;margin:0}#apartats a{height:42px;font-size:16px}#barra .dreta button{min-height:34px}
+.fil,#prog .cita,#vila header,.cosp>.franja{grid-template-columns:minmax(0,1fr)}
+.fases ol{grid-template-columns:minmax(0,1fr);gap:26px}.q{grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:10px}.q button{height:44px;padding:6px 8px}#ses{grid-template-columns:minmax(0,1fr) auto;margin-top:16px;padding:18px 16px 20px}#ses>*{grid-column:1/-1}#ses>div:first-child{grid-column:1;grid-row:1}#ses .pas{grid-column:2;grid-row:1}
+.llista .sa{grid-template-columns:36px minmax(0,1fr);gap:12px 10px}.sa .n{font-size:40px}.llista .sa>*{grid-column:2!important}.llista .sa .n{grid-column:1!important;grid-row:1}.llista .que{grid-row:1}.franja img{height:200px}#encs{grid-template-columns:minmax(0,1fr)}}
