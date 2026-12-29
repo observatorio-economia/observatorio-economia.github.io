@@ -254,7 +254,7 @@ function pinta(){
  barra();
 }
 /* les situacions que ja tenen Oikos en dos sessions */
-const DOS=new Set([1,2,3]);
+const DOS=new Set([1,2,3,4]);
 const entrades=(n,cl)=>(DOS.has(n)?T[L].ses.map((x,i)=>[`#sa${n}/${i+1}`,x]):[[`#sa${n}`,T[L].unes]]).map(([h,x])=>`<a class="${cl}" href="${OIKOS}${h}"${fora}>${x}</a>`).join("");
 const vista=()=>{const h=location.hash;return h==="#oikos"?"oikos":h==="#situacions"?"sits":"inici"};
 const situ=()=>{const m=/^#sa(\d+)(?:\/([a-z]+))?$/.exec(location.hash);return m&&PAG[m[1]]?[+m[1],m[2]||""]:null};

@@ -494,7 +494,7 @@ function pinta() {
     const r = $("taula").insertRow(), h = el("th", `${n}. ${s.sa}`), p = el("td"), ul = el("ul"); h.scope = "row"; ul.append(...s.pendent.map(t => el("li", t))); p.append(s.pendent.length ? ul : L === "es" ? "Nada" : "Res"); r.append(h, el("td", s.mesures.join(" · ")), el("td", s.conceptes.join(" · ")), el("td", `${s.text} ${s.per}`), p);
   }
 }
-// Les SA 1, 2 i 3 tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
+// Les SA 1, 2, 3 i 4 tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
 const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Dibuixes la frontera de possibilitats i muntes el flux circular per a entendre dos problemes de l'horta: els camps que es convertixen en cases i els tarongers que s'abandonen."], es: ["Las herramientas", "A solas", "Dibujas la frontera de posibilidades y montas el flujo circular para entender dos problemas de la huerta: los campos que se convierten en casas y los naranjos que se abandonan."] },
   { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }],
@@ -507,7 +507,12 @@ const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Completes la taula d'oferta i demanda i dibuixes l'equilibri de dos mercats, el de la taronja i el del lloguer, per a entendre per què el lloguer puja tant."],
     es: ["Las herramientas", "A solas", "Completas la tabla de oferta y demanda y dibujas el equilibrio de dos mercados, el de la naranja y el del alquiler, para entender por qué el alquiler sube tanto."] },
   { va: ["Les mesures", "En parella", "Proveu dues mesures, un límit de preus i construir més. Compareu el que diu el model de competència perfecta amb el que passa a Oikos, i cada u defén una mesura."],
-    es: ["Las medidas", "En pareja", "Probáis dos medidas, un límite de precios y construir más. Comparáis lo que dice el modelo de competencia perfecta con lo que pasa en Oikos, y cada uno defiende una medida."] }] };
+    es: ["Las medidas", "En pareja", "Probáis dos medidas, un límite de precios y construir más. Comparáis lo que dice el modelo de competencia perfecta con lo que pasa en Oikos, y cada uno defiende una medida."] }],
+  4: [
+  { va: ["Les ferramentes", "A soles", "Calcules quin preu li convé a una gasolinera que està sola i compares, en un gràfic, el monopoli i la competència perfecta. Resols el joc d'una segona gasolinera i dibuixes d'on ix el preu de la llum."],
+    es: ["Las herramientas", "A solas", "Calculas qué precio le conviene a una gasolinera que está sola y comparas, en un gráfico, el monopolio y la competencia perfecta. Resuelves el juego de una segunda gasolinera y dibujas de dónde sale el precio de la luz."] },
+  { va: ["Les mesures", "En parella", "Proveu dues mesures, un descompte en el carburant i un topall al preu de la llum. Calculeu qui es queda l'ajuda i qui la paga, i cada u escriu la seua recomanació."],
+    es: ["Las medidas", "En pareja", "Probáis dos medidas, un descuento en el carburante y un tope al precio de la luz. Calculáis quién se queda la ayuda y quién la paga, y cada uno escribe su recomendación."] }] };
 function tria(n) {
   const s = SA.find(x => x.n === n)[L], c = $("tria"); c.querySelector("h1").textContent = s.tit; c.querySelector(".crisi").textContent = `${n}. ${s.sa} · ${s.crisi}`; c.querySelector(".q").textContent = s.pregunta;
   $("sessions").replaceChildren(...SESSIONS[n].map(({ [L]: [t, com, que] }, i) => { const li = el("li"), a = el("a"), d = el("div"); a.href = `#sa${n}/${i + 1}`; d.append(el("h2", (L === "es" ? "Sesión " : "Sessió ") + (i + 1) + ": " + t.toLowerCase()), el("small", com), el("p", que)); a.append(el("span", i + 1, "n"), d); li.append(a); return li; }));
