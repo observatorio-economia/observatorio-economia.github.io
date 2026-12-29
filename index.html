@@ -206,7 +206,8 @@ const SA=[
  ["fallades-de-mercat","mercat.html#fallos","Les fallades de mercat","La contaminació que el preu no compta","Los fallos de mercado","La contaminación que el precio no cuenta"]]},
 {va:["Creixement econòmic i desenvolupament","Crisi climàtica","Contaminar costa diners","Si contaminar costa diners, què s'ha de fer amb eixos diners?"],es:["Crecimiento económico y desarrollo","Crisis climática","Contaminar cuesta dinero","Si contaminar cuesta dinero, ¿qué hay que hacer con ese dinero?"],f:[
  ["demanda-agregada","creixement.html#agregada","Oferta i demanda agregades","De què depén el que produïx un país","Oferta y demanda agregadas","De qué depende lo que produce un país"],
- ["emissions","creixement.html#simulador","El simulador d'emissions","Creixement, energia i temperatura fins a 2100","El simulador de emisiones","Crecimiento, energía y temperatura hasta 2100"]]},
+ ["emissions","creixement.html#simulador","El simulador d'emissions","Creixement, energia i temperatura fins a 2100","El simulador de emisiones","Crecimiento, energía y temperatura hasta 2100"],
+ ["flux-ampliat","flux-ampliat.html","El flux circular ampliat","L'economia dins de la natura: què n'agafa i què li torna","El flujo circular ampliado","La economía dentro de la naturaleza: qué toma de ella y qué le devuelve"]]},
 {va:["L'Estat i els seus comptes","Pandèmia de 2020","El poble tanca","Què hauria passat sense cap ajuda, a qui ha d'arribar l'ajuda de l'Estat i com es paga després?"],es:["El Estado y sus cuentas","Pandemia de 2020","El pueblo cierra","¿Qué habría pasado sin ninguna ayuda, a quién tiene que llegar la ayuda del Estado y cómo se paga después?"],f:[
  ["deficit-i-deute","estat.html#deuda","El dèficit i el deute","Els comptes d'un any i el deute que deixen","El déficit y la deuda","Las cuentas de un año y la deuda que dejan"],
  ["impostos","estat.html#impuestos","Els impostos","Com funcionen els trams i qui paga més","Los impuestos","Cómo funcionan los tramos y quién paga más"],
@@ -254,7 +255,7 @@ function pinta(){
  barra();
 }
 /* les situacions que ja tenen Oikos en dos sessions */
-const DOS=new Set([1,2,3,4,6,7,8,9,10]);
+const DOS=new Set([1,2,3,4,5,6,7,8,9,10]);
 const entrades=(n,cl)=>(DOS.has(n)?T[L].ses.map((x,i)=>[`#sa${n}/${i+1}`,x]):[[`#sa${n}`,T[L].unes]]).map(([h,x])=>`<a class="${cl}" href="${OIKOS}${h}"${fora}>${x}</a>`).join("");
 const vista=()=>{const h=location.hash;return h==="#oikos"?"oikos":h==="#situacions"?"sits":"inici"};
 const situ=()=>{const m=/^#sa(\d+)(?:\/([a-z]+))?$/.exec(location.hash);return m&&PAG[m[1]]?[+m[1],m[2]||""]:null};
@@ -269,7 +270,7 @@ function barra(){
  if(!o)return;
  $("#torna").href="#sa"+(o.i+1);$("#torna").textContent="← "+(o.i+1)+". "+SA[o.i][L][0];
  $("#germans").innerHTML=SA[o.i].f.map(f=>`<a href="#${f[0]}"${f[0]===oberta?' aria-current="page"':""}>${noms(f)[0]}</a>`).join("");
- $("#proj").hidden=oberta==="flux-circular";$("#proj").setAttribute("aria-pressed",proj);
+ $("#proj").hidden=/^flux-/.test(oberta);$("#proj").setAttribute("aria-pressed",proj);
 }
 const estat=()=>({neta:1,lang:L,proj});
 function ruta(){
