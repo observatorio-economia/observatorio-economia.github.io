@@ -396,9 +396,8 @@ const SA = [
    "text": "Argumentari",
    "per": "per al sindicat o per a les empreses",
    "mesures": [
-    "Pujar el salari mínim",
-    "Signar un pacte de sous",
-    "Lligar els sous als preus"
+    "Pacte de sous",
+    "Clàusula que lliga els sous als preus"
    ],
    "conceptes": [
     "Salari real",
@@ -416,9 +415,8 @@ const SA = [
    "text": "Argumentario",
    "per": "para el sindicato o para las empresas",
    "mesures": [
-    "Subir el salario mínimo",
-    "Firmar un pacto de sueldos",
-    "Ligar los sueldos a los precios"
+    "Pacto de sueldos",
+    "Cláusula que liga los sueldos a los precios"
    ],
    "conceptes": [
     "Salario real",
@@ -492,7 +490,7 @@ function pinta() {
     const r = $("taula").insertRow(), h = el("th", `${n}. ${s.sa}`), p = el("td"), ul = el("ul"); h.scope = "row"; ul.append(...s.pendent.map(t => el("li", t))); p.append(s.pendent.length ? ul : L === "es" ? "Nada" : "Res"); r.append(h, el("td", s.mesures.join(" · ")), el("td", s.conceptes.join(" · ")), el("td", `${s.text} ${s.per}`), p);
   }
 }
-// Les SA 1, 2, 3, 4, 6 i 7 tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
+// Totes les SA, llevat de la 5 i la 10, tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
 const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Dibuixes la frontera de possibilitats i muntes el flux circular per a entendre dos problemes de l'horta: els camps que es convertixen en cases i els tarongers que s'abandonen."], es: ["Las herramientas", "A solas", "Dibujas la frontera de posibilidades y montas el flujo circular para entender dos problemas de la huerta: los campos que se convierten en casas y los naranjos que se abandonan."] },
   { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }],
@@ -520,7 +518,17 @@ const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Calcules quant han pujat els preus a Vilanova i ho compares amb les dades reals de novembre de 2026. Mous les corbes de demanda i oferta agregades per a trobar-ne la causa, i mires a qui perjudica la pujada."],
     es: ["Las herramientas", "A solas", "Calculas cuánto han subido los precios en Vilanova y lo comparas con los datos reales de noviembre de 2026. Mueves las curvas de demanda y oferta agregadas para encontrar la causa, y miras a quién perjudica la subida."] },
   { va: ["Les mesures", "En parella", "Proveu dues mesures, pujar els tipus d'interés i limitar el marge dels supermercats, i les compareu amb esperar. Mireu què passa amb les hipoteques, la faena i els preus, i cada u escriu la seua recomanació."],
-    es: ["Las medidas", "En pareja", "Probáis dos medidas, subir los tipos de interés y limitar el margen de los supermercados, y las comparáis con esperar. Miráis qué pasa con las hipotecas, el empleo y los precios, y cada uno escribe su recomendación."] }] };
+    es: ["Las medidas", "En pareja", "Probáis dos medidas, subir los tipos de interés y limitar el margen de los supermercados, y las comparáis con esperar. Miráis qué pasa con las hipotecas, el empleo y los precios, y cada uno escribe su recomendación."] }],
+  8: [
+  { va: ["Les ferramentes", "A soles", "Calcules la hipoteca d'una parella jove i dibuixes el que deu i el que val el seu pis. Després calcules per què prestar tant pareixia segur, i com la Caixa va perdre més diners dels que eren seus."],
+    es: ["Las herramientas", "A solas", "Calculas la hipoteca de una pareja joven y dibujas lo que debe y lo que vale su piso. Después calculas por qué prestar tanto parecía seguro, y cómo la Caja perdió más dinero del que era suyo."] },
+  { va: ["Les mesures", "En parella", "Rescatar o no? I a qui, a la Caixa o a les famílies? Mireu què va passar en 2008 i calculeu què li passaria a la Caixa, als veïns i als diners públics amb cada eixida. Cada u escriu la seua recomanació."],
+    es: ["Las medidas", "En pareja", "¿Rescatar o no? ¿Y a quién, a la Caja o a las familias? Miráis qué pasó en 2008 y calculáis qué les pasaría a la Caja, a los vecinos y al dinero público con cada salida. Cada uno escribe su recomendación."] }],
+  9: [
+  { va: ["Les ferramentes", "A soles", "Calcules què compra el sou mitjà d'Espanya des de 2021 i el dibuixes. El compares amb el salari mínim i calcules com es repartixen els diners entre sous i beneficis."],
+    es: ["Las herramientas", "A solas", "Calculas qué compra el sueldo medio de España desde 2021 y lo dibujas. Lo comparas con el salario mínimo y calculas cómo se reparte el dinero entre sueldos y beneficios."] },
+  { va: ["Les mesures", "En parella", "Proveu dues propostes, un pacte de sous i una clàusula que lliga els sous als preus. Mireu què compra el sou, d'on ixen els diners i què passa amb la faena, i cada u escriu la seua recomanació."],
+    es: ["Las medidas", "En pareja", "Probáis dos propuestas, un pacto de sueldos y una cláusula que liga los sueldos a los precios. Miráis qué compra el sueldo, de dónde sale el dinero y qué pasa con el trabajo, y cada uno escribe su recomendación."] }] };
 function tria(n) {
   const s = SA.find(x => x.n === n)[L], c = $("tria"); c.querySelector("h1").textContent = s.tit; c.querySelector(".crisi").textContent = `${n}. ${s.sa} · ${s.crisi}`; c.querySelector(".q").textContent = s.pregunta;
   $("sessions").replaceChildren(...SESSIONS[n].map(({ [L]: [t, com, que] }, i) => { const li = el("li"), a = el("a"), d = el("div"); a.href = `#sa${n}/${i + 1}`; d.append(el("h2", (L === "es" ? "Sesión " : "Sessió ") + (i + 1) + ": " + t.toLowerCase()), el("small", com), el("p", que)); a.append(el("span", i + 1, "n"), d); li.append(a); return li; }));
