@@ -147,8 +147,8 @@ const PROG={va:{h:"Una crisi deixa a la vista com funciona l'economia",p:"El cur
  ["Les parts i el tot","S'expliquen els conceptes que formen un sistema: quines parts té, què fa cada una i què passaria si en faltara una.","Aprenentatge basat en el pensament","Swartz i altres"],
  ["Comparar i buscar causes","Es posen dos casos o dos explicacions de costat: en què s'assemblen, en què no, i quina conclusió se'n trau.","Aprenentatge basat en el pensament","Swartz i altres"],
  ["El mapa de causes, refet","S'aplica tot a un problema on cal decidir. Al final torna el full del primer dia, i cada alumne refà les causes, ara amb proves.","Aprenentatge basat en el pensament","Swartz i altres"],
- ["Provar en Oikos","Cada alumne pren una posició provisional. L'equip prova mesures distintes en el mateix poble i anota què canvia amb cada una.","Simulació","Lazonder i Harmsen"],
- ["Fer els números","Cada alumne calcula i dibuixa què fa la seua mesura, amb les ferramentes del taller. Després, l'equip compara els resultats.","Ensenyament explícit: pràctica a soles","Archer i Hughes"],
+ ["Calcular i dibuixar en Oikos","L'Observatori encarrega un cas del poble que s'assembla a la crisi. Cada alumne el calcula i el dibuixa amb les ferramentes del taller.","Ensenyament explícit: pràctica a soles","Archer i Hughes"],
+ ["Provar dues mesures","Cada parella prova dues mesures en el mateix poble, representa què canvia i ho argumenta. Al final, cada alumne escriu una recomanació provisional.","Simulació","Lazonder i Harmsen"],
  ["Dos economistes, dos explicacions","Cada parella llig un text i l'explica a l'altra. Després es preparen els arguments, i la resposta a l'objecció més forta.","Explicació entre parelles i esquema de Toulmin","Buchs, Butera i Mugny; Osborne i altres"],
  ["El debat","Els equips defenen la seua mesura, amb torns i rèpliques. Cada alumne apunta les objeccions que li han fet.","Aprenentatge cooperatiu: debat per equips","Johnson, Johnson i Smith"],
  ["Escriure la posició pròpia","Cada alumne tria definitivament, i planifica, escriu i revisa el seu text: un article, un informe, un discurs, una carta o un argumentari.","Text model i escriptura per fases","Graham i Perin"],
@@ -166,8 +166,8 @@ es:{h:"Una crisis deja a la vista cómo funciona la economía",p:"El curso empie
  ["Las partes y el todo","Se explican los conceptos que forman un sistema: qué partes tiene, qué hace cada una y qué pasaría si faltara una.","Aprendizaje basado en el pensamiento","Swartz y otros"],
  ["Comparar y buscar causas","Se ponen dos casos o dos explicaciones lado a lado: en qué se parecen, en qué no, y qué conclusión se saca.","Aprendizaje basado en el pensamiento","Swartz y otros"],
  ["El mapa de causas, rehecho","Se aplica todo a un problema en el que hay que decidir. Al final vuelve la hoja del primer día, y cada alumno rehace las causas, ahora con pruebas.","Aprendizaje basado en el pensamiento","Swartz y otros"],
- ["Probar en Oikos","Cada alumno toma una posición provisional. El equipo prueba medidas distintas en el mismo pueblo y anota qué cambia con cada una.","Simulación","Lazonder y Harmsen"],
- ["Hacer los números","Cada alumno calcula y dibuja qué hace su medida, con las herramientas del taller. Después, el equipo compara los resultados.","Enseñanza explícita: práctica a solas","Archer y Hughes"],
+ ["Calcular y dibujar en Oikos","El Observatorio encarga un caso del pueblo que se parece a la crisis. Cada alumno lo calcula y lo dibuja con las herramientas del taller.","Enseñanza explícita: práctica a solas","Archer y Hughes"],
+ ["Probar dos medidas","Cada pareja prueba dos medidas en el mismo pueblo, representa qué cambia y lo argumenta. Al final, cada alumno escribe una recomendación provisional.","Simulación","Lazonder y Harmsen"],
  ["Dos economistas, dos explicaciones","Cada pareja lee un texto y se lo explica a la otra. Después se preparan los argumentos, y la respuesta a la objeción más fuerte.","Explicación entre parejas y esquema de Toulmin","Buchs, Butera y Mugny; Osborne y otros"],
  ["El debate","Los equipos defienden su medida, con turnos y réplicas. Cada alumno apunta las objeciones que le han hecho.","Aprendizaje cooperativo: debate por equipos","Johnson, Johnson y Smith"],
  ["Escribir la posición propia","Cada alumno elige definitivamente, y planifica, escribe y revisa su texto: un artículo, un informe, un discurso, una carta o un argumentario.","Texto modelo y escritura por fases","Graham y Perin"],
@@ -254,7 +254,7 @@ function pinta(){
  barra();
 }
 /* les situacions que ja tenen Oikos en dos sessions */
-const DOS=new Set([1]);
+const DOS=new Set([1,2]);
 const entrades=(n,cl)=>(DOS.has(n)?T[L].ses.map((x,i)=>[`#sa${n}/${i+1}`,x]):[[`#sa${n}`,T[L].unes]]).map(([h,x])=>`<a class="${cl}" href="${OIKOS}${h}"${fora}>${x}</a>`).join("");
 const vista=()=>{const h=location.hash;return h==="#oikos"?"oikos":h==="#situacions"?"sits":"inici"};
 const situ=()=>{const m=/^#sa(\d+)(?:\/([a-z]+))?$/.exec(location.hash);return m&&PAG[m[1]]?[+m[1],m[2]||""]:null};

@@ -113,7 +113,6 @@ const SA = [
    "text": "Informe breu",
    "per": "per a la direcció de la fàbrica",
    "mesures": [
-    "Reduir la plantilla",
     "Abaixar els sous",
     "Comprar màquines"
    ],
@@ -133,7 +132,6 @@ const SA = [
    "text": "Informe breve",
    "per": "para la dirección de la fábrica",
    "mesures": [
-    "Reducir la plantilla",
     "Bajar los sueldos",
     "Comprar máquinas"
    ],
@@ -498,10 +496,15 @@ function pinta() {
     const r = $("taula").insertRow(), h = el("th", `${n}. ${s.sa}`), p = el("td"), ul = el("ul"); h.scope = "row"; ul.append(...s.pendent.map(t => el("li", t))); p.append(s.pendent.length ? ul : L === "es" ? "Nada" : "Res"); r.append(h, el("td", s.mesures.join(" · ")), el("td", s.conceptes.join(" · ")), el("td", `${s.text} ${s.per}`), p);
   }
 }
-// La SA 1 té dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
+// Les SA 1 i 2 tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
 const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Dibuixes la frontera de possibilitats i muntes el flux circular per a entendre dos problemes de l'horta: els camps que es convertixen en cases i els tarongers que s'abandonen."], es: ["Las herramientas", "A solas", "Dibujas la frontera de posibilidades y montas el flujo circular para entender dos problemas de la huerta: los campos que se convierten en casas y los naranjos que se abandonan."] },
-  { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }] };
+  { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }],
+  2: [
+  { va: ["Les ferramentes", "A soles", "Completes la taula de costos i dibuixes les corbes d'un camp de tarongers i d'una fàbrica d'envasos, per a entendre per què la fàbrica perd diners quan treballa a mitges."],
+    es: ["Las herramientas", "A solas", "Completas la tabla de costes y dibujas las curvas de un campo de naranjos y de una fábrica de envases, para entender por qué la fábrica pierde dinero cuando trabaja a medias."] },
+  { va: ["Les mesures", "En parella", "Proveu dues mesures, abaixar els sous i comprar màquines. Calculeu com canvien els costos de la fàbrica, i cada u recomana per quina s'ha de començar."],
+    es: ["Las medidas", "En pareja", "Probáis dos medidas, bajar los sueldos y comprar máquinas. Calculáis cómo cambian los costes de la fábrica, y cada uno recomienda por cuál hay que empezar."] }] };
 function tria(n) {
   const s = SA.find(x => x.n === n)[L], c = $("tria"); c.querySelector("h1").textContent = s.tit; c.querySelector(".crisi").textContent = `${n}. ${s.sa} · ${s.crisi}`; c.querySelector(".q").textContent = s.pregunta;
   $("sessions").replaceChildren(...SESSIONS[n].map(({ [L]: [t, com, que] }, i) => { const li = el("li"), a = el("a"), d = el("div"); a.href = `#sa${n}/${i + 1}`; d.append(el("h2", (L === "es" ? "Sesión " : "Sessió ") + (i + 1) + ": " + t.toLowerCase()), el("small", com), el("p", que)); a.append(el("span", i + 1, "n"), d); li.append(a); return li; }));
