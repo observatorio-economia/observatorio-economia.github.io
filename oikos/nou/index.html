@@ -437,9 +437,8 @@ const SA = [
    "text": "Discurs",
    "per": "per al Fòrum Públic de l'Organització Mundial del Comerç",
    "mesures": [
-    "Respondre, i lleven l'aranzel",
-    "Respondre, i l'apugen al 50 %",
-    "Pactar un 15 %"
+    "Respondre amb el mateix aranzel",
+    "Pactar un aranzel del 15 %"
    ],
    "conceptes": [
     "Exportacions",
@@ -458,9 +457,8 @@ const SA = [
    "text": "Discurso",
    "per": "para el Foro Público de la Organización Mundial del Comercio",
    "mesures": [
-    "Responder, y quitan el arancel",
-    "Responder, y lo suben al 50 %",
-    "Pactar un 15 %"
+    "Responder con el mismo arancel",
+    "Pactar un arancel del 15 %"
    ],
    "conceptes": [
     "Exportaciones",
@@ -490,7 +488,7 @@ function pinta() {
     const r = $("taula").insertRow(), h = el("th", `${n}. ${s.sa}`), p = el("td"), ul = el("ul"); h.scope = "row"; ul.append(...s.pendent.map(t => el("li", t))); p.append(s.pendent.length ? ul : L === "es" ? "Nada" : "Res"); r.append(h, el("td", s.mesures.join(" · ")), el("td", s.conceptes.join(" · ")), el("td", `${s.text} ${s.per}`), p);
   }
 }
-// Totes les SA, llevat de la 5 i la 10, tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
+// Totes les SA, llevat de la 5, tenen dos sessions, cada una en el seu fitxer. Adreces: #sa1 (la tria), #sa1/1 i #sa1/2
 const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Dibuixes la frontera de possibilitats i muntes el flux circular per a entendre dos problemes de l'horta: els camps que es convertixen en cases i els tarongers que s'abandonen."], es: ["Las herramientas", "A solas", "Dibujas la frontera de posibilidades y montas el flujo circular para entender dos problemas de la huerta: los campos que se convierten en casas y los naranjos que se abandonan."] },
   { va: ["Les mesures", "En parella", "Proveu dos mesures, protegir la terra i pagar a qui cultiva. Mireu què canvia al poble i digueu per quina s'ha de començar."], es: ["Las medidas", "En pareja", "Probáis dos medidas, proteger la tierra y pagar a quien cultiva. Mirad qué cambia en el pueblo y decid por cuál hay que empezar."] }],
@@ -528,7 +526,12 @@ const SESSIONS = { 1: [
   { va: ["Les ferramentes", "A soles", "Calcules què compra el sou mitjà d'Espanya des de 2021 i el dibuixes. El compares amb el salari mínim i calcules com es repartixen els diners entre sous i beneficis."],
     es: ["Las herramientas", "A solas", "Calculas qué compra el sueldo medio de España desde 2021 y lo dibujas. Lo comparas con el salario mínimo y calculas cómo se reparte el dinero entre sueldos y beneficios."] },
   { va: ["Les mesures", "En parella", "Proveu dues propostes, un pacte de sous i una clàusula que lliga els sous als preus. Mireu què compra el sou, d'on ixen els diners i què passa amb la faena, i cada u escriu la seua recomanació."],
-    es: ["Las medidas", "En pareja", "Probáis dos propuestas, un pacto de sueldos y una cláusula que liga los sueldos a los precios. Miráis qué compra el sueldo, de dónde sale el dinero y qué pasa con el trabajo, y cada uno escribe su recomendación."] }] };
+    es: ["Las medidas", "En pareja", "Probáis dos propuestas, un pacto de sueldos y una cláusula que liga los sueldos a los precios. Miráis qué compra el sueldo, de dónde sale el dinero y qué pasa con el trabajo, y cada uno escribe su recomendación."] }],
+  10: [
+  { va: ["Les ferramentes", "A soles", "Calcules què guanyaven Vilanova i els Estats Units comerciant, amb el cost d'oportunitat. Després mires qui paga l'aranzel i dibuixes què ha passat amb les vendes de la fàbrica."],
+    es: ["Las herramientas", "A solas", "Calculas qué ganaban Vilanova y Estados Unidos comerciando, con el coste de oportunidad. Después miras quién paga el arancel y dibujas qué ha pasado con las ventas de la fábrica."] },
+  { va: ["Les mesures", "En parella", "Compareu les dues opcions d'Europa, respondre amb el mateix aranzel o pactar-ne un del 15 %. Calculeu què deixa cada una i què passa si no se sap com contestaran els Estats Units, i cada u escriu la seua recomanació."],
+    es: ["Las medidas", "En pareja", "Comparáis las dos opciones de Europa, responder con el mismo arancel o pactar uno del 15 %. Calculáis qué deja cada una y qué pasa si no se sabe cómo contestará Estados Unidos, y cada uno escribe su recomendación."] }] };
 function tria(n) {
   const s = SA.find(x => x.n === n)[L], c = $("tria"); c.querySelector("h1").textContent = s.tit; c.querySelector(".crisi").textContent = `${n}. ${s.sa} · ${s.crisi}`; c.querySelector(".q").textContent = s.pregunta;
   $("sessions").replaceChildren(...SESSIONS[n].map(({ [L]: [t, com, que] }, i) => { const li = el("li"), a = el("a"), d = el("div"); a.href = `#sa${n}/${i + 1}`; d.append(el("h2", (L === "es" ? "Sesión " : "Sessió ") + (i + 1) + ": " + t.toLowerCase()), el("small", com), el("p", que)); a.append(el("span", i + 1, "n"), d); li.append(a); return li; }));
